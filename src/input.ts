@@ -8,6 +8,9 @@ export const down = new Set<string>();
 export const hit = new Set<string>();
 export const taps: { x: number; y: number }[] = [];
 export const ptr = { down: false, x: 0, y: 0 };
+/** Clics nets: toc breu (< 350 ms) que gairebé no s'ha mogut (< 12 px lògics). Es registren en deixar anar el dit, i no inclouen els arrossegaments. */
+export const clics: { x: number; y: number }[] = [];
+const inici = { x: 0, y: 0, t: 0 };
 /** Cert durant un pas després de prémer la tecla. */
 export const pressed = (code: string): boolean => hit.has(code);
 
@@ -27,7 +30,11 @@ export function enganxaTeclat(): void {
 }
 /** Enganxa el punter (ratolí o tàctil) d'una escena de Phaser. */
 export function enganxaPunter(scene: Phaser.Scene): void {
-  scene.input.on('pointerdown', (p: Phaser.Input.Pointer) => { iniciaAudio(); ptr.down = true; ptr.x = p.x / Z; ptr.y = p.y / Z; taps.push({ x: p.x / Z, y: p.y / Z }); });
+  scene.input.on('pointerdown', (p: Phaser.Input.Pointer) => { iniciaAudio(); inici.x = p.x / Z; inici.y = p.y / Z; inici.t = performance.now(); ptr.down = true; ptr.x = p.x / Z; ptr.y = p.y / Z; taps.push({ x: p.x / Z, y: p.y / Z }); });
   scene.input.on('pointermove', (p: Phaser.Input.Pointer) => { ptr.x = p.x / Z; ptr.y = p.y / Z; });
-  scene.input.on('pointerup', () => { ptr.down = false; });
+  scene.input.on('pointerup', (p: Phaser.Input.Pointer) => {
+    ptr.down = false;
+    const x = p.x / Z, y = p.y / Z;
+    if (Math.hypot(x - inici.x, y - inici.y) < 12 && performance.now() - inici.t < 350) clics.push({ x: inici.x, y: inici.y });
+  });
 }

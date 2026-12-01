@@ -16,7 +16,7 @@ import { Narrator } from '../ui/Narrator';
 import { Hud } from '../ui/Hud';
 import { Juice } from '../ui/Juice';
 import { so, silenci } from '../ui/Sfx';
-import { enganxaPunter, taps, ptr, down, hit, pressed } from '../input';
+import { enganxaPunter, taps, ptr, down, hit, pressed, clics } from '../input';
 import { escena } from '../escena';
 
 export const STEP = 1 / 60;
@@ -74,13 +74,15 @@ export class MatchScene extends Phaser.Scene {
       if (s.mode !== 'PATINATGE') continue;
       if (dinsBoto(BOTONS.act, p.x, p.y)) { this.bottom.premBoto('act'); obreMenuAccio(); }
       else if (dinsBoto(BOTONS.pau, p.x, p.y)) { this.bottom.premBoto('pau'); this.mostraCapa('pause'); return; }
-      else if (p.y < BARRA_Y) { obreMenuAccio(); }                              // un toc a l'acció obre el menú (com el botó): el joc es pausa per decidir
       else if (dinsRadar(p.x, p.y) && s.ctrl) {
         const m = metresDeRadar(p.x, p.y);
         s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) };
         this.juice.anell(p.x, p.y, 0x35c4ff, 14, 2); this.juice.esclat(p.x, p.y, 4, { col: 0x35c4ff, vmin: 20, vmax: 60, vida: 0.3, g: 0 });
       }
     }
+    // un clic net (no un arrossegament) a la part de dalt obre el menú d'accions; arrossegar és per moure el jugador pel mapa
+    const nets = clics.splice(0);
+    if (s.mode === 'PATINATGE' && nets.some(q => q.y < BARRA_Y)) { obreMenuAccio(); return; }
     if (s.mode === 'PATINATGE') {
       if (ptr.down && dinsRadar(ptr.x, ptr.y) && s.ctrl && !dinsBoto(BOTONS.act, ptr.x, ptr.y)) { const m = metresDeRadar(ptr.x, ptr.y); s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) }; }
       if (pressed('KeyP') || pressed('Escape')) { this.mostraCapa('pause'); return; }
@@ -108,7 +110,7 @@ export class MatchScene extends Phaser.Scene {
   }
 
   // ---------------------------------------------------------------- capes (pausa, descans, final)
-  private mostraCapa(c: '' | 'pause' | 'halftime' | 'results'): void { this.ovl = c; this.ovT0 = state.t; escena.nom = c === '' ? 'play' : c; taps.length = 0; if (c === 'results') so('gol'); }
+  private mostraCapa(c: '' | 'pause' | 'halftime' | 'results'): void { this.ovl = c; this.ovT0 = state.t; escena.nom = c === '' ? 'play' : c; taps.length = 0; clics.length = 0; if (c === 'results') so('gol'); }
   private entradaCapa(): void {
     const toca = taps.length > 0; taps.length = 0;
     if (this.ovl === 'pause' && (toca || pressed('KeyP') || pressed('Escape'))) this.mostraCapa('');
