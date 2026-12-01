@@ -5,6 +5,7 @@
 // «el porter rebutja la pilota amb les guardes», «la pilota toca el pal».
 import { T } from '../i18n/ca';
 import { ACT } from '../data/accions';
+import { state } from '../core/rt';
 
 /** «fa un xut de pala», «fa una passada a la tanca»... (el verb és a data/accions.ts). */
 export function verbAccio(id: string): string { return ACT[id].verb; }
@@ -13,6 +14,10 @@ const respostaPorter = (id: string): string => RESPOSTA_PORTER[ACT[id].base || i
 
 /** Una frase per beat de la jugada `d` (la longitud coincideix amb nombreBeats(d)). */
 export function guio(d: any): string[] {
+  if (d.sacada) { // sacada de centre: col·loca, xiulet, passada enrere (o entre dos), controla
+    const S = T.sacada, eq = state.teams[d.att.team].name, m = d.target.name;
+    return [(S.obre[d.motiu] || S.obre.inici)(eq), S.xiulet(d.motiu), d.variant === 'dos' ? S.dos(d.att.name, m) : S.enrere(d.att.name, m), S.controla(d.fi.name)];
+  }
   const G = T.guio, falta = (x: string, y: string) => G.falta(x, y) + (d.card ? ' ' + T.cartes[d.card as 'blue' | 'red'] : ''), a = d.att.name, def = d.def ? d.def.name : '', tg = d.target ? d.target.name : '', k = ACT[d.atkAct].kind;
   if (k === 'dribble') return [G.avanca(a), G.troba(def || 'el defensa'), G.fa(a, verbAccio(d.atkAct)), d.foul ? falta(a, def) : d.res === 'embolicada' ? G.embolica(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def)];
   if (k === 'pass') {

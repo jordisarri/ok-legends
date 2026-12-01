@@ -3,12 +3,13 @@
 // jugador (el primer clic completa el text, el segon passa a la frase següent). Sense bombolles sobre
 // l'afició i sense xifres: només el que cal per entendre què passa.
 import * as Phaser from 'phaser';
-import { COL, estilText, finestra } from './Estil';
+import { COL, MARGE, estilText, finestra, seg } from './Estil';
 import { state, tune } from '../core/rt';
 import { T } from '../i18n/ca';
 import { spriteNarrador, TEX } from './VectorArt';
 import { so } from './Sfx';
 import { guio } from './Guio';
+import { beatPla } from '../core/Beats';
 
 export class Narrator {
   private g: Phaser.GameObjects.Graphics;
@@ -20,9 +21,9 @@ export class Narrator {
 
   constructor(private scene: Phaser.Scene) {
     this.g = scene.add.graphics().setDepth(80);
-    this.tx = scene.add.text(152, 372, '', estilText(11, COL.blanc, { wordWrap: { width: 192 }, lineSpacing: 6 })).setDepth(90);
-    this.marca = scene.add.text(248, 616, T.tocaContinua, estilText(7, COL.groc)).setOrigin(0.5).setDepth(90);
-    this.spr = scene.add.sprite(70, 600, spriteNarrador(scene, false), 0).setOrigin(0.5, 1).setScale(3.2 / TEX).setDepth(90);
+    this.tx = scene.add.text(138, 376, '', estilText(11, COL.blanc, { wordWrap: { width: 186 }, lineSpacing: 6 })).setDepth(90);
+    this.marca = scene.add.text(232, 598, T.tocaContinua, estilText(7, COL.groc)).setOrigin(0.5).setDepth(90);
+    this.spr = scene.add.sprite(MARGE + 50, 590, spriteNarrador(scene, false), 0).setOrigin(0.5, 1).setScale(3.0 / TEX).setDepth(90);
     this.mostra(false);
   }
   mostra(v: boolean): void { this.visible = v; this.g.setVisible(v); this.tx.setVisible(v); this.spr.setVisible(v); this.marca.setVisible(v); }
@@ -38,13 +39,15 @@ export class Narrator {
     if (!c) { if (this.visible) this.mostra(false); return; }
     if (!this.visible) this.mostra(true);
     const g = this.g; g.clear();
-    finestra(g, 4, 356, 132, 280, 0xffe14a); finestra(g, 140, 356, 216, 280, 0xffffff);
+    finestra(g, MARGE, 358, 100, 260, 0xffe14a); finestra(g, MARGE + 104, 358, 360 - 2 * MARGE - 104, 260, 0xffffff);
     const s = this.frase(c), temps = c.d ? c.bt : c.t;
-    const n = Math.min(s.length, c.d && c.forcaText ? s.length : Math.floor(temps * tune.cps)), complet = n >= s.length;
+    const pl = c.d ? beatPla(c.kind, c.beat) : null, auto = !!pl && pl.auto;
+    // pilota en vol: el beat avança sol, així que la frase s'escriu sencera dins del 70% de la seva durada
+    const n = Math.min(s.length, auto ? Math.ceil(s.length * seg(temps, 0, pl!.dur * 0.7)) : (c.d && c.forcaText ? s.length : Math.floor(temps * tune.cps))), complet = n >= s.length;
     if (c.d) c.complet = complet; // el nucli sap si el clic ha de completar el text o passar de frase
     this.tx.setText(s.slice(0, n));
     this.spr.setTexture(spriteNarrador(this.scene, !complet && Math.floor(state.t * 8) % 2 === 0));
-    this.marca.setVisible(!!c.d && complet && Math.floor(state.t * 2) % 2 === 0);
+    this.marca.setVisible(!!c.d && !auto && complet && Math.floor(state.t * 2) % 2 === 0);
     if (n > this.ultimLletres && n % 3 === 0) so('text');
     this.ultimLletres = temps < 0.1 ? 0 : n;
   }

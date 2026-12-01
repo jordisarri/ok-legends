@@ -83,6 +83,20 @@ export const T: any = {
     } as Record<string, (a: string, d: string) => string>,
   },
   // guió del narrador: una frase per beat, amb la seva imatge (veure ui/Guio.ts)
+  /** Sacada de centre oficial: l'àrbitre col·loca la pilota, xiula i el sacador la toca enrere. */
+  sacada: {
+    obre: {
+      inici: (eq: string) => `Comença el partit! L'àrbitre col·loca la pilota al cercle central. Treu ${eq}.`,
+      segona: (eq: string) => `Comença la segona part! L'àrbitre col·loca la pilota al centre. Treu ${eq}.`,
+      gol: (eq: string) => `Tornem al centre de la pista. Treu ${eq} després del gol.`,
+      daurat: (eq: string) => `Gol d'or! Mort sobtada! L'àrbitre col·loca la pilota al centre. Treu ${eq}.`,
+    } as Record<string, (eq: string) => string>,
+    xiulet: (motiu: string) => motiu === 'gol' ? `PIIIIT! L'àrbitre xiula i es reprèn el joc!` : `PIIIIT! L'àrbitre xiula i el partit comença!`,
+    enrere: (a: string, m: string) => `${a} toca la pilota enrere cap a ${m}.`,
+    dos: (a: string, m: string) => `${a} i ${m} se la passen al mig de la pista.`,
+    controla: (h: string) => `${h} controla la pilota. Endavant!`,
+    xiuletText: 'PIIIIT!',
+  },
   guio: {
     avanca: (a: string) => `${a} avança amb la pilota.`,
     troba: (d: string) => `${d} li surt a l'encontre.`,

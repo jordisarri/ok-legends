@@ -5,7 +5,7 @@
 import * as Phaser from 'phaser';
 import { W, H, COL, estilText, rebot, seg, clampN, posaCamera } from '../ui/Estil';
 import { state } from '../core/rt';
-import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista } from '../core/MatchEngine';
+import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista, sacadaOficial } from '../core/MatchEngine';
 import { obreMenuAccio, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancelaEleccio } from '../core/MenuModels';
 import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
@@ -31,7 +31,7 @@ export class MatchScene extends Phaser.Scene {
 
   create(): void {
     escena.nom = 'play'; this.acc = 0; this.ovl = '';
-    nouPartit();
+    nouPartit(); sacadaOficial(0, 'inici');
     this.cameras.main.setBackgroundColor(0x000000); posaCamera(this.cameras.main, 0, 0, W, H, 0, 0);
     this.add.rectangle(0, 352, W, 288, 0x070a24).setOrigin(0).setDepth(0);
     this.top = new TopCinematicView(this, null as any);
@@ -111,7 +111,7 @@ export class MatchScene extends Phaser.Scene {
     const toca = taps.length > 0; taps.length = 0;
     if (this.ovl === 'pause' && (toca || pressed('KeyP') || pressed('Escape'))) this.mostraCapa('');
     else if (this.ovl === 'halftime' && (toca || pressed('Enter'))) { this.mostraCapa(''); so('xiulet'); }
-    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(); this.mostraCapa(''); so('xiulet'); }
+    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(); sacadaOficial(0, 'inici'); this.mostraCapa(''); }
     state.t += STEP;
   }
   private dibuixaCapa(): void {

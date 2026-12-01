@@ -3,7 +3,7 @@
 // una barra en diagonal, cost d'energia i ajuda de l'opció). Mostra només el MODEL que construeix el
 // nucli (core/MenuModels.ts); no decideix res de la partida.
 import * as Phaser from 'phaser';
-import { COL, COLOR_CAT, estilText, finestra, barra } from './Estil';
+import { COL, COLOR_CAT, MARGE, estilText, finestra, barra } from './Estil';
 import { state } from '../core/rt';
 import { botonsMenu, menuActual, escullBoto } from '../core/MenuModels';
 import { emet } from '../core/MatchEngine';
@@ -11,7 +11,8 @@ import { efectiva } from '../core/consultes';
 import { T } from '../i18n/ca';
 import { spriteJugador, TEX } from './VectorArt';
 
-const FILA = 34, X0 = 108, Y0 = 356, WF = 248, HF = 280, YF = 62;
+/** Disposició dins la zona segura (MARGE a cada costat, a 22 px del baix): panell del jugador a l'esquerra i llista d'opcions a la dreta. */
+const FILA = 32, XL = MARGE, WL = 110, X0 = XL + WL + 4, Y0 = 358, WF = 360 - MARGE - X0, HF = 260, YF = 58;
 
 export class TacticalMenu {
   private g: Phaser.GameObjects.Graphics;
@@ -32,7 +33,7 @@ export class TacticalMenu {
     this.g = scene.add.graphics().setDepth(80);
     this.ajuda = scene.add.text(0, 0, '', estilText(7, COL.gris)).setVisible(false);
     this.esq = [0, 1, 2, 3, 4].map(() => scene.add.text(0, 0, '', estilText(8, COL.blanc)).setDepth(90));
-    this.est = Array.from({ length: 19 }, (_, i) => scene.add.text(0, 0, '', estilText(i === 18 ? 6 : 8, COL.blanc)).setDepth(90));
+    this.est = Array.from({ length: 19 }, (_, i) => scene.add.text(0, 0, '', estilText(i === 18 ? 6 : (i % 3 === 0 ? 7 : 8), COL.blanc)).setDepth(90));
     this.cos = scene.add.image(0, 0, 'fons_color').setDepth(90).setVisible(false);
     this.mostra(false);
   }
@@ -67,7 +68,7 @@ export class TacticalMenu {
     this.t += dt;
     const items = botonsMenu(m), g = this.g, col = COLOR_CAT[m.accent || ''], desl = Math.round((1 - Math.min(1, this.t / 0.18)) * 90);
     g.clear(); g.setPosition(0, desl);
-    finestra(g, 4, Y0, 100, HF, col); finestra(g, X0, Y0, WF, HF, col);
+    finestra(g, XL, Y0, WL, HF, col); finestra(g, X0, Y0, WF, HF, col);
     // fila seleccionada: barra de color en diagonal (paral·lelogram)
     const ys = Y0 + YF + this.sel * FILA, a = Math.floor(this.t * 6) % 2 ? 1 : 0.85;
     g.fillStyle(col, a); g.fillPoints([{ x: X0 + 8, y: ys }, { x: X0 + WF - 6, y: ys }, { x: X0 + WF - 14, y: ys + FILA - 3 }, { x: X0 + 8, y: ys + FILA - 3 }] as any, true);
@@ -85,10 +86,10 @@ export class TacticalMenu {
     // panell esquerre: el jugador que actua, de cos sencer (mai la cara), amb nom, rol i energia
     const p = m.actor;
     if (p) {
-      this.cos.setTexture(spriteJugador(this.scene, p, state.teams[p.team].kit, p.keeper ? 'k_idle' : 'idle')).setOrigin(0.42, 0.93).setScale(2.0 / TEX).setPosition(46, Y0 + 106 + desl).setVisible(true);
-      this.esq[0].setText(String(p.name).toUpperCase()).setPosition(12, Y0 + 124 + desl);
-      this.esq[1].setText(T.energy.toUpperCase()).setPosition(12, Y0 + 156 + desl).setColor(COL.blau);
-      barra(g, 12, Y0 + 170, 82, 9, p.stamina / p.maxStamina);
+      this.cos.setTexture(spriteJugador(this.scene, p, state.teams[p.team].kit, p.keeper ? 'k_idle' : 'idle')).setOrigin(0.42, 0.93).setScale(1.8 / TEX).setPosition(XL + 46, Y0 + 100 + desl).setVisible(true);
+      this.esq[0].setText(String(p.name).toUpperCase().slice(0, 10)).setPosition(XL + 8, Y0 + 110 + desl);
+      this.esq[1].setText(T.energy.toUpperCase()).setPosition(XL + 8, Y0 + 134 + desl).setColor(COL.blau);
+      barra(g, XL + 8, Y0 + 148, WL - 16, 9, p.stamina / p.maxStamina);
       this.esq[2].setText('');
       this.estadistiques(p, m, desl);
     }
@@ -108,14 +109,14 @@ export class TacticalMenu {
     else files = atac
       ? [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.regat, v(p, 'REG'), rival ? contra(rival) : null], [T.estad.passada, v(p, 'PAS'), rival ? contra(rival) : null], [T.estad.xut, v(p, 'XUT'), rival ? contra(rival) : null]]
       : [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.defensa, defensa(p), rival ? atacNivell(rival) : null]];
-    this.est[18].setText(rival ? rival.name.toUpperCase().slice(0, 9) : '').setColor(COL.gris).setOrigin(1, 0).setPosition(94, Y0 + 184 + desl);
+    this.est[18].setText(rival ? rival.name.toUpperCase().slice(0, 9) : '').setColor(COL.gris).setOrigin(1, 0).setPosition(XL + WL - 8, Y0 + 162 + desl);
     this.est.forEach((t, i) => { if (i < 18) t.setText(''); });
     files.forEach(([nom, mine, theirs], i) => {
-      const y = Y0 + 198 + i * 15 + desl, a = Math.round(mine), b = theirs == null ? null : Math.round(theirs);
+      const y = Y0 + 178 + i * 14 + desl, a = Math.round(mine), b = theirs == null ? null : Math.round(theirs);
       const col = b == null ? COL.blanc : a > b ? COL.verd : a < b ? COL.roig : COL.blanc;
-      this.est[i * 3].setText(nom).setColor(COL.gris).setOrigin(0, 0).setPosition(12, y);
-      this.est[i * 3 + 1].setText(String(a)).setColor(col).setOrigin(1, 0).setPosition(80, y);
-      this.est[i * 3 + 2].setText(b == null ? '' : String(b)).setColor(COL.gris).setOrigin(1, 0).setPosition(97, y);
+      this.est[i * 3].setText(nom).setColor(COL.gris).setOrigin(0, 0).setPosition(XL + 8, y);
+      this.est[i * 3 + 1].setText(String(a)).setColor(col).setOrigin(1, 0).setPosition(XL + 84, y);
+      this.est[i * 3 + 2].setText(b == null ? '' : String(b)).setColor(COL.gris).setOrigin(1, 0).setPosition(XL + WL - 8, y);
     });
   }
 

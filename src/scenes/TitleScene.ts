@@ -45,8 +45,6 @@ export class TitleScene extends Phaser.Scene {
     this.add.text(W / 2, 366, T.teamName.toUpperCase(), estilText(8, COL.blau)).setOrigin(0.5);
     this.kitTxt = this.add.text(W / 2, 451, '', estilText(8, COL.blanc)).setOrigin(0.5);
     this.add.text(W / 2, 506, T.start, estilText(8, COL.blanc)).setOrigin(0.5);
-    T.controls.forEach((s: string, i: number) => this.add.text(W / 2, 552 + i * 16, s, estilText(8, COL.gris)).setOrigin(0.5));
-    this.add.text(W / 2, 616, T.startKey, estilText(8, COL.groc)).setOrigin(0.5);
     this.input_ = document.getElementById('nomEquip') as HTMLInputElement; this.input_.style.display = 'block';
     enganxaPunter(this);
   }

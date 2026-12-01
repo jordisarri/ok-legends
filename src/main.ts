@@ -27,7 +27,9 @@ const game = new Phaser.Game({
   type: hasWebGL() ? Phaser.WEBGL : Phaser.CANVAS,
   canvas: document.querySelector<HTMLCanvasElement>('#game')!,
   width: W * Z, height: H * Z, backgroundColor: '#000000',
-  antialias: true, roundPixels: false, // gràfics vectorials suaus, renderitzats al doble de la mida lògica
+  // maxTextures 4: amb més unitats de textura per lot, Phaser 4 dibuixa alguns sprites a trossos (triangles tallats) quan una escena
+  // barreja molts jugadors, textos i fons diferents (cada jugador/pose i cada text és una textura pròpia). Menys unitats = lots més petits i correctes.
+  render: { maxTextures: 4 }, antialias: true, roundPixels: false, // gràfics vectorials suaus, renderitzats al doble de la mida lògica
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   input: { keyboard: false },
   audio: { noAudio: true }, // el so és Web Audio sintetitzat (ui/Sfx.ts)
