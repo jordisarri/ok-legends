@@ -265,6 +265,7 @@ export function atacantDecideix(d) {
     if (d.special && d.kind === 'dribble') d.defAct = 'k_bloca';
     else if (d.kind === 'shot') d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_PORTER);
     else if (d.def) d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_DEF);
+    if (d.def && d.defAct) d.def.stamina = Math.max(0, d.def.stamina - ACT[d.defAct].cost); // el rival també paga la seva defensa
     llancaJugada(d);
   }
 }
@@ -350,8 +351,7 @@ export function resultatXut(d) {
   else { // rebot viu: la bola surt solta dins l'àrea de 9 x 5,40 (o cap a la tanca si el porter la desvia)
     const gl = defensaPorteriaY(def.team), endins = def.team === 0 ? -1 : 1;
     b.carrier = null; b.recv = null; b.skate = false; b.lastTeam = def.team;
-    if (d.corner) { b.x = rng() < 0.5 ? 3 : 17; b.y = gl + (def.team === 0 ? 1 : -1) * 0.5; b.vx = (b.x < 10 ? -1 : 1) * 3; b.vy = (def.team === 0 ? 1 : -1) * 2; }
-    else { b.x = 10 + (rng() * 2 - 1) * 3.5; b.y = gl + endins * (1.5 + rng() * 3.5); b.vx = (rng() * 2 - 1) * 2.5; b.vy = endins * (1 + rng() * 2); }
+    { b.x = 10 + (rng() * 2 - 1) * 3.5; b.y = gl + endins * (1.5 + rng() * 3.5); b.vx = (rng() * 2 - 1) * 2.5; b.vy = endins * (1 + rng() * 2); }
     att.noPick = 0.5; def.noPick = 0.5; att.stun = 0;
     emet('REBOT_VIU', { x: b.x, y: b.y });
   }

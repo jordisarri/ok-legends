@@ -54,7 +54,7 @@ export function avalua(d) {
     else if (d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
     else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';
-    d.pal = d.res === 'rebound' && !d.corner && marge < 4 && rng() < 0.7; // la pilota toca el pal
+    d.pal = d.res === 'rebound' && marge < 4 && rng() < 0.7; // la pilota toca el pal
     d.win = d.res === 'goal' || d.res === 'anul';
   } else {
     d.win = !def || !d.defAct || vatk > vdef;

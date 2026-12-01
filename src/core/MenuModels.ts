@@ -35,7 +35,7 @@ export function teclaMenu(i) { const m = menuActual(); if (!m || state.introT > 
 export const potUsar = (p, id) => !ACT[id].sig || p.stamina >= ACT[id].cost;
 export const botoAccio = (d, id, on) => {
   const A = ACT[id];
-  return { label: A.name, sub: `${T.energy} ${A.cost} · ${A.hint}`, enabled: potUsar(d.att, id), accent: A.cat, on: () => on(id) };
+  return { label: A.name, sub: `${T.energy} ${A.cost} · ${A.hint}`, enabled: potUsar(d.att, id) && !(A.kind === 'pass' && jugadorsPista(d.att.team).length < 2), accent: A.cat, on: () => on(id) };
 };
 export function triaAtac(d, id) {
   d.atkAct = id; d.kind = ACT[id].kind;

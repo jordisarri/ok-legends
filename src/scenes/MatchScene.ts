@@ -55,7 +55,7 @@ export class MatchScene extends Phaser.Scene {
     if (pressed('KeyM')) silenci();
     if (this.ovl) { this.entradaCapa(); this.juice.update(dt, state.t); hit.clear(); return; }
     if (this.juice.parada > 0) { this.juice.parada -= dt; state.t += dt; }
-    else { this.entrada(); pasPartit(dt); }
+    else { this.entrada(); if (!this.ovl) pasPartit(dt); } // si ha obert la pausa, aquest pas no es juga
     const cua = state.fxq; state.fxq = []; this.juice.consumeix(cua);
     if (cua.some((e: any) => e.t === 'GOL')) this.hud.cop();
     this.juice.update(dt, state.t);

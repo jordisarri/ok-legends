@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { nouPartit, pasPartit, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
+import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter, alTriarAtac, triaCompany } from '../../src/core/MenuModels';
 
@@ -140,5 +141,20 @@ describe('passada: el company es tria al mapa', () => {
     const company = state.teams[0].players.find((p: any) => p !== att && !p.keeper && !p.bench);
     triaCompany(company);
     expect(state.eligeixCompany).toBeNull(); expect(d.target).toBe(company); expect(state.mode).toBe('CINEMATICA');
+  });
+});
+
+describe('narració de faltes i passades', () => {
+  it('una falta en una passada es narra com a falta (amb targeta si n\'hi ha)', () => {
+    nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1], tg = state.teams[0].players[3];
+    const d: any = { kind: 'pass', att, def, target: tg, atkAct: 'p_rasa', defAct: 'd_entrada', foul: true, win: false, card: 'blue' };
+    const frases = guio(d); expect(frases[3]).toContain('Falta'); expect(frases[3]).toContain('TARGETA BLAVA');
+  });
+  it('sense companys a la pista, Passar queda desactivat', () => {
+    nou(1); const att = state.teams[0].players[2];
+    for (const p of state.teams[0].players) if (p !== att) p.out = true;
+    const d: any = { att, def: null, manual: true, kind: 'attack' };
+    const it = menuAtac(d).items.find((x: any) => x.label === 'Passar');
+    expect(it).toBeTruthy(); expect(it.enabled).toBe(false);
   });
 });

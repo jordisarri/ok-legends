@@ -13,13 +13,13 @@ const respostaPorter = (id: string): string => RESPOSTA_PORTER[ACT[id].base || i
 
 /** Una frase per beat de la jugada `d` (la longitud coincideix amb nombreBeats(d)). */
 export function guio(d: any): string[] {
-  const G = T.guio, a = d.att.name, def = d.def ? d.def.name : '', tg = d.target ? d.target.name : '', k = ACT[d.atkAct].kind;
-  if (k === 'dribble') return [G.avanca(a), G.troba(def || 'el defensa'), G.fa(a, verbAccio(d.atkAct)), d.foul ? G.falta(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def)];
+  const G = T.guio, falta = (x: string, y: string) => G.falta(x, y) + (d.card ? ' ' + T.cartes[d.card as 'blue' | 'red'] : ''), a = d.att.name, def = d.def ? d.def.name : '', tg = d.target ? d.target.name : '', k = ACT[d.atkAct].kind;
+  if (k === 'dribble') return [G.avanca(a), G.troba(def || 'el defensa'), G.fa(a, verbAccio(d.atkAct)), d.foul ? falta(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def)];
   if (k === 'pass') {
     const ok = !d.foul && (d.win || !d.def);
-    return [G.mira(a, tg), G.passa(a, verbAccio(d.atkAct)), ok ? G.vaPer(tg) : G.noArriba(tg), ok ? G.recull(tg) : d.foul ? G.falta(a, def) : G.talla(def)];
+    return [G.mira(a, tg), G.passa(a, verbAccio(d.atkAct)), ok ? G.vaPer(tg) : G.noArriba(tg), ok ? G.recull(tg) : d.foul ? falta(a, def) : G.talla(def)];
   }
   const p = d.def ? d.def.name : 'El porter';
-  const final = d.res === 'fora' ? G.fora() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? G.save(p) : d.pal ? G.pal() : d.corner ? G.desviada(p) : G.rebound(p);
+  const final = d.res === 'fora' ? G.fora() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? G.save(p) : d.pal ? G.pal() : G.rebound(p);
   return [G.enfila(a), G.fa(a, verbAccio(d.atkAct)), G.bolaVa(), G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final];
 }
