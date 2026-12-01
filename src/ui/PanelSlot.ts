@@ -24,6 +24,7 @@ export class PanelSlot {
   private fonsObj: Record<string, any>;
   /** Terra en perspectiva: franges d'alçada creixent (la fusta s'ensanxa cap a la càmera) i que es desplacen més de pressa com més a prop. */
   private bandes: Phaser.GameObjects.TileSprite[] = [];
+  private distMoguda = 0; private ultScroll: number | null = null;   // distància recorreguda (el terra sempre baixa cap a l'espectador quan hi ha moviment)
   private terraCv?: HTMLCanvasElement; private terraTex?: any;
   private cr: Cam = { roll: 0, zoom: 1, dx: 0, dy: 0 };
 
@@ -72,7 +73,7 @@ export class PanelSlot {
     const F = this.fonsObj;
     if (tipus === 'pista') {
       { const k = CICLE_PUBLIC[Math.floor(this.scene.time.now / (p.public_ms ?? 500)) % CICLE_PUBLIC.length], clau = 'fons_paret' + k; if (this.scene.textures.exists(clau) && F.paret.texture.key !== clau) F.paret.setTexture(clau); }
-      if (F.terra) { F.terra.setVisible(true); this.projectaTerra(p.scroll || 0, p.avanc ?? Math.abs(p.scroll || 0)); }
+      if (F.terra) { F.terra.setVisible(true); { const sc = p.scroll || 0; if (this.ultScroll !== null) { const dd = Math.abs(sc - this.ultScroll); if (dd < 120) this.distMoguda += dd; } this.ultScroll = sc; this.projectaTerra(sc, p.avanc ?? this.distMoguda); } }
       F.paret.setVisible(true); F.tanca.setVisible(true); for (const b of this.bandes) b.setVisible(true);
       const s = p.scroll || 0; F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = (s - PAD) * FK; // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
     } else if (tipus === 'linies') { F.linies.setVisible(true); F.linies.tilePositionX = ((p.scroll || 0) - PAD) * FK; }

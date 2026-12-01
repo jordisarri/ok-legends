@@ -222,22 +222,20 @@ describe("pilota en vol: la narració no atura l'escena", () => {
   it('només el beat final de cada jugada espera clic', () => {
     expect([0, 1, 2, 3].map(b => beatPla('pass', b).auto)).toEqual([true, true, true, false]);
     expect([0, 1, 2, 3].map(b => beatPla('dribble', b).auto)).toEqual([true, true, true, false]);
-    expect([0, 1, 2, 3].map(b => beatPla('sacada', b).auto)).toEqual([false, true, true, false]); // la sacada espera un clic per començar i un altre al final
+    expect([0, 1, 2, 3].map(b => beatPla('sacada', b).auto)).toEqual([false, true, true, true]); // la sacada només espera UN clic (per començar); la resta és automàtica
   });
 });
 
 describe('sacada oficial', () => {
-  it("l'inici espera un clic, el xiulet i la passada enrere van sols i un clic final dona la pilota a un jugador", () => {
+  it("l'inici espera un únic clic; el xiulet, la passada i el control van sols i el jugador passa a controlar-lo", () => {
     nou(1); sacadaOficial(0, 'inici');
     expect(state.mode).toBe('CINEMATICA'); expect(state.cine.kind).toBe('sacada'); expect(state.cine.nBeats).toBe(4);
     const sacador = state.cine.d.att, mate = state.cine.d.target;
     expect(mate).not.toBe(sacador); expect(mate.team).toBe(sacador.team);
     for (let i = 0; i < 600; i++) pasPartit(1 / 60);
     expect(state.cine.beat).toBe(0);                              // sense clic no comença
-    state.cine.complet = true; avancaCinematica();
-    for (let i = 0; i < 600; i++) pasPartit(1 / 60);
-    expect(state.cine.beat).toBe(3);                              // xiulet i passada enrere sense clics
-    state.cine.complet = true; avancaCinematica();
+    state.cine.complet = true; avancaCinematica();                // l'únic clic
+    for (let i = 0; i < 900 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);   // la resta, sense clics
     expect(state.mode).toBe('PATINATGE'); expect(state.ball.carrier.team).toBe(sacador.team);
   });
   it('després d\'un gol, treu l\'equip que l\'ha encaixat, també amb cinemàtica', () => {

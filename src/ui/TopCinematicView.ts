@@ -59,8 +59,8 @@ export class TopCinematicView {
     const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { u?: number; ox?: number; oy?: number };
     const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
     const ox = cd.ox ?? (centrat ? 0.5 : 0.42), oy = o.oy ?? cd.oy ?? (pose === 'cau' ? 1 : 0.93);
-    const balanceig = pose === 'patina_2' ? Math.sin(state.t * 7 + x * 0.04) * 1.3 * Math.min(1, s / 2) : 0; // petit puja-baixa mentre patina
-    this.S.sprite(id, clau, undefined, x, yb + balanceig, { ox, oy, s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle });
+    const v = o.vel ?? 0, balanceig = pose === 'patina_2' ? Math.sin(state.t * (5 + v * 1.4) + x * 0.04) * (1.3 + Math.min(2, v * 0.5)) * Math.min(1, s / 2) : 0; // puja-baixa mentre patina, més marcat com més ràpid
+    this.S.sprite(id, clau, undefined, x, yb + balanceig, { ox, oy, s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle ?? (pose === 'patina_2' ? (flip ? -1 : 1) * Math.min(7, v * 1.8) : 0) });   // inclina el cos endavant segons la velocitat
     const n = NUM_ESQUENA[pose];                                   // vistes d'esquena: el número s'afegeix per codi sobre la samarreta
     if (n && cd.u && p.number != null) {
       const kit = this.kit(p), dx = ((n[0] - 256) / PX) * s * (flip ? -1 : 1), dy = ((n[1] - 0.92 * 512) / PX) * s;
@@ -110,8 +110,9 @@ export class TopCinematicView {
       const vel = Math.hypot(p.vx, p.vy), dreta = p.vy < -0.35 ? true : p.vy > 0.35 ? false : p.team === 0;
       const abans = this.patina.get(p.id) ?? false, patina = abans ? vel > 0.3 : vel > 1.0; this.patina.set(p.id, patina);
       const pose = p.keeper ? 'k_idle' : p.stun > 0 ? 'cau' : (patina ? this.cadencia() : 'idle');
-      this.sp('j' + p.id, p, pose, Math.round(x), YB(p.x), 0, p.keeper ? p.team === 1 : !dreta);
+      this.sp('j' + p.id, p, pose, Math.round(x), YB(p.x), 0, p.keeper ? p.team === 1 : !dreta, { vel });
     }
+    if (c && !c.keeper) { const vc = Math.hypot(c.vx, c.vy); if (vc > 2) S.ratlles(vc * S_M * 1.2, c.vy > 0.35 ? -1 : c.vy < -0.35 ? 1 : (c.team === 0 ? 1 : -1), state.t); }   // ratlles de velocitat quan patina de veritat
     const px = X(b.y), by = YB(b.x);
     if (b.carrier) { const k = b.carrier, dir = k.keeper ? 0 : (k.vy > 0.35 ? -1 : 1); this.bola(Math.round(px) + dir * 44, by - 3, 2); }
     else this.bola(Math.round(px), by - 3, 2);

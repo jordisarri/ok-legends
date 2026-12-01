@@ -97,7 +97,7 @@ export function sacadaOficial(equip: number, motiu: string = 'inici'): void {
   state.cine = { kind: 'sacada', t: 0, d, beat: 0, bt: 0, nBeats: 4, complet: false, forcaText: false, despres: () => {
     if (fi === mate) { mate.x = 10 - 1.5; mate.y = clamp(c.y + enrere * 3, 1.5, 38.5); mate.vx = mate.vy = 0; }
     donaBola(fi); state.mode = 'PATINATGE'; state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); actualitzaControl();
-    state.calma = tune.calma_sacada_s; // després de la sacada ningú s'ha de moure sol: el jugador té temps de moure el seu amb el dit
+    state.calma = tune.calma_sacada_s; // un instant de calma després de la sacada (sense interrupcions); després tothom es mou
   } };
   emet('XIULET_SACADA', { equip, motiu });
 }

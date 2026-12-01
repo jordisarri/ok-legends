@@ -17,7 +17,7 @@ function durades(kind: string): number[] {
   const b = tune.beat_auto_s;
   if (kind === 'shot') return [b, b * 0.7, tune.vol_xut_s, tune.vol_porteria_s];         // enfila · arma · surt de l'escena · vola cap al porter | resultat (clic)
   if (kind === 'pass') return [b * 0.9, b * 0.7, tune.vol_passada_s];                      // busca · passa · vola | resultat (clic)
-  if (kind === 'sacada') return [0, b, tune.vol_passada_s];                                // col·loca (CLIC: el jugador comença quan vol) · xiulet · passada enrere | controla (clic)
+  if (kind === 'sacada') return [0, b, tune.vol_passada_s, b * 0.8];                       // xiulet (UN CLIC: el jugador comença quan vol) · passada · vola · controla: la resta és automàtica i el control passa directament al jugador
   return [b, b, b];                                                                         // regat: avança · es troba · jugada | resultat (clic)
 }
 
