@@ -96,6 +96,7 @@ export function sacadaOficial(equip: number, motiu: string = 'inici'): void {
   state.cine = { kind: 'sacada', t: 0, d, beat: 0, bt: 0, nBeats: 4, complet: false, forcaText: false, despres: () => {
     if (fi === mate) { mate.x = 10 - 1.5; mate.y = clamp(c.y + enrere * 3, 1.5, 38.5); mate.vx = mate.vy = 0; }
     donaBola(fi); state.mode = 'PATINATGE'; state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); actualitzaControl();
+    state.calma = tune.calma_sacada_s; // després de la sacada ningú s'ha de moure sol: el jugador té temps de moure el seu amb el dit
   } };
   emet('XIULET_SACADA', { equip, motiu });
 }
@@ -116,7 +117,7 @@ export function actualitzaControl() {
   }
 }
 export function velocitat(p: Jugador) {
-  let s = tune.speed_base + tune.speed_stat * efectiva(p, 'PAT') / 100;
+  let s = (tune.speed_base + tune.speed_stat * efectiva(p, 'PAT') / 100) * tune.vel_global; // vel_global: ritme pausat de tothom
   if (p.team === 1) s *= velocitatIA();
   if (state.ball.carrier === p) s *= tune.carry_penalty;
   if (p.stun > 0) s *= 0.35;
@@ -142,7 +143,7 @@ export function pasPartit(dt: number) {
   // ---- PATINATGE: temps real
   s.playT += dt;
   s.scroll += (Math.hypot(s.ball.carrier ? s.ball.carrier.vx : 1, s.ball.carrier ? s.ball.carrier.vy : 1) * 60 + 30) * dt;
-  s.duelCool = Math.max(0, s.duelCool - dt);
+  s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt);
   actualitzaControl();
   const c = s.ctrl;
   if (c && s.target) mouA(c, s.target.x, s.target.y, dt, velocitat(c));

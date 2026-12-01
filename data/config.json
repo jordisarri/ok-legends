@@ -37,7 +37,7 @@
     "step": 0.1
   },
   "duel_cooldown": {
-    "value": 1.0,
+    "value": 2.0,
     "min": 0,
     "max": 4,
     "step": 0.1
@@ -186,6 +186,18 @@
     "max": 4,
     "step": 0.1
   },
+  "vel_global": {
+    "value": 0.65,
+    "min": 0.2,
+    "max": 1.5,
+    "step": 0.05
+  },
+  "calma_sacada_s": {
+    "value": 3.5,
+    "min": 0,
+    "max": 10,
+    "step": 0.5
+  },
   "beat_auto_s": {
     "value": 1.5,
     "min": 0.8,
@@ -235,7 +247,7 @@
     "step": 0.1
   },
   "pickup_cool": {
-    "value": 0.8,
+    "value": 2.0,
     "min": 0,
     "max": 4,
     "step": 0.1

@@ -101,8 +101,9 @@ function lateral(pal: Paleta, rol: string, pose: PoseLateral): HTMLCanvasElement
 }
 
 // ---------------------------------------------------------------- defensa d'esquena (primer pla)
-function esquena(pal: Paleta, rol: string, numero: number, bracos: number): HTMLCanvasElement {
-  const { cv, c } = llenç(52, 56);
+/** Jugador d'esquena. `estic` 0 = sense (defensa amb els braços oberts), 1 = estic baix (xutador armant), 2 = estic endavant (xut fet). */
+function esquena(pal: Paleta, rol: string, numero: number, bracos: number, estic = 0): HTMLCanvasElement {
+  const { cv, c } = llenç(estic ? 64 : 52, 56); if (estic) c.translate(6, 0);
   for (const sx of [-1, 1]) { // cames, genolleres i patins vistos de darrere
     const x = 26 + sx * 6; seg(c, [26 + sx * 3, 33], [x, 42], 4.8, pal.shorts); seg(c, [x, 42], [x, 47], 3.8, pal.sock); genollera(c, x, 42);
     rr(c, x - 3.4, 45, 6.8, 4.6, 1.4, '#22222e'); rr(c, x - 3.8, 49.4, 7.6, 1.2, 0.6, '#9aa0bd'); cercle(c, x - 1.6, 51.4, 1.4, '#f4f4f8'); cercle(c, x + 1.8, 51.4, 1.4, '#f4f4f8');
@@ -113,6 +114,11 @@ function esquena(pal: Paleta, rol: string, numero: number, bracos: number): HTML
   for (const sx of [-1, 1]) { // braços oberts per bloquejar
     const sh: P2 = [26 + sx * 9, 20], ma: P2 = [26 + sx * (13 + 10 * bracos), 22 + (1 - bracos) * 10 - bracos * 4];
     seg(c, sh, [(sh[0] + ma[0]) / 2, (sh[1] + ma[1]) / 2 - 1], 3.6, pal.shirt); seg(c, [(sh[0] + ma[0]) / 2, (sh[1] + ma[1]) / 2 - 1], ma, 3, pal.skin); guant(c, ma[0], ma[1], 2.3);
+  }
+  if (estic) { // estic de fusta corbat, a la mà dreta, vist d'esquena
+    const m: P2 = [26 + (13 + 10 * bracos), 22 + (1 - bracos) * 10 - bracos * 4], tip: P2 = estic === 1 ? [m[0] + 3, 53] : [m[0] + 13, 41];
+    seg(c, m, tip, 2.2, '#c8924a'); c.beginPath(); c.moveTo(tip[0], tip[1]); c.quadraticCurveTo(tip[0] + 4, tip[1] + 1, tip[0] + 6, tip[1] - 2.6); c.strokeStyle = OUT; c.lineWidth = 3.4; c.stroke(); c.strokeStyle = '#c8924a'; c.lineWidth = 1.9; c.stroke();
+    guant(c, m[0], m[1], 2.3);
   }
   rr(c, 23.4, 14.6, 5.2, 4.4, 1, pal.skin, false);
   c.beginPath(); c.ellipse(26, 11, 6.2, 6.6, 0, 0, Math.PI * 2); c.fillStyle = rol === 'PORTER' ? '#f4f4f8' : (rol === 'PIVOT' ? pal.skin : pal.hair); c.fill(); c.lineWidth = 0.9; c.strokeStyle = OUT; c.stroke();
@@ -145,6 +151,36 @@ function porter(pal: Paleta, rol: string, pose: PosePorter): HTMLCanvasElement {
   void rol; return cv;
 }
 
+// ---------------------------------------------------------------- porter de cara (vista des de darrere del xutador)
+/** Porter vist de front: cuixeres blanques, samarreta, casc amb reixa i guants grans. `amunt` = braços aixecats per parar alt. */
+function porterDavant(pal: Paleta, amunt: boolean): HTMLCanvasElement {
+  const { cv, c } = llenç(64, 56), j = pal.keeper;
+  for (const x of [22, 34]) { rr(c, x, 34, 8, 16, 2, '#f4f4f8'); c.strokeStyle = '#b9bfd6'; c.lineWidth = 0.7; for (let i = 1; i < 3; i++) { c.beginPath(); c.moveTo(x + 0.8, 34 + i * 5.3); c.lineTo(x + 7.2, 34 + i * 5.3); c.stroke(); } rr(c, x - 1, 49.5, 10, 4, 1.4, '#22222e'); cercle(c, x + 1.6, 54, 1.4, '#f4f4f8'); cercle(c, x + 6.4, 54, 1.4, '#f4f4f8'); }
+  rr(c, 19, 17, 26, 20, 4, j); rr(c, 19, 17, 26, 2.6, 1, pal.trim, false); rr(c, 20, 32, 24, 6, 1.6, pal.shorts); seg(c, [32, 20], [32, 33], 1.2, pal.trim);
+  const maL: P2 = amunt ? [10, 5] : [6, 33], maR: P2 = amunt ? [54, 5] : [58, 33];
+  seg(c, [20, 21], [(20 + maL[0]) / 2, (21 + maL[1]) / 2 - 1], 3.6, j); seg(c, [(20 + maL[0]) / 2, (21 + maL[1]) / 2 - 1], maL, 3.2, j);
+  seg(c, [44, 21], [(44 + maR[0]) / 2, (21 + maR[1]) / 2 - 1], 3.6, j); seg(c, [(44 + maR[0]) / 2, (21 + maR[1]) / 2 - 1], maR, 3.2, j);
+  rr(c, maL[0] - 5, maL[1] - 5, 10, 10, 3, '#b9bfd6'); rr(c, maR[0] - 5, maR[1] - 5, 10, 10, 3, '#f4f4f8');
+  cercle(c, 32, 12, 7, '#f4f4f8'); c.beginPath(); c.arc(32, 13, 4.8, 0, Math.PI * 2); c.fillStyle = pal.skin; c.fill(); // casc blanc amb cara
+  c.strokeStyle = '#9aa0bd'; c.lineWidth = 0.7; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(32 + i * 2, 9); c.lineTo(32 + i * 2, 18); c.stroke(); } c.beginPath(); c.moveTo(27, 13.4); c.lineTo(37, 13.4); c.stroke();
+  for (const x of [29.6, 34.4]) { c.beginPath(); c.ellipse(x, 12.4, 1.1, 1.5, 0, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.beginPath(); c.arc(x, 12.6, 0.6, 0, Math.PI * 2); c.fillStyle = '#1b1530'; c.fill(); }
+  seg(c, [10, 55], [54, 55], 1.6, '#c8924a');
+  return cv;
+}
+
+// ---------------------------------------------------------------- àrbitre (només com a retrat quan xiula, mai a la pista)
+function arbitre(boca: boolean): HTMLCanvasElement {
+  const { cv, c } = llenç(32, 40);
+  rr(c, 3, 25, 26, 15, 4, '#1b1b26'); rr(c, 3, 29.4, 26, 2, 0, '#ffe14a', false); rr(c, 3, 34.4, 26, 2, 0, '#ffe14a', false);
+  c.beginPath(); c.moveTo(12, 25); c.lineTo(16, 32); c.lineTo(20, 25); c.closePath(); c.fillStyle = '#f4f4f8'; c.fill(); c.lineWidth = 0.8; c.strokeStyle = OUT; c.stroke();
+  cercle(c, 16, 14, 9.4, '#e0b690'); c.beginPath(); c.arc(16, 11, 9.6, Math.PI, Math.PI * 2); c.fillStyle = '#1b1b26'; c.fill(); rr(c, 5.5, 9.6, 21, 2, 1, '#1b1b26', false);
+  for (const x of [11.6, 20.4]) { cercle(c, x, 14.6, 3, 'rgba(255,255,255,.9)'); cercle(c, x, 14.8, 1, '#14121f', false); }
+  seg(c, [9.4, 10.6], [13.6, 11.4], 0.9, OUT); seg(c, [22.6, 10.6], [18.4, 11.4], 0.9, OUT);                       // celles serioses
+  if (boca) { cercle(c, 16, 20, 2.2, '#7a1230'); rr(c, 17.4, 18.6, 8.4, 3.6, 1.6, '#c9ced8'); cercle(c, 25.2, 20.4, 1.6, '#9aa0bd'); seg(c, [28, 17], [30.6, 15.4], 0.8, '#ffe14a'); seg(c, [28.4, 20.4], [31, 20.4], 0.8, '#ffe14a'); seg(c, [28, 23.8], [30.6, 25.4], 0.8, '#ffe14a'); }
+  else { seg(c, [13.6, 20.6], [18.4, 20.6], 0.9, '#8a3a2a'); seg(c, [16, 25], [20, 31], 0.7, '#9aa0bd'); cercle(c, 20, 31.4, 1.5, '#c9ced8'); }
+  return cv;
+}
+
 // ---------------------------------------------------------------- narrador i bola
 function narrador(boca: boolean): HTMLCanvasElement {
   const { cv, c } = llenç(32, 40);
@@ -173,8 +209,11 @@ const quinKit = (kit: any): string => (kit === KITS.home ? 'h' : kit === KITS.aw
 export function spriteJugador(scene: Phaser.Scene, p: any, kit: any, pose: string): string {
   const base = `v${p.id}${quinKit(kit)}_${pose}`;
   if (pose === 'esquena') return crea(scene, base + p.number, () => esquena(paleta(kit, p), p.role, p.number, 1));
+  if (pose.startsWith('esq_xut')) return crea(scene, base + p.number, () => esquena(paleta(kit, p), p.role, p.number, 0.2, pose === 'esq_xut1' ? 2 : 1)); // xutador d'esquena
+  if (pose.startsWith('kf')) return crea(scene, base, () => porterDavant(paleta(kit, p), pose === 'kf1'));                                              // porter de cara
   if (pose.startsWith('k_')) return crea(scene, base, () => porter(paleta(kit, p), p.role, pose as PosePorter));
   return crea(scene, base, () => lateral(paleta(kit, p), p.role, pose as PoseLateral));
 }
+export const spriteArbitre = (scene: Phaser.Scene, xiula: boolean): string => crea(scene, xiula ? 'arb_xiula' : 'arb_tanca', () => arbitre(xiula));
 export const spriteBola = (scene: Phaser.Scene): string => crea(scene, 'bola_v', bola);
 export const spriteNarrador = (scene: Phaser.Scene, boca: boolean): string => crea(scene, boca ? 'narr_boca' : 'narr_tanca', () => narrador(boca));

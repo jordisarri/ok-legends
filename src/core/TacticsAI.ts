@@ -35,6 +35,7 @@ export function colocaEquip(t: number, sacada?: boolean) {
 
 /** Mou tots els jugadors que no controla l'usuari (i els porters). */
 export function movimentIA(dt: number) {
+  if (state.calma > 0) return; // calma després de la sacada: ningú (ni companys ni rivals ni porters) es mou sol
   const b = state.ball;
   for (const t of [0, 1]) {
     const fs = jugadorsPista(t);

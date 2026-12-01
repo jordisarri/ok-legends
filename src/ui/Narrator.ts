@@ -6,7 +6,7 @@ import * as Phaser from 'phaser';
 import { COL, MARGE, estilText, finestra, seg } from './Estil';
 import { state, tune } from '../core/rt';
 import { T } from '../i18n/ca';
-import { spriteNarrador, TEX } from './VectorArt';
+import { spriteNarrador, spriteArbitre, TEX } from './VectorArt';
 import { so } from './Sfx';
 import { guio } from './Guio';
 import { beatPla } from '../core/Beats';
@@ -35,18 +35,23 @@ export class Narrator {
     const x = T.banner[c.clau].s; return typeof x === 'function' ? x(state.score[0], state.score[1], state.teams[0].name, state.teams[1].name) : x;
   }
 
+  /** L'àrbitre només surt en un quadre (com el comentarista) quan xiula: l'inici de la sacada o una falta. Mai a la pista. */
+  private arbitreParla(c: any): boolean { return !!c.d && ((c.kind === 'sacada' && c.beat === 1) || (!!c.d.foul && c.beat === c.nBeats - 1)); }
+
   dibuixa(c: any): void {
     if (!c) { if (this.visible) this.mostra(false); return; }
     if (!this.visible) this.mostra(true);
     const g = this.g; g.clear();
-    finestra(g, MARGE, 358, 100, 260, 0xffe14a); finestra(g, MARGE + 104, 358, 360 - 2 * MARGE - 104, 260, 0xffffff);
+    const arb = this.arbitreParla(c);                                              // quan xiula, el retrat és el de l'àrbitre
+    finestra(g, MARGE, 358, 100, 260, arb ? 0xffffff : 0xffe14a); finestra(g, MARGE + 104, 358, 360 - 2 * MARGE - 104, 260, 0xffffff);
     const s = this.frase(c), temps = c.d ? c.bt : c.t;
     const pl = c.d ? beatPla(c.kind, c.beat) : null, auto = !!pl && pl.auto;
     // pilota en vol: el beat avança sol, així que la frase s'escriu sencera dins del 70% de la seva durada
     const n = Math.min(s.length, auto ? Math.ceil(s.length * seg(temps, 0, pl!.dur * 0.7)) : (c.d && c.forcaText ? s.length : Math.floor(temps * tune.cps))), complet = n >= s.length;
     if (c.d) c.complet = complet; // el nucli sap si el clic ha de completar el text o passar de frase
     this.tx.setText(s.slice(0, n));
-    this.spr.setTexture(spriteNarrador(this.scene, !complet && Math.floor(state.t * 8) % 2 === 0));
+    const parla = !complet && Math.floor(state.t * 8) % 2 === 0;
+    this.spr.setTexture(arb ? spriteArbitre(this.scene, parla || complet) : spriteNarrador(this.scene, parla));
     this.marca.setVisible(!!c.d && !auto && complet && Math.floor(state.t * 2) % 2 === 0);
     if (n > this.ultimLletres && n % 3 === 0) so('text');
     this.ultimLletres = temps < 0.1 ? 0 : n;
