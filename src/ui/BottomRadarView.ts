@@ -1,21 +1,22 @@
-// Meitat inferior en patinatge: radar tàctic 2:1 de la pista amb fitxes numerades, targeta del jugador
-// que controles, botons i marcador de faltes. Tot vectorial i esquemàtic (estil manga esportiu).
+// Meitat inferior en patinatge, simplificada: un MAPA gran en horitzontal (com la vista de dalt: l'equip
+// de l'usuari ataca cap a la dreta), el nom i l'energia del jugador que controles, el botó d'ACCIÓ i la
+// pausa. Cap número ni posició. Tocar o arrossegar pel mapa mou el jugador cap a aquell punt.
 import * as Phaser from 'phaser';
-import { COL, estilText, finestra, barra, Z } from './Estil';
+import { COL, estilText, finestra, barra } from './Estil';
 import { state, tune } from '../core/rt';
-import { equipPowerPlay, rivalProper, dist } from '../core/MatchEngine';
+import { rivalProper, dist } from '../core/MatchEngine';
 import { T } from '../i18n/ca';
 import { SUPERFICIES, PISTA_ACTUAL } from '../data/pistes';
 
-/** Radar: 6,5 píxels per metre (pista de 20 x 40 m = 130 x 260). */
-export const RADAR = { x: 115, y: 364, w: 130, h: 260, k: 6.5 };
-export const ptRadar = (x: number, y: number) => ({ x: RADAR.x + x * RADAR.k, y: RADAR.y + y * RADAR.k });
-export const metresDeRadar = (px: number, py: number) => ({ x: (px - RADAR.x) / RADAR.k, y: (py - RADAR.y) / RADAR.k });
+/** Mapa: 8,6 píxels per metre; la pista de 40 m va d'esquerra (la teva porteria) a dreta (la del rival). */
+export const RADAR = { x: 8, y: 364, w: 344, h: 172, k: 8.6 };
+/** Posició de la pista (x = amplada 0..20, y = llargada 0..40) al mapa: l'atac de l'usuari (y → 0) va cap a la dreta. */
+export const ptRadar = (x: number, y: number) => ({ x: RADAR.x + (40 - y) * RADAR.k, y: RADAR.y + x * RADAR.k });
+export const metresDeRadar = (px: number, py: number) => ({ x: (py - RADAR.y) / RADAR.k, y: 40 - (px - RADAR.x) / RADAR.k });
 export const dinsRadar = (px: number, py: number) => px >= RADAR.x - 4 && px <= RADAR.x + RADAR.w + 4 && py >= RADAR.y - 4 && py <= RADAR.y + RADAR.h + 4;
 export const BOTONS = {
-  act: { id: 'act', x: 4, y: 548, w: 104, h: 84 },
-  tac: { id: 'tac', x: 4, y: 358, w: 104, h: 30 },
-  pau: { id: 'pau', x: 252, y: 358, w: 104, h: 30 },
+  act: { id: 'act', x: 160, y: 548, w: 192, h: 58 },
+  pau: { id: 'pau', x: 160, y: 610, w: 192, h: 24 },
 };
 export const dinsBoto = (b: { x: number; y: number; w: number; h: number }, x: number, y: number) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
 export const proximaFalta = (f: number): number => (f < tune.free_hit_from ? tune.free_hit_from : tune.free_hit_from + Math.ceil((f - tune.free_hit_from + 1) / tune.free_hit_every) * tune.free_hit_every);
@@ -44,80 +45,57 @@ export class BottomRadarView {
     finestra(this.g, b.x, b.y + dy, b.w, b.h, pols && Math.floor(state.t * 6) % 2 ? 0xffe14a : accent);
   }
 
-  /** Dibuixa el radar i les targetes (cada fotograma). */
+  /** Dibuixa el mapa i els controls (cada fotograma). */
   dibuixa(atenua = 0): void {
     if (!this.visible) return;
     const g = this.g; g.clear();
     for (const k in this.press) this.press[k] = Math.max(0, this.press[k] - 0.1);
     g.fillStyle(0x070a24, 1); g.fillRect(0, 352, 360, 288);
     const sup = SUPERFICIES[PISTA_ACTUAL.superficie], { x, y, w, h, k } = RADAR;
-    // radar: tanca arrodonida, parquet amb franges i marques oficials (mig, cercle, àrees 9 x 5,40, punts de 5,40 i 7,40)
-    g.fillStyle(0x000000, 0.45); g.fillRoundedRect(x - 4, y - 2, w + 8, h + 8, 14);
-    g.fillStyle(hexN(sup.tanca.fusta), 1); g.fillRoundedRect(x - 5, y - 5, w + 10, h + 10, 14);
-    g.fillStyle(hexN(sup.terra.a), 1); g.fillRoundedRect(x, y, w, h, 10);
-    g.fillStyle(hexN(sup.terra.b), 0.55); for (let i = 0; i < 20; i += 2) g.fillRect(x + i * k, y + 8, k, h - 16);
+    // pista en horitzontal: tanca, parquet i marques oficials (mig, cercle, àrees 9 x 5,40, punts 5,40 / 7,40)
+    g.fillStyle(0x000000, 0.4); g.fillRoundedRect(x - 3, y - 1, w + 6, h + 8, 18);
+    g.fillStyle(hexN(sup.tanca.fusta), 1); g.fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 18);
+    g.fillStyle(hexN(sup.terra.a), 1); g.fillRoundedRect(x, y, w, h, 14);
+    g.fillStyle(hexN(sup.terra.b), 0.55); for (let i = 0; i < 40; i += 2) g.fillRect(x + i * k, y + 6, k, h - 12);
     g.lineStyle(1.5, 0xffffff, 0.95);
-    g.lineBetween(x, y + h / 2, x + w, y + h / 2); g.strokeCircle(x + w / 2, y + h / 2, 3 * k);
-    for (const dalt of [true, false]) {
-      const gl = dalt ? y + 3 * k : y + 37 * k, s = dalt ? 1 : -1;
-      g.strokeRect(x + 5.5 * k, dalt ? gl : gl - 5.4 * k, 9 * k, 5.4 * k); g.lineBetween(x, gl, x + w, gl);
-      g.beginPath(); g.arc(x + w / 2, gl, 3 * k, dalt ? 0 : Math.PI, dalt ? Math.PI : Math.PI * 2); g.strokePath();
-      g.fillStyle(0xffffff, 1); g.fillCircle(x + w / 2, gl + s * 5.4 * k, 2); g.fillRect(x + w / 2 - 4, gl + s * 7.4 * k - 0.5, 8, 1.2);
-      g.fillStyle(0xff4d5e, 0.9); g.fillRoundedRect(x + (10 - 0.85) * k, dalt ? gl - 0.9 * k : gl, 1.7 * k, 0.9 * k, 1.5);
+    g.lineBetween(x + w / 2, y, x + w / 2, y + h); g.strokeCircle(x + w / 2, y + h / 2, 3 * k);
+    for (const dreta of [false, true]) {
+      const gx = x + (dreta ? 37 : 3) * k, s = dreta ? -1 : 1, cy = y + 10 * k;
+      g.strokeRect(dreta ? gx - 5.4 * k : gx, y + 5.5 * k, 5.4 * k, 9 * k); g.lineBetween(gx, y, gx, y + h);
+      g.beginPath(); g.arc(gx, cy, 3 * k, dreta ? Math.PI / 2 : -Math.PI / 2, dreta ? Math.PI * 1.5 : Math.PI / 2); g.strokePath();
+      g.fillStyle(0xffffff, 1); g.fillCircle(gx + s * 5.4 * k, cy, 2); g.fillRect(gx + s * 7.4 * k - 0.5, cy - 4, 1.2, 8);
+      g.fillStyle(dreta ? 0xff4d5e : 0x58a8ff, 0.9); g.fillRoundedRect(dreta ? gx : gx - 0.9 * k, y + (10 - 0.85) * k, 0.9 * k, 1.7 * k, 1.5);
     }
     const b = state.ball, c = b.carrier;
     if (c && !c.keeper && state.mode === 'PATINATGE') { // zona d'enfrontament i avís de perill
       const q = ptRadar(c.x, c.y), o = rivalProper(c), prop = o ? dist(o, c) : 99, pe = prop < tune.duel_radius * 2.4;
-      g.lineStyle(1.5, pe ? (Math.floor(state.t * 8) % 2 ? 0xff5050 : 0xffd23f) : 0xffffff, pe ? 1 : 0.4); g.strokeCircle(q.x, q.y, tune.duel_radius * k);
-      this.t('alerta', q.x + 12, q.y - 14, pe && c.team === 0 ? '!' : '', 16, COL.groc, 0.5, 0.5);
-    } else this.t('alerta', -50, -50, '');
-    if (state.target && state.ctrl) { const q = ptRadar(state.target.x, state.target.y), r = 4 + (Math.floor(state.t * 6) % 2) * 1.5; g.lineStyle(1.5, 0x35c4ff, 1); g.strokeCircle(q.x, q.y, r); g.lineBetween(q.x - r - 2, q.y, q.x + r + 2, q.y); g.lineBetween(q.x, q.y - r - 2, q.x, q.y + r + 2); }
-    if (!b.carrier && b.recv) { const a = ptRadar(b.x, b.y), z = ptRadar(b.recv.x, b.recv.y); g.lineStyle(1.5, 0x5ee08a, 0.9); g.lineBetween(a.x, a.y, z.x, z.y); }
-    // jugadors: fitxes rodones amb el color de l'equip i el número (el porter amb proteccions blanques)
-    let n = 0;
-    for (const p of state.players) {
-      if (p.out || p.bench) { this.t('n' + p.id, -50, -50, ''); continue; }
-      const q = ptRadar(p.x, p.y), kit = state.teams[p.team].kit, ctl = p === state.ctrl && state.mode === 'PATINATGE';
-      if (ctl) { g.lineStyle(2, 0x35c4ff, 1); g.strokeCircle(q.x, q.y, 10 + (Math.floor(state.t * 6) % 2)); g.fillStyle(0x35c4ff, 1); g.fillTriangle(q.x, q.y - 13, q.x - 4, q.y - 19, q.x + 4, q.y - 19); }
-      g.fillStyle(0x000000, 0.4); g.fillCircle(q.x + 1, q.y + 2, 7);
-      g.fillStyle(hexN(p.keeper ? kit.keeper : kit.shirt), 1); g.fillCircle(q.x, q.y, 6.6); g.lineStyle(1.5, 0xffffff, 1); g.strokeCircle(q.x, q.y, 6.6);
-      const ang = p.hd; g.fillStyle(0xffffff, 1); g.fillCircle(q.x + Math.cos(ang) * 8, q.y + Math.sin(ang) * 8, 1.6);
-      if (p.stun > 0 && Math.floor(state.t * 10) % 2) { g.fillStyle(0xffe14a, 1); g.fillCircle(q.x - 4, q.y - 10, 1.4); g.fillCircle(q.x + 4, q.y - 10, 1.4); }
-      const clar = kit.shirt === '#f4f1ea' || p.keeper;
-      this.t('n' + p.id, q.x, q.y + 0.5, String(p.number), 7, clar ? '#14121f' : '#ffffff', 0.5, 0.5); const tx = this.txt.get('n' + p.id)!; tx.setStyle(estilText(7, clar ? '#14121f' : '#ffffff', { strokeThickness: 0, fontSize: '10px' })); n++;
+      g.lineStyle(1.5, pe ? (Math.floor(state.t * 8) % 2 ? 0xff5050 : 0xffd23f) : 0xffffff, pe ? 1 : 0.35); g.strokeCircle(q.x, q.y, tune.duel_radius * k);
     }
-    void n;
-    const pb = ptRadar(b.x, b.y); g.fillStyle(0x000000, 1); g.fillCircle(pb.x, pb.y, 3.4); g.fillStyle(0xffffff, 0.5); g.fillCircle(pb.x - 1, pb.y - 1, 0.9);
+    if (state.target && state.ctrl) { const q = ptRadar(state.target.x, state.target.y), r = 5 + (Math.floor(state.t * 6) % 2) * 2; g.lineStyle(2, 0x35c4ff, 1); g.strokeCircle(q.x, q.y, r); g.lineBetween(q.x - r - 3, q.y, q.x + r + 3, q.y); g.lineBetween(q.x, q.y - r - 3, q.x, q.y + r + 3); }
+    if (!b.carrier && b.recv) { const a = ptRadar(b.x, b.y), z = ptRadar(b.recv.x, b.recv.y); g.lineStyle(2, 0x5ee08a, 0.9); g.lineBetween(a.x, a.y, z.x, z.y); }
+    // jugadors: fitxes rodones del color de l'equip (el porter, més clar); el que controles té un anell blau i una fletxa
+    for (const p of state.players) {
+      if (p.out || p.bench) continue;
+      const q = ptRadar(p.x, p.y), kit = state.teams[p.team].kit, ctl = p === state.ctrl && state.mode === 'PATINATGE';
+      if (ctl) { g.lineStyle(2.5, 0x35c4ff, 1); g.strokeCircle(q.x, q.y, 12 + (Math.floor(state.t * 6) % 2)); g.fillStyle(0x35c4ff, 1); g.fillTriangle(q.x, q.y - 15, q.x - 5, q.y - 22, q.x + 5, q.y - 22); }
+      g.fillStyle(0x000000, 0.4); g.fillCircle(q.x + 1, q.y + 2, 8.5);
+      g.fillStyle(hexN(p.keeper ? kit.keeper : kit.shirt), 1); g.fillCircle(q.x, q.y, 8); g.lineStyle(2, 0xffffff, 1); g.strokeCircle(q.x, q.y, 8);
+      if (p.stun > 0 && Math.floor(state.t * 10) % 2) { g.fillStyle(0xffe14a, 1); g.fillCircle(q.x - 4, q.y - 12, 1.6); g.fillCircle(q.x + 4, q.y - 12, 1.6); }
+    }
+    const pb = ptRadar(b.x, b.y); g.fillStyle(0x000000, 1); g.fillCircle(pb.x, pb.y, 4.4); g.fillStyle(0xffffff, 0.5); g.fillCircle(pb.x - 1.2, pb.y - 1.2, 1.1);
     if (atenua > 0) { g.fillStyle(0x070a24, atenua); g.fillRect(0, 352, 360, 288); }
-    if (state.mode !== 'PATINATGE') { for (const [id, t] of this.txt) if (!id.startsWith('n')) t.setVisible(false); return; }
+    if (state.mode !== 'PATINATGE') { this.amagaTextos(); return; }
 
-    // botons i targetes
-    const tm0 = state.teams[0], tm1 = state.teams[1], cc = state.ctrl;
-    this.boto(BOTONS.tac, 0x4a63e7, false); this.t('tacH', 11, 367, T.tactic, 7, COL.blau); this.t('tacN', 11, 380, T.formations[tm0.formation].toUpperCase(), 7, COL.blanc);
-    this.boto(BOTONS.pau, 0x8890c0, false); this.t('pauT', 304, 373, T.pause, 8, COL.blanc, 0.5);
-    const teva = state.ball.carrier === cc && cc && rivalProper(cc) && dist(rivalProper(cc), cc) < 5, rival = c && c.team === 1 && cc && dist(c, cc) < 5;
-    this.boto(BOTONS.act, 0xff5470, !!(teva || rival));
-    this.t('act1', 56, 580, 'ACCIÓ /', 8, COL.blanc, 0.5); this.t('act2', 56, 600, 'PAUSA', 8, COL.groc, 0.5); this.t('act3', 56, 620, '[ESPAI]', 7, COL.gris, 0.5);
+    // controls: jugador (només el nom i l'energia), botó d'acció gran i pausa
+    const cc = state.ctrl, tm0 = state.teams[0], tm1 = state.teams[1];
+    finestra(g, 8, 548, 144, 86, cc ? hexN(tm0.kit.shirt) : 0xffffff);
     if (cc) {
-      finestra(g, 4, 394, 104, 148, hexN(tm0.kit.shirt));
-      this.t('cNom', 12, 412, `${cc.name.toUpperCase()} #${cc.number}`, 8, COL.groc); this.t('cRol', 12, 428, T.roles[cc.role].toUpperCase(), 7, COL.gris);
-      this.t('cEn', 12, 448, T.energy.toUpperCase(), 7, COL.blau); barra(g, 12, 456, 88, 8, cc.stamina / cc.maxStamina);
-      this.t('cEn2', 12, 478, `${Math.round(cc.stamina)}/${cc.maxStamina}`, 7, COL.blanc);
-      this.t('cSt', 12, 498, cc.personality, 7, COL.gris); this.t('cEq', 12, 514, cc.stick.name.replace('Canya de ', '').toUpperCase(), 7, COL.gris); this.t('cEq2', 12, 528, cc.skates.name.replace('Rodes ', '').toUpperCase(), 7, COL.gris);
-    } else for (const id of ['cNom', 'cRol', 'cEn', 'cEn2', 'cSt', 'cEq', 'cEq2']) this.t(id, -80, -80, '');
-    finestra(g, 252, 394, 104, 150, 0xffd23f);
-    this.t('fT', 260, 410, T.fouls, 8, COL.groc);
-    [tm0, tm1].forEach((tm: any, i: number) => {
-      const yy = 438 + i * 32, ob = proximaFalta(tm.fouls), cal = ob - tm.fouls <= 1;
-      g.fillStyle(hexN(tm.kit.shirt), 1); g.fillRoundedRect(260, yy - 9, 7, 18, 2); g.lineStyle(1, 0xffffff, 0.8); g.strokeRoundedRect(260, yy - 9, 7, 18, 2);
-      this.t('fN' + i, 272, yy - 6, tm.name.toUpperCase().slice(0, 13), 7, COL.gris);
-      this.t('fV' + i, 272, yy + 8, `${tm.fouls} / ${ob}`, 8, cal && Math.floor(state.t * 6) % 2 ? COL.roig : COL.blanc);
-    });
-    const pp = equipPowerPlay();
-    if (pp >= 0) { g.fillStyle(0xff4d5e, 1); g.fillRoundedRect(260, 474, 88, 16, 8); this.t('pp', 304, 482, 'POWER PLAY', 7, COL.blanc, 0.5); } else this.t('pp', -80, -80, '');
-    const sus = [...tm0.players, ...tm1.players].filter((p: any) => p.out).length;
-    this.t('sus', 260, 506, sus ? `${sus} ${T.suspes.toUpperCase()}` : '', 7, COL.groc);
-    this.t('bol', 260, 522, T.possession.toUpperCase() + ':', 7, COL.gris); this.t('bol2', 260, 535, c ? state.teams[c.team].name.toUpperCase().slice(0, 14) : '-', 7, COL.blanc);
+      this.t('cNom', 18, 568, cc.name.toUpperCase(), 9, COL.groc); this.t('cEn', 18, 590, T.energy.toUpperCase(), 7, COL.blau);
+      barra(g, 18, 600, 124, 9, cc.stamina / cc.maxStamina);
+      const f0 = tm0.fouls, f1 = tm1.fouls; this.t('fal', 18, 622, `${T.fouls.toLowerCase()} ${f0}/${proximaFalta(f0)} · ${f1}/${proximaFalta(f1)}`, 7, COL.gris);
+    }
+    const teva = state.ball.carrier === cc && cc && rivalProper(cc) && dist(rivalProper(cc), cc) < 5, rival = c && c.team === 1 && cc && dist(c, cc) < 5;
+    this.boto(BOTONS.act, 0xff5470, !!(teva || rival)); this.t('act', 256, 577, T.action, 11, COL.blanc, 0.5);
+    this.boto(BOTONS.pau, 0x8890c0, false); this.t('pau', 256, 622, T.pause, 7, COL.gris, 0.5);
   }
 }
-void Z;

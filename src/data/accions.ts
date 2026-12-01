@@ -7,27 +7,27 @@
 
 export const ACT: any = {
   // ---- Atac amb defensa a sobre (duel ofensiu)
-  regat:           { cat: 'DRIBBLE', kind: 'dribble', name: 'Regat / Canvi de ritme', stat: 'REG', cost: 90, mult: 1.10, foul: 0, verb: 'fa un regat', hint: 'REG contra ENT: esquiva amb l’estic' },
+  regat:           { cat: 'DRIBBLE', kind: 'dribble', name: 'Regat', stat: 'REG', cost: 90, mult: 1.10, foul: 0, verb: 'fa un regat', hint: 'REG contra ENT: esquiva amb l’estic' },
   ganxo:           { cat: 'DRIBBLE', kind: 'dribble', name: 'Ganxo / Protecció amb el cos', stat: ['PAT', 'REG'], cost: 70, mult: 1.05, foul: 0, verb: 'fa un ganxo', hint: 'PAT + REG contra ENT: cobreix la bola' },
-  passada_forcada: { cat: 'PASS', kind: 'pass', name: 'Passada forçada', stat: 'PAS', cost: 60, mult: 0.95, foul: 0, verb: 'fa una passada forçada', hint: 'PAS contra BLQ: el defensa ho té fàcil' },
-  xut_forcat:      { cat: 'SHOOT', kind: 'shot', name: 'Xut forçat', stat: 'XUT', cost: 130, mult: 1.0, foul: 0, verb: 'fa un xut forçat', hint: 'XUT contra BLQ: pot ser bloquejat' },
+  passada_forcada: { cat: 'PASS', kind: 'pass', name: 'Passar', stat: 'PAS', cost: 60, mult: 0.95, foul: 0, verb: 'fa una passada forçada', hint: 'PAS contra BLQ: el defensa ho té fàcil' },
+  xut_forcat:      { cat: 'SHOOT', kind: 'shot', name: 'Xutar', stat: 'XUT', cost: 130, mult: 1.0, foul: 0, verb: 'fa un xut forçat', hint: 'XUT contra BLQ: pot ser bloquejat' },
   // ---- Atac lliure
-  conduir:         { cat: 'DRIBBLE', kind: 'dribble', name: 'Protegir la bola', stat: 'PAT', cost: 0, mult: 0.9, foul: 0, verb: 'protegeix la pilota d’esquena', hint: 'No costa energia' },
-  p_rasa:          { cat: 'PASS', kind: 'pass', name: 'Passada rasa', stat: 'PAS', cost: 10, mult: 1.05, foul: 0, verb: 'fa una passada rasa', hint: 'Ràpida i neta, arran de terra' },
+  conduir:         { cat: 'DRIBBLE', kind: 'dribble', name: 'Protegir', stat: 'PAT', cost: 0, mult: 0.9, foul: 0, verb: 'protegeix la pilota d’esquena', hint: 'No costa energia' },
+  p_rasa:          { cat: 'PASS', kind: 'pass', name: 'Passar', stat: 'PAS', cost: 10, mult: 1.05, foul: 0, verb: 'fa una passada rasa', hint: 'Ràpida i neta, arran de terra' },
   p_aixecada:      { cat: 'PASS', kind: 'pass', name: 'Passada aixecada', stat: 'PAS', cost: 50, mult: 1.0, foul: 0, verb: 'fa una passada aixecada', hint: 'Supera els estics rivals' },
   p_tanca:         { cat: 'PASS', kind: 'pass', name: 'Passada a la tanca', stat: 'PAS', cost: 60, mult: 1.1, foul: 0, verb: 'fa una passada a la tanca', hint: 'Rebot a la fusta per sorprendre', bank: true },
   p_pati:          { cat: 'PASS', kind: 'pass', name: 'Passada amb el patí', stat: 'REG', cost: 30, mult: 1.0, foul: 0, verb: 'fa una passada amb el patí', hint: 'Toc de peu si l’estic és bloquejat', skate: true },
-  x_ras:           { cat: 'SHOOT', kind: 'shot', name: 'Xut ras col·locat', stat: ['XUT', 'PAS'], cost: 70, mult: 0.95, foul: 0, verb: 'fa un xut ras col·locat', hint: 'Menys potència, més precisió' },
-  x_slap:          { cat: 'SHOOT', kind: 'shot', name: 'Xut de pala', stat: 'XUT', cost: 150, mult: 1.30, foul: 0, verb: 'fa un xut de pala', hint: 'Màxima potència, gasta molta FRZ' },
+  x_ras:           { cat: 'SHOOT', kind: 'shot', name: 'Xut ràpid', stat: ['XUT', 'PAS'], cost: 70, mult: 0.95, foul: 0, verb: 'fa un xut ras col·locat', hint: 'Menys potència, més precisió' },
+  x_slap:          { cat: 'SHOOT', kind: 'shot', name: 'Xut potent', stat: 'XUT', cost: 150, mult: 1.30, foul: 0, verb: 'fa un xut de pala', hint: 'Màxima potència, gasta molta FRZ' },
   x_cullera:       { cat: 'SHOOT', kind: 'shot', name: 'Xut de cullera', stat: ['XUT', 'REG'], cost: 100, mult: 1.10, foul: 0, verb: 'fa un xut de cullera', hint: 'Aixecat, cap a l’escaire' },
   x_pati:          { cat: 'SHOOT', kind: 'shot', name: 'Rematada amb el patí', stat: 'XUT', cost: 60, mult: 1.25, foul: 0, verb: 'remata amb el patí', hint: 'Forta, però si entra s’anul·la', skate: true },
   // ---- Defensa (duel defensiu)
-  d_entrada:       { cat: 'DEFENSE', kind: 'def', name: 'Entrada d’estic', stat: 'ENT', cost: 90, mult: 1.15, foul: 0.30, verb: 'va a per la bola amb l’estic', hint: 'ENT contra REG: risc de falta', blue: true },
-  d_bloqueig:      { cat: 'DEFENSE', kind: 'def', name: 'Bloqueig de trajectòria', stat: 'BLQ', cost: 60, mult: 1.05, foul: 0.08, verb: 'tanca l’angle amb l’estic a terra', hint: 'BLQ contra PAS/XUT: talla passades i xuts' },
-  d_marcatge:      { cat: 'DEFENSE', kind: 'def', name: 'Marcatge / Aguantar posició', stat: 'PAT', cost: 0, mult: 0.95, foul: 0, verb: 'aguanta la posició', hint: 'PAT contra REG: sense risc' },
+  d_entrada:       { cat: 'DEFENSE', kind: 'def', name: 'Entrada', stat: 'ENT', cost: 90, mult: 1.15, foul: 0.30, verb: 'va a per la bola amb l’estic', hint: 'ENT contra REG: risc de falta', blue: true },
+  d_bloqueig:      { cat: 'DEFENSE', kind: 'def', name: 'Bloquejar', stat: 'BLQ', cost: 60, mult: 1.05, foul: 0.08, verb: 'tanca l’angle amb l’estic a terra', hint: 'BLQ contra PAS/XUT: talla passades i xuts' },
+  d_marcatge:      { cat: 'DEFENSE', kind: 'def', name: 'Marcar', stat: 'PAT', cost: 0, mult: 0.95, foul: 0, verb: 'aguanta la posició', hint: 'PAT contra REG: sense risc' },
   // ---- Porter
   k_bloca:         { cat: 'GOALKEEPER', kind: 'keeper', name: 'Blocar', stat: 'BLC', cost: 0, mult: 1.05, foul: 0, verb: 'bloca', hint: 'Atura i s’agafa la bola' },
-  k_desvia:        { cat: 'GOALKEEPER', kind: 'keeper', name: 'Desviar amb les guardes', stat: 'DES', cost: 70, mult: 1.10, foul: 0, verb: 'desvia', hint: 'Allunya el perill, però deixa rebot' },
+  k_desvia:        { cat: 'GOALKEEPER', kind: 'keeper', name: 'Desviar', stat: 'DES', cost: 70, mult: 1.10, foul: 0, verb: 'desvia', hint: 'Allunya el perill, però deixa rebot' },
   // ---- Tècniques especials: copien una acció base i la milloren (cost 160-200 FRZ)
   sig_marc:  { base: 'regat', sig: true, cat: 'DRIBBLE', kind: 'dribble', name: 'Aixecada Fantasma', stat: 'REG', cost: 180, mult: 1.45, foul: 0, verb: 'fa l’Aixecada Fantasma', hint: 'Marc: gairebé imparable', effect: 'AIXECADA_IMPARABLE' },
   sig_pau:   { base: 'x_slap', sig: true, cat: 'SHOOT', kind: 'shot', name: 'Fuetada de Mitja Pista', stat: 'XUT', cost: 200, mult: 1.42, foul: 0, verb: 'fa la Fuetada de Mitja Pista', hint: 'Pau: potència des de lluny', effect: 'XUT_ATURADOR' },

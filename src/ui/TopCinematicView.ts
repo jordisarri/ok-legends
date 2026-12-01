@@ -91,7 +91,7 @@ export class TopCinematicView {
   private cine(c: any): void {
     if (c.kind === 'goal') return this.cineGol(c);
     if (c.kind === 'banner') return this.cineBanner(c);
-    const B = tune.beat_s, n = c.kind === 'shot' ? 5 : 4, b = Math.min(n - 1, Math.floor(c.t / B)), p = Math.min(1, (c.t - b * B) / B);
+    const B = tune.beat_s, b = Math.min(c.nBeats - 1, c.beat), p = Math.min(1, c.bt / B);
     this.sons(c, b);
     if (c.kind === 'dribble') this.cineRegat(c, b, p); else if (c.kind === 'pass') this.cinePassada(c, b, p); else this.cineXut(c, b, p);
   }
@@ -99,7 +99,7 @@ export class TopCinematicView {
 
   private cineRegat(c: any, b: number, p: number): void {
     const d = c.d, att = d.att, def = d.def, win = d.win && !d.foul, S = this.S, yb = 300, s = 2.7;
-    if (b === 2 && this.especial(d)) S.fons('linies', { scroll: Math.floor(c.t * 12) * 53 }); else S.fons('pista', { scroll: -c.t * 30 });
+    if (b === 2 && this.especial(d)) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else S.fons('pista', { scroll: -state.t * 30 });
     if (b === 0) { // avança amb la pilota
       this.sp('att', att, this.cadencia(4), lerp(40, 150, p), yb, s); this.bola(lerp(40, 150, p) + 56, yb - 4, 2.4);
       if (def) this.sp('def', def, 'idle', 310, yb, s * 0.85, true);
@@ -122,7 +122,7 @@ export class TopCinematicView {
 
   private cinePassada(c: any, b: number, p: number): void {
     const d = c.d, att = d.att, tg = d.target, def = d.def, A = ACT[d.atkAct], ok = d.win || !def, S = this.S, s = 2.3, ypas = 300, yrec = 280, ydef = 312;
-    S.fons('pista', { scroll: b === 2 ? -c.t * 30 : 0 });
+    S.fons('pista', { scroll: b === 2 ? -state.t * 30 : 0 });
     this.sp('att', att, b === 0 ? 'idle' : (b === 1 ? (p < 0.5 ? 'carrega' : 'copeja') : 'idle'), 80, ypas, s);
     if (tg) this.sp('tg', tg, b === 0 ? this.cadencia(3) : (b === 2 && ok ? this.cadencia(3) : 'idle'), b === 0 ? lerp(335, 295, p) : (b === 2 ? lerp(295, 285, p) : 290), yrec, s * 0.9, true);
     if (def) this.sp('def', def, b === 2 && !ok ? this.cadencia(3) : 'defensa', b === 2 ? lerp(205, ok ? 195 : 215, p) : (b === 3 ? (ok ? 195 : 215) : 205), ydef, s, true);
@@ -147,10 +147,10 @@ export class TopCinematicView {
     const d = c.d, att = d.att, A = ACT[d.atkAct], base = A.base || d.atkAct, S = this.S, esp = this.especial(d), erra = d.res === 'goal' || d.res === 'anul', fora = d.res === 'fora';
     const tgPla = OBJ_XUT[base] || [0, -40], tg: [number, number] = fora ? [tgPla[0] >= 0 ? 150 : -150, -80] : tgPla; // fora: passa de llarg del marc
     if (b === 0) { // s'enfila cap a porteria (la porteria al fons, buida)
-      S.fons('pista', { scroll: -c.t * 40 }); this.marc(330, 70, 48);
+      S.fons('pista', { scroll: -state.t * 40 }); this.marc(330, 70, 48);
       this.sp('att', att, this.cadencia(4), lerp(40, 160, p), 312, 3.0); this.bola(lerp(40, 160, p) + 62, 308, 2.6);
     } else if (b === 1) { // el xut (línies de velocitat només als xuts especials)
-      if (esp) S.fons('linies', { scroll: Math.floor(c.t * 12) * 53 }); else S.fons('pista', { scroll: 0 });
+      if (esp) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else S.fons('pista', { scroll: 0 });
       this.sp('att', att, p < 0.5 ? 'carrega' : 'copeja', 160, 318, 3.5); this.bola(160 + (p < 0.5 ? 60 : 82), 314, 3);
       if (esp && p > 0.5 && p < 0.58) { S.gFront.fillStyle(0xffffff, 0.55); S.gFront.fillRect(S.ox, 0, W, TOP_H); }
     } else if (b === 2) { // la pilota viatja cap a porteria (cap porter a l'escena)

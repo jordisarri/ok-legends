@@ -278,14 +278,24 @@ export function llancaJugada(d) {
   if (d.foul) decideixFalta(d);
   d.clauRes = clauResultat(d);
   state.mode = 'CINEMATICA'; state.menu = null;
-  state.cine = { kind: ACT[d.atkAct].kind, t: 0, dur: nombreBeats(d) * tune.beat_s, d, despres: () => aplicaResultat(d) };
+  state.cine = { kind: ACT[d.atkAct].kind, t: 0, d, beat: 0, bt: 0, nBeats: nombreBeats(d), complet: false, forcaText: false, despres: () => aplicaResultat(d) };
   if (ACT[d.atkAct].kind === 'shot') state.stats.xuts[d.att.team]++;
   emet('JUGADA', { d });
 }
 export function pasCinematica(dt) {
   const c = state.cine; if (!c) { state.mode = 'PATINATGE'; return; }
-  c.t += dt * (state.cineSpeed || 1);
-  if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
+  if (c.d) { c.bt += dt; return; } // una jugada: cada beat espera un clic (avancaCinematica), l'acció no avança sola
+  c.t += dt; if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
+}
+/**
+ * Clic (o Espai/Enter) durant la cinemàtica d'una jugada: si la frase del narrador encara s'està escrivint,
+ * la mostra sencera; si ja és completa, passa al beat següent (o acaba la jugada).
+ */
+export function avancaCinematica() {
+  const c = state.cine; if (!c || !c.d) return;
+  if (!c.complet) { c.forcaText = true; return; }
+  c.beat++; c.bt = 0; c.complet = false; c.forcaText = false; emet('BEAT');
+  if (c.beat >= c.nBeats) { const f = c.despres; state.cine = null; f && f(); }
 }
 
 // ---------------------------------------------------------------- aplicar el resultat al partit

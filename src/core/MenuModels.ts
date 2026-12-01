@@ -48,7 +48,7 @@ export function menuObjectiuPassada(d, id) {
   for (const p of jugadorsPista(d.att.team)) {
     if (p === d.att) continue;
     const m = Math.round(dist(p, d.att)), o = rivalProper(p), lliure = !o || dist(o, p) > 3;
-    items.push({ label: `${p.name} #${p.number}`, sub: `${m} m · ${lliure ? T.desmarcat : T.marcat} · ${T.roles[p.role]}`, enabled: true, accent: 'PASS', on: () => { d.target = p; triaAtac(d, id); } });
+    items.push({ label: `${p.name}`, sub: '', enabled: true, accent: 'PASS', on: () => { d.target = p; triaAtac(d, id); } });
   }
   return { title: T.choosePass, sub: ACT[id].name, actor: d.att, accent: 'PASS', items };
 }
@@ -66,54 +66,49 @@ export function menuLlista(d, ids, titol, accent) {
   return { title: titol, sub: `${d.att.name} #${d.att.number}`, actor: d.att, accent, items: ids.map(id => botoAccio(d, id, alTriarAtac(d))) };
 }
 /**
- * Menú d'atac. Sense defensa a sobre (lliure): Passar / Xutar (des de mitja pista cap endavant) /
- * Passada a la tanca / Tècnica especial / Avançar. Amb defensa que et marca (duel): Regat, Ganxo,
- * Passada forçada, Xut forçat i la tècnica especial.
+ * Menú d'atac, mínim. Lliure: Passar · Xutar (des de mitja pista cap endavant: ràpid o potent) · tècnica especial · Avançar.
+ * Amb un defensa que et marca (duel): Regat · Passar · Xutar · tècnica especial.
  */
 export function menuAtac(d) {
-  const a = d.att, o = d.def, marcat = !!o && (!d.manual || distancia(o, a) < tune.duel_radius * 1.5), sg = a.sig, on = alTriarAtac(d);
-  const items: any[] = [];
-  if (marcat) {
-    for (const id of ['regat', 'ganxo', 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on));
-    if (sg.length) items.push({ label: T.menuTecnica, sub: T.menuTecnicaSub, enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, sg, T.menuTitolTecnica, 'SHOOT')) });
-    items.push(botoAccio(d, 'conduir', on)); // protegir la bola no costa energia: evita quedar-se sense opcions
-  } else {
+  const a = d.att, o = d.def, marcat = !!o && (!d.manual || distancia(o, a) < tune.duel_radius * 1.5), on = alTriarAtac(d);
+  const items: any[] = [], tecniques = a.sig.map(id => botoAccio(d, id, on));
+  if (marcat) { for (const id of ['regat', 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on)); items.push(...tecniques); }
+  else {
     const davant = a.team === 0 ? a.y < 20 : a.y > 20;
-    items.push({ label: T.menuPassar, sub: T.menuPassarSub, enabled: true, accent: 'PASS', on: () => empenyMenu(menuLlista(d, ['p_rasa', 'p_aixecada'], T.menuTitolPassar, 'PASS')) });
-    if (davant) items.push({ label: T.menuXutar, sub: T.menuXutarSub, enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, ['x_ras', 'x_slap', 'x_cullera', 'x_pati'], T.menuTitolXutar, 'SHOOT')) });
-    items.push(botoAccio(d, 'p_tanca', on));
-    if (sg.length) items.push({ label: T.menuTecnica, sub: T.menuTecnicaSub, enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, sg, T.menuTitolTecnica, 'SHOOT')) });
-    if (d.manual) items.push({ label: T.menuAvancar, sub: T.menuAvancarSub, enabled: true, accent: '', on: tancaMenu });
+    items.push(botoAccio(d, 'p_rasa', on));
+    if (davant) items.push({ label: T.menuXutar, sub: '', enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, ['x_ras', 'x_slap'], T.menuTitolXutar, 'SHOOT')) });
+    items.push(...tecniques);
+    if (d.manual) items.push({ label: T.menuAvancar, sub: '', enabled: true, accent: '', on: tancaMenu });
   }
-  return { title: `${a.name} #${a.number}`, sub: marcat ? T.duelMarcat(o.name) : T.noRival, actor: a, accent: marcat ? 'DEFENSE' : 'DRIBBLE', headline: marcat ? T.headlineDuel : T.yourTurnAtk, items };
+  return { title: a.name, sub: '', actor: a, accent: marcat ? 'DEFENSE' : 'DRIBBLE', headline: '', items };
 }
 export function menuXuts(d, bonus?) {
-  const ids = ['x_ras', 'x_slap', 'x_cullera'].concat(d.att.sig.filter(s => ACT[s].cat === 'SHOOT'));
-  return { title: `${d.att.name} #${d.att.number}`, sub: bonus ? T.res.free2 : (d.special === 'penal' ? T.penal : T.free), actor: d.att, accent: 'SHOOT', headline: T.tipusXut, items: ids.map(id => botoAccio(d, id, triaAtac.bind(null, d))) };
+  const ids = ['x_ras', 'x_slap'].concat(d.att.sig.filter(s => ACT[s].cat === 'SHOOT'));
+  return { title: `${d.att.name} #${d.att.number}`, sub: bonus ? T.res.free2 : (d.special === 'penal' ? T.penal : T.free), actor: d.att, accent: 'SHOOT', headline: '', items: ids.map(id => botoAccio(d, id, triaAtac.bind(null, d))) };
 }
 export function menuEspecial(d) {
   if (d.special === 'penal') return menuXuts(d, false);
-  const dr = ['regat', 'ganxo'].concat(d.att.sig.filter(s => ACT[s].cat === 'DRIBBLE'));
-  return { title: `${d.att.name} #${d.att.number}`, sub: T.freeSub, actor: d.att, accent: 'SHOOT', headline: T.free, items: [
+  const dr = ['regat'].concat(d.att.sig.filter(s => ACT[s].cat === 'DRIBBLE'));
+  return { title: `${d.att.name} #${d.att.number}`, sub: T.freeSub, actor: d.att, accent: 'SHOOT', headline: '', items: [
     { label: T.freeDribble, sub: T.freeDribbleSub, enabled: true, accent: 'DRIBBLE', on: () => empenyMenu({ title: T.driblarPorter, sub: d.att.name, actor: d.att, accent: 'DRIBBLE', items: dr.map(id => botoAccio(d, id, triaAtac.bind(null, d))) }) },
     { label: T.freeShoot, sub: T.freeShootSub, enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuXuts(d, false)) },
   ] };
 }
 export function menuDefensa(d) {
   const p = d.def;
-  return { title: `${p.name} #${p.number}`, sub: `${T.rivalPrepares} ${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'DEFENSE', headline: T.yourTurnDef,
+  return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'DEFENSE', headline: '',
     items: POOL_DEF.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
 }
 export function menuPorter(d) {
   const p = d.def, ids = POOL_PORTER.concat(p.sig.filter(s => ACT[s].cat === 'GOALKEEPER'));
-  return { title: `${p.name} #${p.number}`, sub: `${T.rivalPrepares} ${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'GOALKEEPER', headline: T.yourTurnKeeper,
+  return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'GOALKEEPER', headline: '',
     items: ids.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'GOALKEEPER', on: () => defensorDecideix(d, id) })) };
 }
 export function menuTactica() {
   const tm = state.teams[0];
   const items = FORM_ORDER.map(f => ({ label: T.formations[f], sub: f === tm.formation ? T.tacticaActual : T.canviaPosicio, enabled: true, accent: 'PASS', on: () => { tm.formation = f; emet('TACTICA', { f }); tancaMenu(); } }));
   items.push({ label: T.continue, sub: T.continueSub, enabled: true, accent: '', on: tancaMenu });
-  return { title: T.tacticsTitle, sub: tm.name, actor: state.ctrl, accent: 'PASS', headline: T.tactic, items };
+  return { title: T.tacticsTitle, sub: tm.name, actor: state.ctrl, accent: 'PASS', headline: '', items };
 }
 /** Botó «ACCIÓ / PAUSA»: amb bola obre el menú d'atac; sense bola, la tàctica de l'equip. */
 export function obreMenuAccio() {

@@ -5,7 +5,7 @@
 import * as Phaser from 'phaser';
 import { W, H, COL, estilText, rebot, seg, clampN, posaCamera } from '../ui/Estil';
 import { state } from '../core/rt';
-import { nouPartit, pasPartit, emet } from '../core/MatchEngine';
+import { nouPartit, pasPartit, emet, avancaCinematica } from '../core/MatchEngine';
 import { obreMenuAccio, menuTactica, tornaEnrere, teclaMenu } from '../core/MenuModels';
 import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
@@ -69,9 +69,9 @@ export class MatchScene extends Phaser.Scene {
     while (taps.length) {
       const p = taps.shift()!;
       if (s.mode === 'DUEL') { this.menu.toc(p.x, p.y); continue; }
+      if (s.mode === 'CINEMATICA') { avancaCinematica(); continue; }
       if (s.mode !== 'PATINATGE') continue;
       if (dinsBoto(BOTONS.act, p.x, p.y)) { this.bottom.premBoto('act'); obreMenuAccio(); }
-      else if (dinsBoto(BOTONS.tac, p.x, p.y)) { this.bottom.premBoto('tac'); s.mode = 'DUEL'; s.duel = { kind: 'tactics' }; s.menu = { stack: [menuTactica()] }; s.introT = 0.2; emet('MENU_OBRE'); }
       else if (dinsBoto(BOTONS.pau, p.x, p.y)) { this.bottom.premBoto('pau'); this.mostraCapa('pause'); return; }
       else if (dinsRadar(p.x, p.y) && s.ctrl) {
         const m = metresDeRadar(p.x, p.y);
@@ -79,13 +79,14 @@ export class MatchScene extends Phaser.Scene {
         this.juice.anell(p.x, p.y, 0x35c4ff, 14, 2); this.juice.esclat(p.x, p.y, 4, { col: 0x35c4ff, vmin: 20, vmax: 60, vida: 0.3, g: 0 });
       }
     }
-    s.cineSpeed = ptr.down ? 3 : 1; // mantenir premut accelera les cinemàtiques
     if (s.mode === 'PATINATGE') {
       if (ptr.down && dinsRadar(ptr.x, ptr.y) && s.ctrl && !dinsBoto(BOTONS.act, ptr.x, ptr.y)) { const m = metresDeRadar(ptr.x, ptr.y); s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) }; }
       if (pressed('KeyP') || pressed('Escape')) { this.mostraCapa('pause'); return; }
       if (pressed('Space') || pressed('Enter')) { this.bottom.premBoto('act'); obreMenuAccio(); }
       const dx = (down.has('ArrowRight') ? 1 : 0) - (down.has('ArrowLeft') ? 1 : 0), dy = (down.has('ArrowDown') ? 1 : 0) - (down.has('ArrowUp') ? 1 : 0);
       if ((dx || dy) && s.ctrl) s.target = { x: clampN(s.ctrl.x + dx * 4, 1, 19), y: clampN(s.ctrl.y + dy * 4, 1.2, 38.8) };
+    } else if (s.mode === 'CINEMATICA') {
+      if (pressed('Space') || pressed('Enter')) avancaCinematica();
     } else if (s.mode === 'DUEL') {
       if (pressed('ArrowUp')) this.menu.mou(-1); if (pressed('ArrowDown')) this.menu.mou(1);
       if (pressed('Enter') || pressed('Space')) this.menu.confirma();

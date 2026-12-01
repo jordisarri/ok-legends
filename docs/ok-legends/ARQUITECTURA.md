@@ -24,7 +24,7 @@ npm run build:single # un únic fitxer: dist-single/index.html
 - Quan un rival t'atrapa, el temps es congela i apareix el **menú tàctic** (finestra blava estil SNES).
   Toca una opció, o fes servir fletxes + Enter, o els dígits 1-9. Esc torna enrere.
 - **ACCIÓ / PAUSA** obre el menú de jugades (amb bola) o la tàctica de l'equip (sense bola).
-- Mantén premut durant una cinemàtica per **accelerar-la**. **P** pausa, **M** silencia.
+- Les jugades les explica el narrador **frase a frase: cada clic passa a la frase següent** (el primer clic completa el text). **P** pausa, **M** silencia.
 
 ## Estructura
 

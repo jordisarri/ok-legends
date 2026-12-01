@@ -3,7 +3,7 @@
 // es pot provar així. Cada prova obre un partit nou amb la mateixa llavor.
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
-import { nouPartit, pasPartit, donaBola, resultatXut } from '../../src/core/MatchEngine';
+import { nouPartit, pasPartit, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter } from '../../src/core/MenuModels';
 
@@ -16,7 +16,8 @@ function juga(n: number): void {
       const m = menuActual();
       if (m) { const it = botonsMenu(m); const k = it.findIndex((x: any) => x.enabled !== false); escullBoto(it[k < 0 ? 0 : k], k < 0 ? 0 : k); }
       else state.mode = 'PATINATGE';
-    } else pasPartit(1 / 60);
+    } else if (state.mode === 'CINEMATICA' && state.cine && state.cine.d) { state.cine.complet = true; avancaCinematica(); } // cada clic passa un beat
+    else pasPartit(1 / 60);
     state.fxq = [];
   }
 }
@@ -113,5 +114,17 @@ describe('energia (FRZ)', () => {
     expect(lliures(menuAtac({ att: a, def: null, manual: true, special: null }))).toBeGreaterThan(0);
     expect(lliures(menuDefensa({ att: r, def: a, atkAct: 'regat' }))).toBeGreaterThan(0);
     expect(lliures(menuPorter({ att: r, def: k, atkAct: 'x_ras' }))).toBeGreaterThan(0);
+  });
+});
+
+describe('narració per clics', () => {
+  it('una jugada no avança sola: només amb clics, i el primer clic completa la frase', () => {
+    nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1]; state.duelCool = 0;
+    iniciaDuel(att, def, false); state.duel.atkAct = 'regat'; state.duel.kind = 'dribble'; atacantDecideix(state.duel);
+    expect(state.mode).toBe('CINEMATICA'); const b0 = state.cine.beat;
+    for (let i = 0; i < 600; i++) pasPartit(1 / 60);
+    expect(state.cine.beat).toBe(b0);
+    avancaCinematica(); expect(state.cine.forcaText).toBe(true); expect(state.cine.beat).toBe(b0);
+    state.cine.complet = true; avancaCinematica(); expect(state.cine.beat).toBe(b0 + 1);
   });
 });

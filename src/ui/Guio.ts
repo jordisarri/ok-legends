@@ -8,7 +8,7 @@ import { ACT } from '../data/accions';
 
 /** «fa un xut de pala», «fa una passada a la tanca»... (el verb és a data/accions.ts). */
 export function verbAccio(id: string): string { return ACT[id].verb; }
-const RESPOSTA_PORTER: Record<string, string> = { k_bloca: 'un bloqueig', k_desvia: 'una desviació amb les guardes' };
+const RESPOSTA_PORTER: Record<string, string> = { k_bloca: 'un bloqueig', k_desvia: 'una desviació' };
 const respostaPorter = (id: string): string => RESPOSTA_PORTER[ACT[id].base || id] || ACT[id].name.toLowerCase();
 
 /** Una frase per beat de la jugada `d` (la longitud coincideix amb nombreBeats(d)). */
@@ -20,6 +20,6 @@ export function guio(d: any): string[] {
     return [G.mira(a, tg), G.passa(a, verbAccio(d.atkAct)), ok ? G.vaPer(tg) : G.noArriba(tg), ok ? G.recull(tg) : G.talla(def)];
   }
   const p = d.def ? d.def.name : 'El porter';
-  const final = d.res === 'fora' ? G.fora(a) : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? G.save(p) : d.pal ? G.pal() : d.corner ? G.desviada(p) : G.rebound(p);
+  const final = d.res === 'fora' ? G.fora() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? G.save(p) : d.pal ? G.pal() : d.corner ? G.desviada(p) : G.rebound(p);
   return [G.enfila(a), G.fa(a, verbAccio(d.atkAct)), G.bolaVa(), G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final];
 }
