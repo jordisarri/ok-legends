@@ -1,10 +1,19 @@
-// Meitat superior (55%): el visor del partit. Composició tranquil·la, com Captain Tsubasa: una vista
-// lateral de la pista amb els jugadors que són a prop (sense grades). Les jugades es conten en BEATS
-// molt lents: cada beat té una frase del narrador (ui/Guio.ts) i una imatge amb animació mínima
-// (cames en córrer, la pilota, el camp que passa). El xutador i el porter mai surten junts.
+// Meitat superior (55%): el visor del partit. En joc, una vista lateral de la pista amb els jugadors
+// que són a prop (sense grades). Les jugades es conten en BEATS: cada beat té una frase del narrador
+// (ui/Guio.ts) i una imatge amb càmera d'anime (gir, ampliació, primers plans i perspectiva forçada:
+// el que és a prop és enorme i el que és lluny, minúscul), mai de front o de perfil pla.
+//
+// Regles de composició (totes les jugades):
+//  - DIRECCIÓ: l'equip de l'usuari ataca cap a la dreta (com al radar) i el rival cap a l'esquerra. Cada
+//    escena es dibuixa en coordenades «normalitzades» (l'atac sempre cap a +x) i es mirallitza si
+//    ataca el rival (N(), spn(), camN()). Qui ataca mira cap a l'atac, qui defensa mira cap a la seva porteria.
+//  - INTERCEPCIÓ: el defensa que talla una passada és exactament a la trajectòria de la pilota; si la
+//    passada arriba, és fora del carril.
+//  - XUT: l'escena del xutador no mostra mai la porteria; la pilota en surt volant i un únic tall porta a
+//    la porteria amb el porter. La pilota en vol avança sola (core/Beats.ts): la narració no l'atura.
 // Els efectes (línies de velocitat, flaix) només hi són als xuts especials i als gols.
 import * as Phaser from 'phaser';
-import { W, TOP_H, COL, seg, rebot } from './Estil';
+import { W, TOP_H, COL, seg, rebot, suau } from './Estil';
 import { state, tune } from '../core/rt';
 import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
@@ -12,12 +21,18 @@ import { PanelSlot } from './PanelSlot';
 import { Juice } from './Juice';
 import { spriteJugador, spriteBola } from './VectorArt';
 import { so } from './Sfx';
+import { beatPla } from '../core/Beats';
 
 const S_M = 26;                                        // píxels per metre a la vista lateral
 const FOCUS_X = 180;                                   // la bola/portador queda al centre
 const YB = (xm: number) => 236 + (xm / 20) * 84;       // línia de terra segons la profunditat (amplada de la pista)
 const ESC = (xm: number) => 1.7 + (xm / 20) * 0.45;    // més a prop de la càmera = una mica més gran
 const OBJ_XUT: Record<string, [number, number]> = { x_ras: [-52, -8], x_cullera: [52, -70], x_slap: [0, -40], xut_forcat: [0, -20], x_pati: [0, -12] };
+/** Porteria en projecció oblíqua (vista de tres quarts): boca davanter x0..x1, travesser `top`, terra `yb`, fons desplaçat `DEP`. */
+const POR = { x0: 60, x1: 270, top: 140, yb: 316, cx: 165 };
+const DEP: [number, number] = [48, -30];
+const STICK = 22;                                       // la punta de l'estic és a ~22·escala píxels del cos
+const ease = (t: number): number => t * t * (3 - 2 * t);
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 
 export class TopCinematicView {
@@ -81,114 +96,221 @@ export class TopCinematicView {
 
   // ---------------------------------------------------------------- decisió: l'escena del duel (sense cares)
   private duel(): void {
-    const d = state.duel, S = this.S; S.fons('pista', { scroll: 0 });
-    if (d.def && !d.def.keeper) { // atacant de perfil al fons i defensa d'esquena en primer pla (com Captain Tsubasa)
-      this.sp('att', d.att, 'idle', 118, 262, 2.4, true); this.bola(118 - 54, 258, 2.4);
-      this.sp('def', d.def, 'esquena', 250, 352, 3.6, false, { z: 800 });
-    } else { // xut: només el xutador i la porteria al fons (el porter no surt a la mateixa escena)
-      this.sp('att', d.att, 'idle', 110, 318, 3.2); this.bola(110 + 70, 314, 2.6); this.marc(280, 96, 66);
+    const d = state.duel, S = this.S; this.dir = d.att.team === 0 ? 1 : -1; S.fons('pista', { scroll: 0 });
+    const t = state.t;
+    if (d.def && !d.def.keeper) { // atacant al fons i defensa d'esquena en primer pla (sobre l'espatlla), càmera inclinada
+      this.camN(-5, 1.12, 190, 190);
+      this.spn('att', d.att, 'idle', 118, 262, 2.4, 1); this.bn(118 + STICK * 2.4, 258, 2.4);
+      this.sp('def', d.def, 'esquena', this.N(250), 352, 3.6, false, { z: 800 });
+    } else { // xut: només el xutador, en contrapicat (sense porteria: surt de l'escena)
+      this.camN(-7, 1.3, 150, 215 + Math.sin(t * 2) * 2);
+      this.spn('att', d.att, 'idle', 120, 326, 3.8, 1); this.bn(120 + STICK * 3.8, 322, 3);
     }
   }
+
+  // ---------------------------------------------------------------- ajudes d'escena normalitzada
+  /** Direcció de l'atac a la pantalla: +1 l'equip de l'usuari (cap a la dreta), -1 el rival (cap a l'esquerra). */
+  private dir = 1;
+  /** X normalitzada (l'atac sempre cap a +x) → X de pantalla. */
+  private N(x: number): number { return this.dir === 1 ? x : W - x; }
+  /** Jugador a X normalitzada; `cara` +1 mira cap a l'atac, -1 cap a la pròpia porteria. */
+  private spn(id: string, p: any, pose: string, nx: number, yb: number, s: number, cara = 1, o: any = {}): void {
+    this.sp(id, p, pose, Math.round(this.N(nx)), yb, s, cara * this.dir < 0, o);
+  }
+  /** Pilota a X normalitzada. */
+  private bn(nx: number, y: number, s = 2.4, z = 900): void { this.bola(Math.round(this.N(nx)), y, s, z); }
+  /** Càmera normalitzada: gir (positiu = horari cap a l'atac), ampliació i punt de mira. */
+  private camN(roll: number, zoom: number, fnx = 180, fy = TOP_H / 2): void { this.S.camera({ roll: roll * this.dir, zoom, dx: this.N(fnx) - W / 2, dy: fy - TOP_H / 2 }); }
+  /** Fons de pista que es mou en sentit contrari a l'atac (el jugador «avança» sense moure's de la càmera). */
+  private pista(v: number): void { this.S.fons('pista', { scroll: this.dir * state.t * v }); }
+  /** Tall diagonal de manga (cobreix `k`=0..1 des de l'esquerra, o es retira `k`=1..0 si `surt`). Sense flaix blanc. */
+  private tall(k: number): void {
+    if (k <= 0) return;
+    const g = this.S.gFront, o = this.S.ox, base = lerp(-130, W + 300, Math.min(1, k)), y0 = -300, y1 = TOP_H + 300;
+    const xb = (y: number) => base - y * 0.4;
+    g.fillStyle(0x0a0f2c, 1); g.fillTriangle(o - 400, y0, o + xb(y0), y0, o - 400, y1); g.fillTriangle(o + xb(y0), y0, o + xb(y1), y1, o - 400, y1);
+    g.lineStyle(10, 0x7fd1ff, 0.9); g.lineBetween(o + xb(y0), y0, o + xb(y1), y1);
+  }
+  /** Tall que es retira (la imatge nova apareix de dreta a esquerra... de dalt a baix, `u`=0..1). */
+  private tallSurt(u: number): void {
+    if (u >= 1) return;
+    const g = this.S.gFront, o = this.S.ox, base = lerp(-380, W + 300, u), y0 = -300, y1 = TOP_H + 300;
+    const xb = (y: number) => base - y * 0.4;
+    g.fillStyle(0x0a0f2c, 1); g.fillTriangle(o + xb(y0), y0, o + W + 400, y0, o + W + 400, y1); g.fillTriangle(o + xb(y0), y0, o + xb(y1), y1, o + W + 400, y1);
+    g.lineStyle(10, 0x7fd1ff, 0.9); g.lineBetween(o + xb(y0), y0, o + xb(y1), y1);
+  }
+  private flaix(a: number): void { const g = this.S.gFront; g.fillStyle(0xffffff, a); g.fillRect(this.S.ox - 300, -300, W + 600, TOP_H + 600); }
 
   // ---------------------------------------------------------------- cinemàtiques per beats
   private cine(c: any): void {
     if (c.kind === 'goal') return this.cineGol(c);
     if (c.kind === 'banner') return this.cineBanner(c);
-    const B = tune.beat_s, b = Math.min(c.nBeats - 1, c.beat), p = Math.min(1, c.bt / B);
+    this.dir = c.d.att.team === 0 ? 1 : -1;
+    const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
     this.sons(c, b);
     if (c.kind === 'dribble') this.cineRegat(c, b, p); else if (c.kind === 'pass') this.cinePassada(c, b, p); else this.cineXut(c, b, p);
   }
   private especial(d: any): boolean { const A = ACT[d.atkAct]; return !!A.sig || (A.base || d.atkAct) === 'x_slap'; }
 
+  // ---------------------------------------------------------------- regat
+  /** Regat: persecució baixa, el defensa creix des del fons, primer pla de peus i pilota, i la sortida (o la robada). */
   private cineRegat(c: any, b: number, p: number): void {
-    const d = c.d, att = d.att, def = d.def, win = d.win && !d.foul, S = this.S, yb = 300, s = 2.7;
-    if (b === 2 && this.especial(d)) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else S.fons('pista', { scroll: -state.t * 30 });
-    if (b === 0) { // avança amb la pilota
-      this.sp('att', att, this.cadencia(4), lerp(40, 150, p), yb, s); this.bola(lerp(40, 150, p) + 56, yb - 4, 2.4);
-      if (def) this.sp('def', def, 'idle', 310, yb, s * 0.85, true);
-    } else if (b === 1) { // el defensa li surt a l'encontre
-      this.sp('att', att, this.cadencia(4), lerp(150, 175, p), yb, s); this.bola(lerp(150, 175, p) + 56, yb - 4, 2.4);
-      if (def) this.sp('def', def, this.cadencia(4), lerp(310, 250, p), yb, s * (0.85 + 0.15 * p), true);
-    } else if (b === 2) { // l'atacant fa la jugada
-      this.sp('att', att, p > 0.3 ? 'driblat' : 'idle', 175, yb, s); this.bola(175 + 58 + Math.sin(p * 9) * 7, yb - 4, 2.4);
-      if (def) this.sp('def', def, 'defensa', 250, yb, s, true);
+    const d = c.d, att = d.att, def = d.def, win = d.win && !d.foul, S = this.S, esp = this.especial(d), yb = 322, e = ease(p);
+    if (b === 2 && esp) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else this.pista(b === 3 && win ? 150 : 80);
+    if (b === 0) { // avança amb la pilota: càmera baixa que el persegueix; el defensa, minúscul al fons
+      this.camN(-5, 1.15, 150, 190);
+      this.spn('att', att, this.cadencia(4), 150, yb, 3.2); this.bn(150 + STICK * 3.2, yb - 4, 2.6);
+      if (def) this.spn('def', def, this.cadencia(3), lerp(310, 290, e), lerp(266, 272, e), lerp(1.45, 1.7, e), -1);
+    } else if (b === 1) { // el defensa li surt a l'encontre: creix cap a la càmera
+      this.camN(lerp(-5, 5, e), lerp(1.15, 1.4, e), lerp(150, 205, e), lerp(190, 200, e));
+      this.spn('att', att, p < 0.8 ? this.cadencia(4) : 'idle', lerp(150, 165, e), yb, 3.2); this.bn(lerp(150, 165, e) + STICK * 3.2, yb - 4, 2.6);
+      if (def) this.spn('def', def, p < 0.85 ? this.cadencia(4) : 'defensa', lerp(300, 236, e), lerp(272, 320, e), lerp(1.7, 3.3, e), -1);
+    } else if (b === 2) { // la jugada: primer pla extrem dels peus i la pilota (el cap queda fora del quadre)
+      this.camN(-10, 2.0, 215, 292);
+      this.spn('att', att, p > 0.3 ? 'driblat' : 'idle', 168, yb, 3.8); this.bn(236 + Math.sin(p * 11) * 9, yb - 6, 3.4);
+      if (def) this.spn('def', def, 'defensa', 262, yb, 3.8, -1);
     } else if (d.foul) { // falta
-      this.sp('att', att, 'cau', 175, yb, s * 0.95); if (def) this.sp('def', def, 'defensa', 250, yb, s, true); this.bola(215, yb - 4, 2.4);
-    } else if (d.res === 'embolicada') { // s'embolica: els dos s'hi barallen i la bola queda entre els estics
-      this.sp('att', att, 'defensa', 190, yb, s); if (def) this.sp('def', def, 'defensa', 240, yb, s, true); this.bola(215 + Math.sin(p * 14) * 3, yb + 2, 2.4);
-    } else if (win) { // el deixa enrere
-      this.sp('att', att, p < 0.9 ? this.cadencia(4) : 'idle', lerp(175, 310, p), yb + 6, s); this.bola(lerp(175, 310, p) + 56, yb + 2, 2.4);
-      if (def) this.sp('def', def, p > 0.25 ? 'cau' : 'defensa', 250, yb, s * 0.95, true);
-    } else { // el defensa li roba la pilota
-      this.sp('att', att, p > 0.2 ? 'cau' : 'driblat', 175, yb, s * 0.95);
-      if (def) { this.sp('def', def, p > 0.3 ? this.cadencia(4) : 'defensa', lerp(250, 190, seg(p, 0.3, 1)), yb + 6, s, true); this.bola(lerp(250, 190, seg(p, 0.3, 1)) - 56, yb + 2, 2.4); }
+      this.camN(-6, 1.35, 215, 262);
+      this.spn('att', att, 'cau', 175, yb, 3.5); if (def) this.spn('def', def, 'defensa', 262, yb, 3.7, -1); this.bn(220, yb - 4, 2.8);
+    } else if (d.res === 'embolicada') { // s'embolica: els dos s'hi barallen i la pilota queda entre els estics
+      this.camN(0, 1.45, 218, 270);
+      this.spn('att', att, 'defensa', 190, yb, 3.5); if (def) this.spn('def', def, 'defensa', 250, yb, 3.5, -1); this.bn(220 + Math.sin(p * 14) * 3, yb + 2, 3);
+    } else if (win) { // el deixa enrere: la càmera l'acompanya en un gir ràpid
+      this.camN(lerp(2, 9, e), 1.2, lerp(195, 285, e), 236);
+      this.spn('att', att, p < 0.92 ? this.cadencia(4) : 'idle', lerp(175, 330, e), yb + 6, lerp(3.5, 3.1, e)); this.bn(lerp(175, 330, e) + STICK * 3.2, yb + 2, 2.6);
+      if (def) this.spn('def', def, p > 0.2 ? 'cau' : 'defensa', 250, yb, 3.3, -1);
+    } else if (def) { // el defensa li roba la pilota i se'n va cap a la seva porteria (cap a -x)
+      const k = seg(p, 0.3, 1), dx = lerp(250, 150, ease(k));
+      this.camN(lerp(-3, -9, e), 1.3, lerp(225, 185, e), 240);
+      this.spn('att', att, p > 0.2 ? 'cau' : 'driblat', 175, yb, 3.4);
+      this.spn('def', def, p > 0.3 ? this.cadencia(4) : 'defensa', dx, yb + 6, 3.6, -1); this.bn(dx - STICK * 3.6, yb + 2, 2.8);
     }
   }
+
+  // ---------------------------------------------------------------- passada
+  /** Carril de la passada en perspectiva forçada: el qui passa és gran i a prop de la càmera, el receptor petit i al fons. */
+  private carril(u: number): { x: number; y: number; s: number } { return { x: lerp(40, 292, u), y: lerp(336, 276, u), s: lerp(3.9, 2.0, u) }; }
 
   private cinePassada(c: any, b: number, p: number): void {
-    const d = c.d, att = d.att, tg = d.target, def = d.def, A = ACT[d.atkAct], ok = !d.foul && (d.win || !def), S = this.S, s = 2.3, ypas = 300, yrec = 280, ydef = 312;
-    S.fons('pista', { scroll: b === 2 ? -state.t * 30 : 0 });
-    this.sp('att', att, b === 0 ? 'idle' : (b === 1 ? (p < 0.5 ? 'carrega' : 'copeja') : 'idle'), 80, ypas, s);
-    if (tg) this.sp('tg', tg, b === 0 ? this.cadencia(3) : (b === 2 && ok ? this.cadencia(3) : 'idle'), b === 0 ? lerp(335, 295, p) : (b === 2 ? lerp(295, 285, p) : 290), yrec, s * 0.9, true);
-    if (def) this.sp('def', def, b === 2 && !ok ? this.cadencia(3) : 'defensa', b === 2 ? lerp(205, ok ? 195 : 215, p) : (b === 3 ? (ok ? 195 : 215) : 205), ydef, s, true);
-    let bx = 80 + 54, by = ypas - 4;
-    if (b === 2) {
-      if (A.bank) { if (p < 0.5) { bx = lerp(134, 215, p * 2); by = lerp(ypas - 4, 192, p * 2); } else { bx = lerp(215, 288, (p - 0.5) * 2); by = lerp(192, yrec - 4, (p - 0.5) * 2); } }
-      else { bx = lerp(134, ok ? 288 : 214, p); by = lerp(ypas - 4, ok ? yrec - 4 : ydef - 4, p) - (d.atkAct === 'p_aixecada' ? 36 : 0) * Math.sin(p * Math.PI); } // només l'aixecada fa arc; la resta va arran de terra
-    } else if (b === 3) { bx = ok ? 288 : 214; by = (ok ? yrec : ydef) - 4; }
-    this.bola(bx, by, 2);
-  }
-
-  private goalPla(rip: { t: number; x: number; y: number } | null): void {
-    const g = this.S.gBack, o = this.S.ox, x0 = 60, x1 = 300, top = 150, yb = 300;
-    g.fillStyle(0xffffff, 0.12); g.fillRect(o + x0, top, x1 - x0, yb - top); g.lineStyle(1, 0xffffff, 0.35);
-    for (let x = x0; x <= x1; x += 12) g.lineBetween(o + x, top, o + x, yb);
-    for (let y = top; y <= yb; y += 12) g.lineBetween(o + x0, y, o + x1, y);
-    if (rip && rip.t > 0) { g.lineStyle(2, 0xffffff, 1 - rip.t); g.strokeCircle(o + rip.x, rip.y, 6 + rip.t * 40); }
-    g.lineStyle(6, 0x14121f, 1); g.lineBetween(o + x0, yb, o + x0, top); g.lineBetween(o + x0, top, o + x1, top); g.lineBetween(o + x1, top, o + x1, yb);
-    g.lineStyle(3, 0xff7a2a, 1); g.lineBetween(o + x0, yb, o + x0, top); g.lineBetween(o + x0, top, o + x1, top); g.lineBetween(o + x1, top, o + x1, yb);
-  }
-  private cineXut(c: any, b: number, p: number): void {
-    const d = c.d, att = d.att, A = ACT[d.atkAct], base = A.base || d.atkAct, S = this.S, esp = this.especial(d), erra = d.res === 'goal' || d.res === 'anul', fora = d.res === 'fora';
-    const tgPla = OBJ_XUT[base] || [0, -40], tg: [number, number] = fora ? [tgPla[0] >= 0 ? 150 : -150, -80] : tgPla; // fora: passa de llarg del marc
-    if (b === 0) { // s'enfila cap a porteria (la porteria al fons, buida)
-      S.fons('pista', { scroll: -state.t * 40 }); this.marc(330, 70, 48);
-      this.sp('att', att, this.cadencia(4), lerp(40, 160, p), 312, 3.0); this.bola(lerp(40, 160, p) + 62, 308, 2.6);
-    } else if (b === 1) { // el xut (línies de velocitat només als xuts especials)
-      if (esp) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else S.fons('pista', { scroll: 0 });
-      this.sp('att', att, p < 0.5 ? 'carrega' : 'copeja', 160, 318, 3.5); this.bola(160 + (p < 0.5 ? 60 : 82), 314, 3);
-      if (esp && p > 0.5 && p < 0.58) { S.gFront.fillStyle(0xffffff, 0.55); S.gFront.fillRect(S.ox, 0, W, TOP_H); }
-    } else if (b === 2) { // la pilota viatja cap a porteria (cap porter a l'escena)
-      S.fons('pista', { scroll: 0 }); this.marc(300, 90, 62);
-      this.sp('att', att, 'copeja', 70, 318, 3.0);
-      this.bola(lerp(150, 300 + tg[0] * 0.3, p), lerp(304, 250 + tg[1] * 0.3, p) - 50 * Math.sin(p * Math.PI) * (base === 'x_cullera' ? 1 : 0.3), 2.4 - 0.6 * p);
-    } else if (b === 3) { // el porter, sol, reacciona
-      S.fons('pista', { scroll: 0 }); this.goalPla(null); this.porter(c, p, 180);
-      this.bola(lerp(10, 180 + tg[0], p), lerp(300, 225 + tg[1] * 0.8, p) - 40 * Math.sin(p * Math.PI) * (base === 'x_cullera' ? 1 : 0.2), 2 + p);
-    } else { // resultat: xarxa, parada, rebot o pal
-      S.fons('pista', { scroll: 0 });
-      this.goalPla(erra ? { t: p, x: 180 + tg[0], y: 225 + tg[1] * 0.8 } : null); this.porter(c, 1, 180);
-      let bx = 180 + tg[0], by = 225 + tg[1] * 0.8 + 6;
-      if (fora) { const k = seg(p, 0.1, 1); bx = lerp(180 + tg[0], tg[0] > 0 ? 250 : 110, k); by = lerp(225 + tg[1] * 0.8, 296, k) - 70 * Math.sin(k * Math.PI); if (k > 0 && k < 0.15) { S.gFront.lineStyle(3, 0xffffff, 1 - k / 0.15); S.gFront.strokeCircle(S.ox + 180 + tg[0], 160, 14); } }
-      else if (erra) by += 40 * p;
-      else if (d.pal) { const k = seg(p, 0, 0.5), r = seg(p, 0.5, 1); bx = r > 0 ? lerp(60, 140, r) : lerp(180 + tg[0], 60, k); by = r > 0 ? lerp(210, 295, r) - 40 * Math.sin(r * Math.PI) : lerp(225 + tg[1] * 0.8, 210, k); if (r > 0) { S.gFront.lineStyle(3, 0xffffff, 1 - r); S.gFront.strokeCircle(S.ox + 60, 210, 6 + r * 18); } }
-      else if (d.res === 'rebound') { bx = lerp(180 + tg[0], 40, p); by = lerp(225 + tg[1] * 0.8, 290, p) - 60 * Math.sin(p * Math.PI); }
-      else { bx = 214; by = 236; }
-      this.bola(bx, by, 3);
+    const d = c.d, att = d.att, tg = d.target, def = d.def, A = ACT[d.atkAct], S = this.S, e = ease(p);
+    const ok = !d.foul && (d.win || !def), P0 = this.carril(0), P1 = this.carril(0.97), WI = 0.34; // WI: on la talla el defensa
+    // la pilota va arran de terra pel carril; només l'aixecada fa arc; a la tanca rebota
+    const b0 = { x: P0.x + STICK * P0.s, y: P0.y - 4 }, b1 = { x: P1.x + STICK * P1.s, y: P1.y - 4 };
+    const bola = (w: number): { x: number; y: number; s: number } => {
+      let x = lerp(b0.x, b1.x, w), y = lerp(b0.y, b1.y, w);
+      if (A.bank) { const m = Math.sin(w * Math.PI); y = lerp(b0.y, b1.y, w) - m * 118; x = lerp(b0.x, b1.x, w); }
+      else if (d.atkAct === 'p_aixecada') y -= 40 * Math.sin(w * Math.PI);
+      return { x, y, s: lerp(2.9, 1.7, w) };
+    };
+    const wi = bola(WI), sDef = lerp(3.5, 2.2, WI);
+    const posInterc = { x: wi.x + STICK * sDef, y: wi.y + 4, s: sDef };       // el seu estic toca la pilota: és al carril
+    const posFora = { x: 200, y: 290, s: 2.5 };                                // passada bona: ell és darrere, fora del carril
+    const dpos = ok ? posFora : posInterc;
+    S.fons('pista', { scroll: b === 2 ? this.dir * state.t * 60 : 0 });
+    if (b === 0) { // busca el company: la càmera ho abasta tot, lleugerament inclinada
+      this.camN(-5, 1.0, 180, 176);
+      this.spn('att', att, 'idle', P0.x, P0.y, P0.s, 1); this.bn(b0.x, b0.y, 2.9);
+      if (tg) this.spn('tg', tg, this.cadencia(3), lerp(P1.x - 60, P1.x, e), P1.y, P1.s, 1);
+      if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
+    } else if (b === 1) { // passa: primer pla del xutador amb l'estic enrere
+      this.camN(-9, 1.5, P0.x + 70, 270);
+      this.spn('att', att, p < 0.7 ? 'carrega' : 'copeja', P0.x, P0.y, P0.s, 1); this.bn(b0.x, b0.y, 2.9);
+      if (tg) this.spn('tg', tg, 'idle', P1.x, P1.y, P1.s, 1);
+      if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
+    } else if (b === 2) { // la pilota viatja (la càmera la segueix): avança sola
+      const w = ok ? e : e * WI, q = bola(w);
+      this.camN(lerp(-9, 4, e), lerp(1.5, 1.1, e), lerp(P0.x + 70, 235, e), lerp(275, 262, e));
+      this.spn('att', att, p < 0.35 ? 'copeja' : 'idle', P0.x, P0.y, P0.s, 1);
+      if (tg) this.spn('tg', tg, ok ? this.cadencia(3) : 'idle', P1.x, P1.y, P1.s, 1);
+      if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
+      this.bn(q.x, q.y, q.s);
+    } else { // resultat: el receptor la rep, o el defensa la talla / hi ha falta
+      if (d.foul) { this.camN(-6, 1.3, P0.x + 110, 290); this.spn('att', att, 'cau', P0.x, P0.y, P0.s, 1); if (def) this.spn('def', def, 'defensa', P0.x + 150, P0.y - 8, 3.3, -1); this.bn(b0.x + 40, b0.y, 2.9); if (tg) this.spn('tg', tg, 'idle', P1.x, P1.y, P1.s, 1); return; }
+      if (ok) { this.camN(5, 1.4, P1.x + 5, 262); this.spn('att', att, 'idle', P0.x, P0.y, P0.s, 1); if (tg) this.spn('tg', tg, 'idle', P1.x, P1.y, P1.s, 1); if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1); this.bn(b1.x, b1.y, 1.8); }
+      else { this.camN(5, 1.35, posInterc.x - 20, 280); this.spn('att', att, 'driblat', P0.x, P0.y, P0.s, 1); if (tg) this.spn('tg', tg, 'idle', P1.x, P1.y, P1.s, 1); if (def) this.spn('def', def, 'defensa', posInterc.x, posInterc.y, posInterc.s, -1); this.bn(wi.x, wi.y, wi.s); }
     }
   }
-  /** Postura del porter segons la seva resposta: estirada, bloqueig de guardes, sortida o desviació. */
-  private porter(c: any, u: number, x: number): void {
-    const d = c.d, def = d.def; if (!def) return;
-    const base = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca', erra = d.res === 'goal' || d.res === 'anul', xut = ACT[d.atkAct].base || d.atkAct;
-    const tgx = (OBJ_XUT[xut] || [0, 0])[0], cap = erra ? (tgx > 0 ? -1 : 1) : (tgx > 0 ? 1 : -1);
-    if (d.res === 'fora') this.sp('por', def, 'k_idle', x, 304, 3.2);
-    else if (base === 'k_desvia') this.sp('por', def, u > 0.25 ? 'k_dive' : 'k_idle', x + cap * 60 * u, 300 - 20 * u, 3.2, cap < 0);
-    else this.sp('por', def, u > 0.3 ? (xut === 'x_cullera' ? 'k_atrapa' : 'k_guardes') : 'k_idle', x, 304, 3.2);
+
+  // ---------------------------------------------------------------- xut
+  /** Porteria en 3/4 (projecció oblíqua) dibuixada darrere dels sprites; coordenades normalitzades. */
+  private porteriaObliqua(): void {
+    const g = this.S.gBack, o = this.S.ox, { x0, x1, top, yb } = POR, [dx, dy] = DEP;
+    const P = (x: number, y: number): [number, number] => [o + this.N(x), y];
+    const quad = (a: [number, number], b: [number, number], cc: [number, number], dd: [number, number], alpha: number): void => { g.fillStyle(0xffffff, alpha); g.fillTriangle(a[0], a[1], b[0], b[1], cc[0], cc[1]); g.fillTriangle(a[0], a[1], cc[0], cc[1], dd[0], dd[1]); };
+    const malla = (a: [number, number], b: [number, number], cc: [number, number], dd: [number, number], n: number, m: number): void => {
+      g.lineStyle(1, 0xffffff, 0.3);
+      for (let i = 0; i <= n; i++) { const t = i / n; g.lineBetween(lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(dd[0], cc[0], t), lerp(dd[1], cc[1], t)); }
+      for (let j = 0; j <= m; j++) { const t = j / m; g.lineBetween(lerp(a[0], dd[0], t), lerp(a[1], dd[1], t), lerp(b[0], cc[0], t), lerp(b[1], cc[1], t)); }
+    };
+    const fa = P(x0, top), fb = P(x1, top), fc = P(x1, yb), fd = P(x0, yb), ba = P(x0 + dx, top + dy), bb = P(x1 + dx, top + dy), bc = P(x1 + dx, yb + dy), bd = P(x0 + dx, yb + dy);
+    const costat = this.dir === 1 ? [fb, bb, bc, fc] : [fa, ba, bd, fd]; // el costat que s'entreveu des de la càmera
+    quad(ba, bb, bc, bd, 0.10); malla(ba, bb, bc, bd, 12, 10);                       // fons
+    quad(fa, fb, bb, ba, 0.14); malla(fa, fb, bb, ba, 14, 4);                         // sostre
+    quad(costat[0], costat[1], costat[2], costat[3], 0.12); malla(costat[0], costat[1], costat[2], costat[3], 4, 10); // costat
+    g.lineStyle(2, 0x14121f, 1); for (const [u, v] of [[fa, ba], [fb, bb], [fc, bc], [fd, bd], [ba, bb], [bb, bc], [bc, bd], [bd, ba]]) g.lineBetween(u[0], u[1], v[0], v[1]);
+    for (const w of [6, 3]) { g.lineStyle(w, w === 6 ? 0x14121f : 0xff7a2a, 1); g.lineBetween(fd[0], fd[1], fa[0], fa[1]); g.lineBetween(fa[0], fa[1], fb[0], fb[1]); g.lineBetween(fb[0], fb[1], fc[0], fc[1]); }
+  }
+
+  private cineXut(c: any, b: number, p: number): void {
+    const d = c.d, att = d.att, A = ACT[d.atkAct], base = A.base || d.atkAct, S = this.S, esp = this.especial(d), e = ease(p);
+    const erra = d.res === 'goal' || d.res === 'anul', fora = d.res === 'fora', yb = 324;
+    const tgPla = OBJ_XUT[base] || [0, -40], tgx = fora ? POR.cx + (tgPla[0] >= 0 ? 1 : -1) * 175 : POR.cx + tgPla[0], tgy = fora ? POR.top - 10 : 292 + tgPla[1] * 1.6;
+    if (b <= 2) { // ---- escena del xutador: SENSE porteria
+      const nx0 = 130;
+      if (b === 1 && esp) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else this.pista(b === 0 ? 85 : b === 2 ? 220 : 0);
+      if (b === 0) { // s'enfila: càmera baixa i inclinada, ell creix cap a la lent
+        const nx = lerp(95, 150, e), s = lerp(3.0, 3.5, e);
+        this.camN(-6, 1.15, nx + 20, 205);
+        this.spn('att', att, this.cadencia(4), nx, yb, s, 1); this.bn(nx + STICK * s, yb - 4, 2.7);
+      } else if (b === 1) { // arma el xut: primer pla molt tancat, horitzó molt inclinat
+        this.camN(lerp(-6, -13, e), lerp(1.3, 1.95, e), nx0 + 40, lerp(240, 270, e));
+        this.spn('att', att, 'carrega', nx0, yb, 4.0, 1); this.bn(nx0 + 24 * 4.0, yb - 5, 3.4);
+      } else { // xuta: la pilota surt a tota velocitat de l'escena (cap a +x, on és l'atac) i un tall diagonal ens porta a la porteria
+        const k = seg(p, 0.16, 0.85), kk = k * k, xBola = lerp(nx0 + 24 * 4.0, nx0 + 700, kk), yBola = lerp(yb - 5, yb - 60 + (base === 'x_cullera' ? -40 : 0), k);
+        this.camN(lerp(-13, 7, seg(p, 0.1, 0.9)), lerp(1.95, 1.2, ease(seg(p, 0.05, 0.8))), lerp(nx0 + 40, nx0 + 230, ease(seg(p, 0.12, 0.85))), lerp(270, 235, e));
+        this.spn('att', att, 'copeja', nx0, yb, 4.0, 1);
+        if (p < 0.16) this.bn(nx0 + 25 * 4.0, yb - 5, 3.4); else this.bn(xBola, yBola, lerp(3.4, 1.4, k));
+        if (esp && p > 0.1 && p < 0.2) this.flaix(0.55);
+        this.tall(seg(p, 0.78, 1));
+      }
+      return;
+    }
+    // ---- escena de la porteria i el porter (un sol tall): la pilota hi entra des del costat per on ha sortit
+    this.pista(0); this.porteriaObliqua();
+    const def = d.def, defA = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca', cap = erra ? (tgPla[0] > 0 ? -1 : 1) : (tgPla[0] > 0 ? 1 : -1);
+    const kx = POR.cx, ky = POR.yb - 4, ks = 2.8;
+    const porter = (u: number): void => { // postura del porter segons la seva resposta
+      if (!def) return;
+      if (fora) this.spn('por', def, 'k_idle', kx, ky, ks, -1);
+      else if (defA === 'k_desvia') this.spn('por', def, u > 0.3 ? 'k_dive' : 'k_idle', kx + cap * 70 * ease(seg(u, 0.3, 1)), ky - 18 * ease(seg(u, 0.3, 1)), ks, u > 0.3 ? cap : -1);
+      else this.spn('por', def, u > 0.45 ? (base === 'x_cullera' ? 'k_atrapa' : 'k_guardes') : 'k_idle', kx, ky, ks, -1);
+    };
+    if (b === 3) { // la pilota hi entra volant per l'esquerra normalitzada i arriba al porter
+      const pb = lerp(-40, tgx, p * p * 0.35 + p * 0.65), yBola = lerp(tgy - 70, tgy, p) - (base === 'x_cullera' ? 30 * Math.sin(p * Math.PI) : 0);
+      this.camN(lerp(7, 9, e), lerp(1.0, 1.22, e), lerp(150, tgx - 20, e), lerp(190, tgy + 10, e));
+      porter(p); this.bn(pb, yBola, lerp(3.4, 2.3, p));
+      this.tallSurt(seg(p, 0, 0.16));
+      return;
+    }
+    // b === 4: resultat — xarxa, parada, rebot, pal o fora
+    this.camN(9, 1.25, lerp(tgx - 20, tgx - 5, e), tgy + 10);
+    porter(1);
+    let bx = tgx, by = tgy, bs = 2.3;
+    if (fora) { const k = seg(p, 0.05, 1); bx = lerp(tgx, tgx + Math.sign(tgPla[0] || 1) * 140, k); by = lerp(tgy, 296, k) - 60 * Math.sin(k * Math.PI); bs = lerp(2.3, 1.7, k); }
+    else if (erra) { // a la xarxa: la pilota s'enfonsa cap al fons i la xarxa fa onades
+      const k = ease(seg(p, 0, 0.6)); bx = lerp(tgx, tgx + DEP[0] * 0.55, k); by = lerp(tgy, tgy + DEP[1] * 0.55 + 38, k); bs = lerp(2.3, 1.9, k);
+      const g = S.gFront, o = S.ox; g.lineStyle(2, 0xffffff, 1 - p); g.strokeCircle(o + this.N(bx), by, 8 + p * 46); g.strokeCircle(o + this.N(bx), by, 4 + p * 26);
+    } else if (d.pal) { // toca el pal i torna
+      const post = tgPla[0] >= 0 ? POR.x1 : POR.x0, k = seg(p, 0, 0.45), r = seg(p, 0.45, 1);
+      bx = r > 0 ? lerp(post, post - 90, r) : lerp(tgx, post, k); by = r > 0 ? lerp(tgy, 304, r) - 44 * Math.sin(r * Math.PI) : lerp(tgy, tgy - 6, k);
+      if (r > 0 && r < 0.45) { const g = S.gFront, o = S.ox; g.lineStyle(3, 0xffffff, 1 - r / 0.45); g.strokeCircle(o + this.N(post), tgy, 6 + r * 40); }
+    } else if (d.res === 'rebound') { bx = lerp(tgx, kx - 95, e); by = lerp(tgy, 300, e) - 70 * Math.sin(e * Math.PI); }
+    else { bx = kx + cap * 18; by = ky - 34; bs = 2.6; } // atrapada: la pilota queda a les mans/estic del porter
+    this.bn(bx, by, bs);
   }
 
   private cineGol(c: any): void {
-    const S = this.S, t = c.t, sc = c.scorer; S.fons('pista', { scroll: 0 });
+    const S = this.S, t = c.t, sc = c.scorer; this.dir = c.team === 0 ? 1 : -1; S.fons('pista', { scroll: 0 }); this.camN(-4, lerp(1.0, 1.25, ease(seg(t, 0, 0.5))), 180, 230);
     if (sc) this.sp('sc', sc, 'celebra', 180, 322, 3.6);
     S.text('gol', T.res.goal, W / 2, 70, 16, COL.groc, { z: 4000, s: rebot(seg(t, 0, 0.35)) * 1.4 });
     S.text('eq', state.teams[c.team].name.toUpperCase().slice(0, 18), W / 2, 100, 8, COL.blanc, { z: 4000 });

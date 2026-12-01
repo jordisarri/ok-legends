@@ -5,6 +5,14 @@
 import * as Phaser from 'phaser';
 
 export const W = 360, H = 640, TOP_H = 352;
+/**
+ * Marge de seguretat: cap text ni opció tocable s'acosta a les vores de la pantalla més que això
+ * (es tallen amb les cantonades arrodonides i les barres del mòbil, o es toquen sense voler amb el dit).
+ * Lateral: MARGE per banda. Inferior: H - MARGE_BAIX.
+ */
+export const MARGE = 22, MARGE_BAIX = 22;
+/** Zona segura de la meitat inferior (menú, narrador, mapa i botons): x de MARGE a W - MARGE, y fins a H - MARGE_BAIX. */
+export const SEGUR = { x: MARGE, w: W - 2 * MARGE, y1: H - MARGE_BAIX };
 /** Factor de supermostreig: el joc es renderitza a Z vegades la mida lògica. */
 export const Z = 2;
 export const FONT_UI = 'Rajdhani', FONT_TITOL = 'Bangers';

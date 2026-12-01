@@ -7,6 +7,7 @@ import { nouPartit, pasPartit, iniciaBully, donaBola, resultatXut, avancaCinemat
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { rivalTallaPassada } from '../../src/core/consultes';
+import { beatPla } from '../../src/core/Beats';
 import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter, alTriarAtac, triaCompany } from '../../src/core/MenuModels';
 
 const VARIANCE0 = CONFIG.variance.value;
@@ -20,7 +21,8 @@ function juga(n: number): void {
       const m = menuActual();
       if (m) { const it = botonsMenu(m); const k = it.findIndex((x: any) => x.enabled !== false); escullBoto(it[k < 0 ? 0 : k], k < 0 ? 0 : k); }
       else state.mode = 'PATINATGE';
-    } else if (state.mode === 'CINEMATICA' && state.cine && state.cine.d) { state.cine.complet = true; avancaCinematica(); } // cada clic passa un beat
+    } else if (state.mode === 'CINEMATICA' && state.cine && state.cine.d && !beatPla(state.cine.kind, state.cine.beat).auto) { state.cine.complet = true; avancaCinematica(); } // cada clic passa un beat quiet
+    else if (state.mode === 'CINEMATICA' && state.cine && state.cine.d) pasPartit(1 / 60); // pilota en vol: avança sol
     else pasPartit(1 / 60);
     state.fxq = [];
   }
@@ -197,5 +199,26 @@ describe('bully (faceoff)', () => {
     const att = state.teams[0].players[2], def = state.teams[1].players[1];
     const d: any = { kind: 'dribble', att, def, atkAct: 'regat', defAct: 'd_marcatge', special: null, phase: 1 };
     try { avalua(d); expect(d.res).toBe('embolicada'); expect(d.win).toBe(false); } finally { CONFIG.bully_embolic.value = 0.04; }
+  });
+});
+
+describe("pilota en vol: la narració no atura l'escena", () => {
+  it("els beats de vol d'un xut avancen sols i ignoren els clics; els quiets esperen clic", () => {
+    nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
+    iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
+    expect(state.cine.kind).toBe('shot'); expect(state.cine.nBeats).toBe(5);
+    for (const b of [0, 1]) { expect(state.cine.beat).toBe(b); state.cine.complet = true; avancaCinematica(); }
+    expect(state.cine.beat).toBe(2); expect(beatPla('shot', 2).auto).toBe(true);
+    state.cine.complet = true; avancaCinematica(); expect(state.cine.beat).toBe(2); // el clic no fa res en vol
+    const dur = beatPla('shot', 2).dur; for (let t = 0; t < dur + 0.05; t += 1 / 60) pasPartit(1 / 60);
+    expect(state.cine.beat).toBe(3);
+    const dur2 = beatPla('shot', 3).dur; for (let t = 0; t < dur2 + 0.05; t += 1 / 60) pasPartit(1 / 60);
+    expect(state.cine.beat).toBe(4); // el resultat sí que espera un clic
+    for (let i = 0; i < 600; i++) pasPartit(1 / 60);
+    expect(state.cine.beat).toBe(4);
+  });
+  it('la passada té un sol beat en vol (el 2)', () => {
+    expect([0, 1, 2, 3].map(b => beatPla('pass', b).auto)).toEqual([false, false, true, false]);
+    expect([0, 1, 2, 3].map(b => beatPla('dribble', b).auto)).toEqual([false, false, false, false]);
   });
 });

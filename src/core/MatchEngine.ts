@@ -9,6 +9,7 @@ export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
 import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats } from './DuelResolver';
+import { beatPla } from './Beats';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
 import { KITS, EQUIP } from '../data/equipament';
@@ -304,7 +305,11 @@ export function llancaJugada(d: Duel) {
 }
 export function pasCinematica(dt: number) {
   const c = state.cine; if (!c) { state.mode = 'PATINATGE'; return; }
-  if (c.d) { c.bt += dt; return; } // una jugada: cada beat espera un clic (avancaCinematica), l'acció no avança sola
+  if (c.d) { // una jugada: els beats quiets esperen un clic; els de pilota en vol avancen sols (core/Beats.ts)
+    c.bt += dt; const pl = beatPla(c.kind, c.beat);
+    if (pl.auto && c.bt >= pl.dur) passaBeat(c);
+    return;
+  }
   c.t += dt; if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
 }
 /**
@@ -313,7 +318,12 @@ export function pasCinematica(dt: number) {
  */
 export function avancaCinematica() {
   const c = state.cine; if (!c || !c.d) return;
+  if (beatPla(c.kind, c.beat).auto) return; // pilota en vol: l'escena no s'atura ni s'accelera amb un clic
   if (!c.complet) { c.forcaText = true; return; }
+  passaBeat(c);
+}
+/** Passa al beat següent (o acaba la jugada si era l'últim). */
+function passaBeat(c: any): void {
   c.beat++; c.bt = 0; c.complet = false; c.forcaText = false; emet('BEAT');
   if (c.beat >= c.nBeats) { const f = c.despres; state.cine = null; f && f(); }
 }
