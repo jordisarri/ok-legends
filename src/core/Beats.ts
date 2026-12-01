@@ -1,25 +1,27 @@
 import { tune } from './rt';
 
 /**
- * Pla d'un beat d'una jugada: si el beat avança SOL (la pilota és en vol, l'escena no es pot aturar)
- * o espera el clic del jugador, i quant dura quan avança sol.
+ * Pla d'un beat d'una jugada: si el beat avança SOL i quant dura, o si espera el clic del jugador.
  *
- * Regla de la narració: només s'espera un clic quan la pilota és quieta o duta per un jugador.
- * Mentre la pilota viatja (passada, xut, vol cap a la porteria) el beat dura `dur` segons i passa
- * al següent sense clic, perquè el comentarista mai pot aturar l'escena amb la pilota en vol.
+ * Regla de ritme: una jugada es veu de principi a fi sense clics. Cada beat dura uns segons (la frase del
+ * narrador s'escriu dins d'aquest temps) i passa al següent sol, de manera que el jugador avança, es troba el
+ * rival i fa el regat, la passada o el xut en una seqüència contínua. Només l'ÚLTIM beat (el resultat) espera un
+ * clic, perquè el jugador tingui temps de llegir què ha passat. A més, la pilota en vol (passada, xut) mai s'atura.
  *
- * Ús: `beatPla('shot', 2)` → `{ auto: true, dur: 0.9 }`.
+ * Ús: `beatPla('shot', 2)` → `{ auto: true, dur: 0.9 }`; `beatPla('shot', 4)` → `{ auto: false, dur: 0 }`.
  */
 export interface BeatPla { auto: boolean; dur: number }
 
-/** Beats de la sacada: 0 l'àrbitre col·loca la pilota · 1 xiulet · 2 passada enrere (en vol) · 3 controla.
- *  Beats d'un xut: 0 s'enfila · 1 xuta · 2 la pilota surt de l'escena · 3 vola cap al porter · 4 resultat. */
+/** Durada de cada beat que avança sol, en segons (data-driven: `beat_auto_s`, `vol_*_s` a data/config.json). L'últim beat no hi és: espera clic. */
+function durades(kind: string): number[] {
+  const b = tune.beat_auto_s;
+  if (kind === 'shot') return [b, b * 0.7, tune.vol_xut_s, tune.vol_porteria_s];         // enfila · arma · surt de l'escena · vola cap al porter | resultat (clic)
+  if (kind === 'pass') return [b * 0.9, b * 0.7, tune.vol_passada_s];                      // busca · passa · vola | resultat (clic)
+  if (kind === 'sacada') return [b * 2, b, tune.vol_passada_s];                            // col·loca · xiulet · passada enrere | controla (clic)
+  return [b, b, b];                                                                         // regat: avança · es troba · jugada | resultat (clic)
+}
+
 export function beatPla(kind: string, beat: number): BeatPla {
-  if (kind === 'shot') {
-    if (beat === 2) return { auto: true, dur: tune.vol_xut_s };
-    if (beat === 3) return { auto: true, dur: tune.vol_porteria_s };
-  } else if (kind === 'pass' || kind === 'sacada') { // la passada (o la de la sacada) en vol avança sola
-    if (beat === 2) return { auto: true, dur: tune.vol_passada_s };
-  }
-  return { auto: false, dur: 0 };
+  const d = durades(kind)[beat];
+  return d ? { auto: true, dur: d } : { auto: false, dur: 0 };
 }
