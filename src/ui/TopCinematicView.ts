@@ -365,7 +365,7 @@ export class TopCinematicView {
     const tgPla = OBJ_XUT[base] || [0, -40], salva = !erra && !fora && !d.pal, fr = Math.min(0.9, Math.max(0.1, -tgPla[1] / 80));
     const tx = fora ? CX + (tgPla[0] >= 0 ? 1 : -1) * 108 : CX + (salva ? Math.max(-GW * 0.2, Math.min(GW * 0.2, tgPla[0] * 1.3)) : tgPla[0] * 1.3), ty = fora ? GB - GH * 0.5 : GB - fr * GH;
     // ---- porter, de cara
-    const ks = (gh * 0.98) / 48, defA = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca';
+    const ks = (gh * 1.3) / 48, defA = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca';
     const porter = (u: number): void => {
       if (!def) return;
       const ue = ease(u), shuffle = b <= 1 ? Math.sin(t * 3) * 5 : 0;
@@ -433,7 +433,7 @@ export class TopCinematicView {
     }
     // ---- escena de la porteria i el porter (un sol tall): la pilota hi entra des del costat per on ha sortit
     this.pista(0); this.porteriaObliqua();
-    const def = d.def, kx = POR.cx, ky = POR.yb - 4, ks = 2.8, alt = tgy < ky - 70;                           // pilota alta: es treu la mà; baixa: la cama
+    const def = d.def, kx = POR.cx, ky = POR.yb - 4, ks = 3.7, alt = tgy < ky - 80;                           // pilota alta: es treu la mà; baixa: la cama
     // El porter d'hoquei no es llança: es desplaça uns passos i treu una mà o un peu. Si para, la mà/peu coincideix amb la pilota; si és gol, hi arriba tard.
     const kxT = salva ? tgx + 12 : kx + (tgx - kx) * 0.35;
     const porter = (u: number): void => {
