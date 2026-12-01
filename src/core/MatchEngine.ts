@@ -54,7 +54,7 @@ export function nouPartit() {
   const t0 = creaEquip(0, TEAMS.alpicat, kit0, (OPCIONS.name || '').trim() || 'HC Alpicat');
   const t1 = creaEquip(1, TEAMS.olimpic, KITS.rival, TEAMS.olimpic.name);
   resetState({
-    t: 0, mode: 'PATINATGE', half: 1, clock: tune.half_seconds, golden: false, goldenT: 0, playT: 0,
+    t: 0, mode: 'PATINATGE', half: 1, clock: tune.minuts_part * 60, tickT: 0, golden: false, goldenT: 0, playT: 0,
     score: [0, 0], teams: [t0, t1], players: [...t0.players, ...t1.players],
     ball: { x: 10, y: 20, vx: 0, vy: 0, carrier: null, skate: false, lastTeam: 0, recv: null },
     ctrl: null, target: null, duel: null, cine: null, menu: null, duelCool: 0, introT: 0, cineSpeed: 1,
@@ -67,6 +67,7 @@ export function nouPartit() {
 // ---------------------------------------------------------------- posicions i possessió
 export function donaBola(p) {
   const b = state.ball; b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
+  state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); // després de rebre la bola, 1-2 s de patinatge abans de res més
   if (p.keeper) p.hold = 1.1;
 }
 export function sacada(equip) {
@@ -97,7 +98,7 @@ export function actualitzaControl() {
   }
 }
 export function velocitat(p) {
-  let s = tune.speed_base + tune.speed_stat * efectiva(p, 'patinatge') / 100;
+  let s = tune.speed_base + tune.speed_stat * efectiva(p, 'PAT') / 100;
   if (p.team === 1) s *= velocitatIA();
   if (state.ball.carrier === p) s *= tune.carry_penalty;
   if (p.stun > 0) s *= 0.35;
@@ -132,7 +133,8 @@ export function pasPartit(dt) {
   for (const p of s.players) {
     if (p.out || p.bench) continue;
     p.stun = Math.max(0, p.stun - dt); p.noPick = Math.max(0, p.noPick - dt);
-    p.stamina = Math.min(p.maxStamina, p.stamina + tune.stamina_regen * dt);
+    const patina = Math.hypot(p.vx, p.vy) > 1; // la FRZ baixa lentament en patinar i es recupera quan s'atura
+    p.stamina = clamp(p.stamina + (patina ? -tune.frz_patinar : tune.frz_recupera) * dt, 0, p.maxStamina);
   }
   pasBola(dt);
   if (s.mode !== 'PATINATGE') return;
@@ -141,8 +143,13 @@ export function pasPartit(dt) {
   if (s.mode === 'PATINATGE') comprovaDuel();
   temporitzadorsTargetes(dt);
   if (s.mode !== 'PATINATGE') return;
-  if (s.golden) { s.goldenT += dt; if (s.goldenT >= tune.golden_cap) acabaPartit(); }
-  else { s.clock -= dt; if (s.clock <= 0) { s.clock = 0; acabaPart(); } }
+  // rellotge pausat: cada `tick_s` segons reals baixa 10 segons de partit (29:50 -> 29:40 -> ...)
+  s.tickT = (s.tickT || 0) + dt;
+  while (s.tickT >= tune.tick_s) {
+    s.tickT -= tune.tick_s;
+    if (s.golden) { s.goldenT += 10; if (s.goldenT >= tune.golden_cap) { acabaPartit(); break; } }
+    else { s.clock = Math.max(0, s.clock - 10); if (s.clock <= 0) { acabaPart(); break; } }
+  }
 }
 /** Un rival dins del radi d'enfrontament del portador obre el duel. */
 export function comprovaDuel() {
@@ -155,7 +162,7 @@ export function comprovaDuel() {
 export function porterRepartix(k) {
   let millor = null, ms = -1e9;
   for (const p of jugadorsPista(k.team)) { const sc = (k.team === 0 ? -p.y : p.y) - dist(p, k) * 0.1; if (sc > ms) { ms = sc; millor = p; } }
-  if (millor) llancaPassada(k, millor, ACT.p_directa);
+  if (millor) llancaPassada(k, millor, ACT.p_rasa);
 }
 export function temporitzadorsTargetes(dt) {
   for (const t of [0, 1]) {
@@ -213,7 +220,7 @@ export function acabaPart() {
   if (state.half === 1) {
     emet('PART', { half: 1 });
     iniciaBanner({ clau: 'descans', dur: 2.0, color: '#7fd1ff', despres: () => {
-      state.half = 2; state.clock = tune.half_seconds; state.teams[0].fouls = 0; state.teams[1].fouls = 0;
+      state.half = 2; state.clock = tune.minuts_part * 60; state.teams[0].fouls = 0; state.teams[1].fouls = 0;
       state.teams[1].formation = 'PRESSIO_ALTA'; // el rival aprieta a la 2a part
       sacada(1); state.mode = 'PATINATGE'; state.sceneReq = 'halftime';
     } });
@@ -250,7 +257,7 @@ export function atacantDecideix(d) {
     if (!d.def) { llancaJugada(d); return; }
     empenyMenu(d.kind === 'shot' ? menuPorter(d) : menuDefensa(d));
   } else {
-    if (d.special && d.kind === 'dribble') d.defAct = 'k_angle';
+    if (d.special && d.kind === 'dribble') d.defAct = 'k_bloca';
     else if (d.kind === 'shot') d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_PORTER);
     else if (d.def) d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_DEF);
     llancaJugada(d);
@@ -332,7 +339,7 @@ export function resultatXut(d) {
 // ---------------------------------------------------------------- lliure directe i penal
 export function iniciaEspecial(tipus, equip) {
   const fs = jugadorsPista(equip);
-  let xutador = fs[0]; for (const p of fs) if (efectiva(p, 'potenciaXut') > efectiva(xutador, 'potenciaXut')) xutador = p;
+  let xutador = fs[0]; for (const p of fs) if (efectiva(p, 'XUT') > efectiva(xutador, 'XUT')) xutador = p;
   const gl = atacPorteriaY(equip), endins = equip === 0 ? 1 : -1, porter = porterDe(1 - equip);
   const puntY = gl + endins * (tipus === 'penal' ? 5.4 : 7.4);
   let a = 0;

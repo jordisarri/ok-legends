@@ -6,14 +6,9 @@
 import { T } from '../i18n/ca';
 import { ACT } from '../data/accions';
 
-const MASC = /^(Xut|Ganxo|Revers|Rebot)/;
-/** «fa un xut de pala», «fa una passada a la tanca», «protegeix la pilota d'esquena»... */
-export function verbAccio(id: string): string {
-  if (id === 'conduir') return "protegeix la pilota d'esquena";
-  const nom = ACT[id].name, art = MASC.test(nom) ? 'un' : 'una';
-  return `fa ${art} ${nom.toLowerCase()}`;
-}
-const RESPOSTA_PORTER: Record<string, string> = { k_angle: "una sortida per tancar l'angle", k_guant: 'una estirada de guant', k_guardes: 'un bloqueig de guardes', k_desvia: "una desviació amb l'estic" };
+/** «fa un xut de pala», «fa una passada a la tanca»... (el verb és a data/accions.ts). */
+export function verbAccio(id: string): string { return ACT[id].verb; }
+const RESPOSTA_PORTER: Record<string, string> = { k_bloca: 'un bloqueig', k_desvia: 'una desviació amb les guardes' };
 const respostaPorter = (id: string): string => RESPOSTA_PORTER[ACT[id].base || id] || ACT[id].name.toLowerCase();
 
 /** Una frase per beat de la jugada `d` (la longitud coincideix amb nombreBeats(d)). */

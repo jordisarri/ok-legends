@@ -9,7 +9,7 @@ import { T } from '../i18n/ca';
 export class Hud {
   readonly cam: Phaser.Cameras.Scene2D.Camera;
   private score: Phaser.GameObjects.Text; private clock: Phaser.GameObjects.Text; private part: Phaser.GameObjects.Text;
-  private n0: Phaser.GameObjects.Text; private n1: Phaser.GameObjects.Text; private pp: Phaser.GameObjects.Text;
+  private n0: Phaser.GameObjects.Text; private n1: Phaser.GameObjects.Text; private pp: Phaser.GameObjects.Text; private frz: Phaser.GameObjects.Text;
   private g: Phaser.GameObjects.Graphics;
   private punch = 0; private ultim = '';
 
@@ -21,7 +21,8 @@ export class Hud {
     this.part = scene.add.text(W / 2, 8, '', estilText(8, COL.groc)).setOrigin(0.5, 0).setDepth(910);
     this.n0 = scene.add.text(10, 30, '', estilText(8, COL.blanc)).setDepth(910);
     this.n1 = scene.add.text(W - 10, 30, '', estilText(8, COL.blau)).setOrigin(1, 0).setDepth(910);
-    this.pp = scene.add.text(W / 2, 26, '', estilText(8, COL.roig)).setOrigin(0.5, 0).setDepth(910);
+    this.frz = scene.add.text(W / 2, 22, '', estilText(8, COL.blau)).setOrigin(0.5, 0).setDepth(910);
+    this.pp = scene.add.text(W / 2, 36, '', estilText(8, COL.roig)).setOrigin(0.5, 0).setDepth(910);
   }
   cop(): void { this.punch = 1; }
   actualitza(dt: number): void {
@@ -33,6 +34,7 @@ export class Hud {
     this.clock.setText(`${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`).setColor(pol && Math.floor(state.t * 8) % 2 ? COL.roig : COL.blanc);
     this.part.setText(state.golden ? T.golden : (state.half === 1 ? T.half1 : T.half2));
     this.n0.setText(state.teams[0].name.toUpperCase().slice(0, 14)); this.n1.setText(state.teams[1].name.toUpperCase().slice(0, 13));
+    const c = state.ctrl; this.frz.setText(c ? `FRZ ${Math.round(c.stamina)}` : '').setColor(c && c.stamina < 100 ? COL.roig : COL.blau);
     this.pp.setText(equipPowerPlay() >= 0 && Math.floor(state.t * 4) % 2 ? 'POWER PLAY' : '');
     this.g.clear(); this.g.fillGradientStyle(0x0a0f24, 0x0a0f24, 0x0a0f24, 0x0a0f24, 0.85, 0.85, 0, 0); this.g.fillRect(0, 0, W, 46);
   }

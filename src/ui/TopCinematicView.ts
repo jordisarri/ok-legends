@@ -17,7 +17,7 @@ const S_M = 26;                                        // píxels per metre a la
 const FOCUS_X = 180;                                   // la bola/portador queda al centre
 const YB = (xm: number) => 236 + (xm / 20) * 84;       // línia de terra segons la profunditat (amplada de la pista)
 const ESC = (xm: number) => 1.7 + (xm / 20) * 0.45;    // més a prop de la càmera = una mica més gran
-const OBJ_XUT: Record<string, [number, number]> = { x_pala: [-52, -8], x_cullera: [52, -70], x_fuetada: [0, -40], x_revers: [-30, -40], x_pati: [0, -12] };
+const OBJ_XUT: Record<string, [number, number]> = { x_ras: [-52, -8], x_cullera: [52, -70], x_slap: [0, -40], xut_forcat: [0, -20], x_pati: [0, -12] };
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 
 export class TopCinematicView {
@@ -95,7 +95,7 @@ export class TopCinematicView {
     this.sons(c, b);
     if (c.kind === 'dribble') this.cineRegat(c, b, p); else if (c.kind === 'pass') this.cinePassada(c, b, p); else this.cineXut(c, b, p);
   }
-  private especial(d: any): boolean { const A = ACT[d.atkAct]; return !!A.sig || (A.base || d.atkAct) === 'x_fuetada'; }
+  private especial(d: any): boolean { const A = ACT[d.atkAct]; return !!A.sig || (A.base || d.atkAct) === 'x_slap'; }
 
   private cineRegat(c: any, b: number, p: number): void {
     const d = c.d, att = d.att, def = d.def, win = d.win && !d.foul, S = this.S, yb = 300, s = 2.7;
@@ -173,12 +173,10 @@ export class TopCinematicView {
   /** Postura del porter segons la seva resposta: estirada, bloqueig de guardes, sortida o desviació. */
   private porter(c: any, u: number, x: number): void {
     const d = c.d, def = d.def; if (!def) return;
-    const base = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_angle', erra = d.res === 'goal' || d.res === 'anul';
-    const tgx = (OBJ_XUT[ACT[d.atkAct].base || d.atkAct] || [0, 0])[0], cap = erra ? (tgx > 0 ? -1 : 1) : (tgx > 0 ? 1 : -1);
-    if (base === 'k_guant') this.sp('por', def, u > 0.25 ? 'k_dive' : 'k_idle', x + cap * 60 * u, 300 - 20 * u, 3.2, cap < 0);
-    else if (base === 'k_guardes') this.sp('por', def, u > 0.3 ? 'k_guardes' : 'k_idle', x, 304, 3.2);
-    else if (base === 'k_angle') this.sp('por', def, u > 0.3 ? 'k_atrapa' : 'k_idle', x - 20 * u, 304, 3.2);
-    else this.sp('por', def, 'k_idle', x, 304, 3.2, Math.sin(u * 3) > 0);
+    const base = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca', erra = d.res === 'goal' || d.res === 'anul', xut = ACT[d.atkAct].base || d.atkAct;
+    const tgx = (OBJ_XUT[xut] || [0, 0])[0], cap = erra ? (tgx > 0 ? -1 : 1) : (tgx > 0 ? 1 : -1);
+    if (base === 'k_desvia') this.sp('por', def, u > 0.25 ? 'k_dive' : 'k_idle', x + cap * 60 * u, 300 - 20 * u, 3.2, cap < 0);
+    else this.sp('por', def, u > 0.3 ? (xut === 'x_cullera' ? 'k_atrapa' : 'k_guardes') : 'k_idle', x, 304, 3.2);
   }
 
   private cineGol(c: any): void {

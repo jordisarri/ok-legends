@@ -57,6 +57,10 @@ export const T: any = {
   defLine: (n, a) => `${n} respon amb ${a}!`,
   duelVs: 'DUEL!', resultat: 'Resultat', accelera: 'Mantén premut per accelerar',
   cap: 'Cap', suspes: 'Suspès', fora: 'Fora',
+  menuPassar: 'Passar >', menuPassarSub: 'Rasa o aixecada', menuXutar: 'Xutar >', menuXutarSub: 'Ras, de pala o de cullera',
+  menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
+  menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar',
+  duelMarcat: (n: string) => `${n} et tanca el pas`, headlineDuel: 'DUEL! TRIA LA TEVA JUGADA',
   narrador: 'NARRADOR',
   // frases del narrador (locutor estil Captain Tsubasa)
   narra: {

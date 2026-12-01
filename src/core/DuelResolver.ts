@@ -7,8 +7,10 @@ import { ACT, COUNTER } from '../data/accions';
 // Resolució matemàtica dels duels atac contra defensa (fórmules del GDD, apartat 4.3), faltes i
 // targetes. Port: src/core/DuelResolver.ts.
 
-export const POOL_DEF = ['d_flotar', 'd_robatori', 'd_estic', 'd_bloqueig', 'd_entrada'];
-export const POOL_PORTER = ['k_angle', 'k_guant', 'k_guardes', 'k_desvia'];
+export const POOL_DEF = ['d_entrada', 'd_bloqueig', 'd_marcatge'];
+export const POOL_PORTER = ['k_bloca', 'k_desvia'];
+/** Valor d'una estadística (o la mitjana si l'acció en combina diverses). */
+const valorStat = (p: any, s: any): number => (Array.isArray(s) ? s.reduce((a: number, k: string) => a + efectiva(p, k), 0) / s.length : efectiva(p, s));
 
 /**
  * Calcula V_atk i V_def amb variància, i decideix el resultat del duel. Escriu a `d`:
@@ -22,22 +24,22 @@ export function avalua(d) {
   let fDist = 1;
   if (A.kind === 'shot' && !d.special) {
     const dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));
-    fDist = (base === 'x_fuetada' || A.effect === 'XUT_ATURADOR') ? 1 + 0.01 * Math.max(0, dg - 16) : 1 + 0.025 * Math.max(0, dg - 7);
+    fDist = (base === 'x_slap' || A.effect === 'XUT_ATURADOR') ? 1 + 0.01 * Math.max(0, dg - 16) : 1 + 0.025 * Math.max(0, dg - 7);
     fDist = Math.min(fDist, 1.4);
   }
   // bonus tàctic: pedra-paper-tisora entre la jugada i la resposta
   let bonus = 0;
   if (d.defAct) {
     bonus = (COUNTER[base] || {})[d.defAct] || 0;
-    if (A.effect === 'AIXECADA_IMPARABLE' && d.defAct === 'd_estic') bonus = Math.max(bonus, 50);
+    if (A.effect === 'AIXECADA_IMPARABLE' && d.defAct === 'd_bloqueig') bonus = Math.max(bonus, 50);
   }
-  let vatk = efectiva(att, A.stat) * A.mult * factorEnergia(att) * (1 + bonus / 100) * (att.team === 1 ? forcaAtacIA() : 1);
+  let vatk = valorStat(att, A.stat) * A.mult * factorEnergia(att) * (1 + bonus / 100) * (att.team === 1 ? forcaAtacIA() : 1);
   if (d.phase === 2) vatk *= 1.25; // segon torn del lliure directe: porter ja superat
   if (A.kind === 'shot' && !d.special) { const o = rivalProper(att); if (o && dist(o, att) < 3) vatk *= 0.92; }
   let vdef = 0;
   if (def && d.defAct) {
     const D = ACT[d.defAct];
-    vdef = efectiva(def, D.stat) * D.mult * factorEnergia(def) * fDist * (def.team === 1 ? lerp(0.9, 1, nivellIA()) : 1);
+    vdef = valorStat(def, D.stat) * D.mult * factorEnergia(def) * fDist * (def.team === 1 ? lerp(0.9, 1, nivellIA()) : 1);
     if (d.special && A.kind === 'dribble') vdef *= 0.85;
   }
   const v = tune.variance; // variància controlada
@@ -46,8 +48,8 @@ export function avalua(d) {
   if (A.kind === 'shot') {
     const marge = vdef - vatk;
     if (vatk > vdef) d.res = A.skate ? 'anul' : 'goal'; // regla del patí: gol anul·lat
-    else if (d.defAct === 'k_desvia') { d.res = 'rebound'; d.corner = true; } // desviació cap a la tanca
-    else if (marge < tune.rebound_margin || (d.defAct === 'k_guardes' && base === 'x_fuetada')) d.res = 'rebound'; // REBOT_VIU
+    else if (d.defAct === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
+    else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';
     d.pal = d.res === 'rebound' && !d.corner && marge < 4 && rng() < 0.7; // la pilota toca el pal
     d.win = d.res === 'goal' || d.res === 'anul';

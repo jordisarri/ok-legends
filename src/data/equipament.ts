@@ -10,13 +10,13 @@ export const KITS = {
 
 export const EQUIP = {
   sticks: {
-    freixe:  { id: 'freixe',  name: 'Canya de freixe',   shaftMaterial: 'FUSTA_FREIXE',      shaftThickness: 'M', bladeCurve: 'CORBA_SUAU', statModifiers: { controlEstic: 4, potenciaXut: -2 } },
-    carboni: { id: 'carboni', name: 'Canya de carboni',  shaftMaterial: 'COMPOSITE_CARBONI', shaftThickness: 'S', bladeCurve: 'PLANA',      statModifiers: { potenciaXut: 5, precisio: 2 } },
-    fibra:   { id: 'fibra',   name: 'Canya de fibra',    shaftMaterial: 'FIBRA_VIDRE',       shaftThickness: 'L', bladeCurve: 'PALA_OBERTA', statModifiers: { precisio: 3, controlEstic: 2 } },
+    freixe:  { id: 'freixe',  name: 'Canya de freixe',   shaftMaterial: 'FUSTA_FREIXE',      shaftThickness: 'M', bladeCurve: 'CORBA_SUAU', statModifiers: { REG: 4, XUT: -2 } },
+    carboni: { id: 'carboni', name: 'Canya de carboni',  shaftMaterial: 'COMPOSITE_CARBONI', shaftThickness: 'S', bladeCurve: 'PLANA',      statModifiers: { XUT: 5, PAS: 2 } },
+    fibra:   { id: 'fibra',   name: 'Canya de fibra',    shaftMaterial: 'FIBRA_VIDRE',       shaftThickness: 'L', bladeCurve: 'PALA_OBERTA', statModifiers: { PAS: 3, REG: 2 } },
   },
   skates: {
-    tova88:  { id: 'tova88',  name: 'Rodes toves 88A',   wheelHardness: '88A_TOVA',  statModifiers: { controlEstic: 3, patinatge: -2 } },
-    mixta92: { id: 'mixta92', name: 'Rodes mixtes 92A',  wheelHardness: '92A_MIXTA', statModifiers: { defensa: 2 } },
-    dura95:  { id: 'dura95',  name: 'Rodes dures 95A',   wheelHardness: '95A_DURA',  statModifiers: { patinatge: 5, controlEstic: -2 } },
+    tova88:  { id: 'tova88',  name: 'Rodes toves 88A',   wheelHardness: '88A_TOVA',  statModifiers: { REG: 3, PAT: -2 } },
+    mixta92: { id: 'mixta92', name: 'Rodes mixtes 92A',  wheelHardness: '92A_MIXTA', statModifiers: { BLQ: 2 } },
+    dura95:  { id: 'dura95',  name: 'Rodes dures 95A',   wheelHardness: '95A_DURA',  statModifiers: { PAT: 5, REG: -2 } },
   },
 };

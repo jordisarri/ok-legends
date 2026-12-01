@@ -84,28 +84,25 @@ export function jugadaLliureIA(c) {
 
 /** Tria la jugada d'atac del rival: xut a prop de la porteria, a vegades passada, sinó regat. */
 export function planificaAtacIA(d) {
-  const c = d.att, dg = Math.abs(c.y - atacPorteriaY(c.team));
+  const c = d.att, dg = Math.abs(c.y - atacPorteriaY(c.team)), marcat = !!d.def;
   const potPagar = a => c.stamina >= ACT[a].cost;
   const signatura = cat => c.sig.find(s => ACT[s].cat === cat && potPagar(s));
   let act = null;
-  if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? pick(['p_directa', 'p_tanca', 'p_paret']) : null; }
+  if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? pick(['p_rasa', 'p_aixecada', 'p_tanca']) : null; }
   if (!act && (d.forcat === 'shot' || d.special)) {
-    act = d.special ? (dg < 6.5 ? 'x_pala' : pick(['x_cullera', 'x_fuetada', 'x_revers'])) : (dg < 7 ? 'x_pala' : dg < 12 ? pick(['x_cullera', 'x_revers', 'x_pala']) : 'x_fuetada');
+    act = d.special ? (dg < 6.5 ? 'x_ras' : pick(['x_cullera', 'x_slap'])) : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
     const sg = signatura('SHOOT'); if (sg && rng() < 0.3) act = sg;
   }
   if (!act && !d.forcat && dg <= tune.ai_shot_dist + 2 && state.playT > tune.ai_ramp_start * 0.5) {
-    act = dg < 7 ? 'x_pala' : dg < 12 ? pick(['x_cullera', 'x_revers', 'x_pala']) : 'x_fuetada';
+    act = marcat ? 'xut_forcat' : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
     const sg = signatura('SHOOT'); if (sg && rng() < 0.3) act = sg;
   }
   if (!act && !d.forcat && rng() < 0.25) {
     const tg = objectiuPassada(c);
-    if (tg) { act = pick(['p_directa', 'p_tanca', 'p_paret']); d.target = tg; }
+    if (tg) { act = marcat ? 'passada_forcada' : pick(['p_rasa', 'p_aixecada', 'p_tanca']); d.target = tg; }
   }
-  if (!act) {
-    act = pick(['conduir', 'ganxo', 'aixecada', 'revers', 'conduir']);
-    const sg = signatura('DRIBBLE'); if (sg && rng() < 0.3) act = sg;
-  }
-  if (!potPagar(act)) act = 'conduir';
+  if (!act) { act = pick(['regat', 'ganxo', 'regat']); const sg = signatura('DRIBBLE'); if (sg && rng() < 0.3) act = sg; }
+  if (!potPagar(act)) act = 'conduir'; // sense energia: protegeix la bola (no costa FRZ)
   d.atkAct = act; d.kind = ACT[act].kind;
 }
 /** Company desmarcat (cap rival a menys de 3 m) més avançat. */
@@ -132,6 +129,6 @@ export function triaDefensaIA(def, atkId, pool) {
     return millor;
   }
   let a = pick(cand);
-  if (a === 'd_entrada' && rng() < 0.6) a = 'd_flotar'; // l'entrada agressiva és rara: dificultat suau
+  if (a === 'd_entrada' && rng() < 0.6) a = 'd_marcatge'; // l'entrada agressiva és rara: dificultat suau
   return a;
 }

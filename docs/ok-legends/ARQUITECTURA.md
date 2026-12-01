@@ -53,6 +53,23 @@ El nucli **no dibuixa ni sona**. Llegeix i escriu `state` (un objecte pla) i eme
 `state.fxq` (`emet('GOL', …)`). La capa visual els converteix en efectes (`Juice.consumeix`). Per això el
 nucli es prova sense pantalla (`tests/unit/core.test.ts`) i l'aspecte es pot canviar sense tocar les regles.
 
+## Ritme i accions (especificació Captain Tsubasa III)
+
+- **Rellotge pausat**: baixa de 10 en 10 segons de partit (10:00 → 09:50 → ...), un tic cada `tick_s` = 1,2 s reals
+  (`minuts_part`, `tick_s` a `data/config.json`). Cada part és de 10 minuts i el gol d'or compta de 10 en 10.
+- **Pauses**: quan prems ACCIÓ o un defensa entra al radi, el temps s'atura i s'obre el menú. Després de rebre la bola hi ha
+  `pickup_cool` = 1,5 s de patinatge abans que pugui passar res més. Cada frase del narrador espera el seu beat (2,6 s).
+- **FRZ (energia)**: 500 punts, visibles a dalt. Baixa lentament en patinar (`frz_patinar`) i es recupera quan s'atura
+  (`frz_recupera`); les tècniques costen 120-200 punts.
+- **Estadístiques**: PAT, REG, PAS, XUT, BLQ, ENT; porter: BLC i DES (`src/data/accions.ts`, `equips.ts`).
+- **Menú d'atac lliure**: Passar (rasa/aixecada) · Xutar (des de mitja pista: ras col·locat, de pala, de cullera, amb el patí) ·
+  Passada a la tanca · Tècnica especial · Avançar.
+- **Duel ofensiu** (un defensa et marca): Regat (REG vs ENT) · Ganxo / Protecció (PAT+REG vs ENT) · Passada forçada (PAS vs BLQ) ·
+  Xut forçat (XUT vs BLQ) · Tècnica especial · Protegir la bola (gratis).
+- **Duel defensiu**: Entrada d'estic (ENT vs REG, risc de falta) · Bloqueig de trajectòria (BLQ vs PAS/XUT) · Marcatge (PAT vs REG).
+- **Porter**: Blocar (BLC) o Desviar amb les guardes (DES, deixa rebot viu).
+- **Faltes**: a la 10a falta d'equip, lliure directe 1 contra 1 (després cada 5 més).
+
 ## Com es composa la imatge
 
 - **Vectors nets**: tot es dibuixa en codi (`src/ui/VectorArt.ts`) a alta resolució i el joc es renderitza al

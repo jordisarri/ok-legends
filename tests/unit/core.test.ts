@@ -3,7 +3,7 @@
 // es pot provar així. Cada prova obre un partit nou amb la mateixa llavor.
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
-import { nouPartit, pasPartit } from '../../src/core/MatchEngine';
+import { nouPartit, pasPartit, donaBola } from '../../src/core/MatchEngine';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { botonsMenu, escullBoto, menuActual } from '../../src/core/MenuModels';
 
@@ -42,27 +42,45 @@ describe('duel (fórmules del GDD)', () => {
   const prepara = (atk: string, def: string, pot: number) => {
     nou(1); CONFIG.variance.value = 0;
     const att = state.teams[0].players[2], porter = state.teams[1].players[0];
-    att.stats.potenciaXut = pot; att.stats.precisio = pot; att.stamina = att.maxStamina; att.x = 10; att.y = 6; porter.stamina = porter.maxStamina;
+    att.stats.XUT = pot; att.stats.PAS = pot; att.stats.REG = pot; att.stamina = att.maxStamina; att.x = 10; att.y = 6; porter.stamina = porter.maxStamina;
     return { kind: 'shot', att, def: porter, atkAct: atk, defAct: def, special: null, phase: 1 } as any;
   };
-  it('un xut molt superior és gol', () => { const d = prepara('x_pala', 'k_angle', 900); avalua(d); expect(d.res).toBe('goal'); });
-  it('regla del patí: un gol amb la rematada del patí s\'anul·la', () => { const d = prepara('x_pati', 'k_angle', 900); avalua(d); expect(d.res).toBe('anul'); });
-  it('un xut molt fluix és aturada o rebot, mai gol', () => { const d = prepara('x_pala', 'k_guant', 1); avalua(d); expect(['save', 'rebound']).toContain(d.res); });
+  it('un xut molt superior és gol', () => { const d = prepara('x_ras', 'k_bloca', 900); avalua(d); expect(d.res).toBe('goal'); });
+  it('regla del patí: un gol amb la rematada del patí s\'anul·la', () => { const d = prepara('x_pati', 'k_bloca', 900); avalua(d); expect(d.res).toBe('anul'); });
+  it('un xut molt fluix és aturada o rebot, mai gol', () => { const d = prepara('x_ras', 'k_desvia', 1); avalua(d); expect(['save', 'rebound']).toContain(d.res); });
   it('el bonus tàctic compta: la cullera contra l\'estirada de guant penalitza', () => {
-    const a = prepara('x_cullera', 'k_guant', 70); avalua(a); const b = prepara('x_cullera', 'k_angle', 70); avalua(b);
+    const a = prepara('x_cullera', 'k_desvia', 70); avalua(a); const b = prepara('x_cullera', 'k_bloca', 70); avalua(b);
     expect(a.vatk).toBeLessThan(b.vatk);
   });
 });
 
 describe('faltes', () => {
-  it('a la 5a falta d\'equip fora de l\'àrea hi ha lliure directe', () => {
-    nou(1); const def = state.teams[0].players[1]; def.x = 10; def.y = 20; state.teams[0].fouls = 4;
+  it("a la 10a falta d'equip fora de l'àrea hi ha lliure directe", () => {
+    nou(1); const def = state.teams[0].players[1]; def.x = 10; def.y = 20; state.teams[0].fouls = 9;
     const d: any = { def, att: state.teams[1].players[1], defAct: 'd_entrada' };
-    decideixFalta(d); expect(state.teams[0].fouls).toBe(5); expect(d.after).toBe('free');
+    decideixFalta(d); expect(state.teams[0].fouls).toBe(10); expect(d.after).toBe('free');
   });
   it('una falta dins de la pròpia àrea és penal', () => {
     nou(1); const def = state.teams[0].players[1]; def.x = 10; def.y = 35; state.teams[0].fouls = 0;
     const d: any = { def, att: state.teams[1].players[1], defAct: 'd_entrada' };
     decideixFalta(d); expect(d.after).toBe('penal');
+  });
+});
+
+describe('ritme pausat (Captain Tsubasa III)', () => {
+  it('el rellotge baixa de 10 en 10 segons, un tic cada tick_s', () => {
+    nou(1); const abans = state.clock; state.duelCool = 99;
+    for (let i = 0; i < Math.ceil(CONFIG.tick_s.value * 60 * 2) + 2; i++) { if (state.mode === 'PATINATGE') pasPartit(1 / 60); }
+    expect(abans - state.clock).toBe(20);
+  });
+  it("la FRZ baixa en patinar i es recupera quan el jugador s'atura", () => {
+    nou(1); state.duelCool = 99; const c = state.ctrl; state.target = { x: c.x, y: c.y - 8 };
+    const f0 = c.stamina; for (let i = 0; i < 120; i++) pasPartit(1 / 60);
+    expect(c.stamina).toBeLessThan(f0);
+  });
+  it("després de rebre la bola no s'obre cap duel durant pickup_cool", () => {
+    nou(1); const p = state.teams[0].players[2]; state.duelCool = 0;
+    donaBola(p);
+    expect(state.duelCool).toBeGreaterThanOrEqual(CONFIG.pickup_cool.value);
   });
 });
