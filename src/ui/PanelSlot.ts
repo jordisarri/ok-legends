@@ -5,7 +5,7 @@ import * as Phaser from 'phaser';
 import { COL, TOP_H, W, Z, estilText, hashN, posaCamera } from './Estil';
 import { TEX } from './VectorArt';
 import { pxPerUnitat } from './Sprites';
-import { FK } from './Fons';
+import { FK, CICLE_PUBLIC } from './Fons';
 
 export type FonsTipus = 'pista' | 'linies' | 'color';
 /** Marge extra dels fons a cada costat perquè una càmera girada o ampliada mai ensenyi vores buides. */
@@ -62,9 +62,10 @@ export class PanelSlot {
   }
 
   /** Fons: pavelló amb pista (per defecte), línies de velocitat (només xuts especials) o color pla. */
-  fons(tipus: FonsTipus, p: { scroll?: number; color?: number } = {}): void {
+  fons(tipus: FonsTipus, p: { scroll?: number; color?: number; public_ms?: number } = {}): void {
     const F = this.fonsObj;
     if (tipus === 'pista') {
+      { const k = CICLE_PUBLIC[Math.floor(this.scene.time.now / (p.public_ms ?? 500)) % CICLE_PUBLIC.length], clau = 'fons_paret' + k; if (this.scene.textures.exists(clau) && F.paret.texture.key !== clau) F.paret.setTexture(clau); }
       F.paret.setVisible(true); F.tanca.setVisible(true); for (const b of this.bandes) b.setVisible(true);
       const s = p.scroll || 0; F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = (s - PAD) * FK; // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
     } else if (tipus === 'linies') { F.linies.setVisible(true); F.linies.tilePositionX = ((p.scroll || 0) - PAD) * FK; }

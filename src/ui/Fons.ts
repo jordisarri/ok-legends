@@ -7,6 +7,8 @@ import { fonsPng } from './Sprites';
 
 /** Resolució de les textures de fons respecte a la mida lògica. */
 export const FK = 2;
+/** Fotogrames del públic animat (pavello_0..3) i ordre en què s'alternen. */
+export const FRAMES_PUBLIC = 4, CICLE_PUBLIC = [0, 1, 2, 3, 2, 1];
 
 function crea(scene: Phaser.Scene, clau: string, w: number, h: number, dibuixa: (c: CanvasRenderingContext2D) => void): void {
   if (scene.textures.exists(clau)) scene.textures.remove(clau);
@@ -45,6 +47,9 @@ export function generaFons(scene: Phaser.Scene): void {
   crea(scene, 'fons_color', 8, 8, c => { c.fillStyle = '#0a0f2c'; c.fillRect(0, 0, 8, 8); });
   // art final: la paret, la tanca i el parquet en PNG (si estan carregats), repetits en mirall perquè el desplaçament no mostri costures
   fonDePng(scene, 'fons_paret', 'pavello', 360, 130, [0, 60, 1024, 370]);
+  // públic animat: 4 fotogrames del pavelló (la grada canvia, la resta és igual) que PanelSlot alterna cada mig segon
+  for (let k = 0; k < FRAMES_PUBLIC; k++) fonDePng(scene, 'fons_paret' + k, 'pavello_' + k, 260, 130, [0, 0, 1600, 800]);
+  if (scene.textures.exists('fons_paret0')) fonDePng(scene, 'fons_paret', 'pavello_0', 260, 130, [0, 0, 1600, 800]);
   fonDePng(scene, 'fons_tanca', 'tanca', 360, 56, [0, 205, 1024, 160]);
   fonDePng(scene, 'fons_terra', 'parquet', 360, 190, [0, 540, 1024, 484]);
 }
