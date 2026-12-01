@@ -375,3 +375,6 @@
   source: Gemini (user-generated), top-down seamless parquet; lighting flattened and quantized
 - path: assets/art/manga/fons/pavello_0.png
   source: Gemini (user-generated) crowd frames 1-4 (pavello_0..3), crowd region composited over frame 1
+
+- path: assets/art/manga/jugador/defensa.png, assets/art/manga/jugador/patina_2.png
+  source: Nano Banana (Gemini), v2 dynamic poses from the single-face character sheet (docs/ok-legends/ref/personatge_full_v2.webp); run through tools/sprites/prepare_sprites.py

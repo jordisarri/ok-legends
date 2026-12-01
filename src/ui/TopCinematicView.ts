@@ -103,9 +103,9 @@ export class TopCinematicView {
     S.fons('pista', { scroll: -(focus * S_M) });
     this.porteries(X);
     // com a Captain Tsubasa: no es veu tothom, només 1 o 2 jugadors de cada equip (els més propers a la bola) i els porters a prop
-    // com a Captain Tsubasa: patines sol; només surten rivals o companys quan hi has d'interactuar (a menys de 9 m)
+    // com a Captain Tsubasa: patines sol; només surten rivals o companys quan hi has d'interactuar (a menys de 5,5 m)
     const visibles = new Set<any>();
-    if (c) for (const p of state.players) if (!p.keeper && !p.out && !p.bench && (p === c || Math.hypot(p.x - c.x, p.y - c.y) < 9)) visibles.add(p);
+    if (c) for (const p of state.players) if (!p.keeper && !p.out && !p.bench && (p === c || Math.hypot(p.x - c.x, p.y - c.y) < 5.5)) visibles.add(p);
     for (const p of state.players) {
       if (p.out || p.bench || (!p.keeper && !visibles.has(p))) continue;
       const x = X(p.y); if (x < -50 || x > W + 50) continue;
