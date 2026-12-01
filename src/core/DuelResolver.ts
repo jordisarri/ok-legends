@@ -56,11 +56,14 @@ export function avalua(d: Duel) {
     else if (d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
     else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';
+    d.bully = d.res === 'save' && rng() < tune.bully_aturada; // la bola queda retinguda a les guardes: bully
     d.pal = d.res === 'rebound' && marge < 4 && rng() < 0.7; // la pilota toca el pal
     d.win = d.res === 'goal' || d.res === 'anul';
   } else {
     d.win = !def || !d.defAct || vatk > vdef;
-    if (def && d.defAct && !d.special && !d.intercepta) {
+    // regat gairebé empatat: la jugada queda embolicada i l'àrbitre la para (bully)
+    if (def && d.defAct && A.kind === 'dribble' && !d.special && Math.abs(vatk - vdef) / Math.max(vatk, vdef, 1) < tune.bully_embolic) { d.res = 'embolicada'; d.win = false; }
+    if (def && d.defAct && !d.special && !d.intercepta && d.res !== 'embolicada') {
       const D = ACT[d.defAct];
       if (D.foul > 0 && rng() < D.foul * (d.win ? 1.4 : 0.6)) d.foul = true;
     }
@@ -70,6 +73,7 @@ export function avalua(d: Duel) {
 /** Clau del text del resultat (la capa visual la tradueix amb textos.ca.js). */
 export function clauResultat(d: Duel) {
   if (d.foul) return 'falta';
+  if (d.res === 'embolicada') return 'embolicada';
   if (d.pal) return 'pal';
   const A = ACT[d.atkAct];
   if (d.special && A.kind === 'dribble') return d.win ? 'free2' : 'freeDribbleFail';

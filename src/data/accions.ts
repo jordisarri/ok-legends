@@ -26,7 +26,7 @@ export const ACT: any = {
   d_bloqueig:      { cat: 'DEFENSE', kind: 'def', name: 'Bloquejar', stat: 'BLQ', cost: 60, mult: 1.05, foul: 0.08, verb: 'tanca l’angle amb l’estic a terra', hint: 'BLQ contra PAS/XUT: talla passades i xuts' },
   d_marcatge:      { cat: 'DEFENSE', kind: 'def', name: 'Marcar', stat: 'PAT', cost: 0, mult: 0.95, foul: 0, verb: 'aguanta la posició', hint: 'PAT contra REG: sense risc' },
   // ---- Porter
-  k_bloca:         { cat: 'GOALKEEPER', kind: 'keeper', name: 'Blocar', stat: 'BLC', cost: 0, mult: 1.05, foul: 0, verb: 'bloca', hint: 'Atura i s’agafa la bola' },
+  k_bloca:         { cat: 'GOALKEEPER', kind: 'keeper', name: 'Aturar', stat: 'BLC', cost: 0, mult: 1.05, foul: 0, verb: 'atura', hint: 'Atura la bola amb les guardes' },
   k_desvia:        { cat: 'GOALKEEPER', kind: 'keeper', name: 'Desviar', stat: 'DES', cost: 70, mult: 1.10, foul: 0, verb: 'desvia', hint: 'Allunya el perill, però deixa rebot' },
   // ---- Tècniques especials: copien una acció base i la milloren (cost 160-200 FRZ)
   sig_marc:  { base: 'regat', sig: true, cat: 'DRIBBLE', kind: 'dribble', name: 'Aixecada Fantasma', stat: 'REG', cost: 180, mult: 1.45, foul: 0, verb: 'fa l’Aixecada Fantasma', hint: 'Marc: gairebé imparable', effect: 'AIXECADA_IMPARABLE' },

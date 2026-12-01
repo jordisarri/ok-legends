@@ -114,6 +114,8 @@ export class TopCinematicView {
       if (def) this.sp('def', def, 'defensa', 250, yb, s, true);
     } else if (d.foul) { // falta
       this.sp('att', att, 'cau', 175, yb, s * 0.95); if (def) this.sp('def', def, 'defensa', 250, yb, s, true); this.bola(215, yb - 4, 2.4);
+    } else if (d.res === 'embolicada') { // s'embolica: els dos s'hi barallen i la bola queda entre els estics
+      this.sp('att', att, 'defensa', 190, yb, s); if (def) this.sp('def', def, 'defensa', 240, yb, s, true); this.bola(215 + Math.sin(p * 14) * 3, yb + 2, 2.4);
     } else if (win) { // el deixa enrere
       this.sp('att', att, p < 0.9 ? this.cadencia(4) : 'idle', lerp(175, 310, p), yb + 6, s); this.bola(lerp(175, 310, p) + 56, yb + 2, 2.4);
       if (def) this.sp('def', def, p > 0.25 ? 'cau' : 'defensa', 250, yb, s * 0.95, true);

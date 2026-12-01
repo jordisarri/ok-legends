@@ -212,6 +212,27 @@ export function iniciaBanner(o: any) {
   state.cine = { kind: 'banner', t: 0, dur: o.dur || 2.4, clau: o.clau, color: o.color || '#fff', despres: o.despres };
   emet('BANNER', { clau: o.clau });
 }
+/**
+ * Bully (faceoff, art. 13 del reglament): l'àrbitre atura el joc i un jugador de cada equip es disputa la bola
+ * cara a cara. Guanya qui té més control d'estic (REG) amb una mica d'atzar. Es mostra com un bàner curt.
+ */
+export function iniciaBully(x: number, y: number): void {
+  const cx = clamp(x, 2, 18), cy = clamp(y, 2, 38);
+  const mesProper = (t: number): Jugador | null => { let m: Jugador | null = null, md = 1e9; for (const p of jugadorsPista(t)) { const dd = Math.hypot(p.x - cx, p.y - cy); if (dd < md) { md = dd; m = p; } } return m; };
+  const a = mesProper(0), r = mesProper(1); if (!a || !r) return;
+  const b = state.ball; b.carrier = null; b.recv = null; b.skate = false; b.x = cx; b.y = cy; b.vx = b.vy = 0;
+  a.x = cx - 0.5; a.y = cy; r.x = cx + 0.5; r.y = cy; a.vx = a.vy = r.vx = r.vy = 0; a.stun = r.stun = 0;
+  for (const p of state.players) { // la resta, a 3 m del lloc del bully
+    if (p === a || p === r || p.out || p.bench || p.keeper) continue;
+    const dd = Math.hypot(p.x - cx, p.y - cy); if (dd < 3) { p.x = clamp(cx + (p.x - cx) / (dd || 1) * 3.2, 1, 19); p.y = clamp(cy + (p.y - cy) / (dd || 1) * 3.2, 1, 39); }
+  }
+  state.stats.bullies = (state.stats.bullies || 0) + 1;
+  iniciaBanner({ clau: 'bully', dur: 1.6, color: '#ffe14a', despres: () => {
+    const va = efectiva(a, 'REG') * (1 + (rng() * 2 - 1) * tune.variance), vr = efectiva(r, 'REG') * (1 + (rng() * 2 - 1) * tune.variance);
+    const guanya = va >= vr ? a : r; donaBola(guanya); state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
+    iniciaBanner({ clau: guanya.team === 0 ? 'bullyGuanyat' : 'bullyPerdut', dur: 1.4, color: guanya.team === 0 ? '#7dffa8' : '#ff8a8a' });
+  } });
+}
 export function acabaPart() {
   if (state.half === 1) {
     emet('PART', { half: 1 });
@@ -318,6 +339,7 @@ export function aplicaResultat(d: Duel) {
     return;
   }
   if (d.special) { aplicaEspecial(d); return; }
+  if (d.res === 'embolicada') { iniciaBully(att.x, att.y); return; } // jugada embolicada: bully al lloc
   if (A.kind !== 'shot' && def) state.stats.duelsGuanyats[d.win ? att.team : def.team]++;
   if (A.kind === 'dribble') {
     if (d.win) {
@@ -345,7 +367,11 @@ export function resultatXut(d: Duel) {
     b.x = clamp(10 + (rng() < 0.5 ? -1 : 1) * (3 + rng() * 5), 1.5, 18.5); b.y = gl + cap * 0.6; b.vx = (rng() * 2 - 1) * 3; b.vy = cap * (7 + rng() * 3);
     att.noPick = 0.4; def.noPick = 0.4; att.stun = 0;
     emet('FORA', { x: b.x, y: b.y });
-  } else if (d.res === 'save') { donaBola(def); emet('ATURADA', { p: def }); }
+  } else if (d.res === 'save') {
+    emet('ATURADA', { p: def });
+    if (d.bully) { const gl = defensaPorteriaY(def.team), endins = def.team === 0 ? -1 : 1; iniciaBully(b.x < 10 ? 5.5 : 14.5, gl + endins * 1.5); } // retinguda a les guardes: bully a la cantonada de l'àrea
+    else donaBola(def); // el porter la treu amb l'estic
+  }
   else { // rebot viu: la bola surt solta dins l'àrea de 9 x 5,40 (o cap a la tanca si el porter la desvia)
     const gl = defensaPorteriaY(def.team), endins = def.team === 0 ? -1 : 1;
     b.carrier = null; b.recv = null; b.skate = false; b.lastTeam = def.team;

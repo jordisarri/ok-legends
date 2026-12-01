@@ -3,7 +3,7 @@
 // es pot provar així. Cada prova obre un partit nou amb la mateixa llavor.
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
-import { nouPartit, pasPartit, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
+import { nouPartit, pasPartit, iniciaBully, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { rivalTallaPassada } from '../../src/core/consultes';
@@ -175,5 +175,27 @@ describe('passades tallades mentre viatgen', () => {
     const d: any = { kind: 'pass', att, def: null, target: tg, atkAct: 'p_rasa', special: null, phase: 1, manual: false };
     state.duel = d; atacantDecideix(d);
     expect(d.def).toBe(riv); expect(d.intercepta).toBe(true); expect(d.foul).toBeFalsy();
+  });
+});
+
+describe('bully (faceoff)', () => {
+  it('un bully col·loca dos jugadors cara a cara, para el joc i dona la bola a un dels dos', () => {
+    nou(1); iniciaBully(10, 20);
+    expect(state.mode).toBe('CINEMATICA'); expect(state.cine.kind).toBe('banner');
+    const f = state.cine.despres; state.cine = null; f();
+    expect(state.ball.carrier).toBeTruthy(); expect([0, 1]).toContain(state.ball.carrier.team);
+    expect(state.cine.clau === 'bullyGuanyat' || state.cine.clau === 'bullyPerdut').toBe(true);
+  });
+  it('una aturada del porter amb bully no dona la bola al porter', () => {
+    nou(1); const att = state.teams[0].players[2], porter = state.teams[1].players[0];
+    const d: any = { kind: 'shot', att, def: porter, atkAct: 'x_ras', defAct: 'k_bloca', res: 'save', bully: true, win: false };
+    resultatXut(d);
+    expect(state.mode).toBe('CINEMATICA'); expect(state.ball.carrier).toBeNull();
+  });
+  it('un regat gairebé empatat queda embolicat (sense guanyador ni falta)', () => {
+    nou(1); CONFIG.variance.value = 0; CONFIG.bully_embolic.value = 1;
+    const att = state.teams[0].players[2], def = state.teams[1].players[1];
+    const d: any = { kind: 'dribble', att, def, atkAct: 'regat', defAct: 'd_marcatge', special: null, phase: 1 };
+    try { avalua(d); expect(d.res).toBe('embolicada'); expect(d.win).toBe(false); } finally { CONFIG.bully_embolic.value = 0.04; }
   });
 });
