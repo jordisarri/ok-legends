@@ -8,13 +8,12 @@
 export interface ColorsEquip { shirt: string; shorts: string; sock: string; keeper?: string }
 
 /** Peça i finestra de to (graus, 0-360) del seu color clau. */
-const CLAUS: { peca: keyof ColorsEquip; to: number }[] = [
-  { peca: 'shirt', to: 300 },   // magenta #FF00FF
-  { peca: 'shorts', to: 180 },  // cian #00FFFF
-  { peca: 'sock', to: 60 },     // groc #FFFF00
-  { peca: 'keeper', to: 120 },  // verd #00FF00
+const CLAUS: { peca: keyof ColorsEquip; to: number; fin: number }[] = [
+  { peca: 'shirt', to: 300, fin: 40 },   // magenta #FF00FF (el generador d'imatges el tira cap a 315°: finestra més ampla)
+  { peca: 'shorts', to: 180, fin: 22 },  // cian #00FFFF
+  { peca: 'sock', to: 60, fin: 22 },     // groc #FFFF00
+  { peca: 'keeper', to: 120, fin: 22 },  // verd #00FF00
 ];
-const FINESTRA = 22;            // ± graus al voltant del color clau
 const SAT_MIN = 0.45;           // els píxels poc saturats (pell, fusta, blanc, negre) no es toquen
 const VAL_MIN = 0.25;
 
@@ -36,7 +35,7 @@ export function hsv(r: number, g: number, b: number): [number, number, number] {
  * Ús: `recolorEquip(ctx.getImageData(0, 0, w, h).data, { shirt: '#2d6cdf', shorts: '#f4f1ea', sock: '#f2c200' })`.
  */
 export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
-  const dest = CLAUS.map(c => ({ to: c.to, rgb: colors[c.peca] ? rgb(colors[c.peca] as string) : null }));
+  const dest = CLAUS.map(c => ({ to: c.to, fin: c.fin, rgb: colors[c.peca] ? rgb(colors[c.peca] as string) : null }));
   for (let i = 0; i < px.length; i += 4) {
     if (px[i + 3] === 0) continue;
     const [h, s, v] = hsv(px[i], px[i + 1], px[i + 2]);
@@ -44,8 +43,8 @@ export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
     for (const c of dest) {
       if (!c.rgb) continue;
       const dif = Math.min(Math.abs(h - c.to), 360 - Math.abs(h - c.to));
-      if (dif > FINESTRA) continue;
-      const w = Math.min(1, (1 - dif / FINESTRA) * 1.6) * Math.min(1, (s - SAT_MIN) / 0.2 + 0.4); // 1 al centre del to, baixa als vorets
+      if (dif > c.fin) continue;
+      const w = Math.min(1, (1 - dif / c.fin) / 0.35) * Math.min(1, (s - SAT_MIN) / 0.2 + 0.4); // 1 a la major part de la finestra, baixa només als vorets
       for (let k = 0; k < 3; k++) px[i + k] = Math.round(px[i + k] * (1 - w) + c.rgb[k] * v * w);
       break;
     }
