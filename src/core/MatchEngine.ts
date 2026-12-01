@@ -2,7 +2,7 @@ import { state, tune, rng, setSeed, resetState, CONFIG, seedFrom } from './rt';
 import { defensaPorteriaY, atacPorteriaY, avant } from './types';
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
-import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa } from './DuelResolver';
+import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats } from './DuelResolver';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
 import { KITS, EQUIP } from '../data/equipament';
@@ -266,7 +266,7 @@ export function llancaJugada(d) {
   if (d.foul) decideixFalta(d);
   d.clauRes = clauResultat(d);
   state.mode = 'CINEMATICA'; state.menu = null;
-  state.cine = { kind: ACT[d.atkAct].kind, t: 0, dur: 3.6, d, despres: () => aplicaResultat(d) };
+  state.cine = { kind: ACT[d.atkAct].kind, t: 0, dur: nombreBeats(d) * tune.beat_s, d, despres: () => aplicaResultat(d) };
   if (ACT[d.atkAct].kind === 'shot') state.stats.xuts[d.att.team]++;
   emet('JUGADA', { d });
 }

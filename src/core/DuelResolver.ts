@@ -49,6 +49,7 @@ export function avalua(d) {
     else if (d.defAct === 'k_desvia') { d.res = 'rebound'; d.corner = true; } // desviació cap a la tanca
     else if (marge < tune.rebound_margin || (d.defAct === 'k_guardes' && base === 'x_fuetada')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';
+    d.pal = d.res === 'rebound' && !d.corner && marge < 4 && rng() < 0.7; // la pilota toca el pal
     d.win = d.res === 'goal' || d.res === 'anul';
   } else {
     d.win = !def || !d.defAct || vatk > vdef;
@@ -62,6 +63,7 @@ export function avalua(d) {
 /** Clau del text del resultat (la capa visual la tradueix amb textos.ca.js). */
 export function clauResultat(d) {
   if (d.foul) return 'falta';
+  if (d.pal) return 'pal';
   const A = ACT[d.atkAct];
   if (d.special && A.kind === 'dribble') return d.win ? 'free2' : 'freeDribbleFail';
   if (A.kind === 'dribble') return d.win ? 'dribbleWin' : 'dribbleLose';
@@ -85,3 +87,6 @@ export function expulsa(p, card) {
   if (card === 'red') { p.red = true; tm.subTimer = tune.red_seconds; } else p.susp = tune.blue_seconds;
   p.x = -5; p.y = -5; p.vx = p.vy = 0;
 }
+
+/** Nombre de beats (frases del narrador amb la seva imatge) de la cinemàtica d'una jugada. */
+export function nombreBeats(d: any): number { const k = ACT[d.atkAct].kind; return k === 'shot' ? 5 : 4; }

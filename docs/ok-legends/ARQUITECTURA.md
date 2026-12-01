@@ -64,7 +64,11 @@ nucli es prova sense pantalla (`tests/unit/core.test.ts`) i l'aspecte es pot can
   córrer. Les línies de velocitat i el flaix surten **només als xuts especials i als gols**.
 - **Decisions sense cares**: quan cal triar, es veu l'escena del partit (l'atacant de perfil i el defensa
   d'esquena en primer pla, o el xutador davant la porteria), no retrats.
-- **Cinemàtiques per talls**: el xutador en un pla, el porter en un altre (mai junts) i el resultat.
+- **Narrador i beats**: cada jugada es conta MOLT lenta en beats (`beat_s` a `data/config.json`, 2,6 s per beat). Cada beat té
+  una frase del narrador (`src/ui/Guio.ts`, textos a `src/i18n/ca.ts`) amb la seva imatge i una animació mínima
+  (cames, pilota, camp). Regat i passada: 4 beats; xut: 5 beats (el xutador en un pla, el porter en un altre, mai junts).
+  Frases: «va a per la pilota», «no hi arriba», «la recull X», «deixa enrere el defensa», «fa un xut de pala»,
+  «rebutja la pilota amb les guardes», «la pilota toca el pal».
 - **Narrador** (finestra a baix, mai bombolles sobre l'afició) i panells blaus amb vora de color.
 - **Regles de l'esport**: la bola és sempre negra; els mitjons de l'Alpicat són negres; patins de quatre rodes.
 
@@ -75,6 +79,9 @@ A `assets/art/` es conserven els PNG de pixel art generats amb AutoSprite (jugad
 
 ## Pendent (conegut)
 
+- **Narració de la pilota solta** durant el patinatge («va a per la pilota», «la recull X» després d'un rebot) encara
+  no té cinemàtica pròpia: ara només hi ha frases dins de les jugades. No he pogut veure el gameplay de referència
+  (vídeo de YouTube); el guió es basa en les captures i en la descripció.
 - **Equipació suplent** (samarreta blanca amb detalls negres): ja es dibuixa en vectors; falta comprovar-la en joc.
 - **Rols**: amb 2 jugadors de camp per equip es veuen el tanca i l'ala esquerre; ala dreta i pivot són a la banqueta.
 - **Superfícies i pavellons**: només parquet. `src/data/pistes.ts` està pensat per afegir rajola, plàstic
