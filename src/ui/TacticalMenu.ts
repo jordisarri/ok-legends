@@ -10,6 +10,7 @@ import { emet } from '../core/MatchEngine';
 import { efectiva } from '../core/consultes';
 import { T } from '../i18n/ca';
 import { spriteJugador, TEX } from './VectorArt';
+import { ajustaSprite } from './Sprites';
 
 /** Disposició dins la zona segura (MARGE a cada costat, a 22 px del baix): panell del jugador a l'esquerra i llista d'opcions a la dreta. */
 const FILA = 32, XL = MARGE, WL = 110, X0 = XL + WL + 4, Y0 = 358, WF = 360 - MARGE - X0, HF = 260, YF = 58;
@@ -86,7 +87,8 @@ export class TacticalMenu {
     // panell esquerre: el jugador que actua, de cos sencer (mai la cara), amb nom, rol i energia
     const p = m.actor;
     if (p) {
-      this.cos.setTexture(spriteJugador(this.scene, p, state.teams[p.team].kit, p.keeper ? 'k_idle' : 'idle')).setOrigin(0.42, 0.93).setScale(1.8 / TEX).setPosition(XL + 46, Y0 + 100 + desl).setVisible(true);
+      const clauCos = spriteJugador(this.scene, p, state.teams[p.team].kit, p.keeper ? 'k_idle' : 'idle');
+      this.cos.setTexture(clauCos); ajustaSprite(this.scene, this.cos, clauCos, 1.8, TEX); this.cos.setPosition(XL + 46, Y0 + 100 + desl).setVisible(true);
       this.esq[0].setText(String(p.name).toUpperCase().slice(0, 10)).setPosition(XL + 8, Y0 + 110 + desl);
       this.esq[1].setText(T.energy.toUpperCase()).setPosition(XL + 8, Y0 + 134 + desl).setColor(COL.blau);
       barra(g, XL + 8, Y0 + 148, WL - 16, 9, p.stamina / p.maxStamina);

@@ -346,3 +346,27 @@
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
+- path: assets/art/manga/jugador/celebra.png
+  origin: ai
+  tool: "AutoSprite MCP generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/esquena.png
+  origin: ai
+  tool: "AutoSprite MCP generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/esq_xut0.png
+  origin: ai
+  tool: "AutoSprite MCP generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/esq_xut1.png
+  origin: ai
+  tool: "AutoSprite MCP generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true

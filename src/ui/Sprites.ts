@@ -1,0 +1,81 @@
+// Art final en PNG (assets/art/manga): carrega les imatges, les recolora amb l'equipació triada (Recolor.ts) i en dona la textura.
+// Els PNG de 512 x 512 duen els peus a la línia base (92%) i el personatge centrat; el joc els tracta com a quadres de 56 x 56
+// unitats lògiques, de manera que les escales (`s`) de les escenes són les mateixes que amb els vectors provisionals.
+import * as Phaser from 'phaser';
+import { recolorEquip } from './Recolor';
+
+/** URL de cada PNG: «idle», «porter_idle», «porteria_34», «fons_pavello»... (Vite els resol i els empaqueta). */
+const FITXERS = import.meta.glob('../../assets/art/manga/**/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const IMATGES: Record<string, string> = {};
+for (const [cami, url] of Object.entries(FITXERS)) { const nom = (cami.split('/').pop() as string).replace('.png', ''); IMATGES[cami.includes('/fons/') ? 'fons_' + nom : nom] = url; }
+
+/** Mida lògica d'un quadre PNG i píxels de PNG per unitat lògica. */
+export const QUADRE = 56, PX = 512 / QUADRE;
+/** Línia base dels peus dins del quadre (fracció de l'alçada), la mateixa que fa servir tools/sprites/prepare_sprites.py. */
+export const BASE = 0.92;
+
+/** Pose del joc → nom del PNG (les poses de xut es poden demanar directament, p. ex. `xut_giro_copeja`). */
+const ALIAS: Record<string, string> = {
+  idle: 'idle', corre0: 'patina_1', corre1: 'patina_2', corre2: 'patina_3', corre3: 'patina_2',
+  carrega: 'xut_ras_carrega', copeja: 'xut_ras_copeja', driblat: 'driblat', defensa: 'defensa', cau: 'cau', celebra: 'celebra',
+  esquena: 'esquena', esq_xut0: 'esq_xut0', esq_xut1: 'esq_xut1',
+  k_idle: 'porter_idle', k_guardes: 'porter_guardes', k_dive: 'porter_dive', k_atrapa: 'porter_atrapa', kf0: 'porter_cara', kf1: 'porter_cara_amunt',
+};
+/** Nom del PNG d'una pose del joc, o null si encara no té art (llavors es dibuixa el vector provisional). */
+export function nomPng(pose: string): string | null { const n = ALIAS[pose] ?? pose; return IMATGES[n] ? n : null; }
+
+/**
+ * Punt on seria la pilota en cada pose (la punta de la pala o, a les poses d'armar, on caurà el cop), en píxels del PNG de 512.
+ * Mesurat sobre cada imatge. Les poses que no hi són (caiguda, celebració, defensa d'esquena...) no porten pilota.
+ */
+const PUNTA: Record<string, [number, number]> = {
+  idle: [412, 437], patina_1: [502, 378], patina_2: [459, 308], patina_3: [502, 355], driblat: [415, 458], defensa: [503, 442],
+  xut_pala_carrega: [462, 452], xut_pala_copeja: [502, 358], xut_ras_carrega: [420, 455], xut_ras_copeja: [505, 425],
+  xut_reves_carrega: [445, 462], xut_reves_copeja: [400, 440], xut_giro_carrega: [400, 455], xut_giro_copeja: [469, 115],
+  xut_lliscant_carrega: [430, 455], xut_lliscant_copeja: [487, 52], esq_xut0: [464, 351], esq_xut1: [443, 36],
+};
+/** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
+export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
+  const n = nomPng(pose), t = n ? PUNTA[n] : undefined;
+  if (!t) return { x: 22 * cara, y: -1.5 };
+  return { x: ((t[0] - 256) / PX) * cara, y: (t[1] - BASE * 512) / PX };
+}
+/** On es dibuixa el número del jugador a les vistes d'esquena (centre de la samarreta), en píxels del PNG. */
+export const NUM_ESQUENA: Record<string, [number, number]> = { esquena: [256, 140], esq_xut0: [250, 150], esq_xut1: [230, 141] };
+
+/** Afegeix al carregador de Phaser tots els PNG (es crida a BootScene.preload). */
+export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); }
+export const teImatges = (): boolean => Object.keys(IMATGES).length > 0;
+
+type Kit = { shirt: string; shorts: string; sock: string; keeper: string };
+/** Textura d'un PNG recolorada amb l'equipació `kit` (es crea la primera vegada i es guarda). */
+export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit): string {
+  const clau = `png_${nom}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}`.replace(/#/g, '');
+  if (scene.textures.exists(clau)) return clau;
+  const font = scene.textures.get('png_' + nom).getSourceImage() as HTMLImageElement;
+  const cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
+  const c = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
+  c.drawImage(font, 0, 0);
+  const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper }); c.putImageData(dades, 0, 0);
+  const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
+  (tex as any).customData = { u: cv.width / QUADRE, ox: 0.5, oy: BASE };
+  return clau;
+}
+/** Píxels de textura per unitat lògica d'una textura (els PNG i els vectors en tenen de diferents). */
+export function pxPerUnitat(scene: Phaser.Scene, clau: string, perDefecte: number): number { return ((scene.textures.get(clau) as any)?.customData?.u as number) ?? perDefecte; }
+
+/** Textura (sense recolorar) d'un fons PNG ja carregat, o null. */
+export function fonsPng(scene: Phaser.Scene, nom: string): HTMLImageElement | null {
+  const clau = 'png_fons_' + nom; return scene.textures.exists(clau) ? (scene.textures.get(clau).getSourceImage() as HTMLImageElement) : null;
+}
+
+/** Posa l'origen i l'escala d'un sprite solt (portada, menú) segons la textura: PNG (peus a la base) o vector provisional. `escala` és el factor sobre la mida lògica. */
+export function ajustaSprite(scene: Phaser.Scene, spr: Phaser.GameObjects.Image, clau: string, escala: number, tex: number): void {
+  const cd = ((scene.textures.get(clau) as any).customData || {}) as { u?: number; ox?: number; oy?: number };
+  spr.setOrigin(cd.ox ?? 0.42, cd.oy ?? 0.93).setScale(escala / (cd.u ?? tex));
+}
+
+/** Dóna a les textures PNG sense recolorar (porteries) les dades d'escala i origen (cridar un cop carregades, a BootScene.create). */
+export function preparaTextures(scene: Phaser.Scene): void {
+  for (const nom of Object.keys(IMATGES)) { if (nom.startsWith('fons_')) continue; const t = scene.textures.get('png_' + nom) as any; if (t && t.key !== '__MISSING') t.customData = { u: 512 / QUADRE, ox: 0.5, oy: BASE }; }
+}

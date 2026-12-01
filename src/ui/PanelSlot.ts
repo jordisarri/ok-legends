@@ -4,6 +4,7 @@
 import * as Phaser from 'phaser';
 import { COL, TOP_H, W, Z, estilText, posaCamera } from './Estil';
 import { TEX } from './VectorArt';
+import { pxPerUnitat } from './Sprites';
 import { FK } from './Fons';
 
 export type FonsTipus = 'pista' | 'linies' | 'color';
@@ -73,8 +74,8 @@ export class PanelSlot {
     s.setTexture(clau, frame); s.setVisible(true);
     s.setPosition(this.ox + x, y);
     s.setOrigin(o.ox ?? 0.42, o.oy ?? 0.93);
-    const k = (o.sx ?? o.s ?? 1) / TEX;
-    s.setScale((o.flip ? -1 : 1) * k, (o.sy ?? o.s ?? 1) / TEX);
+    const u = pxPerUnitat(this.scene, clau, TEX), k = (o.sx ?? o.s ?? 1) / u;
+    s.setScale((o.flip ? -1 : 1) * k, (o.sy ?? o.s ?? 1) / u);
     s.setAngle(o.angle ?? 0); s.setAlpha(o.alpha ?? 1); s.setDepth(o.z ?? 10);
     return s;
   }

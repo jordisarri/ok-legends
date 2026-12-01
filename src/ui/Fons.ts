@@ -3,6 +3,7 @@
 // pavelló de data/pistes.ts, de manera que canviar de pista és canviar de dades.
 import * as Phaser from 'phaser';
 import { PAVELLONS, PISTA_ACTUAL, SUPERFICIES } from '../data/pistes';
+import { fonsPng } from './Sprites';
 
 /** Resolució de les textures de fons respecte a la mida lògica. */
 export const FK = 2;
@@ -42,4 +43,19 @@ export function generaFons(scene: Phaser.Scene): void {
     for (let i = 0; i < 46; i++) { const x = ((Math.sin(i * 12.9) * 43758.5) % 1 + 1) % 1 * 360; c.fillStyle = i % 3 ? 'rgba(255,255,255,.55)' : 'rgba(127,209,255,.7)'; c.fillRect(x, 0, 1 + (i % 4), 352); }
   });
   crea(scene, 'fons_color', 8, 8, c => { c.fillStyle = '#0a0f2c'; c.fillRect(0, 0, 8, 8); });
+  // art final: la paret, la tanca i el parquet en PNG (si estan carregats), repetits en mirall perquè el desplaçament no mostri costures
+  fonDePng(scene, 'fons_paret', 'pavello', 360, 130, [0, 60, 1024, 370]);
+  fonDePng(scene, 'fons_tanca', 'tanca', 360, 56, [0, 205, 1024, 160]);
+  fonDePng(scene, 'fons_terra', 'parquet', 360, 190, [0, 540, 1024, 484]);
+}
+
+/** Substitueix la textura `clau` per la zona `tall` del PNG `nom` escalada a w x h i repetida en mirall (2 períodes: normal + girada). */
+function fonDePng(scene: Phaser.Scene, clau: string, nom: string, w: number, h: number, tall: [number, number, number, number]): void {
+  const img = fonsPng(scene, nom); if (!img) return;
+  if (scene.textures.exists(clau)) scene.textures.remove(clau);
+  const cv = document.createElement('canvas'); cv.width = w * FK * 2; cv.height = h * FK;
+  const c = cv.getContext('2d') as CanvasRenderingContext2D;
+  c.drawImage(img, tall[0], tall[1], tall[2], tall[3], 0, 0, w * FK, h * FK);
+  c.save(); c.translate(w * FK * 2, 0); c.scale(-1, 1); c.drawImage(img, tall[0], tall[1], tall[2], tall[3], 0, 0, w * FK, h * FK); c.restore();
+  scene.textures.addCanvas(clau, cv);
 }

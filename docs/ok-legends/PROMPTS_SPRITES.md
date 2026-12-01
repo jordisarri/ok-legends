@@ -255,11 +255,11 @@ continua en colors clau.
 
 ## 9. Estat dels assets i com es generen (AutoSprite)
 
-Primera tanda generada el 2026-12-01 a `assets/art/manga/` (el joc encara fa servir els vectors provisionals):
+Art a `assets/art/manga/`, **ja integrat al joc** (2026-12-01): `src/ui/Sprites.ts` carrega els PNG, `src/ui/Recolor.ts` els recolora amb l'equipació triada i `src/ui/VectorArt.ts` només es fa servir de reserva quan una pose no té PNG (retrats del narrador i de l'àrbitre, i la pilota). Els fons (`Fons.ts`) i les porteries (`TopCinematicView.ts`) també fan servir els PNG.
 
 | Carpeta | Contingut |
 |---|---|
-| `jugador/` | 17 poses: `idle`, `patina_1/2/3`, `driblat`, `defensa`, `cau` i **5 variants de xut** (`pala`, `ras`, `reves`, `giro`, `lliscant`), cadascuna amb `_carrega` i `_copeja` |
+| `jugador/` | 21 poses: `idle`, `patina_1/2/3`, `driblat`, `defensa`, `cau`, `celebra`, **5 variants de xut** (`pala`, `ras`, `reves`, `giro`, `lliscant`) amb `_carrega` i `_copeja`, i les vistes d'esquena `esquena`, `esq_xut0`, `esq_xut1` (el número el posa el joc per codi) |
 | `porter/` | `porter_idle`, `guardes`, `dive`, `atrapa` (de perfil) i `porter_cara`, `porter_cara_amunt` (de cara), més `porter_base` |
 | `porteria/` | porteria de front i en tres quarts, amb xarxa translúcida |
 | `fons/` | paret del pavelló, tanca de fusta i parquet |
@@ -274,3 +274,5 @@ entre braç i tors), neteja el halo, iguala l'escala i alinea els peus. Per a le
 
 **Bones pràctiques que han funcionat.** Repetir a cada pose «same character, same outfit and colors (pure magenta jersey, pure cyan shorts, pure yellow socks, navy gloves, gray knee pads, black skate boots with 4 white wheels)».
 Per a les poses de cara o d'esquena, dir-ho explícitament. El cabell ros del porter ha de ser **platí clar** (saturació baixa), si no el recolorat de mitgetes el pot confondre.
+
+**Punta de l'estic.** Com que les poses no porten pilota, el joc la col·loca a la punta de la pala de cada pose (`PUNTA` a `src/ui/Sprites.ts`, mesurada sobre cada PNG de 512). Si es regenera una pose, cal repassar-ne la punta. La variant de xut es tria per acció (`varXut` a `TopCinematicView.ts`).

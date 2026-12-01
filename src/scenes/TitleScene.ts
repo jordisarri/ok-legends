@@ -6,6 +6,7 @@ import { T } from '../i18n/ca';
 import { OPCIONS, nouPartit } from '../core/MatchEngine';
 import { PALETA_EQUIP } from '../data/equipament';
 import { spriteJugador, TEX } from '../ui/VectorArt';
+import { ajustaSprite } from '../ui/Sprites';
 import { FK } from '../ui/Fons';
 import { state } from '../core/rt';
 import { PanelSlot } from '../ui/PanelSlot';
@@ -42,9 +43,10 @@ export class TitleScene extends Phaser.Scene {
     this.add.tileSprite(0, 130, W, 56, 'fons_tanca').setOrigin(0).setTileScale(1 / FK, 1 / FK); this.add.tileSprite(0, 186, W, 144, 'fons_terra').setOrigin(0).setTileScale(1 / FK, 1 / FK);
     const a = state.teams[0].players[2], b = state.teams[1].players[1];
     this.jug = [
-      this.add.sprite(110, 322, spriteJugador(this, a, state.teams[0].kit, 'idle')).setOrigin(0.42, 0.93).setScale(3.4 / TEX),
-      this.add.sprite(255, 322, spriteJugador(this, b, state.teams[1].kit, 'defensa')).setOrigin(0.42, 0.93).setScale(3.4 / TEX).setFlipX(true),
+      this.add.sprite(110, 322, spriteJugador(this, a, state.teams[0].kit, 'idle')),
+      this.add.sprite(255, 322, spriteJugador(this, b, state.teams[1].kit, 'defensa')).setFlipX(true),
     ];
+    this.ajustaJugadors(a, b);
     this.add.rectangle(0, 330, W, H - 330, 0x070a24).setOrigin(0).setDepth(-1).setVisible(false);
     this.g = this.add.graphics();
     this.tit = this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);
@@ -55,11 +57,15 @@ export class TitleScene extends Phaser.Scene {
     this.input_ = document.getElementById('nomEquip') as HTMLInputElement; this.input_.style.display = 'block'; this.input_.value = OPCIONS.name === T.nomPerDefecte ? '' : OPCIONS.name;
     enganxaPunter(this);
   }
+  /** Origen i escala dels dos jugadors de la portada segons la textura (PNG o vector). */
+  private ajustaJugadors(a: any, b: any): void {
+    ajustaSprite(this, this.jug[0], spriteJugador(this, a, state.teams[0].kit, 'idle'), 3.4, TEX); ajustaSprite(this, this.jug[1], spriteJugador(this, b, state.teams[1].kit, 'defensa'), 3.4, TEX);
+  }
   /** Torna a muntar l'equip amb els colors triats i actualitza els dos jugadors de la portada. */
   private refrescaEquip(): void {
     desa(); nouPartit();
     const a = state.teams[0].players[2], b = state.teams[1].players[1];
-    this.jug[0].setTexture(spriteJugador(this, a, state.teams[0].kit, 'idle')); this.jug[1].setTexture(spriteJugador(this, b, state.teams[1].kit, 'defensa'));
+    this.jug[0].setTexture(spriteJugador(this, a, state.teams[0].kit, 'idle')); this.jug[1].setTexture(spriteJugador(this, b, state.teams[1].kit, 'defensa')); this.ajustaJugadors(a, b);
   }
   private comenca(): void {
     OPCIONS.name = this.input_.value.trim() || T.nomPerDefecte; desa(); this.input_.style.display = 'none'; this.input_.blur();

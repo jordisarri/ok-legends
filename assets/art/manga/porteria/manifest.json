@@ -1,0 +1,22 @@
+{
+  "porteria_34": {
+    "bbox": [
+      13,
+      135,
+      499,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porteria_frontal": {
+    "bbox": [
+      17,
+      186,
+      495,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  }
+}
