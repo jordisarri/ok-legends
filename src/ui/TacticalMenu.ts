@@ -7,6 +7,7 @@ import { COL, COLOR_CAT, estilText, finestra, barra } from './Estil';
 import { state } from '../core/rt';
 import { botonsMenu, menuActual, escullBoto } from '../core/MenuModels';
 import { emet } from '../core/MatchEngine';
+import { efectiva } from '../core/consultes';
 import { T } from '../i18n/ca';
 import { spriteJugador, TEX } from './VectorArt';
 
@@ -21,6 +22,8 @@ export class TacticalMenu {
   private ajuda: Phaser.GameObjects.Text;
   private esq: Phaser.GameObjects.Text[] = [];
   private cos: Phaser.GameObjects.Image;
+  /** Estadístiques del jugador (esquerra) comparades amb les del rival (dreta): 3 textos per fila + capçalera. */
+  private est: Phaser.GameObjects.Text[] = [];
   private sel = 0;
   private t = 0;
   private visible = false;
@@ -29,13 +32,14 @@ export class TacticalMenu {
     this.g = scene.add.graphics().setDepth(80);
     this.ajuda = scene.add.text(0, 0, '', estilText(7, COL.gris)).setVisible(false);
     this.esq = [0, 1, 2, 3, 4].map(() => scene.add.text(0, 0, '', estilText(8, COL.blanc)).setDepth(90));
+    this.est = Array.from({ length: 19 }, (_, i) => scene.add.text(0, 0, '', estilText(i === 18 ? 6 : 8, COL.blanc)).setDepth(90));
     this.cos = scene.add.image(0, 0, 'fons_color').setDepth(90).setVisible(false);
     this.mostra(false);
   }
 
   mostra(v: boolean): void {
     this.visible = v; this.g.setVisible(v); this.ajuda.setVisible(v); this.cos.setVisible(v);
-    for (const t of [...this.esq, ...this.fila, ...this.cost, ...this.cap]) t.setVisible(v);
+    for (const t of [...this.esq, ...this.est, ...this.fila, ...this.cost, ...this.cap]) t.setVisible(v);
   }
 
   private reconstrueix(m: any): void {
@@ -86,7 +90,23 @@ export class TacticalMenu {
       this.esq[1].setText(T.energy.toUpperCase()).setPosition(12, Y0 + 156 + desl).setColor(COL.blau);
       barra(g, 12, Y0 + 170, 82, 9, p.stamina / p.maxStamina);
       this.esq[2].setText('');
+      this.estadistiques(p, m, desl);
     }
+  }
+
+  /** Les estadístiques del jugador sota l'energia, amb les del rival al costat: verd si les teves guanyen, vermell si perden. */
+  private estadistiques(p: any, m: any, desl: number): void {
+    const d = state.duel, rival = d && d.att === p ? d.def : (d && d.def === p ? d.att : null);
+    const files: [string, string][] = p.keeper ? [['BLC', 'XUT'], ['DES', 'XUT']] : [['PAT', 'PAT'], ['REG', 'ENT'], ['PAS', 'BLQ'], ['XUT', 'BLC'], ['BLQ', 'PAS'], ['ENT', 'REG']];
+    this.est[18].setText(rival ? rival.name.toUpperCase().slice(0, 9) : '').setColor(COL.gris).setOrigin(1, 0).setPosition(94, Y0 + 184 + desl);
+    this.est.forEach((t, i) => { if (i < 18) t.setText(''); });
+    files.forEach(([a, b], i) => {
+      const y = Y0 + 196 + i * 12 + desl, mine = Math.round(efectiva(p, a)), theirs = rival ? Math.round(efectiva(rival, b === 'BLC' && !rival.keeper ? 'BLQ' : b)) : null;
+      const col = theirs == null ? COL.blanc : mine > theirs ? COL.verd : mine < theirs ? COL.roig : COL.blanc;
+      this.est[i * 3].setText(T.estad[a]).setColor(COL.gris).setOrigin(0, 0).setPosition(12, y);
+      this.est[i * 3 + 1].setText(String(mine)).setColor(col).setOrigin(1, 0).setPosition(58, y);
+      this.est[i * 3 + 2].setText(theirs == null ? '' : String(theirs)).setColor(COL.gris).setOrigin(1, 0).setPosition(94, y);
+    });
   }
 
   /** Mou el cursor (-1 amunt, +1 avall) saltant les opcions sense energia. */
