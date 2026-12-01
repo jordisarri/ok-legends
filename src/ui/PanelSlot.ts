@@ -13,6 +13,7 @@ export const PAD = 260;
 /** Càmera de la vista: gir (graus), ampliació i desplaçament del punt de mira respecte al centre. */
 export interface Cam { roll: number; zoom: number; dx: number; dy: number }
 
+const TERRA_Y = 186;
 export class PanelSlot {
   readonly cam: Phaser.Cameras.Scene2D.Camera;
   readonly ox: number;
@@ -23,6 +24,7 @@ export class PanelSlot {
   private fonsObj: Record<string, any>;
   /** Terra en perspectiva: franges d'alçada creixent (la fusta s'ensanxa cap a la càmera) i que es desplacen més de pressa com més a prop. */
   private bandes: Phaser.GameObjects.TileSprite[] = [];
+  private terraCv?: HTMLCanvasElement; private terraTex?: any;
   private cr: Cam = { roll: 0, zoom: 1, dx: 0, dy: 0 };
 
   constructor(private scene: Phaser.Scene, idx: number) {
@@ -34,7 +36,11 @@ export class PanelSlot {
     const o = this.ox, mk = (clau: string, y: number, h: number, z: number) => scene.add.tileSprite(o - PAD, y, W + 2 * PAD, h, clau).setOrigin(0).setDepth(z).setTileScale(1 / FK, 1 / FK);
     // els fons s'estenen PAD píxels a cada costat (i amunt/avall) per poder girar i ampliar la càmera
     this.fonsObj = { linies: mk('fons_linies', -PAD, TOP_H + 2 * PAD, -95), paret: mk('fons_paret', -PAD, 130 + PAD, -90), tanca: mk('fons_tanca', 130, 56, -89), };
-    { let y = 186; for (let i = 0; i < 7; i++) { const h = 10 * Math.pow(1.45, i) + (i === 6 ? PAD : 0), sc = (4 * Math.pow(1.45, i)) / 25; const t = mk('fons_terra', y, h, -88).setTileScale(sc / FK, sc / FK); this.bandes.push(t); y += h; } }
+    if (scene.textures.exists('fons_terra_pla')) {
+      this.terraCv = document.createElement('canvas'); this.terraCv.width = W + 2 * PAD; this.terraCv.height = TOP_H + PAD - TERRA_Y;
+      this.terraTex = scene.textures.addCanvas('terra_proj' + idx, this.terraCv) as any;
+      this.fonsObj.terra = scene.add.image(o - PAD, TERRA_Y, 'terra_proj' + idx).setOrigin(0).setDepth(-88);
+    } else { let y = 186; for (let i = 0; i < 7; i++) { const h = 10 * Math.pow(1.45, i) + (i === 6 ? PAD : 0), sc = (4 * Math.pow(1.45, i)) / 25; const t = mk('fons_terra', y, h, -88).setTileScale(sc / FK, sc / FK); this.bandes.push(t); y += h; } }
     this.fonsObj.paret.tilePositionY = ((PAD % 130)) * FK;
     this.rect(0, 0, W, TOP_H);
   }
@@ -62,14 +68,34 @@ export class PanelSlot {
   }
 
   /** Fons: pavelló amb pista (per defecte), línies de velocitat (només xuts especials) o color pla. */
-  fons(tipus: FonsTipus, p: { scroll?: number; color?: number; public_ms?: number } = {}): void {
+  fons(tipus: FonsTipus, p: { scroll?: number; color?: number; public_ms?: number; avanc?: number } = {}): void {
     const F = this.fonsObj;
     if (tipus === 'pista') {
       { const k = CICLE_PUBLIC[Math.floor(this.scene.time.now / (p.public_ms ?? 500)) % CICLE_PUBLIC.length], clau = 'fons_paret' + k; if (this.scene.textures.exists(clau) && F.paret.texture.key !== clau) F.paret.setTexture(clau); }
+      if (F.terra) { F.terra.setVisible(true); this.projectaTerra(p.scroll || 0, p.avanc ?? Math.abs(p.scroll || 0)); }
       F.paret.setVisible(true); F.tanca.setVisible(true); for (const b of this.bandes) b.setVisible(true);
       const s = p.scroll || 0; F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = (s - PAD) * FK; // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
     } else if (tipus === 'linies') { F.linies.setVisible(true); F.linies.tilePositionX = ((p.scroll || 0) - PAD) * FK; }
     else { this.gBack.fillStyle(p.color ?? 0x0a0f2c, 1); this.gBack.fillRect(this.ox - PAD, -PAD, this.w + 2 * PAD, this.h + 2 * PAD); }
+  }
+
+  /**
+   * Terra en perspectiva (estil mode 7): el parquet pla es mostra fila a fila, cada fila amb l'escala de la seva profunditat. Les files baixes
+   * (a prop) van més de pressa que les altes, i el terra baixa cap a l'espectador a mesura que `avanc` (unitats) creix. `lat` el desplaça als costats.
+   */
+  private projectaTerra(lat: number, avanc: number): void {
+    const cv = this.terraCv; if (!cv) return;
+    const mips = [0, 1, 2, 3, 4, 5].map(l => this.scene.textures.get('fons_terra_pla' + (l || '')).getSourceImage() as HTMLCanvasElement);
+    const c = cv.getContext('2d') as CanvasRenderingContext2D, N0 = mips[0].width, Wc = cv.width, yh = TERRA_Y - 110, yb = TOP_H, K0 = 1.7, db = yb - yh, B = 0.45 * K0 * db * db;
+    c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+    for (let r = 0; r < cv.height; r++) {
+      const d = TERRA_Y + r - yh, sw0 = Wc * K0 * db / d, L = Math.max(0, Math.min(5, Math.floor(Math.log2(Math.max(sw0 / Wc, B / (d * d)))))), src = mips[L], N = src.width, f = N / N0;
+      const sw = sw0 * f, v = (((B / d + avanc * K0 * 0.6) % N0) + N0) % N0 * f, hh = Math.max(1, Math.min(24, Math.round(B / (d * d) * f)));
+      let sx = ((((N / 2 - sw / 2 + lat * 0.35 * K0 * db / d * f) % N) + N) % N), resta = sw, dx = 0; const esc = Wc / sw;
+      while (resta > 0.01) { const sxi = Math.floor(sx), take = Math.min(resta, N - sxi), ti = Math.max(1, Math.min(N - sxi, Math.round(take))); c.drawImage(src, sxi, Math.floor(Math.min(v, N - hh)), ti, hh, Math.round(dx), r, Math.max(1, Math.round((dx + ti * esc)) - Math.round(dx)), 1); dx += ti * esc; resta -= ti; sx = (sxi + ti) % N; }
+    }
+    const g = c.createLinearGradient(0, 0, 0, 70); g.addColorStop(0, 'rgba(70,35,10,.3)'); g.addColorStop(1, 'rgba(70,35,10,0)'); c.fillStyle = g; c.fillRect(0, 0, Wc, 70);
+    this.terraTex?.refresh();
   }
 
   /**

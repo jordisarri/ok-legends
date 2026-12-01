@@ -370,3 +370,8 @@
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
+
+- path: assets/art/manga/fons/parquet_pla.png
+  source: Gemini (user-generated), top-down seamless parquet; lighting flattened and quantized
+- path: assets/art/manga/fons/pavello_0.png
+  source: Gemini (user-generated) crowd frames 1-4 (pavello_0..3), crowd region composited over frame 1

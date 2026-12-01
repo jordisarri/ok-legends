@@ -52,6 +52,24 @@ export function generaFons(scene: Phaser.Scene): void {
   if (scene.textures.exists('fons_paret0')) fonDePng(scene, 'fons_paret', 'pavello_0', 260, 130, [0, 0, 1600, 800]);
   fonDePng(scene, 'fons_tanca', 'tanca', 360, 56, [0, 205, 1024, 160]);
   fonDePng(scene, 'fons_terra', 'parquet', 360, 190, [0, 540, 1024, 484]);
+  terraPla(scene);
+}
+
+/** Parquet pla (vist des de dalt) en mirall als dos eixos: 2048 x 2048 sense costures. PanelSlot el projecta en perspectiva fila a fila. */
+function terraPla(scene: Phaser.Scene): void {
+  const img = fonsPng(scene, 'parquet_pla'); if (!img) return;
+  if (scene.textures.exists('fons_terra_pla')) scene.textures.remove('fons_terra_pla');
+  const n = img.width, cv = document.createElement('canvas'); cv.width = cv.height = n * 2;
+  const c = cv.getContext('2d') as CanvasRenderingContext2D;
+  for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { c.save(); c.translate(fx < 0 ? 2 * n : 0, fy < 0 ? 2 * n : 0); c.scale(fx, fy); c.drawImage(img, 0, 0); c.restore(); }
+  scene.textures.addCanvas('fons_terra_pla', cv);
+  // nivells reduïts a la meitat (mipmaps) perquè les files llunyanes, molt comprimides, no facin aliàsing
+  let ant = cv;
+  for (let l = 1; l <= 5; l++) {
+    if (scene.textures.exists('fons_terra_pla' + l)) scene.textures.remove('fons_terra_pla' + l);
+    const m = document.createElement('canvas'); m.width = m.height = ant.width / 2; const mc = m.getContext('2d') as CanvasRenderingContext2D;
+    mc.imageSmoothingQuality = 'high'; mc.drawImage(ant, 0, 0, m.width, m.height); scene.textures.addCanvas('fons_terra_pla' + l, m); ant = m;
+  }
 }
 
 /** Substitueix la textura `clau` per la zona `tall` del PNG `nom` escalada a w x h i repetida en mirall (2 períodes: normal + girada). */
