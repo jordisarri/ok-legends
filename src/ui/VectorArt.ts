@@ -14,7 +14,7 @@ type P2 = [number, number];
 interface Paleta { shirt: string; trim: string; shorts: string; sock: string; skin: string; hair: string; keeper: string }
 function paleta(kit: any, p: any): Paleta {
   const rival = p.team === 1;
-  return { shirt: kit.shirt, trim: kit.trim, shorts: kit.shorts, sock: kit.sock, skin: p.skin || '#f0c8a0', hair: p.role === 'ALA_ESQUERRE' ? '#6a3a22' : rival ? '#1b1b26' : '#2a1a14', keeper: kit.keeper };
+  return { shirt: kit.shirt, trim: kit.trim, shorts: kit.shorts, sock: kit.sock, skin: p.skin || '#f0c8a0', hair: p.role === 'ALA_ESQUERRE' ? (rival ? '#cfd4e6' : '#6a3a22') : '#2a1a14', keeper: kit.keeper };
 }
 
 function llenç(w: number, h: number): { cv: HTMLCanvasElement; c: CanvasRenderingContext2D } {

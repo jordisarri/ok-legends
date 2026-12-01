@@ -90,37 +90,30 @@ Paleta triable a la portada: vermell `#d7263d`, blau `#2d6cdf`, blanc `#f4f1ea`,
 taronja `#ff7a2a`, lila `#8a3fd1`. Si el jugador tria una samarreta massa semblant a la del rival, el rival canvia sol de color
 (`kitRival`). La bola és **sempre negra**.
 
-## 3. Els jugadors: una cara per a tothom i una estrella per equip
+## 3. Els jugadors: una sola cara per a tothom i una estrella per equip
 
-Decisió de disseny: dins de cada equip **tots els jugadors de pista són iguals** (mateixa cara, mateix cabell, mateixa complexió) i només es
-distingeixen pel **número** (que posa el joc) i pel **color de l'equipació** (que tria el jugador). Així l'equip es llegeix com un bloc,
-els sprites es generen **una sola vegada** i es reutilitzen per a tots, i **l'estrella destaca** a primera vista. Només tenen un disseny propi:
+Decisió de disseny: **tots els jugadors de pista de tots els equips tenen la mateixa cara, el mateix cabell i la mateixa complexió.** Es distingeixen
+només pel **número** (que posa el joc) i pel **color de l'equipació** (que tria el jugador). Només tenen un disseny propi:
 
-- **L'estrella de cada equip** (la que fa la tècnica especial més vistosa).
-- **El porter** (casc, mascareta i protecció, per tant es veu diferent).
+- **L'estrella de cada equip:** Arnau (HC Alpicat) i Dante (Rival Olímpic). És l'ala esquerra, la que fa la tècnica especial més vistosa.
+- **El porter** (casc, mascareta i protecció, per tant es veu diferent). Adam, el porter de l'Alpicat, té el **cabell ros**.
 
-Cada disseny es genera **una sola vegada** en pose neutra (`idle`) i després es fa servir com a referència (*character reference*) per a la resta de
-poses, per mantenir la cara. **Cap prompt parla de colors d'equip**: tots porten l'equipació en colors clau (§2).
+Per ara **no hi ha suplents**: cada equip és porter + 4 jugadors de pista.
 
-### HC Alpicat
+Es genera **una sola vegada** el jugador base en pose neutra (`idle`) i després es fa servir com a referència (*character reference*) per a la resta de
+poses i per a tots els jugadors. **Cap prompt parla de colors d'equip:** tots porten l'equipació en colors clau (§2).
 
-| Jugador | Rol | Disseny | Prompt (després del bloc base) |
+| Qui | Equip | Disseny | Prompt (després del bloc base) |
 |---|---|---|---|
-| **Teo** (4), **Pol** (10), **Arnau** (9), **Nil** (14) | Tanca, ala dreta, pivot i suplent | **Tots el mateix:** morè, pell bronzejada, cabell **negre i curt**, cara decidida | `field player, tanned skin, short black hair, determined square-jawed face, athletic build, no headband, no beard, no ponytail` |
-| **Kenneth** (7) | Ala esquerra — **estrella** | Diferent: es veu de lluny | `STAR player, tanned skin, brown spiky hair tied in a long flowing ponytail with a lock over one eye, big confident grin, glowing sharp eyes, slightly taller and more muscular, the player the camera loves` |
-| **Adam** (1) | Porter | **Cabell ros** | `goalkeeper, blond hair visible under the mask pushed up, calm and calculating look, white face mask with dark visor, chest protector in pure green #00FF00 with a darker green shadow, enormous leg guards, huge keeper gloves, short stick, tanned skin` |
+| **Jugador base** (Teo, Pol, Kenneth; Ragnar, Orion, Lucian) | Tots | **Morè, pell bronzejada, cabell negre i curt, cara decidida** | `field player, tanned skin, short black hair, determined square-jawed face, athletic build, no headband, no beard, no ponytail` |
+| **Arnau** (7) — estrella | HC Alpicat | Diferent: es veu de lluny | `STAR player, tanned skin, brown spiky hair tied in a long flowing ponytail with a lock over one eye, big confident grin, glowing sharp eyes, slightly taller and more muscular, the player the camera loves` |
+| **Dante** (8) — estrella | Rival Olímpic | Diferent | `STAR player, tanned skin, long silver-white hair tied back in a ponytail, a scar across the left eyebrow, fierce smirk, glowing sharp eyes, slightly taller and more muscular` |
+| **Adam** (1) — porter | HC Alpicat | **Cabell ros** | `goalkeeper, blond hair visible under the mask pushed up, calm and calculating look, white face mask with dark visor, chest protector in pure green #00FF00 with a darker green shadow, enormous leg guards, huge keeper gloves, short stick, tanned skin` |
+| **Zeno** (1) — porter | Rival Olímpic | Com el base, amb mascareta | `goalkeeper, short black hair under the mask pushed up, tanned skin, white face mask with dark visor, chest protector in pure green #00FF00, enormous leg guards, huge gloves, imposing wall-like presence` |
 
-### Rival Olímpic
+Noms del rival: amb més aura, gens típicament catalans (Zeno, Ragnar, Dante, Orion, Lucian).
 
-Noms amb més aura, gens típicament catalans. Una altra cara base perquè es distingeixi a l'instant de l'Alpicat.
-
-| Jugador | Rol | Disseny | Prompt |
-|---|---|---|---|
-| **Ragnar** (5), **Orion** (11), **Lucian** (6), **Kaito** (13) | Tanca, ala dreta, pivot i suplent | **Tots el mateix** (proposta: pell clara, cabell **gris platejat curt i pentinat enrere**, mirada freda) | `field player, pale skin, short slicked-back silver hair, cold piercing eyes, sharp jawline, athletic build, no headband, no beard` |
-| **Dante** (8) | Ala esquerra — **estrella** | Diferent | `STAR player, pale skin, long black hair swept back with a white streak, a scar across the left eyebrow, fierce smirk, glowing sharp eyes, slightly taller and more muscular` |
-| **Zeno** (1) | Porter | Diferent del d'Alpicat | `goalkeeper, white face mask with dark visor, chest protector in pure green #00FF00, enormous leg guards, huge gloves, imposing wall-like presence, silver hair under the mask` |
-
-> Si més endavant vols més varietat, el primer pas és donar a cada equip dues o tres cares base (no una per jugador).
+> Si més endavant vols més varietat, el primer pas és afegir una segona cara base per equip, no una per jugador.
 
 ### Narrador i àrbitre (retrats que surten en un quadre, mai a la pista)
 

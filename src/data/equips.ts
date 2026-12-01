@@ -16,10 +16,9 @@ export const TEAMS = {
     players: [
       { name: 'Adam', number: 1, role: 'PORTER', personality: 'Fred i calculador', stats: { PAT: 50, REG: 50, PAS: 55, XUT: 55, BLQ: 65, ENT: 60, BLC: 78, DES: 74 }, stick: 'fibra', skates: 'tova88', maxStamina: 500, sig: ['sig_adam'] },
       { name: 'Teo',   number: 4, role: 'TANCA', personality: 'Contundent', stats: { PAT: 62, REG: 60, PAS: 66, XUT: 76, BLQ: 72, ENT: 74, BLC: 0, DES: 0 }, stick: 'carboni', skates: 'dura95', maxStamina: 500, sig: ['sig_teo'] },
-      { name: 'Kenneth', number: 7, role: 'ALA_ESQUERRE', personality: 'L\'estrella', stats: { PAT: 76, REG: 78, PAS: 66, XUT: 62, BLQ: 55, ENT: 55, BLC: 0, DES: 0 }, stick: 'freixe', skates: 'tova88', maxStamina: 500, sig: ['sig_kenneth'] },
+      { name: 'Arnau', number: 7, role: 'ALA_ESQUERRE', personality: 'L\'estrella', stats: { PAT: 76, REG: 78, PAS: 66, XUT: 62, BLQ: 55, ENT: 55, BLC: 0, DES: 0 }, stick: 'freixe', skates: 'tova88', maxStamina: 500, sig: ['sig_arnau'] },
       { name: 'Pol',   number: 10, role: 'ALA_DRET', personality: 'Tècnic', stats: { PAT: 70, REG: 72, PAS: 76, XUT: 60, BLQ: 58, ENT: 56, BLC: 0, DES: 0 }, stick: 'fibra', skates: 'mixta92', maxStamina: 500, sig: [] },
-      { name: 'Arnau', number: 9, role: 'PIVOT', personality: 'Fred i calculador', stats: { PAT: 60, REG: 68, PAS: 70, XUT: 70, BLQ: 60, ENT: 78, BLC: 0, DES: 0 }, stick: 'carboni', skates: 'mixta92', maxStamina: 500, sig: ['sig_arnau'] },
-      { name: 'Nil',   number: 14, role: 'ALA_DRET', personality: 'Incansable', stats: { PAT: 64, REG: 62, PAS: 62, XUT: 60, BLQ: 62, ENT: 62, BLC: 0, DES: 0 }, stick: 'freixe', skates: 'mixta92', maxStamina: 500, sig: [] },
+      { name: 'Kenneth', number: 9, role: 'PIVOT', personality: 'Fred i calculador', stats: { PAT: 60, REG: 68, PAS: 70, XUT: 70, BLQ: 60, ENT: 78, BLC: 0, DES: 0 }, stick: 'carboni', skates: 'mixta92', maxStamina: 500, sig: ['sig_kenneth'] },
     ],
   },
   olimpic: {
@@ -30,7 +29,6 @@ export const TEAMS = {
       { name: 'Dante', number: 8, role: 'ALA_ESQUERRE', personality: 'L\'estrella', stats: { PAT: 70, REG: 68, PAS: 62, XUT: 74, BLQ: 54, ENT: 55, BLC: 0, DES: 0 }, stick: 'carboni', skates: 'mixta92', maxStamina: 500, sig: ['sig_dante'] },
       { name: 'Orion', number: 11, role: 'ALA_DRET', personality: 'Ràpid', stats: { PAT: 72, REG: 66, PAS: 64, XUT: 58, BLQ: 56, ENT: 54, BLC: 0, DES: 0 }, stick: 'freixe', skates: 'dura95', maxStamina: 500, sig: [] },
       { name: 'Lucian', number: 6, role: 'PIVOT', personality: 'Físic', stats: { PAT: 58, REG: 62, PAS: 64, XUT: 66, BLQ: 62, ENT: 76, BLC: 0, DES: 0 }, stick: 'freixe', skates: 'mixta92', maxStamina: 500, sig: [] },
-      { name: 'Kaito', number: 13, role: 'ALA_DRET', personality: 'Suplent', stats: { PAT: 60, REG: 60, PAS: 60, XUT: 58, BLQ: 60, ENT: 60, BLC: 0, DES: 0 }, stick: 'freixe', skates: 'mixta92', maxStamina: 500, sig: [] },
     ],
   },
 };
