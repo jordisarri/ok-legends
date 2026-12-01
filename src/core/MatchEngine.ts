@@ -396,7 +396,7 @@ export function aplicaResultat(d: Duel) {
     if (A.wall) { // paret: el company torna la bola i el portador guanya metres
       if (d.win) { att.y = clamp(att.y + avant(att.team) * 4.2, 1.5, 38.5); avancaSol(att); if (def) def.stun = 1.6; }
       else if (def) { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
-    } else if (d.win || !def) llancaPassada(att, d.target, A);
+    } else if (d.win || !def) { donaBola(d.target); emet('PASSADA', { from: att, to: d.target, bank: !!A.bank, skate: !!A.skate }); } // la passada arriba: la pilota és al receptor (on l'ha vist la cinemàtica)
     else { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
   } else resultatXut(d);
 }

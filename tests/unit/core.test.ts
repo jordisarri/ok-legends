@@ -291,3 +291,12 @@ describe("recolorat de l'equipació dels sprites (colors clau)", () => {
   });
   it('detecta bé el to', () => { expect(Math.round(hsv(255, 0, 255)[0])).toBe(300); expect(Math.round(hsv(0, 255, 255)[0])).toBe(180); expect(Math.round(hsv(255, 255, 0)[0])).toBe(60); });
 });
+
+describe('passada guanyada', () => {
+  it('en acabar la jugada la pilota és al company receptor (on l\'ha vist la cinemàtica)', () => {
+    nou(1); const att = state.teams[0].players[2], tg = state.teams[0].players[3]; state.duelCool = 0; donaBola(att);
+    const x = tg.x, y = tg.y;
+    aplicaResultat({ kind: 'pass', att, def: null, target: tg, atkAct: 'p_rasa', win: true, foul: false, special: null, res: 'win' } as any);
+    expect(state.ball.carrier).toBe(tg); expect(tg.x).toBe(x); expect(tg.y).toBe(y); expect(state.mode).toBe('PATINATGE');
+  });
+});

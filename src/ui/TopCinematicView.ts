@@ -51,7 +51,8 @@ export class TopCinematicView {
     const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { u?: number; ox?: number; oy?: number };
     const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
     const ox = cd.ox ?? (centrat ? 0.5 : 0.42), oy = o.oy ?? cd.oy ?? (pose === 'cau' ? 1 : 0.93);
-    this.S.sprite(id, clau, undefined, x, yb, { ox, oy, s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle });
+    const balanceig = pose === 'patina_2' ? Math.sin(state.t * 7 + x * 0.04) * 1.3 * Math.min(1, s / 2) : 0; // petit puja-baixa mentre patina
+    this.S.sprite(id, clau, undefined, x, yb + balanceig, { ox, oy, s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle });
     const n = NUM_ESQUENA[pose];                                   // vistes d'esquena: el número s'afegeix per codi sobre la samarreta
     if (n && cd.u && p.number != null) {
       const kit = this.kit(p), dx = ((n[0] - 256) / PX) * s * (flip ? -1 : 1), dy = ((n[1] - 0.92 * 512) / PX) * s;
@@ -69,7 +70,10 @@ export class TopCinematicView {
   /** Angle (graus) a la pantalla del moviment (x0, y0) → (x1, y1) en X normalitzada. */
   private angVol(x0: number, y0: number, x1: number, y1: number): number { return Math.atan2(y1 - y0, this.N(x1) - this.N(x0)) * 180 / Math.PI; }
   private bola(x: number, y: number, s = 2, z = 900): void { this.S.sprite('bola', spriteBola(this.scene), undefined, x, y, { ox: 0.5, oy: 1, s, z }); }
-  private cadencia(vel: number): string { return 'corre' + (Math.floor(state.t * (5 + vel * 1.6)) % 4); }
+  /** Pose de patinar: UNA de sola (lliscant), sense cicle de fotogrames, perquè el jugador no canviï d'sprite tota l'estona; el moviment el dona el desplaçament i un petit balanceig (vegeu sp()). */
+  private cadencia(_vel?: number): string { return 'patina_2'; }
+  /** Per jugador: patina (true) o és quiet; amb histèresi perquè no parpellegi entre «quiet» i «patinant» al voltant d'una velocitat. */
+  private patina = new Map<number, boolean>();
 
   actualitza(): void {
     const S = this.S, off = this.juice?.off ?? { x: 0, y: 0 };
@@ -95,7 +99,8 @@ export class TopCinematicView {
       if (p.out || p.bench || (!p.keeper && !visibles.has(p))) continue;
       const x = X(p.y); if (x < -50 || x > W + 50) continue;
       const vel = Math.hypot(p.vx, p.vy), dreta = p.vy < -0.35 ? true : p.vy > 0.35 ? false : p.team === 0;
-      const pose = p.keeper ? 'k_idle' : p.stun > 0 ? 'cau' : (vel > 0.7 ? this.cadencia(vel) : 'idle');
+      const abans = this.patina.get(p.id) ?? false, patina = abans ? vel > 0.3 : vel > 1.0; this.patina.set(p.id, patina);
+      const pose = p.keeper ? 'k_idle' : p.stun > 0 ? 'cau' : (patina ? this.cadencia() : 'idle');
       this.sp('j' + p.id, p, pose, Math.round(x), YB(p.x), ESC(p.x), p.keeper ? p.team === 1 : !dreta);
     }
     const px = X(b.y), by = YB(b.x);
