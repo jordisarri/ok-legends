@@ -1,0 +1,172 @@
+# Where each file in assets/ came from, one entry per file, added with it. The field names are the
+# same as a one-shot's provenance record, so a grown game's entries carry over.
+# The game imports its assets in the code, so this file never enters a build.
+# - path: assets/hit.wav      # relative to the project root
+#   origin: ai                # ai | bought | cc0 | you | outsourced | template | plugin | licensed | code | unknown
+#   tool: "what made or fetched it: the generator, or the script for code"
+#   model: "the model ID, when a model made it or an AI wrote its code"
+#   source: {vendor: "who made or sold it", product: "its name", url: "where from"}   # a download
+#   licence: {id: CC0-1.0}    # a download: the SPDX id where one exists
+#   date: 2026-01-31
+#   ships: true               # false for a file only the build uses
+#   placeholder: true         # until it is replaced, with _ph before the extension; leave the line out otherwise
+
+- path: assets/art/alpicat/base.png
+  origin: ai
+  tool: "AutoSprite MCP create_character (pixelArt, pro)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/alpicat/cau.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/alpicat/celebra.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/alpicat/esquena.png
+  origin: ai
+  tool: "AutoSprite MCP generate_pose (vista d esquena)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/alpicat/ganxo.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/alpicat/idle.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/alpicat/patina.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/alpicat/portrait.png
+  origin: ai
+  tool: "AutoSprite MCP generate_portrait"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/alpicat/xut.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/narrador/parla.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/porter/atrapa.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/porter/base.png
+  origin: ai
+  tool: "AutoSprite MCP create_character (pixelArt, pro)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/porter/celebra.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/porter/estirada.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/porter/guardes.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/porter/idle.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/porter/portrait.png
+  origin: ai
+  tool: "AutoSprite MCP generate_portrait"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/base.png
+  origin: ai
+  tool: "AutoSprite MCP create_character (pixelArt, pro)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/cau.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/celebra.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/esquena.png
+  origin: ai
+  tool: "AutoSprite MCP generate_pose (vista d esquena)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/ganxo.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/idle.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/patina.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/portrait.png
+  origin: ai
+  tool: "AutoSprite MCP generate_portrait"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/rival/xut.png
+  origin: ai
+  tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+
+# Tipografia de píxels (dependència npm, no es copia a assets/):
+# - package: @fontsource/press-start-2p 5.3.0 · licence: OFL-1.1 · fons: Press Start 2P (CodeMan38)

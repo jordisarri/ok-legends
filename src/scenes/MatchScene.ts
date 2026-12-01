@@ -1,0 +1,137 @@
+// Escena del partit: uneix el nucli (src/core) amb les vistes (src/ui). Cada fotograma avança la
+// simulació a passos fixos de 1/60 s, llegeix l'entrada (tocs, arrossegament, teclat), dibuixa el
+// visor superior (quadres de manga), el radar o el menú/narrador a baix i els efectes de juice.
+// També gestiona la pausa, el descans i la pantalla final com a capes damunt del joc.
+import * as Phaser from 'phaser';
+import { W, H, COL, estilText, finestra, rebot, seg, clampN } from '../ui/Estil';
+import { state } from '../core/rt';
+import { nouPartit, pasPartit, emet } from '../core/MatchEngine';
+import { obreMenuAccio, menuTactica, tornaEnrere, teclaMenu } from '../core/MenuModels';
+import { T } from '../i18n/ca';
+import { TopCinematicView } from '../ui/TopCinematicView';
+import { BottomRadarView, BOTONS, dinsBoto, dinsRadar, metresDeRadar } from '../ui/BottomRadarView';
+import { TacticalMenu } from '../ui/TacticalMenu';
+import { Narrator } from '../ui/Narrator';
+import { Hud } from '../ui/Hud';
+import { Juice } from '../ui/Juice';
+import { so, silenci } from '../ui/Sfx';
+import { enganxaPunter, taps, ptr, down, hit, pressed } from '../input';
+import { escena } from '../escena';
+
+export const STEP = 1 / 60;
+const FX0 = 3000;
+
+export class MatchScene extends Phaser.Scene {
+  private top!: TopCinematicView; private bottom!: BottomRadarView; private menu!: TacticalMenu; private narr!: Narrator; private hud!: Hud; private juice!: Juice;
+  private acc = 0;
+  private ovl: '' | 'pause' | 'halftime' | 'results' = '';
+  private ovG!: Phaser.GameObjects.Graphics; private ovT: Phaser.GameObjects.Text[] = [];
+  private ovT0 = 0;
+  constructor() { super('match'); }
+
+  create(): void {
+    escena.nom = 'play'; this.acc = 0; this.ovl = '';
+    nouPartit();
+    this.cameras.main.setBackgroundColor(0x000000);
+    this.add.rectangle(0, 352, W, 288, 0x070a24).setOrigin(0).setDepth(0);
+    this.top = new TopCinematicView(this, null as any);
+    this.hud = new Hud(this);
+    this.juice = new Juice(this); (this.top as any).juice = this.juice;
+    this.bottom = new BottomRadarView(this); this.menu = new TacticalMenu(this); this.narr = new Narrator(this);
+    this.ovG = this.add.graphics().setDepth(1000);
+    for (let i = 0; i < 9; i++) this.ovT.push(this.add.text(FX0 + W / 2, 0, '', estilText(8)).setOrigin(0.5).setDepth(1010));
+    this.ovG.setPosition(FX0, 0);
+    enganxaPunter(this);
+  }
+
+  // ---------------------------------------------------------------- bucle
+  update(_t: number, dtMs: number): void {
+    this.acc += Math.min(dtMs / 1000, 0.25);
+    while (this.acc >= STEP) { this.pas(STEP); this.acc -= STEP; }
+    this.dibuixa(dtMs / 1000);
+  }
+
+  private pas(dt: number): void {
+    if (pressed('KeyM')) silenci();
+    if (this.ovl) { this.entradaCapa(); this.juice.update(dt, state.t); hit.clear(); return; }
+    if (this.juice.parada > 0) { this.juice.parada -= dt; state.t += dt; }
+    else { this.entrada(); pasPartit(dt); }
+    const cua = state.fxq; state.fxq = []; this.juice.consumeix(cua);
+    if (cua.some((e: any) => e.t === 'GOL')) this.hud.cop();
+    this.juice.update(dt, state.t);
+    if (state.sceneReq) { this.mostraCapa(state.sceneReq); state.sceneReq = null; }
+    hit.clear();
+  }
+
+  /** Tocs, arrossegament i teclat durant el joc. */
+  private entrada(): void {
+    const s = state;
+    while (taps.length) {
+      const p = taps.shift()!;
+      if (s.mode === 'DUEL') { this.menu.toc(p.x, p.y); continue; }
+      if (s.mode !== 'PATINATGE') continue;
+      if (dinsBoto(BOTONS.act, p.x, p.y)) { this.bottom.premBoto('act'); obreMenuAccio(); }
+      else if (dinsBoto(BOTONS.tac, p.x, p.y)) { this.bottom.premBoto('tac'); s.mode = 'DUEL'; s.duel = { kind: 'tactics' }; s.menu = { stack: [menuTactica()] }; s.introT = 0.2; emet('MENU_OBRE'); }
+      else if (dinsBoto(BOTONS.pau, p.x, p.y)) { this.bottom.premBoto('pau'); this.mostraCapa('pause'); return; }
+      else if (dinsRadar(p.x, p.y) && s.ctrl) {
+        const m = metresDeRadar(p.x, p.y);
+        s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) };
+        this.juice.anell(p.x, p.y, 0x35c4ff, 14, 2); this.juice.esclat(p.x, p.y, 4, { col: 0x35c4ff, vmin: 20, vmax: 60, vida: 0.3, g: 0 });
+      }
+    }
+    s.cineSpeed = ptr.down ? 3 : 1; // mantenir premut accelera les cinemàtiques
+    if (s.mode === 'PATINATGE') {
+      if (ptr.down && dinsRadar(ptr.x, ptr.y) && s.ctrl && !dinsBoto(BOTONS.act, ptr.x, ptr.y)) { const m = metresDeRadar(ptr.x, ptr.y); s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) }; }
+      if (pressed('KeyP') || pressed('Escape')) { this.mostraCapa('pause'); return; }
+      if (pressed('Space') || pressed('Enter')) { this.bottom.premBoto('act'); obreMenuAccio(); }
+      const dx = (down.has('ArrowRight') ? 1 : 0) - (down.has('ArrowLeft') ? 1 : 0), dy = (down.has('ArrowDown') ? 1 : 0) - (down.has('ArrowUp') ? 1 : 0);
+      if ((dx || dy) && s.ctrl) s.target = { x: clampN(s.ctrl.x + dx * 4, 1, 19), y: clampN(s.ctrl.y + dy * 4, 1.2, 38.8) };
+    } else if (s.mode === 'DUEL') {
+      if (pressed('ArrowUp')) this.menu.mou(-1); if (pressed('ArrowDown')) this.menu.mou(1);
+      if (pressed('Enter') || pressed('Space')) this.menu.confirma();
+      for (let i = 0; i < 9; i++) if (pressed('Digit' + (i + 1))) teclaMenu(i);
+      if (pressed('Escape') || pressed('Backspace')) tornaEnrere();
+    }
+  }
+
+  // ---------------------------------------------------------------- capes (pausa, descans, final)
+  private mostraCapa(c: '' | 'pause' | 'halftime' | 'results'): void { this.ovl = c; this.ovT0 = state.t; escena.nom = c === '' ? 'play' : c; taps.length = 0; if (c === 'results') so('gol'); }
+  private entradaCapa(): void {
+    const toca = taps.length > 0; taps.length = 0;
+    if (this.ovl === 'pause' && (toca || pressed('KeyP') || pressed('Escape'))) this.mostraCapa('');
+    else if (this.ovl === 'halftime' && (toca || pressed('Enter'))) { this.mostraCapa(''); so('xiulet'); }
+    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(); this.mostraCapa(''); so('xiulet'); }
+    state.t += STEP;
+  }
+  private dibuixaCapa(): void {
+    const g = this.ovG; g.clear(); const t = this.ovT;
+    for (const x of t) x.setText('');
+    if (!this.ovl) return;
+    g.fillStyle(0x000000, 0.72); g.fillRect(0, 0, W, H);
+    const k = rebot(seg(state.t - this.ovT0, 0, 0.3)), put = (i: number, s: string, y: number, col: string, esc = 1) => t[i].setText(s).setPosition(FX0 + W / 2, y).setColor(col).setScale(esc);
+    if (this.ovl === 'pause') { put(0, T.paused.toUpperCase(), 280, COL.blanc, 2 * k); put(1, T.resume, 340, COL.groc); }
+    else if (this.ovl === 'halftime') {
+      put(0, T.halftimeTitle, 200, COL.blau, 2 * k); put(1, `${state.teams[0].name.toUpperCase()}  ${state.score[0]}-${state.score[1]}  ${state.teams[1].name.toUpperCase().slice(0, 12)}`, 270, COL.blanc);
+      put(2, T.halftimeTip, 320, COL.groc); put(3, T.halftimeKey, 420, COL.blanc);
+    } else {
+      const gn = state.gained, col = gn === 'victoria' ? COL.verd : gn === 'derrota' ? COL.roig : COL.groc;
+      put(0, T.fin[gn], 150, col, 2 * k); put(1, `${state.teams[0].name.toUpperCase()}  ${state.score[0]}-${state.score[1]}  ${state.teams[1].name.toUpperCase().slice(0, 12)}`, 210, COL.blanc);
+      const e = state.stats;
+      [[T.stats.xuts, e.xuts], [T.stats.duels, e.duelsGuanyats], [T.stats.robades, e.robades]].forEach(([n, v]: any, i: number) => put(2 + i, `${v[0]}   ${String(n).toUpperCase()}   ${v[1]}`, 270 + i * 22, COL.gris));
+      put(5, T.endKey, 400, COL.blanc);
+    }
+  }
+
+  // ---------------------------------------------------------------- dibuix
+  private dibuixa(dt: number): void {
+    const s = state, m = s.mode, cine = m === 'CINEMATICA' ? s.cine : null;
+    this.top.actualitza();
+    this.hud.actualitza(dt);
+    this.bottom.mostra(m === 'PATINATGE' && !this.ovl || (this.ovl !== '' && m === 'PATINATGE'));
+    this.bottom.dibuixa(0);
+    this.menu.dibuixa(dt);
+    this.narr.dibuixa(cine);
+    this.cameras.main.setScroll(this.juice.off.x, this.juice.off.y);
+    this.dibuixaCapa();
+  }
+}

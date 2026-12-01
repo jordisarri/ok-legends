@@ -1,0 +1,51 @@
+// Entrada del joc: configura Phaser (360 x 640 vertical, pixel art, es reescala sencera) i instal·la
+// el ganxo window.game que fan servir les comprovacions. La lògica és a src/core, el dibuix a src/ui
+// i les escenes a src/scenes. Phaser porta el seu propi bucle; amb ?manual=1 dorm i només
+// window.game.step() el mou, un fotograma exacte cada vegada.
+import '@fontsource/press-start-2p/index.css';
+import * as Phaser from 'phaser';
+import { clock, install, manual, params } from './hook';
+import { state } from './core/rt';
+import { down, hit, enganxaTeclat } from './input';
+import { escena } from './escena';
+import { BootScene } from './scenes/BootScene';
+import { TitleScene } from './scenes/TitleScene';
+import { MatchScene, STEP } from './scenes/MatchScene';
+import { W, H } from './ui/Estil';
+
+enganxaTeclat();
+
+function hasWebGL(): boolean {
+  const c = document.createElement('canvas');
+  return !!(c.getContext('webgl2') ?? c.getContext('webgl'));
+}
+
+const game = new Phaser.Game({
+  type: hasWebGL() ? Phaser.WEBGL : Phaser.CANVAS,
+  canvas: document.querySelector<HTMLCanvasElement>('#game')!,
+  width: W, height: H, backgroundColor: '#000000',
+  pixelArt: true, // sense suavitzat: píxels nítids
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  input: { keyboard: false },
+  audio: { noAudio: true }, // el so és Web Audio sintetitzat (ui/Sfx.ts)
+  banner: false,
+  scene: [BootScene, TitleScene, MatchScene],
+});
+
+// window.game.step(): un fotograma de Phaser amb el temps avançat exactament un pas.
+let phaserTime = 0, ultimFotograma = clock.now();
+install({
+  get scene() { return escena.nom; },
+  get state() { return state; },
+  press(code: string) { hit.add(code); },
+  hold(code: string, on: boolean) { if (on) down.add(code); else down.delete(code); },
+  step(n = 1) { for (let i = 0; i < n; i++) { phaserTime += STEP * 1000; game.step(phaserTime, STEP * 1000); } },
+});
+game.events.on('step', () => { ultimFotograma = clock.now(); });
+// Un navegador sense capçalera amb poc temps executa temporitzadors però gairebé cap fotograma:
+// un temporitzador mou un fotograma de Phaser si fa 100 ms que no n'ha vingut cap en una pàgina visible.
+if (!manual) setInterval(() => {
+  const ara = clock.now();
+  if (game.isBooted && document.visibilityState === 'visible' && ara - ultimFotograma > 0.1) game.step(ara * 1000, (ara - ultimFotograma) * 1000);
+}, 50);
+void params;

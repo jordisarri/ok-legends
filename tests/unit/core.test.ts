@@ -1,0 +1,68 @@
+// Proves del nucli del joc (sense navegador ni Phaser): determinisme amb llavor, invariants de la
+// pista, fórmules del duel, regla del patí i cicle de faltes. El nucli no toca el DOM, per això
+// es pot provar així. Cada prova obre un partit nou amb la mateixa llavor.
+import { describe, expect, it } from 'vitest';
+import { CONFIG, setSeed, state } from '../../src/core/rt';
+import { nouPartit, pasPartit } from '../../src/core/MatchEngine';
+import { avalua, decideixFalta } from '../../src/core/DuelResolver';
+import { botonsMenu, escullBoto, menuActual } from '../../src/core/MenuModels';
+
+const nou = (llavor = 1): void => { setSeed(llavor); nouPartit(); };
+
+/** Juga n passos triant sempre la primera opció disponible dels menús (només per provar el nucli). */
+function juga(n: number): void {
+  for (let i = 0; i < n; i++) {
+    if (state.mode === 'DUEL') {
+      const m = menuActual();
+      if (m) { const it = botonsMenu(m); const k = it.findIndex((x: any) => x.enabled !== false); escullBoto(it[k < 0 ? 0 : k], k < 0 ? 0 : k); }
+      else state.mode = 'PATINATGE';
+    } else pasPartit(1 / 60);
+    state.fxq = [];
+  }
+}
+const resum = () => JSON.stringify({ s: state.score, t: Math.round(state.t * 1000), b: [state.ball.x.toFixed(3), state.ball.y.toFixed(3)], m: state.mode, c: state.clock.toFixed(2) });
+
+describe('partit', () => {
+  it('és determinista: la mateixa llavor dona el mateix partit', () => {
+    nou(7); juga(1800); const a = resum();
+    nou(7); juga(1800); expect(resum()).toBe(a);
+  });
+  it('la bola no surt mai de la pista i el marcador és un enter', () => {
+    nou(3);
+    for (let i = 0; i < 2400; i++) {
+      juga(1);
+      expect(state.ball.x).toBeGreaterThanOrEqual(0); expect(state.ball.x).toBeLessThanOrEqual(20);
+      expect(state.ball.y).toBeGreaterThanOrEqual(0); expect(state.ball.y).toBeLessThanOrEqual(40);
+    }
+    expect(Number.isInteger(state.score[0]) && Number.isInteger(state.score[1])).toBe(true);
+  });
+});
+
+describe('duel (fórmules del GDD)', () => {
+  const prepara = (atk: string, def: string, pot: number) => {
+    nou(1); CONFIG.variance.value = 0;
+    const att = state.teams[0].players[2], porter = state.teams[1].players[0];
+    att.stats.potenciaXut = pot; att.stats.precisio = pot; att.stamina = att.maxStamina; att.x = 10; att.y = 6; porter.stamina = porter.maxStamina;
+    return { kind: 'shot', att, def: porter, atkAct: atk, defAct: def, special: null, phase: 1 } as any;
+  };
+  it('un xut molt superior és gol', () => { const d = prepara('x_pala', 'k_angle', 900); avalua(d); expect(d.res).toBe('goal'); });
+  it('regla del patí: un gol amb la rematada del patí s\'anul·la', () => { const d = prepara('x_pati', 'k_angle', 900); avalua(d); expect(d.res).toBe('anul'); });
+  it('un xut molt fluix és aturada o rebot, mai gol', () => { const d = prepara('x_pala', 'k_guant', 1); avalua(d); expect(['save', 'rebound']).toContain(d.res); });
+  it('el bonus tàctic compta: la cullera contra l\'estirada de guant penalitza', () => {
+    const a = prepara('x_cullera', 'k_guant', 70); avalua(a); const b = prepara('x_cullera', 'k_angle', 70); avalua(b);
+    expect(a.vatk).toBeLessThan(b.vatk);
+  });
+});
+
+describe('faltes', () => {
+  it('a la 5a falta d\'equip fora de l\'àrea hi ha lliure directe', () => {
+    nou(1); const def = state.teams[0].players[1]; def.x = 10; def.y = 20; state.teams[0].fouls = 4;
+    const d: any = { def, att: state.teams[1].players[1], defAct: 'd_entrada' };
+    decideixFalta(d); expect(state.teams[0].fouls).toBe(5); expect(d.after).toBe('free');
+  });
+  it('una falta dins de la pròpia àrea és penal', () => {
+    nou(1); const def = state.teams[0].players[1]; def.x = 10; def.y = 35; state.teams[0].fouls = 0;
+    const d: any = { def, att: state.teams[1].players[1], defAct: 'd_entrada' };
+    decideixFalta(d); expect(d.after).toBe('penal');
+  });
+});

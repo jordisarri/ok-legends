@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OK Legends</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; margin: 0 auto; touch-action: none; }
+  #nomEquip { position: absolute; display: none; box-sizing: border-box; text-align: center; color: #fff; background: #0a1060; border: 2px solid #fff; padding: 0 6px; outline: 2px solid #35c4ff; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<input id="nomEquip" maxlength="22" placeholder="HC Alpicat" autocomplete="off" spellcheck="false">
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
