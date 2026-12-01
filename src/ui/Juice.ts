@@ -96,6 +96,7 @@ export class Juice {
           this.esclat(W / 2, 120, 40, { forma: 'confeti', cols: [0xd7263d, 0xf2c200, 0x35c4ff, 0x7dff9a, 0xffffff, 0xff9ff3], vmin: 80, vmax: 320, g: 260, vida: 2.2, angle: -Math.PI / 2, obertura: 1.4, mida: 3 }); break;
         case 'GOL_ANULAT': so('buzzer'); break;
         case 'ATURADA': break;
+        case 'FORA': so('fusta'); break;
         case 'REBOT_VIU': so('estrelles'); { const p = ptRadar(e.x, e.y); this.esclat(p.x, p.y, 12, { forma: 'estrella', cols: [0xffd23f, 0xffffff], vida: 0.8, g: 0, mida: 3 }); this.anell(p.x, p.y, 0xffd23f, 34, 3); } break;
         case 'FALTA': so('xiulet'); this.vibra(60); break;
         case 'BANNER': so(e.clau === 'anul' ? 'buzzer' : 'xiulet'); break;

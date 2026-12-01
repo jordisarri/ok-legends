@@ -6,7 +6,7 @@ import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, no
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
 import { KITS, EQUIP } from '../data/equipament';
-import { empenyMenu, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter } from './MenuModels';
+import { obreMenuAccio, empenyMenu, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter } from './MenuModels';
 
 // Màquina d'estats del partit: PATINATGE (temps real al radar), DUEL (temps congelat, menú JRPG)
 // i CINEMATICA (el visor superior resol la jugada). També gols, parts, faltes i lliures directes.
@@ -67,6 +67,7 @@ export function nouPartit() {
 // ---------------------------------------------------------------- posicions i possessió
 export function donaBola(p) {
   const b = state.ball; b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
+  state.menuOferit = false; // possessió nova: es tornarà a oferir el menú
   state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); // després de rebre la bola, 1-2 s de patinatge abans de res més
   if (p.keeper) p.hold = 1.1;
 }
@@ -141,6 +142,8 @@ export function pasPartit(dt) {
   const k = s.ball.carrier;
   if (k && k.keeper) { k.hold -= dt; if (k.hold <= 0) porterRepartix(k); }
   if (s.mode === 'PATINATGE') comprovaDuel();
+  // quan l'equip de l'usuari té la bola, el joc s'atura una vegada per oferir el menú (hi ha alguna cosa a fer)
+  if (s.mode === 'PATINATGE' && tune.pausa_possessio && s.ball.carrier && s.ball.carrier.team === 0 && !s.ball.carrier.keeper && !s.menuOferit && s.duelCool <= 0) { s.menuOferit = true; obreMenuAccio(); }
   temporitzadorsTargetes(dt);
   if (s.mode !== 'PATINATGE') return;
   // rellotge pausat: cada `tick_s` segons reals baixa 10 segons de partit (29:50 -> 29:40 -> ...)
@@ -201,7 +204,7 @@ export function golMarcat(equip, perPati) {
   }
   emet('GOL', { equip, score: state.score.slice() });
   state.mode = 'CINEMATICA';
-  state.cine = { kind: 'goal', t: 0, dur: 3.4, team: equip, scorer: state.lastShooter && state.lastShooter.team === equip ? state.lastShooter : jugadorsPista(equip)[0], despres: () => {
+  state.cine = { kind: 'goal', t: 0, dur: 2.6, team: equip, scorer: state.lastShooter && state.lastShooter.team === equip ? state.lastShooter : jugadorsPista(equip)[0], despres: () => {
     if (state.golden) { acabaPartit(); return; }
     sacada(1 - equip); state.mode = 'PATINATGE';
   } };
@@ -241,7 +244,7 @@ export function acabaPartit() {
 /** Obre un duel. `forcat` ('shot'|'pass') força el tipus quan el rival juga sense defensor a prop. */
 export function iniciaDuel(att, def, manual, forcat?) {
   const d = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat };
-  state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.9;
+  state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.45;
   emet('DUEL', { att, def, manual });
   if (att.team === 0) { empenyMenu(menuAtac(d)); return; }
   planificaAtacIA(d);
@@ -325,6 +328,12 @@ export function resultatXut(d) {
   if (d.res === 'goal' || d.res === 'anul') {
     b.carrier = null; b.x = 10; b.y = atacPorteriaY(att.team) + (att.team === 0 ? -0.4 : 0.4); b.vx = b.vy = 0;
     b.skate = ACT[d.atkAct].skate; golMarcat(att.team, d.res === 'anul');
+  } else if (d.res === 'fora') { // surt fora: rebota a la tanca del fons i torna a la pista com a pilota solta
+    const gl = atacPorteriaY(att.team), cap = att.team === 0 ? -1 : 1;
+    b.carrier = null; b.recv = null; b.skate = false; b.lastTeam = att.team;
+    b.x = clamp(10 + (rng() < 0.5 ? -1 : 1) * (3 + rng() * 5), 1.5, 18.5); b.y = gl + cap * 0.6; b.vx = (rng() * 2 - 1) * 3; b.vy = cap * (7 + rng() * 3);
+    att.noPick = 0.4; def.noPick = 0.4; att.stun = 0;
+    emet('FORA', { x: b.x, y: b.y });
   } else if (d.res === 'save') { donaBola(def); emet('ATURADA', { p: def }); }
   else { // rebot viu: la bola surt solta dins l'àrea de 9 x 5,40 (o cap a la tanca si el porter la desvia)
     const gl = defensaPorteriaY(def.team), endins = def.team === 0 ? -1 : 1;

@@ -55,10 +55,10 @@ nucli es prova sense pantalla (`tests/unit/core.test.ts`) i l'aspecte es pot can
 
 ## Ritme i accions (especificació Captain Tsubasa III)
 
-- **Rellotge pausat**: baixa de 10 en 10 segons de partit (10:00 → 09:50 → ...), un tic cada `tick_s` = 1,2 s reals
+- **Rellotge pausat**: baixa de 10 en 10 segons de partit (10:00 → 09:50 → ...), un tic cada `tick_s` = 0,6 s reals
   (`minuts_part`, `tick_s` a `data/config.json`). Cada part és de 10 minuts i el gol d'or compta de 10 en 10.
 - **Pauses**: quan prems ACCIÓ o un defensa entra al radi, el temps s'atura i s'obre el menú. Després de rebre la bola hi ha
-  `pickup_cool` = 1,5 s de patinatge abans que pugui passar res més. Cada frase del narrador espera el seu beat (2,6 s).
+  `pickup_cool` = 0,8 s de patinatge abans que pugui passar res més. Cada frase del narrador espera el seu beat (1,1 s).
 - **FRZ (energia)**: 500 punts, visibles a dalt. Baixa lentament en patinar (`frz_patinar`) i es recupera quan s'atura
   (`frz_recupera`); les tècniques costen 120-200 punts.
 - **Estadístiques**: PAT, REG, PAS, XUT, BLQ, ENT; porter: BLC i DES (`src/data/accions.ts`, `equips.ts`).
@@ -68,6 +68,8 @@ nucli es prova sense pantalla (`tests/unit/core.test.ts`) i l'aspecte es pot can
   Xut forçat (XUT vs BLQ) · Tècnica especial · Protegir la bola (gratis).
 - **Duel defensiu**: Entrada d'estic (ENT vs REG, risc de falta) · Bloqueig de trajectòria (BLQ vs PAS/XUT) · Marcatge (PAT vs REG).
 - **Porter**: Blocar (BLC) o Desviar amb les guardes (DES, deixa rebot viu).
+- **Xuts fora**: un xut pot anar fora (segons PAS, distància i tipus) i la pilota rebota a la tanca del fons i torna a la pista.
+- **Pausa quan hi ha alguna cosa a fer**: un duel amb un defensa, i una vegada per cada possessió nova de l'usuari (`pausa_possessio`).
 - **Faltes**: a la 10a falta d'equip, lliure directe 1 contra 1 (després cada 5 més).
 
 ## Com es composa la imatge
@@ -81,7 +83,7 @@ nucli es prova sense pantalla (`tests/unit/core.test.ts`) i l'aspecte es pot can
   córrer. Les línies de velocitat i el flaix surten **només als xuts especials i als gols**.
 - **Decisions sense cares**: quan cal triar, es veu l'escena del partit (l'atacant de perfil i el defensa
   d'esquena en primer pla, o el xutador davant la porteria), no retrats.
-- **Narrador i beats**: cada jugada es conta MOLT lenta en beats (`beat_s` a `data/config.json`, 2,6 s per beat). Cada beat té
+- **Narrador i beats**: cada jugada es conta àgil però llegible en beats (`beat_s` a `data/config.json`, 1,1 s per beat). Cada beat té
   una frase del narrador (`src/ui/Guio.ts`, textos a `src/i18n/ca.ts`) amb la seva imatge i una animació mínima
   (cames, pilota, camp). Regat i passada: 4 beats; xut: 5 beats (el xutador en un pla, el porter en un altre, mai junts).
   Frases: «va a per la pilota», «no hi arriba», «la recull X», «deixa enrere el defensa», «fa un xut de pala»,

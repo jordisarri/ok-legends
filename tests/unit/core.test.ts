@@ -3,7 +3,7 @@
 // es pot provar així. Cada prova obre un partit nou amb la mateixa llavor.
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
-import { nouPartit, pasPartit, donaBola } from '../../src/core/MatchEngine';
+import { nouPartit, pasPartit, donaBola, resultatXut } from '../../src/core/MatchEngine';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { botonsMenu, escullBoto, menuActual } from '../../src/core/MenuModels';
 
@@ -82,5 +82,24 @@ describe('ritme pausat (Captain Tsubasa III)', () => {
     nou(1); const p = state.teams[0].players[2]; state.duelCool = 0;
     donaBola(p);
     expect(state.duelCool).toBeGreaterThanOrEqual(CONFIG.pickup_cool.value);
+  });
+});
+
+describe('xuts que van fora', () => {
+  it('un xut poc precís de lluny pot anar fora', () => {
+    let fora = 0;
+    for (let llavor = 1; llavor <= 60; llavor++) {
+      nou(1); setSeed(llavor); CONFIG.variance.value = 0;
+      const att = state.teams[0].players[2]; att.stats.PAS = 10; att.stats.XUT = 60; att.stamina = att.maxStamina; att.x = 10; att.y = 26; state.teams[1].players[0].stamina = 500;
+      const d: any = { kind: 'shot', att, def: state.teams[1].players[0], atkAct: 'x_slap', defAct: 'k_bloca', special: null, phase: 1 };
+      avalua(d); if (d.res === 'fora') fora++;
+    }
+    expect(fora).toBeGreaterThan(0);
+  });
+  it('la pilota que surt fora queda solta dins de la pista i rebota a la tanca', () => {
+    nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[0];
+    resultatXut({ att, def, atkAct: 'x_slap', res: 'fora' } as any);
+    expect(state.ball.carrier).toBeNull();
+    for (let i = 0; i < 300; i++) { pasPartit(1 / 60); expect(state.ball.y).toBeGreaterThanOrEqual(0); expect(state.ball.y).toBeLessThanOrEqual(40); }
   });
 });

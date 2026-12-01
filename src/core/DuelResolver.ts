@@ -1,7 +1,7 @@
 import { state, tune, rng } from './rt';
 import { defensaPorteriaY, atacPorteriaY } from './types';
 import { nivellIA, forcaAtacIA } from './TacticsAI';
-import { lerp, dist, emet, efectiva, factorEnergia, rivalProper } from './MatchEngine';
+import { lerp, dist, emet, efectiva, factorEnergia, rivalProper, clamp } from './MatchEngine';
 import { ACT, COUNTER } from '../data/accions';
 
 // Resolució matemàtica dels duels atac contra defensa (fórmules del GDD, apartat 4.3), faltes i
@@ -46,8 +46,11 @@ export function avalua(d) {
   vatk *= 1 + (rng() * 2 - 1) * v; vdef *= 1 + (rng() * 2 - 1) * v;
   d.vatk = vatk; d.vdef = vdef;
   if (A.kind === 'shot') {
-    const marge = vdef - vatk;
-    if (vatk > vdef) d.res = A.skate ? 'anul' : 'goal'; // regla del patí: gol anul·lat
+    const marge = vdef - vatk, dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));
+    // un xut pot anar fora segons la precisió, la distància i el tipus; llavors rebota a la tanca del fons
+    const pFora = clamp(0.05 + Math.max(0, dg - 8) * 0.012 - (efectiva(att, 'PAS') - 60) * 0.002 + (base === 'x_slap' ? 0.06 : 0) + (base === 'xut_forcat' ? 0.08 : 0) - (d.special ? 0.04 : 0), 0, 0.4);
+    if (rng() < pFora) d.res = 'fora';
+    else if (vatk > vdef) d.res = A.skate ? 'anul' : 'goal'; // regla del patí: gol anul·lat
     else if (d.defAct === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
     else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';
@@ -70,7 +73,7 @@ export function clauResultat(d) {
   if (d.special && A.kind === 'dribble') return d.win ? 'free2' : 'freeDribbleFail';
   if (A.kind === 'dribble') return d.win ? 'dribbleWin' : 'dribbleLose';
   if (A.kind === 'pass') return d.win ? 'passWin' : 'passLose';
-  return d.res === 'anul' ? 'anul' : d.res;
+  return d.res;
 }
 
 /** Falta del defensor: suma la falta d'equip, decideix la targeta i què passa després. */

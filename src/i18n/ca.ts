@@ -31,7 +31,7 @@ export const T: any = {
   res: {
     dribbleWin: 'REGAT SUPERAT!', dribbleLose: 'HA PERDUT LA BOLA!',
     passWin: 'PASSADA COMPLETADA!', passLose: 'PASSADA INTERCEPTADA!',
-    goal: 'GOOOL!', save: 'ATURADA DEL PORTER!', rebound: 'REBOT VIU!', pal: 'LA PILOTA TOCA EL PAL!',
+    goal: 'GOOOL!', save: 'ATURADA DEL PORTER!', rebound: 'REBOT VIU!', pal: 'LA PILOTA TOCA EL PAL!', fora: 'EL XUT SURT FORA!',
     anul: 'GOL ANUL·LAT!', falta: 'FALTA!',
     free2: 'PORTER SUPERAT! ARA XUTA!', freeDribbleFail: 'EL PORTER ES QUEDA LA BOLA!',
   },
@@ -104,5 +104,6 @@ export const T: any = {
     pal: () => `La pilota toca el pal!`,
     anul: () => `Però el patí ha tocat la pilota: el gol s'anul·la.`,
     desviada: (p: string) => `${p} la desvia cap a la tanca.`,
+    fora: (a: string) => `El xut de ${a} surt desviat! La pilota rebota a la tanca i torna al joc.`,
   },
 };

@@ -64,7 +64,7 @@ export class Narrator {
     const y0 = d ? 456 : 356, alt = d ? 180 : 280;
     this.spr.setPosition(70, y0 + alt - 24); this.nom.setPosition(12, y0 + alt - 18);
     const cur = this.frase(c);
-    const n = Math.max(0, Math.floor((t - cur.t0) * 30)), txt = cur.s.slice(0, n);
+    const n = Math.max(0, Math.floor((t - cur.t0) * 55)), txt = cur.s.slice(0, n);
     this.tx.setText(txt).setPosition(150, y0 + 12).setWordWrapWidth(196);
     const parlant = n < cur.s.length;
     this.spr.setTexture(spriteNarrador(this.scene, parlant && Math.floor(state.t * 8) % 2 === 0));

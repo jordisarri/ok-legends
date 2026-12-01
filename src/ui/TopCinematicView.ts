@@ -144,7 +144,8 @@ export class TopCinematicView {
     g.lineStyle(3, 0xff7a2a, 1); g.lineBetween(o + x0, yb, o + x0, top); g.lineBetween(o + x0, top, o + x1, top); g.lineBetween(o + x1, top, o + x1, yb);
   }
   private cineXut(c: any, b: number, p: number): void {
-    const d = c.d, att = d.att, A = ACT[d.atkAct], base = A.base || d.atkAct, tg = OBJ_XUT[base] || [0, -40], S = this.S, esp = this.especial(d), erra = d.res === 'goal' || d.res === 'anul';
+    const d = c.d, att = d.att, A = ACT[d.atkAct], base = A.base || d.atkAct, S = this.S, esp = this.especial(d), erra = d.res === 'goal' || d.res === 'anul', fora = d.res === 'fora';
+    const tgPla = OBJ_XUT[base] || [0, -40], tg: [number, number] = fora ? [tgPla[0] >= 0 ? 150 : -150, -80] : tgPla; // fora: passa de llarg del marc
     if (b === 0) { // s'enfila cap a porteria (la porteria al fons, buida)
       S.fons('pista', { scroll: -c.t * 40 }); this.marc(330, 70, 48);
       this.sp('att', att, this.cadencia(4), lerp(40, 160, p), 312, 3.0); this.bola(lerp(40, 160, p) + 62, 308, 2.6);
@@ -163,7 +164,8 @@ export class TopCinematicView {
       S.fons('pista', { scroll: 0 });
       this.goalPla(erra ? { t: p, x: 180 + tg[0], y: 225 + tg[1] * 0.8 } : null); this.porter(c, 1, 180);
       let bx = 180 + tg[0], by = 225 + tg[1] * 0.8 + 6;
-      if (erra) by += 40 * p;
+      if (fora) { const k = seg(p, 0.1, 1); bx = lerp(180 + tg[0], tg[0] > 0 ? 250 : 110, k); by = lerp(225 + tg[1] * 0.8, 296, k) - 70 * Math.sin(k * Math.PI); if (k > 0 && k < 0.15) { S.gFront.lineStyle(3, 0xffffff, 1 - k / 0.15); S.gFront.strokeCircle(S.ox + 180 + tg[0], 160, 14); } }
+      else if (erra) by += 40 * p;
       else if (d.pal) { const k = seg(p, 0, 0.5), r = seg(p, 0.5, 1); bx = r > 0 ? lerp(60, 140, r) : lerp(180 + tg[0], 60, k); by = r > 0 ? lerp(210, 295, r) - 40 * Math.sin(r * Math.PI) : lerp(225 + tg[1] * 0.8, 210, k); if (r > 0) { S.gFront.lineStyle(3, 0xffffff, 1 - r); S.gFront.strokeCircle(S.ox + 60, 210, 6 + r * 18); } }
       else if (d.res === 'rebound') { bx = lerp(180 + tg[0], 40, p); by = lerp(225 + tg[1] * 0.8, 290, p) - 60 * Math.sin(p * Math.PI); }
       else { bx = 214; by = 236; }
@@ -175,7 +177,8 @@ export class TopCinematicView {
     const d = c.d, def = d.def; if (!def) return;
     const base = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca', erra = d.res === 'goal' || d.res === 'anul', xut = ACT[d.atkAct].base || d.atkAct;
     const tgx = (OBJ_XUT[xut] || [0, 0])[0], cap = erra ? (tgx > 0 ? -1 : 1) : (tgx > 0 ? 1 : -1);
-    if (base === 'k_desvia') this.sp('por', def, u > 0.25 ? 'k_dive' : 'k_idle', x + cap * 60 * u, 300 - 20 * u, 3.2, cap < 0);
+    if (d.res === 'fora') this.sp('por', def, 'k_idle', x, 304, 3.2);
+    else if (base === 'k_desvia') this.sp('por', def, u > 0.25 ? 'k_dive' : 'k_idle', x + cap * 60 * u, 300 - 20 * u, 3.2, cap < 0);
     else this.sp('por', def, u > 0.3 ? (xut === 'x_cullera' ? 'k_atrapa' : 'k_guardes') : 'k_idle', x, 304, 3.2);
   }
 
