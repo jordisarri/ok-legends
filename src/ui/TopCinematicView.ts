@@ -23,7 +23,7 @@ import { Juice } from './Juice';
 import { spriteJugador, spriteBola } from './VectorArt';
 import { so } from './Sfx';
 import { puntaEstic, NUM_ESQUENA, PX } from './Sprites';
-import { beatPla } from '../core/Beats';
+import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
 
 const S_M = 26;                                        // píxels per metre a la vista lateral
@@ -185,7 +185,7 @@ export class TopCinematicView {
     if (c.kind === 'goal') return this.cineGol(c);
     if (c.kind === 'banner') return this.cineBanner(c);
     this.dir = c.d.att.team === 0 ? 1 : -1;
-    const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
+    const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b, finalAuto(c)), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
     this.sons(c, b);
     if (c.kind === 'sacada') this.cineSacada(c, b, p); else if (c.kind === 'dribble') this.cineRegat(c, b, p); else if (c.kind === 'pass') this.cinePassada(c, b, p); else this.cineXut(c, b, p);
   }

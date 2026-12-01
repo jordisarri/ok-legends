@@ -9,7 +9,7 @@ export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
 import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats } from './DuelResolver';
-import { beatPla } from './Beats';
+import { beatPla, finalAuto } from './Beats';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
 import { EQUIP, COLORS_PER_DEFECTE, kitPropi, kitRival } from '../data/equipament';
@@ -331,7 +331,7 @@ export function llancaJugada(d: Duel) {
 export function pasCinematica(dt: number) {
   const c = state.cine; if (!c) { state.mode = 'PATINATGE'; return; }
   if (c.d) { // una jugada: els beats quiets esperen un clic; els de pilota en vol avancen sols (core/Beats.ts)
-    c.bt += dt; const pl = beatPla(c.kind, c.beat);
+    c.bt += dt; const pl = beatPla(c.kind, c.beat, finalAuto(c));
     if (pl.auto && c.bt >= pl.dur) passaBeat(c);
     return;
   }
@@ -343,8 +343,7 @@ export function pasCinematica(dt: number) {
  */
 export function avancaCinematica() {
   const c = state.cine; if (!c || !c.d) return;
-  if (c.kind === 'sacada' && c.beat === 0) { passaBeat(c); return; } // el xiulet de la sacada es pot saltar amb un clic
-  if (beatPla(c.kind, c.beat).auto) return; // els beats avancen sols: un clic no els accelera
+  if (beatPla(c.kind, c.beat, finalAuto(c)).auto) return; // pilota en vol / resultat automàtic: l'escena no s'atura ni s'accelera amb un clic
   if (!c.complet) { c.forcaText = true; return; }
   passaBeat(c);
 }

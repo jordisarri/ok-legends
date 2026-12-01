@@ -17,7 +17,10 @@ export const BASE = 0.92;
 /** Pose del joc → nom del PNG (les poses de xut es poden demanar directament, p. ex. `xut_giro_copeja`). */
 const ALIAS: Record<string, string> = {
   idle: 'idle', corre0: 'patina_1', corre1: 'patina_2', corre2: 'patina_3', corre3: 'patina_2',
-  carrega: 'xut_ras_carrega', copeja: 'xut_ras_copeja', driblat: 'driblat', defensa: 'defensa', cau: 'cau', celebra: 'celebra',
+  carrega: 'xut_pala_carrega', copeja: 'xut_pala_copeja', driblat: 'driblat', defensa: 'defensa', cau: 'cau', celebra: 'celebra',
+  // totes les variants de xut reaprofiten les poses de pala (la diferència la fan la càmera, la pilota i els efectes)
+  xut_ras_carrega: 'xut_pala_carrega', xut_ras_copeja: 'xut_pala_copeja', xut_reves_carrega: 'xut_pala_carrega', xut_reves_copeja: 'xut_pala_copeja',
+  xut_giro_carrega: 'xut_pala_carrega', xut_giro_copeja: 'xut_pala_copeja', xut_lliscant_carrega: 'xut_pala_carrega', xut_lliscant_copeja: 'xut_pala_copeja',
   esquena: 'esquena', esq_xut0: 'esq_xut0', esq_xut1: 'esq_xut1',
   k_idle: 'porter_idle', k_guardes: 'porter_guardes', k_dive: 'porter_dive', k_atrapa: 'porter_atrapa', kf0: 'porter_cara', kf1: 'porter_cara_amunt',
 };
