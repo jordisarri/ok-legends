@@ -1,4 +1,4 @@
-import { emet } from './MatchEngine';
+import { emet } from './util';
 
 // Tipus del domini (només documentació JSDoc). En el port a Phaser/TypeScript això passa a ser
 // src/core/types.ts amb les interfícies del GDD (PlayerStats, Player, SignatureMove...).

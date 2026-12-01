@@ -1,6 +1,7 @@
 import { state, tune, rng } from './rt';
 import { defensaPorteriaY, atacPorteriaY } from './types';
-import { clamp, lerp, dist, pick, jugadorsPista, porterDe, teBola, rivalProper, fondariaBola, sacada, velocitat, mouA, iniciaDuel } from './MatchEngine';
+import { clamp, lerp, dist, pick } from './util';
+import { jugadorsPista, porterDe, teBola, rivalProper, fondariaBola, sacada, velocitat, mouA, iniciaDuel } from './MatchEngine';
 import { ACT, COUNTER } from '../data/accions';
 import { FORM } from '../data/equips';
 
@@ -37,7 +38,7 @@ export function movimentIA(dt) {
     const fs = jugadorsPista(t);
     for (const p of fs) {
       if (t === 0 && p === state.ctrl) continue;
-      const vel = velocitat(p) * (t === 0 ? 0.92 : 1);
+      const vel = velocitat(p) * (t === 0 ? tune.vel_usuari_factor : 1);
       if (b.carrier === p) { portadorIA(p, dt); continue; }
       if (b.recv === p) { mouA(p, b.x + b.vx * 0.3, b.y + b.vy * 0.3, dt, vel * 1.05); continue; }
       let objectiu = posicioBase(p);
@@ -79,7 +80,7 @@ export function portadorIA(c, dt) {
 export function jugadaLliureIA(c) {
   const dg = Math.abs(c.y - atacPorteriaY(c.team));
   if (dg <= tune.ai_shot_dist && state.playT > tune.ai_ramp_start * 0.5) iniciaDuel(c, null, false, 'shot');
-  else if (rng() < 0.3 && objectiuPassada(c)) iniciaDuel(c, null, false, 'pass');
+  else if (rng() < tune.ai_prob_passada && objectiuPassada(c)) iniciaDuel(c, null, false, 'pass');
 }
 
 /** Tria la jugada d'atac del rival: xut a prop de la porteria, a vegades passada, sinó regat. */
@@ -91,17 +92,17 @@ export function planificaAtacIA(d) {
   if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? pick(['p_rasa', 'p_aixecada', 'p_tanca']) : null; }
   if (!act && (d.forcat === 'shot' || d.special)) {
     act = d.special ? (dg < 6.5 ? 'x_ras' : pick(['x_cullera', 'x_slap'])) : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
-    const sg = signatura('SHOOT'); if (sg && rng() < 0.3) act = sg;
+    const sg = signatura('SHOOT'); if (sg && rng() < tune.ai_prob_signatura) act = sg;
   }
   if (!act && !d.forcat && dg <= tune.ai_shot_dist + 2 && state.playT > tune.ai_ramp_start * 0.5) {
     act = marcat ? 'xut_forcat' : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
-    const sg = signatura('SHOOT'); if (sg && rng() < 0.3) act = sg;
+    const sg = signatura('SHOOT'); if (sg && rng() < tune.ai_prob_signatura) act = sg;
   }
-  if (!act && !d.forcat && rng() < 0.25) {
+  if (!act && !d.forcat && rng() < tune.ai_prob_xut_lluny) {
     const tg = objectiuPassada(c);
     if (tg) { act = marcat ? 'passada_forcada' : pick(['p_rasa', 'p_aixecada', 'p_tanca']); d.target = tg; }
   }
-  if (!act) { act = pick(['regat', 'ganxo', 'regat']); const sg = signatura('DRIBBLE'); if (sg && rng() < 0.3) act = sg; }
+  if (!act) { act = pick(['regat', 'ganxo', 'regat']); const sg = signatura('DRIBBLE'); if (sg && rng() < tune.ai_prob_signatura) act = sg; }
   if (!potPagar(act)) act = 'conduir'; // sense energia: protegeix la bola (no costa FRZ)
   d.atkAct = act; d.kind = ACT[act].kind;
 }
@@ -129,6 +130,6 @@ export function triaDefensaIA(def, atkId, pool) {
     return millor;
   }
   let a = pick(cand);
-  if (a === 'd_entrada' && rng() < 0.6) a = 'd_marcatge'; // l'entrada agressiva és rara: dificultat suau
+  if (a === 'd_entrada' && rng() < tune.ai_prob_entrada_suau) a = 'd_marcatge'; // l'entrada agressiva és rara: dificultat suau
   return a;
 }

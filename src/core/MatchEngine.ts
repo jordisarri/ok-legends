@@ -1,5 +1,8 @@
 import { state, tune, rng, setSeed, resetState, CONFIG, seedFrom } from './rt';
+import { T } from '../i18n/ca';
 import { defensaPorteriaY, atacPorteriaY, avant } from './types';
+import { clamp, lerp, dist, pick, emet } from './util';
+export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
 import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats } from './DuelResolver';
@@ -16,14 +19,9 @@ import { obreMenuAccio, empenyMenu, menuAtac, menuXuts, menuEspecial, menuDefens
 // en animacions i sons. Dependències globals: state, tune, rng, params, CONFIG (injectables).
 // Port: src/core/MatchEngine.ts.
 
-export const OPCIONS = { name: 'HC Alpicat', kit: 'home' }; // nom i equipació triats al títol
-export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-export const lerp = (a, b, t) => a + (b - a) * t;
-export const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-export const pick = arr => arr[Math.floor(rng() * arr.length)];
+export const OPCIONS = { name: T.nomPerDefecte, kit: 'home' }; // nom i equipació triats al títol
 
 /** Cua d'esdeveniments cap a la capa visual (tremolor, partícules, sons...). */
-export function emet(t, dades?) { if (state && state.fxq) state.fxq.push({ t, ...(dades || {}) }); }
 
 // ---------------------------------------------------------------- jugadors i consultes
 export function creaEquip(idx, dades, kit, nom) {
@@ -51,7 +49,7 @@ export const fondariaBola = t => clamp(t === 0 ? (37 - state.ball.y) / 34 : (sta
 export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
   const kit0 = OPCIONS.kit === 'away' ? KITS.away : KITS.home;
-  const t0 = creaEquip(0, TEAMS.alpicat, kit0, (OPCIONS.name || '').trim() || 'HC Alpicat');
+  const t0 = creaEquip(0, TEAMS.alpicat, kit0, (OPCIONS.name || '').trim() || T.nomPerDefecte);
   const t1 = creaEquip(1, TEAMS.olimpic, KITS.rival, TEAMS.olimpic.name);
   resetState({
     t: 0, mode: 'PATINATGE', half: 1, clock: tune.minuts_part * 60, tickT: 0, golden: false, goldenT: 0, playT: 0,

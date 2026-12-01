@@ -1,7 +1,8 @@
 import { state, tune, rng } from './rt';
 import { defensaPorteriaY, atacPorteriaY } from './types';
 import { nivellIA, forcaAtacIA } from './TacticsAI';
-import { lerp, dist, emet, efectiva, factorEnergia, rivalProper, clamp } from './MatchEngine';
+import { lerp, dist, emet, clamp } from './util';
+import { efectiva, factorEnergia, rivalProper } from './MatchEngine';
 import { ACT, COUNTER } from '../data/accions';
 
 // Resolució matemàtica dels duels atac contra defensa (fórmules del GDD, apartat 4.3), faltes i
@@ -24,8 +25,8 @@ export function avalua(d) {
   let fDist = 1;
   if (A.kind === 'shot' && !d.special) {
     const dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));
-    fDist = (base === 'x_slap' || A.effect === 'XUT_ATURADOR') ? 1 + 0.01 * Math.max(0, dg - 16) : 1 + 0.025 * Math.max(0, dg - 7);
-    fDist = Math.min(fDist, 1.4);
+    fDist = (base === 'x_slap' || A.effect === 'XUT_ATURADOR') ? 1 + tune.penal_distancia_slap * Math.max(0, dg - tune.dist_slap_llunya) : 1 + tune.penal_distancia_xut * Math.max(0, dg - tune.dist_xut_llunya);
+    fDist = Math.min(fDist, tune.penal_distancia_max);
   }
   // bonus tàctic: pedra-paper-tisora entre la jugada i la resposta
   let bonus = 0;
@@ -34,8 +35,8 @@ export function avalua(d) {
     if (A.effect === 'AIXECADA_IMPARABLE' && d.defAct === 'd_bloqueig') bonus = Math.max(bonus, 50);
   }
   let vatk = valorStat(att, A.stat) * A.mult * factorEnergia(att) * (1 + bonus / 100) * (att.team === 1 ? forcaAtacIA() : 1);
-  if (d.phase === 2) vatk *= 1.25; // segon torn del lliure directe: porter ja superat
-  if (A.kind === 'shot' && !d.special) { const o = rivalProper(att); if (o && dist(o, att) < 3) vatk *= 0.92; }
+  if (d.phase === 2) vatk *= tune.bonus_segon_torn; // segon torn del lliure directe: porter ja superat
+  if (A.kind === 'shot' && !d.special) { const o = rivalProper(att); if (o && dist(o, att) < 3) vatk *= tune.penal_xut_marcat; }
   let vdef = 0;
   if (def && d.defAct) {
     const D = ACT[d.defAct];

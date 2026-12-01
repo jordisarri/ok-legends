@@ -1,6 +1,7 @@
 import { state, tune } from './rt';
 import { PISTA } from './types';
-import { clamp, emet, donaBola, golMarcat } from './MatchEngine';
+import { clamp, emet } from './util';
+import { donaBola, golMarcat } from './MatchEngine';
 
 // Física de la bola al radar: trajectòria, rebots reals contra la tanca (amb cantonades
 // arrodonides), xarxa sòlida per darrere i detecció de gol. Port: src/core/PhysicsRadar.ts.

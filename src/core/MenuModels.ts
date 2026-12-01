@@ -1,8 +1,8 @@
 import { tune } from './rt';
-import { dist as distancia } from './MatchEngine';
+import { dist as distancia, emet, dist } from './util';
 import { state } from './rt';
 import { POOL_DEF, POOL_PORTER } from './DuelResolver';
-import { dist, emet, jugadorsPista, rivalProper, iniciaDuel, atacantDecideix, defensorDecideix } from './MatchEngine';
+import { jugadorsPista, rivalProper, iniciaDuel, atacantDecideix, defensorDecideix } from './MatchEngine';
 import { ACT } from '../data/accions';
 import { FORM_ORDER } from '../data/equips';
 import { T } from '../i18n/ca';

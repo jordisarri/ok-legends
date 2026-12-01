@@ -69,8 +69,13 @@ export class TacticalMenu {
     g.fillStyle(col, a); g.fillPoints([{ x: X0 + 8, y: ys }, { x: X0 + WF - 6, y: ys }, { x: X0 + WF - 14, y: ys + FILA - 3 }, { x: X0 + 8, y: ys + FILA - 3 }] as any, true);
     g.fillStyle(0x0a0f24, 1); g.fillTriangle(X0 + 13, ys + 8, X0 + 13, ys + FILA - 11, X0 + 22, ys + (FILA - 3) / 2);
     items.forEach((it: any, i: number) => {
-      this.fila[i]?.setPosition(X0 + 28, Y0 + YF + i * FILA + 7 + desl).setColor(i === this.sel ? '#0a0f24' : (it.enabled === false ? '#6f77a0' : '#ffffff')).setStroke(i === this.sel ? '#ffffff' : '#0a0f24', i === this.sel ? 1 : 3);
-      this.cost[i]?.setPosition(X0 + WF - 14, Y0 + YF + i * FILA + 8 + desl).setColor(i === this.sel ? '#0a0f24' : (it.enabled === false ? '#a0485a' : '#ffe14a'));
+      const f = this.fila[i], c = this.cost[i], sel = i === this.sel, en = it.enabled !== false;
+      f?.setPosition(X0 + 28, Y0 + YF + i * FILA + 7 + desl); c?.setPosition(X0 + WF - 14, Y0 + YF + i * FILA + 8 + desl);
+      const clau = `${sel}${en}`; // els colors i el contorn només es refresquen quan canvia la fila (cada canvi repinta el text)
+      if (f && (f as any)._k !== clau) {
+        (f as any)._k = clau; f.setColor(sel ? '#0a0f24' : (en ? '#ffffff' : '#6f77a0')).setStroke(sel ? '#ffffff' : '#0a0f24', sel ? 1 : 3);
+        c?.setColor(sel ? '#0a0f24' : (en ? '#ffe14a' : '#a0485a'));
+      }
     });
     this.cap.forEach((t, i) => t.setPosition(X0 + 14, Y0 + [12, 38][i] + desl));
     // panell esquerre: el jugador que actua, de cos sencer (mai la cara), amb nom, rol i energia

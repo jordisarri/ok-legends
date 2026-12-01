@@ -35,7 +35,7 @@ export class Hud {
     this.part.setText(state.golden ? T.golden : (state.half === 1 ? T.half1 : T.half2));
     this.n0.setText(state.teams[0].name.toUpperCase().slice(0, 14)); this.n1.setText(state.teams[1].name.toUpperCase().slice(0, 13));
     const c = state.ctrl; this.frz.setText(c ? `FRZ ${Math.round(c.stamina)}` : '').setColor(c && c.stamina < 100 ? COL.roig : COL.blau);
-    this.pp.setText(equipPowerPlay() >= 0 && Math.floor(state.t * 4) % 2 ? 'POWER PLAY' : '');
+    this.pp.setText(equipPowerPlay() >= 0 && Math.floor(state.t * 4) % 2 ? T.powerPlay : '');
     this.g.clear(); this.g.fillGradientStyle(0x0a0f24, 0x0a0f24, 0x0a0f24, 0x0a0f24, 0.85, 0.85, 0, 0); this.g.fillRect(0, 0, W, 46);
   }
 }

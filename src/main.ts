@@ -37,7 +37,8 @@ const game = new Phaser.Game({
 
 // window.game.step(): un fotograma de Phaser amb el temps avançat exactament un pas.
 let phaserTime = 0, ultimFotograma = clock.now();
-install({
+// El ganxo només existeix en desenvolupament o amb ?manual=1 (comprovacions); el jugador final no el té.
+if (import.meta.env.DEV || manual) install({
   get scene() { return escena.nom; },
   get state() { return state; },
   press(code: string) { hit.add(code); },

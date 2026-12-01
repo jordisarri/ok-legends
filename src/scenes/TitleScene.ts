@@ -51,7 +51,7 @@ export class TitleScene extends Phaser.Scene {
     enganxaPunter(this);
   }
   private comenca(): void {
-    OPCIONS.name = this.input_.value.trim() || 'HC Alpicat'; this.input_.style.display = 'none'; this.input_.blur();
+    OPCIONS.name = this.input_.value.trim() || T.nomPerDefecte; this.input_.style.display = 'none'; this.input_.blur();
     nouPartit(); so('xiulet'); hit.clear(); taps.length = 0; this.scene.start('match');
   }
   update(_t: number, dtMs: number): void {
