@@ -94,18 +94,28 @@ export class TacticalMenu {
     }
   }
 
-  /** Les estadístiques del jugador sota l'energia, amb les del rival al costat: verd si les teves guanyen, vermell si perden. */
+  /** Les estadístiques del jugador sota l'energia, en paraules clares. A la dreta, el que ha de superar el rival
+   *  (si atacas: la seva defensa o la seva parada; si defenses: el seu nivell d'atac). Verd = guanyes, vermell = perds. */
   private estadistiques(p: any, m: any, desl: number): void {
-    const d = state.duel, rival = d && d.att === p ? d.def : (d && d.def === p ? d.att : null);
-    const files: [string, string][] = p.keeper ? [['BLC', 'XUT'], ['DES', 'XUT']] : [['PAT', 'PAT'], ['REG', 'ENT'], ['PAS', 'BLQ'], ['XUT', 'BLC'], ['BLQ', 'PAS'], ['ENT', 'REG']];
+    const d = state.duel, atac = !!d && d.att === p, rival = d && atac ? d.def : (d && d.def === p ? d.att : null);
+    const v = (j: any, k: string) => efectiva(j, k);
+    const defensa = (j: any) => (v(j, 'ENT') + v(j, 'BLQ')) / 2, parada = (j: any) => (v(j, 'BLC') + v(j, 'DES')) / 2;
+    const atacNivell = (j: any) => (v(j, 'REG') + v(j, 'PAS') + v(j, 'XUT')) / 3;
+    const contra = (j: any) => (j.keeper ? parada(j) : defensa(j));
+    type Fila = [string, number, number | null];
+    let files: Fila[];
+    if (p.keeper) files = [[T.estad.parada, parada(p), rival ? v(rival, 'XUT') : null], [T.estad.reflexos, v(p, 'DES'), rival ? v(rival, 'XUT') : null]];
+    else files = atac
+      ? [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.regat, v(p, 'REG'), rival ? contra(rival) : null], [T.estad.passada, v(p, 'PAS'), rival ? contra(rival) : null], [T.estad.xut, v(p, 'XUT'), rival ? contra(rival) : null]]
+      : [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.defensa, defensa(p), rival ? atacNivell(rival) : null]];
     this.est[18].setText(rival ? rival.name.toUpperCase().slice(0, 9) : '').setColor(COL.gris).setOrigin(1, 0).setPosition(94, Y0 + 184 + desl);
     this.est.forEach((t, i) => { if (i < 18) t.setText(''); });
-    files.forEach(([a, b], i) => {
-      const y = Y0 + 196 + i * 12 + desl, mine = Math.round(efectiva(p, a)), theirs = rival ? Math.round(efectiva(rival, b === 'BLC' && !rival.keeper ? 'BLQ' : b)) : null;
-      const col = theirs == null ? COL.blanc : mine > theirs ? COL.verd : mine < theirs ? COL.roig : COL.blanc;
-      this.est[i * 3].setText(T.estad[a]).setColor(COL.gris).setOrigin(0, 0).setPosition(12, y);
-      this.est[i * 3 + 1].setText(String(mine)).setColor(col).setOrigin(1, 0).setPosition(58, y);
-      this.est[i * 3 + 2].setText(theirs == null ? '' : String(theirs)).setColor(COL.gris).setOrigin(1, 0).setPosition(94, y);
+    files.forEach(([nom, mine, theirs], i) => {
+      const y = Y0 + 198 + i * 15 + desl, a = Math.round(mine), b = theirs == null ? null : Math.round(theirs);
+      const col = b == null ? COL.blanc : a > b ? COL.verd : a < b ? COL.roig : COL.blanc;
+      this.est[i * 3].setText(nom).setColor(COL.gris).setOrigin(0, 0).setPosition(12, y);
+      this.est[i * 3 + 1].setText(String(a)).setColor(col).setOrigin(1, 0).setPosition(80, y);
+      this.est[i * 3 + 2].setText(b == null ? '' : String(b)).setColor(COL.gris).setOrigin(1, 0).setPosition(97, y);
     });
   }
 

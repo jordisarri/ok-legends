@@ -59,7 +59,7 @@ export const T: any = {
   cap: 'Cap', suspes: 'Suspès', fora: 'Fora',
   menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
-  menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { PAT: 'PAT', REG: 'REG', PAS: 'PAS', XUT: 'XUT', BLQ: 'BLQ', ENT: 'ENT', BLC: 'BLC', DES: 'DES' } as Record<string, string>, contraRival: 'RIVAL',
+  menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
   duelMarcat: (n: string) => `${n} et tanca el pas`, headlineDuel: 'DUEL! TRIA LA TEVA JUGADA',
   narrador: 'NARRADOR',
   // frases del narrador (locutor estil Captain Tsubasa)
