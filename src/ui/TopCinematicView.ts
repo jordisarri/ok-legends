@@ -124,7 +124,7 @@ export class TopCinematicView {
   }
 
   private cinePassada(c: any, b: number, p: number): void {
-    const d = c.d, att = d.att, tg = d.target, def = d.def, A = ACT[d.atkAct], ok = d.win || !def, S = this.S, s = 2.3, ypas = 300, yrec = 280, ydef = 312;
+    const d = c.d, att = d.att, tg = d.target, def = d.def, A = ACT[d.atkAct], ok = !d.foul && (d.win || !def), S = this.S, s = 2.3, ypas = 300, yrec = 280, ydef = 312;
     S.fons('pista', { scroll: b === 2 ? -state.t * 30 : 0 });
     this.sp('att', att, b === 0 ? 'idle' : (b === 1 ? (p < 0.5 ? 'carrega' : 'copeja') : 'idle'), 80, ypas, s);
     if (tg) this.sp('tg', tg, b === 0 ? this.cadencia(3) : (b === 2 && ok ? this.cadencia(3) : 'idle'), b === 0 ? lerp(335, 295, p) : (b === 2 ? lerp(295, 285, p) : 290), yrec, s * 0.9, true);

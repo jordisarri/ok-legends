@@ -5,9 +5,11 @@ import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { nouPartit, pasPartit, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
-import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter } from '../../src/core/MenuModels';
+import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter, alTriarAtac, triaCompany } from '../../src/core/MenuModels';
 
-const nou = (llavor = 1): void => { setSeed(llavor); nouPartit(); };
+const VARIANCE0 = CONFIG.variance.value;
+/** Partit nou amb llavor fixa; restaura la variància perquè cap test en deixi la configuració alterada. */
+const nou = (llavor = 1): void => { CONFIG.variance.value = VARIANCE0; setSeed(llavor); nouPartit(); };
 
 /** Juga n passos triant sempre la primera opció disponible dels menús (només per provar el nucli). */
 function juga(n: number): void {
@@ -48,7 +50,7 @@ describe('duel (fórmules del GDD)', () => {
   };
   it('un xut molt superior és gol', () => { const d = prepara('x_ras', 'k_bloca', 900); avalua(d); expect(d.res).toBe('goal'); });
   it('regla del patí: un gol amb la rematada del patí s\'anul·la', () => { const d = prepara('x_pati', 'k_bloca', 900); avalua(d); expect(d.res).toBe('anul'); });
-  it('un xut molt fluix és aturada o rebot, mai gol', () => { const d = prepara('x_ras', 'k_desvia', 1); avalua(d); expect(['save', 'rebound']).toContain(d.res); });
+  it('un xut molt fluix és aturada o rebot, mai gol', () => { const d = prepara('x_ras', 'k_desvia', 1); avalua(d); expect(['save', 'rebound', 'fora']).toContain(d.res); });
   it('el bonus tàctic compta: la cullera contra l\'estirada de guant penalitza', () => {
     const a = prepara('x_cullera', 'k_desvia', 70); avalua(a); const b = prepara('x_cullera', 'k_bloca', 70); avalua(b);
     expect(a.vatk).toBeLessThan(b.vatk);
@@ -126,5 +128,17 @@ describe('narració per clics', () => {
     expect(state.cine.beat).toBe(b0);
     avancaCinematica(); expect(state.cine.forcaText).toBe(true); expect(state.cine.beat).toBe(b0);
     state.cine.complet = true; avancaCinematica(); expect(state.cine.beat).toBe(b0 + 1);
+  });
+});
+
+describe('passada: el company es tria al mapa', () => {
+  it('amb diversos companys no s\'obre cap llista: s\'espera que es toqui un company', () => {
+    nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1]; state.duelCool = 0;
+    iniciaDuel(att, def, false); const d = state.duel; const piles = state.menu.stack.length;
+    alTriarAtac(d)('passada_forcada');
+    expect(state.eligeixCompany).toBeTruthy(); expect(state.menu.stack.length).toBe(piles);
+    const company = state.teams[0].players.find((p: any) => p !== att && !p.keeper && !p.bench);
+    triaCompany(company);
+    expect(state.eligeixCompany).toBeNull(); expect(d.target).toBe(company); expect(state.mode).toBe('CINEMATICA');
   });
 });

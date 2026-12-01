@@ -5,6 +5,7 @@
 import * as Phaser from 'phaser';
 import { COL, H, W, estilText, rebot, posaCamera } from './Estil';
 import { so } from './Sfx';
+import { T } from '../i18n/ca';
 import { ptRadar } from './BottomRadarView';
 
 const FX0 = 3000;
@@ -88,7 +89,7 @@ export class Juice {
         case 'JUGADA': break;
         case 'PASSADA': { so('whoosh'); const a = ptRadar(e.from.x, e.from.y); this.anell(a.x, a.y, e.bank ? 0xffd23f : 0x7dff9a, 24, 2); } break;
         case 'REBOT_TANCA': { const p = ptRadar(e.x, e.y); so('fusta'); } break;
-        case 'RECOLLIDA': { const p = ptRadar(e.p.x, e.p.y); this.anell(p.x, p.y, 0xffffff, 16, 2); so('pop'); if (e.robada) this.textFlotant('ROBADA!', p.x, p.y - 12, COL.groc, 8); } break;
+        case 'RECOLLIDA': { const p = ptRadar(e.p.x, e.p.y); this.anell(p.x, p.y, 0xffffff, 16, 2); so('pop'); if (e.robada) this.textFlotant(T.robada, p.x, p.y - 12, COL.groc, 8); } break;
         case 'ROBADA': { const p = ptRadar(e.p.x, e.p.y); this.esclat(p.x, p.y, 8, { col: 0xffd23f, vida: 0.4 }); } break;
         case 'CONTROL': break;
         case 'SACADA': so('xiulet'); break;

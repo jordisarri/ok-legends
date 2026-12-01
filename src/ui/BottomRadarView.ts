@@ -4,7 +4,7 @@
 import * as Phaser from 'phaser';
 import { COL, estilText, finestra, barra } from './Estil';
 import { state, tune } from '../core/rt';
-import { rivalProper, dist } from '../core/MatchEngine';
+import { rivalProper, dist, jugadorsPista } from '../core/MatchEngine';
 import { T } from '../i18n/ca';
 import { SUPERFICIES, PISTA_ACTUAL } from '../data/pistes';
 
@@ -18,6 +18,7 @@ export const BOTONS = {
   act: { id: 'act', x: 160, y: 548, w: 192, h: 58 },
   pau: { id: 'pau', x: 160, y: 610, w: 192, h: 24 },
 };
+export const BOTO_ENRERE = { id: 'enrere', x: 270, y: 596, w: 76, h: 30 };
 export const dinsBoto = (b: { x: number; y: number; w: number; h: number }, x: number, y: number) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
 export const proximaFalta = (f: number): number => (f < tune.free_hit_from ? tune.free_hit_from : tune.free_hit_from + Math.ceil((f - tune.free_hit_from + 1) / tune.free_hit_every) * tune.free_hit_every);
 const hexN = (s: string): number => parseInt(s.replace('#', ''), 16);
@@ -84,6 +85,20 @@ export class BottomRadarView {
     }
     const pb = ptRadar(b.x, b.y); g.fillStyle(0x000000, 1); g.fillCircle(pb.x, pb.y, 4.4); g.fillStyle(0xffffff, 0.5); g.fillCircle(pb.x - 1.2, pb.y - 1.2, 1.1);
     if (atenua > 0) { g.fillStyle(0x070a24, atenua); g.fillRect(0, 352, 360, 288); }
+    const el = state.eligeixCompany;
+    if (el) { // elecció del company de la passada: els companys s'il·luminen al mapa i es trien tocant-los
+      this.amagaTextos();
+      for (const p of jugadorsPista(el.d.att.team)) {
+        if (p === el.d.att) continue;
+        const q = ptRadar(p.x, p.y), o = rivalProper(p), marcat = !!o && dist(o, p) < 3, r = 15 + (Math.floor(state.t * 6) % 2) * 2;
+        g.lineStyle(3, marcat ? 0xffb43b : 0x5ee08a, 1); g.strokeCircle(q.x, q.y, r); g.fillStyle(marcat ? 0xffb43b : 0x5ee08a, 0.25); g.fillCircle(q.x, q.y, r);
+      }
+      const a = ptRadar(el.d.att.x, el.d.att.y); g.lineStyle(2, 0xffffff, 0.9); g.strokeCircle(a.x, a.y, 13);
+      finestra(g, 8, 548, 344, 86, 0x5ee08a);
+      this.t('hint', 150, 578, T.triaCompany, 9, COL.verd, 0.5); this.t('hintC', 150, 604, 'verd = lliure · taronja = marcat', 7, COL.gris, 0.5);
+      finestra(g, BOTO_ENRERE.x, BOTO_ENRERE.y, BOTO_ENRERE.w, BOTO_ENRERE.h, 0x8890c0); this.t('enrere', BOTO_ENRERE.x + BOTO_ENRERE.w / 2, BOTO_ENRERE.y + 15, 'ENRERE', 7, COL.blanc, 0.5);
+      return;
+    }
     if (state.mode !== 'PATINATGE') { this.amagaTextos(); return; }
 
     // controls: jugador (només el nom i l'energia), botó d'acció gran i pausa

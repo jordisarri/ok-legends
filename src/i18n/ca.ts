@@ -9,7 +9,7 @@ export const T: any = {
   teamName: "Nom de l'equip", kit: 'Equipació', kitHome: 'Titular', kitAway: 'Suplent',
   start: 'COMENÇA EL PARTIT', startKey: 'Enter: comença',
   half1: '1a PART', half2: '2a PART', golden: 'GOL D’OR',
-  fouls: 'FALTES', energy: 'Energia', tactic: 'TÀCTICA', action: 'ACCIÓ', tocaContinua: 'toca per continuar', pause: 'PAUSA',
+  fouls: 'FALTES', energy: 'Energia', tactic: 'TÀCTICA', action: 'ACCIÓ', tocaContinua: 'toca per continuar', triaCompany: 'TOCA EL COMPANY AL MAPA', pause: 'PAUSA',
   paused: 'Pausa', resume: 'P o toca: continua',
   powerPlay: 'POWER PLAY', blue: 'Targeta blava', red: 'Targeta vermella',
   back: '< Enrere', continue: 'Continua el joc', continueSub: 'Tanca el menú',
@@ -59,7 +59,7 @@ export const T: any = {
   cap: 'Cap', suspes: 'Suspès', fora: 'Fora',
   menuPassar: 'Passar >', menuPassarSub: 'Rasa o aixecada', menuXutar: 'Xutar >', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
-  menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar',
+  menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!',
   duelMarcat: (n: string) => `${n} et tanca el pas`, headlineDuel: 'DUEL! TRIA LA TEVA JUGADA',
   narrador: 'NARRADOR',
   // frases del narrador (locutor estil Captain Tsubasa)

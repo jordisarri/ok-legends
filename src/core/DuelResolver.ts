@@ -51,7 +51,7 @@ export function avalua(d) {
     const pFora = clamp(0.05 + Math.max(0, dg - 8) * 0.012 - (efectiva(att, 'PAS') - 60) * 0.002 + (base === 'x_slap' ? 0.06 : 0) + (base === 'xut_forcat' ? 0.08 : 0) - (d.special ? 0.04 : 0), 0, 0.4);
     if (rng() < pFora) d.res = 'fora';
     else if (vatk > vdef) d.res = A.skate ? 'anul' : 'goal'; // regla del patí: gol anul·lat
-    else if (d.defAct === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
+    else if (d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
     else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';
     d.pal = d.res === 'rebound' && !d.corner && marge < 4 && rng() < 0.7; // la pilota toca el pal

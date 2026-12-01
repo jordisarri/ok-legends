@@ -5,11 +5,11 @@
 import * as Phaser from 'phaser';
 import { W, H, COL, estilText, rebot, seg, clampN, posaCamera } from '../ui/Estil';
 import { state } from '../core/rt';
-import { nouPartit, pasPartit, emet, avancaCinematica } from '../core/MatchEngine';
-import { obreMenuAccio, menuTactica, tornaEnrere, teclaMenu } from '../core/MenuModels';
+import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista } from '../core/MatchEngine';
+import { obreMenuAccio, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancelaEleccio } from '../core/MenuModels';
 import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
-import { BottomRadarView, BOTONS, dinsBoto, dinsRadar, metresDeRadar } from '../ui/BottomRadarView';
+import { BottomRadarView, BOTONS, BOTO_ENRERE, dinsBoto, dinsRadar, metresDeRadar, ptRadar } from '../ui/BottomRadarView';
 import { TacticalMenu } from '../ui/TacticalMenu';
 import { Narrator } from '../ui/Narrator';
 import { Hud } from '../ui/Hud';
@@ -68,7 +68,7 @@ export class MatchScene extends Phaser.Scene {
     const s = state;
     while (taps.length) {
       const p = taps.shift()!;
-      if (s.mode === 'DUEL') { this.menu.toc(p.x, p.y); continue; }
+      if (s.mode === 'DUEL') { if (s.eligeixCompany) this.trobaCompany(p); else this.menu.toc(p.x, p.y); continue; }
       if (s.mode === 'CINEMATICA') { avancaCinematica(); continue; }
       if (s.mode !== 'PATINATGE') continue;
       if (dinsBoto(BOTONS.act, p.x, p.y)) { this.bottom.premBoto('act'); obreMenuAccio(); }
@@ -87,12 +87,22 @@ export class MatchScene extends Phaser.Scene {
       if ((dx || dy) && s.ctrl) s.target = { x: clampN(s.ctrl.x + dx * 4, 1, 19), y: clampN(s.ctrl.y + dy * 4, 1.2, 38.8) };
     } else if (s.mode === 'CINEMATICA') {
       if (pressed('Space') || pressed('Enter')) avancaCinematica();
+    } else if (s.mode === 'DUEL' && s.eligeixCompany) {
+      if (pressed('Escape') || pressed('Backspace')) cancelaEleccio();
     } else if (s.mode === 'DUEL') {
       if (pressed('ArrowUp')) this.menu.mou(-1); if (pressed('ArrowDown')) this.menu.mou(1);
       if (pressed('Enter') || pressed('Space')) this.menu.confirma();
       for (let i = 0; i < 9; i++) if (pressed('Digit' + (i + 1))) teclaMenu(i);
       if (pressed('Escape') || pressed('Backspace')) tornaEnrere();
     }
+  }
+
+  /** Elecció del company de la passada: toc a «Enrere» o al company més proper al toc (dins d'un marge generós). */
+  private trobaCompany(p: { x: number; y: number }): void {
+    if (dinsBoto(BOTO_ENRERE, p.x, p.y)) { cancelaEleccio(); return; }
+    const e = state.eligeixCompany; let millor: any = null, md = 34;
+    for (const c of jugadorsPista(e.d.att.team)) { if (c === e.d.att) continue; const q = ptRadar(c.x, c.y), d = Math.hypot(q.x - p.x, q.y - p.y); if (d < md) { md = d; millor = c; } }
+    if (millor) triaCompany(millor);
   }
 
   // ---------------------------------------------------------------- capes (pausa, descans, final)
@@ -128,7 +138,7 @@ export class MatchScene extends Phaser.Scene {
     const s = state, m = s.mode, cine = m === 'CINEMATICA' ? s.cine : null;
     this.top.actualitza();
     this.hud.actualitza(dt);
-    this.bottom.mostra(m === 'PATINATGE' && !this.ovl || (this.ovl !== '' && m === 'PATINATGE'));
+    this.bottom.mostra(m === 'PATINATGE' && !this.ovl || (this.ovl !== '' && m === 'PATINATGE') || !!s.eligeixCompany);
     this.bottom.dibuixa(0);
     this.menu.dibuixa(dt);
     this.narr.dibuixa(cine);

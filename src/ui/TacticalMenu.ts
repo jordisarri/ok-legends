@@ -57,7 +57,7 @@ export class TacticalMenu {
   /** Cada fotograma: dibuixa el menú actual. */
   dibuixa(dt: number): void {
     const m = menuActual();
-    if (state.mode !== 'DUEL' || !m) { if (this.visible) this.mostra(false); return; }
+    if (state.mode !== 'DUEL' || !m || state.eligeixCompany) { if (this.visible) this.mostra(false); return; }
     if (!this.visible) this.mostra(true);
     if (this.actual !== m) { this.actual = m; this.reconstrueix(m); }
     this.t += dt;

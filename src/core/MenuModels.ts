@@ -39,7 +39,6 @@ export const botoAccio = (d, id, on) => {
 };
 export function triaAtac(d, id) {
   d.atkAct = id; d.kind = ACT[id].kind;
-  if (d.special && d.kind === 'dribble') d.defAct = 'k_angle';
   state.menu.stack = [];
   atacantDecideix(d);
 }
@@ -58,7 +57,7 @@ export function alTriarAtac(d) {
     if (A.kind === 'pass') {
       const comp = jugadorsPista(d.att.team).filter(p => p !== d.att).sort((x, y) => distancia(x, d.att) - distancia(y, d.att));
       if (A.wall || comp.length === 1) { d.target = comp[0]; triaAtac(d, id); } // amb un sol company no cal triar
-      else empenyMenu(menuObjectiuPassada(d, id));
+      else { state.eligeixCompany = { d, id }; emet('MENU_OBRE'); } // el company es tria tocant-lo al mapa
     } else triaAtac(d, id);
   };
 }
@@ -116,9 +115,17 @@ export function obreMenuAccio() {
   const b = state.ball;
   if (b.carrier && b.carrier.team === 0 && !b.carrier.keeper) {
     const o = rivalProper(b.carrier);
-    iniciaDuel(b.carrier, o && dist(o, b.carrier) < 5 ? o : null, true);
+    iniciaDuel(b.carrier, o && dist(o, b.carrier) < tune.duel_radius * 1.5 ? o : null, true);
   } else {
     state.mode = 'DUEL'; state.duel = { kind: 'tactics' }; state.menu = { stack: [menuTactica()] }; state.introT = 0.25;
     emet('MENU_OBRE');
   }
 }
+
+/** L'usuari ha tocat un company al mapa: es llança la passada cap a ell. */
+export function triaCompany(p) {
+  const e = state.eligeixCompany; if (!e) return;
+  state.eligeixCompany = null; e.d.target = p; triaAtac(e.d, e.id);
+}
+/** Cancel·la l'elecció del company i torna al menú. */
+export function cancelaEleccio() { state.eligeixCompany = null; emet('MENU_ENRERE'); }
