@@ -1,7 +1,10 @@
+import type { Jugador, Duel } from './types';
 import { state, tune, rng, setSeed, resetState, CONFIG, seedFrom } from './rt';
 import { T } from '../i18n/ca';
 import { defensaPorteriaY, atacPorteriaY, avant } from './types';
 import { clamp, lerp, dist, pick, emet } from './util';
+import { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola } from './consultes';
+export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola }; // compatibilitat
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
@@ -24,10 +27,10 @@ export const OPCIONS = { name: T.nomPerDefecte, kit: 'home' }; // nom i equipaci
 /** Cua d'esdeveniments cap a la capa visual (tremolor, partícules, sons...). */
 
 // ---------------------------------------------------------------- jugadors i consultes
-export function creaEquip(idx, dades, kit, nom) {
-  const players = dades.players.map((d, i) => ({
+export function creaEquip(idx: number, dades: any, kit: any, nom: string) {
+  const players = dades.players.map((d: any, i: number) => ({
     id: idx * 10 + i, team: idx, i, role: d.role, name: d.name, number: d.number, personality: d.personality,
-    stats: { ...d.stats }, stick: EQUIP.sticks[d.stick], skates: EQUIP.skates[d.skates],
+    stats: { ...d.stats }, stick: (EQUIP.sticks as any)[d.stick], skates: (EQUIP.skates as any)[d.skates],
     maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(),
     x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,
     keeper: d.role === 'PORTER', slot: i >= 1 && i <= tune.jugadors_pista ? i - 1 : null,
@@ -36,15 +39,6 @@ export function creaEquip(idx, dades, kit, nom) {
   }));
   return { idx, name: nom, kit, formation: dades.formation, players, fouls: 0, subTimer: 0 };
 }
-export const jugadorsPista = t => state.teams[t].players.filter(p => !p.keeper && !p.out && !p.bench);
-export const porterDe = t => state.teams[t].players[0];
-/** Estadística efectiva = base + modificadors de l'estic i dels patins. */
-export const efectiva = (p, k) => (p.stats[k] || 0) + (p.stick.statModifiers[k] || 0) + (p.skates.statModifiers[k] || 0);
-export const factorEnergia = p => 0.6 + 0.4 * (p.stamina / p.maxStamina);
-export const teBola = t => !!(state.ball.carrier && state.ball.carrier.team === t);
-export const rivalProper = p => { let o = null, od = 1e9; for (const q of jugadorsPista(1 - p.team)) { const d = dist(p, q); if (d < od) { od = d; o = q; } } return o; };
-export const fondariaBola = t => clamp(t === 0 ? (37 - state.ball.y) / 34 : (state.ball.y - 3) / 34, 0, 1);
-
 /** Crea un partit nou. L'estat és un objecte pla (serialitzable) per facilitar tests i el port. */
 export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
@@ -63,17 +57,17 @@ export function nouPartit() {
 }
 
 // ---------------------------------------------------------------- posicions i possessió
-export function donaBola(p) {
+export function donaBola(p: Jugador) {
   const b = state.ball; b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
   state.menuOferit = false; // possessió nova: es tornarà a oferir el menú
   state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); // després de rebre la bola, 1-2 s de patinatge abans de res més
   if (p.keeper) p.hold = 1.1;
 }
-export function sacada(equip) {
+export function sacada(equip: any) {
   const b = state.ball; b.x = 10; b.y = 20; b.vx = b.vy = 0; b.skate = false; b.recv = null; b.carrier = null;
   colocaEquip(0, true); colocaEquip(1, true);
   const fs = jugadorsPista(equip);
-  const c = fs.find(p => p.role === 'ALA_ESQUERRE') || fs[0];
+  const c = fs.find((p: Jugador) => p.role === 'ALA_ESQUERRE') || fs[0];
   c.x = 10; c.y = 20 + (equip === 0 ? 0.5 : -0.5);
   donaBola(c);
   for (const p of state.players) p.stamina = Math.min(p.maxStamina, p.stamina + 100); // a cada sacada es recupera una mica
@@ -97,7 +91,7 @@ export function actualitzaControl() {
     state.ctrl = millor; state.target = null; if (millor) emet('CONTROL', { p: millor });
   }
 }
-export function velocitat(p) {
+export function velocitat(p: Jugador) {
   let s = tune.speed_base + tune.speed_stat * efectiva(p, 'PAT') / 100;
   if (p.team === 1) s *= velocitatIA();
   if (state.ball.carrier === p) s *= tune.carry_penalty;
@@ -105,7 +99,7 @@ export function velocitat(p) {
   return s;
 }
 /** Mou un jugador cap a un punt amb acceleració suau, dins dels límits de la pista. */
-export function mouA(p, tx, ty, dt, vel) {
+export function mouA(p: Jugador, tx: number, ty: number, dt: number, vel: number) {
   const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy);
   let dvx = 0, dvy = 0;
   if (d > 0.2) { const s = Math.min(vel, d * 4); dvx = dx / d * s; dvy = dy / d * s; }
@@ -116,7 +110,7 @@ export function mouA(p, tx, ty, dt, vel) {
 }
 
 // ---------------------------------------------------------------- pas de simulació
-export function pasPartit(dt) {
+export function pasPartit(dt: number) {
   const s = state;
   s.t += dt;
   if (s.mode === 'CINEMATICA') { pasCinematica(dt); return; }
@@ -161,12 +155,12 @@ export function comprovaDuel() {
   for (const p of jugadorsPista(1 - c.team)) { if (p.stun > 0) continue; const d = dist(p, c); if (d < od) { od = d; o = p; } }
   if (o && od < tune.duel_radius) iniciaDuel(c, o, false);
 }
-export function porterRepartix(k) {
+export function porterRepartix(k: Jugador) {
   let millor = null, ms = -1e9;
   for (const p of jugadorsPista(k.team)) { const sc = (k.team === 0 ? -p.y : p.y) - dist(p, k) * 0.1; if (sc > ms) { ms = sc; millor = p; } }
   if (millor) llancaPassada(k, millor, ACT.p_rasa);
 }
-export function temporitzadorsTargetes(dt) {
+export function temporitzadorsTargetes(dt: number) {
   for (const t of [0, 1]) {
     const tm = state.teams[t];
     for (const p of tm.players) {
@@ -175,7 +169,7 @@ export function temporitzadorsTargetes(dt) {
     if (tm.subTimer > 0) { // després d'una vermella entra el suplent
       tm.subTimer -= dt;
       if (tm.subTimer <= 0) {
-        const sub = tm.players.find(p => p.bench), usats = tm.players.filter(p => p.slot != null && !p.out).map(p => p.slot);
+        const sub = tm.players.find((p: Jugador) => p.bench), usats = tm.players.filter((p: Jugador) => p.slot != null && !p.out).map((p: Jugador) => p.slot);
         if (sub) { sub.bench = false; sub.slot = [0, 1, 2, 3].find(s => !usats.includes(s)); sub.x = 1.5; sub.y = 20; emet('RETORN', { p: sub }); }
       }
     }
@@ -188,7 +182,7 @@ export function equipPowerPlay() {
 }
 
 // ---------------------------------------------------------------- gols, parts i final
-export function golMarcat(equip, perPati) {
+export function golMarcat(equip: number, perPati: boolean) {
   const b = state.ball; b.carrier = null; b.vx = b.vy = 0; b.recv = null;
   if (perPati) { // regla del patí: gol anul·lat, lliure indirecte per al porter rival
     emet('GOL_ANULAT', { equip });
@@ -198,7 +192,7 @@ export function golMarcat(equip, perPati) {
   state.score[equip]++;
   const altre = state.teams[1 - equip];
   if (equipPowerPlay() === equip) { // un gol en power play allibera un jugador suspès
-    const p = altre.players.find(q => q.out && !q.red && q.susp > 0);
+    const p = altre.players.find((q: Jugador) => q.out && !q.red && q.susp > 0);
     if (p) { p.out = false; p.susp = 0; p.x = 1.5; p.y = 20; emet('RETORN', { p }); }
   }
   emet('GOL', { equip, score: state.score.slice() });
@@ -208,12 +202,12 @@ export function golMarcat(equip, perPati) {
     sacada(1 - equip); state.mode = 'PATINATGE';
   } };
 }
-export function reiniciaAmbPorter(k) {
+export function reiniciaAmbPorter(k: Jugador) {
   colocaEquip(0, false); colocaEquip(1, false);
   const b = state.ball; b.x = k.x; b.y = k.y; donaBola(k); k.hold = 1.0;
   state.mode = 'PATINATGE'; state.duelCool = 1.0; state.ctrl = null; actualitzaControl();
 }
-export function iniciaBanner(o) {
+export function iniciaBanner(o: any) {
   state.mode = 'CINEMATICA';
   state.cine = { kind: 'banner', t: 0, dur: o.dur || 2.4, clau: o.clau, color: o.color || '#fff', despres: o.despres };
   emet('BANNER', { clau: o.clau });
@@ -242,8 +236,8 @@ export function acabaPartit() {
 
 // ---------------------------------------------------------------- duels
 /** Obre un duel. `forcat` ('shot'|'pass') força el tipus quan el rival juga sense defensor a prop. */
-export function iniciaDuel(att, def, manual, forcat?) {
-  const d = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat };
+export function iniciaDuel(att: Jugador, def: Jugador | null, manual?: boolean, forcat?: boolean | string) {
+  const d: Duel = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat };
   state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.45;
   emet('DUEL', { att, def, manual });
   if (att.team === 0) { empenyMenu(menuAtac(d)); return; }
@@ -251,7 +245,7 @@ export function iniciaDuel(att, def, manual, forcat?) {
   atacantDecideix(d);
 }
 /** L'atacant ha triat: paga l'energia i fixa el defensor. El rival respon sol o li toca a l'usuari. */
-export function atacantDecideix(d) {
+export function atacantDecideix(d: Duel) {
   const A = ACT[d.atkAct], att = d.att;
   att.stamina = Math.max(0, att.stamina - A.cost);
   if (A.kind === 'shot') d.def = porterDe(1 - att.team);
@@ -267,12 +261,12 @@ export function atacantDecideix(d) {
     llancaJugada(d);
   }
 }
-export function defensorDecideix(d, did) {
+export function defensorDecideix(d: Duel, did: string) {
   d.defAct = did; d.def.stamina = Math.max(0, d.def.stamina - ACT[did].cost);
   llancaJugada(d);
 }
 /** Resol el duel i obre la cinemàtica (la capa visual dibuixa la seqüència). */
-export function llancaJugada(d) {
+export function llancaJugada(d: Duel) {
   avalua(d);
   if (d.foul) decideixFalta(d);
   d.clauRes = clauResultat(d);
@@ -281,7 +275,7 @@ export function llancaJugada(d) {
   if (ACT[d.atkAct].kind === 'shot') state.stats.xuts[d.att.team]++;
   emet('JUGADA', { d });
 }
-export function pasCinematica(dt) {
+export function pasCinematica(dt: number) {
   const c = state.cine; if (!c) { state.mode = 'PATINATGE'; return; }
   if (c.d) { c.bt += dt; return; } // una jugada: cada beat espera un clic (avancaCinematica), l'acció no avança sola
   c.t += dt; if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
@@ -298,7 +292,7 @@ export function avancaCinematica() {
 }
 
 // ---------------------------------------------------------------- aplicar el resultat al partit
-export function llancaPassada(des, a, A) {
+export function llancaPassada(des: Jugador, a: Jugador, A: any) {
   const b = state.ball, S = tune.pass_speed;
   b.carrier = null; b.x = des.x; b.y = des.y; b.recv = a; b.skate = !!A.skate; b.lastTeam = des.team;
   let tx = a.x + a.vx * 0.4, ty = a.y + a.vy * 0.4;
@@ -308,7 +302,7 @@ export function llancaPassada(des, a, A) {
   des.noPick = 0.6;
   emet('PASSADA', { from: des, to: a, bank: !!A.bank, skate: !!A.skate });
 }
-export function aplicaResultat(d) {
+export function aplicaResultat(d: Duel) {
   state.duel = null; state.cine = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
   const A = ACT[d.atkAct], att = d.att, def = d.def;
   if (d.card) expulsa(def, d.card);
@@ -333,7 +327,7 @@ export function aplicaResultat(d) {
     else { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
   } else resultatXut(d);
 }
-export function resultatXut(d) {
+export function resultatXut(d: Duel) {
   const att = d.att, def = d.def, b = state.ball;
   att.stun = 0.6; state.lastShooter = att;
   if (d.res === 'goal' || d.res === 'anul') {
@@ -356,7 +350,7 @@ export function resultatXut(d) {
 }
 
 // ---------------------------------------------------------------- lliure directe i penal
-export function iniciaEspecial(tipus, equip) {
+export function iniciaEspecial(tipus: string, equip: number) {
   const fs = jugadorsPista(equip);
   let xutador = fs[0]; for (const p of fs) if (efectiva(p, 'XUT') > efectiva(xutador, 'XUT')) xutador = p;
   const gl = atacPorteriaY(equip), endins = equip === 0 ? 1 : -1, porter = porterDe(1 - equip);
@@ -368,7 +362,7 @@ export function iniciaEspecial(tipus, equip) {
   porter.x = 10; porter.y = gl + endins * 0.8; porter.vx = porter.vy = 0;
   donaBola(xutador);
   emet(tipus === 'penal' ? 'PENAL' : 'LLIURE_DIRECTE', { equip });
-  const d = { kind: 'shot', att: xutador, def: porter, atkAct: null, defAct: null, target: null, special: tipus, phase: 1, manual: false };
+  const d: Duel = { kind: 'shot', att: xutador, def: porter, atkAct: null, defAct: null, target: null, special: tipus, phase: 1, manual: false };
   state.duel = d; state.duelCool = 1.5; state.ctrl = equip === 0 ? xutador : state.ctrl;
   iniciaBanner({ clau: tipus === 'penal' ? 'penal' : 'lliure', dur: 1.8, color: '#ffcf33', despres: () => {
     state.mode = 'DUEL'; state.cine = null; state.menu = { stack: [] }; state.introT = 0.5;
@@ -376,7 +370,7 @@ export function iniciaEspecial(tipus, equip) {
     else { planificaAtacIA(d); atacantDecideix(d); }
   } });
 }
-export function aplicaEspecial(d) {
+export function aplicaEspecial(d: Duel) {
   const A = ACT[d.atkAct], att = d.att, def = d.def;
   if (A.kind === 'dribble') { // primer torn del lliure directe: arrencar i driblar el porter
     if (d.win) {

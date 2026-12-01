@@ -1,7 +1,9 @@
+import type { Jugador, Duel } from './types';
 import { state, tune, rng } from './rt';
 import { defensaPorteriaY, atacPorteriaY } from './types';
 import { clamp, lerp, dist, pick } from './util';
-import { jugadorsPista, porterDe, teBola, rivalProper, fondariaBola, sacada, velocitat, mouA, iniciaDuel } from './MatchEngine';
+import { jugadorsPista, porterDe, teBola, rivalProper, fondariaBola } from './consultes';
+import { sacada, velocitat, mouA, iniciaDuel } from './MatchEngine';
 import { ACT, COUNTER } from '../data/accions';
 import { FORM } from '../data/equips';
 
@@ -16,14 +18,14 @@ export const forcaAtacIA = () => lerp(tune.ai_atk_min, tune.ai_atk_max, nivellIA
 export const probLecturaIA = () => lerp(tune.ai_read_min, tune.ai_read_max, nivellIA());
 
 /** Posició base d'un jugador segons la formació, on és la bola i si el seu equip té possessió. */
-export function posicioBase(p, sacada?) {
-  const f = FORM[state.teams[p.team].formation][p.slot == null ? 0 : p.slot];
+export function posicioBase(p: Jugador, sacada?: boolean) {
+  const f = (FORM as any)[state.teams[p.team].formation][p.slot == null ? 0 : p.slot];
   let d = f[1] + (fondariaBola(p.team) - 0.5) * 0.5 + (teBola(p.team) ? 0.06 : 0);
   if (sacada) d = Math.min(d, 0.42); // a la sacada cadascú és a la seva meitat
   d = clamp(d, 0.1, 0.92);
   return { x: 2 + f[0] * 16, y: p.team === 0 ? 37 - d * 34 : 3 + d * 34 };
 }
-export function colocaEquip(t, sacada) {
+export function colocaEquip(t: number, sacada?: boolean) {
   for (const p of jugadorsPista(t)) {
     const h = posicioBase(p, sacada);
     p.x = h.x; p.y = h.y; p.vx = p.vy = 0; p.hd = t === 0 ? -Math.PI / 2 : Math.PI / 2; p.stun = 0; p.noPick = 0;
@@ -32,7 +34,7 @@ export function colocaEquip(t, sacada) {
 }
 
 /** Mou tots els jugadors que no controla l'usuari (i els porters). */
-export function movimentIA(dt) {
+export function movimentIA(dt: number) {
   const b = state.ball;
   for (const t of [0, 1]) {
     const fs = jugadorsPista(t);
@@ -64,7 +66,7 @@ export function movimentIA(dt) {
 }
 
 /** El rival amb bola avança cap a la porteria, esquivant el defensa més proper. */
-export function portadorIA(c, dt) {
+export function portadorIA(c: Jugador, dt: number) {
   const gy = atacPorteriaY(c.team);
   let tx = 10 + Math.sin(state.t * 0.7) * 3.5, ty = gy + (c.team === 0 ? 6 : -6);
   const o = rivalProper(c);
@@ -77,17 +79,17 @@ export function portadorIA(c, dt) {
   }
 }
 /** Jugada del rival sense defensor a prop: xuta si és a distància, o passa. Si no, no fa res. */
-export function jugadaLliureIA(c) {
+export function jugadaLliureIA(c: Jugador) {
   const dg = Math.abs(c.y - atacPorteriaY(c.team));
   if (dg <= tune.ai_shot_dist && state.playT > tune.ai_ramp_start * 0.5) iniciaDuel(c, null, false, 'shot');
   else if (rng() < tune.ai_prob_passada && objectiuPassada(c)) iniciaDuel(c, null, false, 'pass');
 }
 
 /** Tria la jugada d'atac del rival: xut a prop de la porteria, a vegades passada, sinó regat. */
-export function planificaAtacIA(d) {
+export function planificaAtacIA(d: Duel) {
   const c = d.att, dg = Math.abs(c.y - atacPorteriaY(c.team)), marcat = !!d.def;
-  const potPagar = a => !ACT[a].sig || c.stamina >= ACT[a].cost;
-  const signatura = cat => c.sig.find(s => ACT[s].cat === cat && potPagar(s));
+  const potPagar = (a: string) => !ACT[a].sig || c.stamina >= ACT[a].cost;
+  const signatura = (cat: string) => c.sig.find((s: string) => ACT[s].cat === cat && potPagar(s));
   let act = null;
   if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? pick(['p_rasa', 'p_aixecada', 'p_tanca']) : null; }
   if (!act && (d.forcat === 'shot' || d.special)) {
@@ -107,7 +109,7 @@ export function planificaAtacIA(d) {
   d.atkAct = act; d.kind = ACT[act].kind;
 }
 /** Company desmarcat (cap rival a menys de 3 m) més avançat. */
-export function objectiuPassada(c) {
+export function objectiuPassada(c: Jugador) {
   let millor = null, ms = -1e9;
   for (const p of jugadorsPista(c.team)) {
     if (p === c) continue;
@@ -120,9 +122,9 @@ export function objectiuPassada(c) {
 }
 
 /** El rival tria com defensa: amb una probabilitat creixent encerta la contra, si no, a l'atzar. */
-export function triaDefensaIA(def, atkId, pool) {
+export function triaDefensaIA(def: Jugador | null, atkId: string, pool: string[]) {
   const base = ACT[atkId].base || atkId;
-  const ok = pool.filter(a => !ACT[a].sig || def.stamina >= ACT[a].cost);
+  const ok = pool.filter((a: string) => !ACT[a].sig || def.stamina >= ACT[a].cost);
   const cand = ok.length ? ok : [pool[0]];
   if (rng() < probLecturaIA()) {
     let millor = cand[0], bv = 1e9;

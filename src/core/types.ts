@@ -42,6 +42,22 @@ import { emet } from './util';
 /** Pista oficial 2:1 en metres. Porteries a y=3 (dalt) i y=37 (baix). */
 export const PISTA = { w: 20, h: 40, liniaPorteriaDalt: 3, liniaPorteriaBaix: 37, mitjaPorteria: 0.85 };
 
-export const defensaPorteriaY = t => (t === 0 ? 37 : 3);
-export const atacPorteriaY = t => (t === 0 ? 3 : 37);
-export const avant = t => (t === 0 ? -1 : 1);
+export const defensaPorteriaY = (t: number) => (t === 0 ? 37 : 3);
+export const atacPorteriaY = (t: number) => (t === 0 ? 3 : 37);
+export const avant = (t: number) => (t === 0 ? -1 : 1);
+
+/** Jugador de pista (camps coneguts; la resta de propietats del nucli hi caben per l'índex). */
+export interface Jugador {
+  id: number; team: number; name: string; keeper?: boolean; x: number; y: number; vx: number; vy: number;
+  stamina: number; maxStamina: number; stats: Record<string, number>; sig: string[];
+  out?: boolean; bench?: boolean; red?: boolean; susp?: number; blue: number; stun: number; slot?: number | null;
+  [k: string]: any;
+}
+/** Duel (o jugada) en curs entre un atacant i, si n'hi ha, un defensor o porter. */
+export interface Duel {
+  kind?: string; att: Jugador; def: Jugador | null; atkAct?: string; defAct?: string; target?: Jugador | null;
+  special?: string | null; phase?: number; foul?: boolean; win?: boolean; res?: string; card?: string | null;
+  [k: string]: any;
+}
+/** Menú tàctic: pila de pantalles amb opcions. */
+export interface MenuModel { title?: string; sub?: string; items: any[]; actor?: Jugador; accent?: string; [k: string]: any }

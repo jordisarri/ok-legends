@@ -7,7 +7,7 @@ import { donaBola, golMarcat } from './MatchEngine';
 // arrodonides), xarxa sòlida per darrere i detecció de gol. Port: src/core/PhysicsRadar.ts.
 
 /** Rebot contra la tanca perimetral amb l'angle d'incidència real. */
-export function xocTanca(b) {
+export function xocTanca(b: any) {
   const R = tune.corner_radius, r = 0.15, e = tune.ball_bounce;
   const abans = Math.hypot(b.vx, b.vy);
   if (b.x < r) { b.x = r; if (b.vx < 0) b.vx = -b.vx * e; }
@@ -30,7 +30,7 @@ export function xocTanca(b) {
 }
 
 /** Un pas de la bola: porta-la el jugador, o vola lliure amb fricció, rebots, gol i recollida. */
-export function pasBola(dt) {
+export function pasBola(dt: number) {
   const b = state.ball;
   if (b.carrier) {
     const c = b.carrier;

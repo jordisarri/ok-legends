@@ -1,8 +1,9 @@
+import type { Jugador, Duel } from './types';
 import { state, tune, rng } from './rt';
 import { defensaPorteriaY, atacPorteriaY } from './types';
 import { nivellIA, forcaAtacIA } from './TacticsAI';
 import { lerp, dist, emet, clamp } from './util';
-import { efectiva, factorEnergia, rivalProper } from './MatchEngine';
+import { efectiva, factorEnergia, rivalProper } from './consultes';
 import { ACT, COUNTER } from '../data/accions';
 
 // Resolució matemàtica dels duels atac contra defensa (fórmules del GDD, apartat 4.3), faltes i
@@ -19,7 +20,7 @@ const valorStat = (p: any, s: any): number => (Array.isArray(s) ? s.reduce((a: n
  *   V_atk = ((StatAtac + BonusEquip) * MultAcció) * FactorEnergia * BonusTàctic
  *   V_def = ((StatDef + BonusEquip) * MultDef) * FactorEnergia * FactorDistància
  */
-export function avalua(d) {
+export function avalua(d: Duel) {
   const A = ACT[d.atkAct], base = A.base || d.atkAct, att = d.att, def = d.def;
   // factor de distància: els xuts llunyans costen més, excepte la fuetada des de mitja pista
   let fDist = 1;
@@ -67,7 +68,7 @@ export function avalua(d) {
 }
 
 /** Clau del text del resultat (la capa visual la tradueix amb textos.ca.js). */
-export function clauResultat(d) {
+export function clauResultat(d: Duel) {
   if (d.foul) return 'falta';
   if (d.pal) return 'pal';
   const A = ACT[d.atkAct];
@@ -78,7 +79,7 @@ export function clauResultat(d) {
 }
 
 /** Falta del defensor: suma la falta d'equip, decideix la targeta i què passa després. */
-export function decideixFalta(d) {
+export function decideixFalta(d: Duel) {
   const def = d.def, tm = state.teams[def.team], D = ACT[d.defAct];
   tm.fouls++; d.card = null;
   if (D.blue && rng() < tune.blue_chance) { def.blue++; d.card = def.blue >= 3 ? 'red' : 'blue'; }
@@ -87,7 +88,7 @@ export function decideixFalta(d) {
   emet('FALTA', { team: def.team, n: tm.fouls, card: d.card, after: d.after, p: def });
 }
 /** Treu el jugador de la pista: blava = suspensió temporal; vermella = fora i entra el suplent després. */
-export function expulsa(p, card) {
+export function expulsa(p: Jugador, card: string) {
   const tm = state.teams[p.team];
   p.out = true;
   if (card === 'red') { p.red = true; tm.subTimer = tune.red_seconds; } else p.susp = tune.blue_seconds;

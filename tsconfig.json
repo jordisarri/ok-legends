@@ -5,7 +5,7 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "types": ["vite/client"],
-    "strict": false, "noImplicitAny": false,
+    "strict": false, "noImplicitAny": true,
     "allowJs": true,
     "resolveJsonModule": true,
     "isolatedModules": true,

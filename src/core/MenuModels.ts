@@ -1,8 +1,10 @@
+import type { Jugador, Duel, MenuModel } from './types';
 import { tune } from './rt';
 import { dist as distancia, emet, dist } from './util';
 import { state } from './rt';
 import { POOL_DEF, POOL_PORTER } from './DuelResolver';
-import { jugadorsPista, rivalProper, iniciaDuel, atacantDecideix, defensorDecideix } from './MatchEngine';
+import { jugadorsPista, rivalProper } from './consultes';
+import { iniciaDuel, atacantDecideix, defensorDecideix } from './MatchEngine';
 import { ACT } from '../data/accions';
 import { FORM_ORDER } from '../data/equips';
 import { T } from '../i18n/ca';
@@ -12,37 +14,37 @@ import { T } from '../i18n/ca';
 
 // color d'accent de cada categoria de jugada (clar i consistent a tot el joc)
 export const COLOR_CAT = { DRIBBLE: '#35c4ff', PASS: '#7dff9a', SHOOT: '#ff6b3d', DEFENSE: '#ffd23f', GOALKEEPER: '#ff9ff3', '': '#9aa3c7' };
-export const empenyMenu = m => { state.menu.stack.push(m); emet('MENU_OBRE'); };
+export const empenyMenu = (m: MenuModel) => { state.menu.stack.push(m); emet('MENU_OBRE'); };
 export const tornaEnrere = () => { if (state.menu && state.menu.stack.length > 1) { state.menu.stack.pop(); emet('MENU_ENRERE'); } };
 export const menuActual = () => (state.menu && state.menu.stack.length ? state.menu.stack[state.menu.stack.length - 1] : null);
 export function tancaMenu() { state.menu = null; state.duel = null; state.mode = 'PATINATGE'; state.duelCool = 0.5; }
 
 /** Botons del menú actual (afegeix «Enrere» si hi ha submenú). */
-export function botonsMenu(m) {
+export function botonsMenu(m: MenuModel) {
   const it = m.items.slice();
   if (state.menu.stack.length > 1) it.push({ label: T.back, sub: '', enabled: true, accent: '', on: tornaEnrere });
   return it;
 }
-export function escullBoto(it, i) {
+export function escullBoto(it: any, i: number) {
   if (!it || it.enabled === false) { emet('MENU_NO'); return; }
   state.menuTriat = i; emet('MENU_TRIA', { accent: it.accent });
   it.on();
 }
-export function teclaMenu(i) { const m = menuActual(); if (!m || state.introT > 0) return; escullBoto(botonsMenu(m)[i], i); }
+export function teclaMenu(i: number) { const m = menuActual(); if (!m || state.introT > 0) return; escullBoto(botonsMenu(m)[i], i); }
 
 // ---------------------------------------------------------------- constructors de menús
 /** Una acció es pot fer si és bàsica (sempre) o, si és una tècnica especial, si hi ha tota l'energia. */
-export const potUsar = (p, id) => !ACT[id].sig || p.stamina >= ACT[id].cost;
-export const botoAccio = (d, id, on) => {
+export const potUsar = (p: Jugador, id: string) => !ACT[id].sig || p.stamina >= ACT[id].cost;
+export const botoAccio = (d: Duel, id: string, on: (id: string) => void) => {
   const A = ACT[id];
   return { label: A.name, sub: `${T.energy} ${A.cost} · ${A.hint}`, enabled: potUsar(d.att, id) && !(A.kind === 'pass' && jugadorsPista(d.att.team).length < 2), accent: A.cat, on: () => on(id) };
 };
-export function triaAtac(d, id) {
+export function triaAtac(d: Duel, id: string) {
   d.atkAct = id; d.kind = ACT[id].kind;
   state.menu.stack = [];
   atacantDecideix(d);
 }
-export function menuObjectiuPassada(d, id) {
+export function menuObjectiuPassada(d: Duel, id: string) {
   const items = [];
   for (const p of jugadorsPista(d.att.team)) {
     if (p === d.att) continue;
@@ -51,26 +53,26 @@ export function menuObjectiuPassada(d, id) {
   }
   return { title: T.choosePass, sub: ACT[id].name, actor: d.att, accent: 'PASS', items };
 }
-export function alTriarAtac(d) {
-  return id => {
+export function alTriarAtac(d: Duel) {
+  return (id: string) => {
     const A = ACT[id];
     if (A.kind === 'pass') {
-      const comp = jugadorsPista(d.att.team).filter(p => p !== d.att).sort((x, y) => distancia(x, d.att) - distancia(y, d.att));
+      const comp = jugadorsPista(d.att.team).filter((p: Jugador) => p !== d.att).sort((x: Jugador, y: Jugador) => distancia(x, d.att) - distancia(y, d.att));
       if (A.wall || comp.length === 1) { d.target = comp[0]; triaAtac(d, id); } // amb un sol company no cal triar
       else { state.eligeixCompany = { d, id }; emet('MENU_OBRE'); } // el company es tria tocant-lo al mapa
     } else triaAtac(d, id);
   };
 }
-export function menuLlista(d, ids, titol, accent) {
-  return { title: titol, sub: `${d.att.name} #${d.att.number}`, actor: d.att, accent, items: ids.map(id => botoAccio(d, id, alTriarAtac(d))) };
+export function menuLlista(d: Duel, ids: string[], titol: string, accent: string) {
+  return { title: titol, sub: `${d.att.name} #${d.att.number}`, actor: d.att, accent, items: ids.map((id: string) => botoAccio(d, id, alTriarAtac(d))) };
 }
 /**
  * Menú d'atac, mínim. Lliure: Passar · Xutar (des de mitja pista cap endavant: ràpid o potent) · tècnica especial · Avançar.
  * Amb un defensa que et marca (duel): Regat · Passar · Xutar · tècnica especial.
  */
-export function menuAtac(d) {
+export function menuAtac(d: Duel) {
   const a = d.att, o = d.def, marcat = !!o && (!d.manual || distancia(o, a) < tune.duel_radius * 1.5), on = alTriarAtac(d);
-  const items: any[] = [], tecniques = a.sig.map(id => botoAccio(d, id, on));
+  const items: any[] = [], tecniques = a.sig.map((id: string) => botoAccio(d, id, on));
   if (marcat) { for (const id of ['regat', 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on)); items.push(...tecniques); }
   else {
     const davant = a.team === 0 ? a.y < 20 : a.y > 20;
@@ -81,25 +83,25 @@ export function menuAtac(d) {
   }
   return { title: a.name, sub: '', actor: a, accent: marcat ? 'DEFENSE' : 'DRIBBLE', headline: '', items };
 }
-export function menuXuts(d, bonus?) {
-  const ids = ['x_ras', 'x_slap'].concat(d.att.sig.filter(s => ACT[s].cat === 'SHOOT'));
+export function menuXuts(d: Duel, bonus?: boolean) {
+  const ids = ['x_ras', 'x_slap'].concat(d.att.sig.filter((s: string) => ACT[s].cat === 'SHOOT'));
   return { title: `${d.att.name} #${d.att.number}`, sub: bonus ? T.res.free2 : (d.special === 'penal' ? T.penal : T.free), actor: d.att, accent: 'SHOOT', headline: '', items: ids.map(id => botoAccio(d, id, triaAtac.bind(null, d))) };
 }
-export function menuEspecial(d) {
+export function menuEspecial(d: Duel) {
   if (d.special === 'penal') return menuXuts(d, false);
-  const dr = ['regat'].concat(d.att.sig.filter(s => ACT[s].cat === 'DRIBBLE'));
+  const dr = ['regat'].concat(d.att.sig.filter((s: string) => ACT[s].cat === 'DRIBBLE'));
   return { title: `${d.att.name} #${d.att.number}`, sub: T.freeSub, actor: d.att, accent: 'SHOOT', headline: '', items: [
     { label: T.freeDribble, sub: T.freeDribbleSub, enabled: true, accent: 'DRIBBLE', on: () => empenyMenu({ title: T.driblarPorter, sub: d.att.name, actor: d.att, accent: 'DRIBBLE', items: dr.map(id => botoAccio(d, id, triaAtac.bind(null, d))) }) },
     { label: T.freeShoot, sub: T.freeShootSub, enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuXuts(d, false)) },
   ] };
 }
-export function menuDefensa(d) {
+export function menuDefensa(d: Duel) {
   const p = d.def;
   return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'DEFENSE', headline: '',
     items: POOL_DEF.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
 }
-export function menuPorter(d) {
-  const p = d.def, ids = POOL_PORTER.concat(p.sig.filter(s => ACT[s].cat === 'GOALKEEPER'));
+export function menuPorter(d: Duel) {
+  const p = d.def, ids = POOL_PORTER.concat(p.sig.filter((s: string) => ACT[s].cat === 'GOALKEEPER'));
   return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'GOALKEEPER', headline: '',
     items: ids.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'GOALKEEPER', on: () => defensorDecideix(d, id) })) };
 }
@@ -123,7 +125,7 @@ export function obreMenuAccio() {
 }
 
 /** L'usuari ha tocat un company al mapa: es llança la passada cap a ell. */
-export function triaCompany(p) {
+export function triaCompany(p: Jugador) {
   const e = state.eligeixCompany; if (!e) return;
   state.eligeixCompany = null; e.d.target = p; triaAtac(e.d, e.id);
 }
