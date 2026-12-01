@@ -252,3 +252,23 @@ continua en colors clau.
 - [ ] Mateixa alçada i mateix quadre en totes les poses.
 - [ ] Fons transparent, sense text ni ombra al terra.
 - [ ] Estil de línia gruixuda i ombres planes, **no** pixel art ni 3D.
+
+## 9. Estat dels assets i com es generen (AutoSprite)
+
+Primera tanda generada el 2026-12-01 a `assets/art/manga/` (el joc encara fa servir els vectors provisionals):
+
+| Carpeta | Contingut |
+|---|---|
+| `jugador/` | 17 poses: `idle`, `patina_1/2/3`, `driblat`, `defensa`, `cau` i **5 variants de xut** (`pala`, `ras`, `reves`, `giro`, `lliscant`), cadascuna amb `_carrega` i `_copeja` |
+| `porter/` | `porter_idle`, `guardes`, `dive`, `atrapa` (de perfil) i `porter_cara`, `porter_cara_amunt` (de cara), més `porter_base` |
+| `porteria/` | porteria de front i en tres quarts, amb xarxa translúcida |
+| `fons/` | paret del pavelló, tanca de fusta i parquet |
+
+Cada carpeta té un `manifest.json` amb el quadre i l'àncora de cada sprite. Tots els sprites són de 512 x 512, amb fons transparent i els peus a la línia base.
+
+**Flux de treball.** 1) `create_character` (prompt de com a màxim **600 caràcters**, `usePromptTemplate: true` per a fons blanc). 2) `generate_pose` amb el personatge base com a
+referència (3 crèdits). 3) Descarregar els PNG i passar-los per `python3 tools/sprites/prepare_sprites.py <entrada> <sortida>`: treu el fons blanc (també els forats
+entre braç i tors), neteja el halo, iguala l'escala i alinea els peus. Per a les porteries, `--xarxa porteria`. 4) Provar el recolorat amb `src/ui/Recolor.ts`.
+
+**Bones pràctiques que han funcionat.** Repetir a cada pose «same character, same outfit and colors (pure magenta jersey, pure cyan shorts, pure yellow socks, navy gloves, gray knee pads, black skate boots with 4 white wheels)».
+Per a les poses de cara o d'esquena, dir-ho explícitament. El cabell ros del porter ha de ser **platí clar** (saturació baixa), si no el recolorat de mitgetes el pot confondre.

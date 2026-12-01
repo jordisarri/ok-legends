@@ -170,3 +170,179 @@
 
 # Els PNG de assets/art/ ja no es fan servir (el joc és vectorial). Es conserven.
 # Tipografies (dependències npm, no es copien a assets/): Rajdhani (OFL-1.1) i Bangers (OFL-1.1), via @fontsource.
+
+# ---- Art manga (colors clau + recolorat), vegeu docs/ok-legends/PROMPTS_SPRITES.md
+- path: assets/art/manga/jugador/cau.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/defensa.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/driblat.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/idle.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/patina_1.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/patina_2.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/patina_3.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_giro_carrega.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_giro_copeja.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_lliscant_carrega.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_lliscant_copeja.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_pala_carrega.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_pala_copeja.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_ras_carrega.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_ras_copeja.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_reves_carrega.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/jugador/xut_reves_copeja.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porter/porter_atrapa.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porter/porter_base.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porter/porter_cara.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porter/porter_cara_amunt.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porter/porter_dive.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porter/porter_guardes.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porter/porter_idle.png
+  origin: ai
+  tool: "AutoSprite MCP create_character + generate_pose (pro); netejat amb tools/sprites/prepare_sprites.py"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porteria/porteria_34.png
+  origin: ai
+  tool: "AutoSprite MCP generate_asset_preview (ultra); xarxa translúcida amb tools/sprites/prepare_sprites.py --xarxa"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/porteria/porteria_frontal.png
+  origin: ai
+  tool: "AutoSprite MCP generate_asset_preview (ultra); xarxa translúcida amb tools/sprites/prepare_sprites.py --xarxa"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/fons/parquet.png
+  origin: ai
+  tool: "AutoSprite MCP generate_asset_preview (ultra)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/fons/pavello.png
+  origin: ai
+  tool: "AutoSprite MCP generate_asset_preview (ultra)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true
+- path: assets/art/manga/fons/tanca.png
+  origin: ai
+  tool: "AutoSprite MCP generate_asset_preview (ultra)"
+  source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
+  date: 2026-12-01
+  ships: true

@@ -1,0 +1,172 @@
+{
+  "idle": {
+    "bbox": [
+      116,
+      168,
+      395,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "patina_1": {
+    "bbox": [
+      8,
+      188,
+      504,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "patina_2": {
+    "bbox": [
+      43,
+      81,
+      468,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "patina_3": {
+    "bbox": [
+      13,
+      202,
+      499,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "driblat": {
+    "bbox": [
+      78,
+      36,
+      434,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "defensa": {
+    "bbox": [
+      5,
+      220,
+      507,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "cau": {
+    "bbox": [
+      6,
+      77,
+      506,
+      435
+    ],
+    "ancora": "centre",
+    "escala": 0.5
+  },
+  "xut_pala_carrega": {
+    "bbox": [
+      55,
+      1,
+      456,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "xut_pala_copeja": {
+    "bbox": [
+      2,
+      108,
+      509,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "xut_ras_carrega": {
+    "bbox": [
+      35,
+      210,
+      476,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "xut_ras_copeja": {
+    "bbox": [
+      7,
+      206,
+      504,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "xut_reves_carrega": {
+    "bbox": [
+      78,
+      15,
+      434,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "xut_reves_copeja": {
+    "bbox": [
+      11,
+      53,
+      501,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "xut_giro_carrega": {
+    "bbox": [
+      101,
+      12,
+      410,
+      499
+    ],
+    "ancora": "centre",
+    "escala": 0.5
+  },
+  "xut_giro_copeja": {
+    "bbox": [
+      14,
+      38,
+      497,
+      474
+    ],
+    "ancora": "centre",
+    "escala": 0.5
+  },
+  "xut_lliscant_carrega": {
+    "bbox": [
+      41,
+      12,
+      470,
+      499
+    ],
+    "ancora": "centre",
+    "escala": 0.5
+  },
+  "xut_lliscant_copeja": {
+    "bbox": [
+      10,
+      86,
+      501,
+      426
+    ],
+    "ancora": "centre",
+    "escala": 0.5
+  }
+}

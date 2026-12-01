@@ -1,0 +1,72 @@
+{
+  "porter_base": {
+    "bbox": [
+      44,
+      0,
+      468,
+      485
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_idle": {
+    "bbox": [
+      86,
+      0,
+      425,
+      491
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_guardes": {
+    "bbox": [
+      15,
+      55,
+      497,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_dive": {
+    "bbox": [
+      0,
+      117,
+      512,
+      394
+    ],
+    "ancora": "centre",
+    "escala": 0.5
+  },
+  "porter_atrapa": {
+    "bbox": [
+      77,
+      0,
+      435,
+      489
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_cara": {
+    "bbox": [
+      8,
+      0,
+      504,
+      487
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_cara_amunt": {
+    "bbox": [
+      47,
+      0,
+      464,
+      498
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  }
+}
