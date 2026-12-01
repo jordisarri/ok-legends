@@ -30,7 +30,7 @@ const game = new Phaser.Game({
   // maxTextures 4: amb més unitats de textura per lot, Phaser 4 dibuixa alguns sprites a trossos (triangles tallats) quan una escena
   // barreja molts jugadors, textos i fons diferents (cada jugador/pose i cada text és una textura pròpia). Menys unitats = lots més petits i correctes.
   render: { maxTextures: 4 }, antialias: true, roundPixels: false, // gràfics vectorials suaus, renderitzats al doble de la mida lògica
-  scale: { parent: 'joc', mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_HORIZONTALLY }, // ancorat a dalt: cap franja negra a dalt
+  scale: { parent: 'joc', mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH }, // centrat dins la part visible (100svh): mateix negre a dalt i a baix
   input: { keyboard: false },
   audio: { noAudio: true }, // el so és Web Audio sintetitzat (ui/Sfx.ts)
   banner: false,
