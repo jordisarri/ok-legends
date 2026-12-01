@@ -194,9 +194,17 @@ export class TopCinematicView {
     S.text('eq', state.teams[c.team].name.toUpperCase().slice(0, 18), W / 2, 100, 8, COL.blanc, { z: 4000 });
   }
   private cineBanner(c: any): void {
-    const S = this.S, t = c.t, Bn = T.banner[c.clau]; S.fons('color', { color: 0x0a0f2c });
-    S.gFront.fillStyle(parseInt(c.color.replace('#', ''), 16) || 0xffffff, 0.9); S.gFront.fillRect(S.ox, 130, W, 70);
-    S.text('tit', Bn.t, W / 2, 165, 16, COL.blanc, { z: 4000, s: Math.min(1, 15 / Math.max(15, Bn.t.length)) * rebot(seg(t, 0, 0.3)) });
+    const S = this.S, t = c.t, Bn = T.banner[c.clau], yb = 300, s = 2.7, jugs = c.jugs as any[] | undefined;
+    if (jugs) { // bully: la pista, els dos jugadors cara a cara i la bola entre els estics
+      const [a, r] = jugs, guanya = c.guanya;
+      S.fons('pista', { scroll: 0 });
+      this.sp('att', a, guanya === a ? 'idle' : 'defensa', 150, yb, s); this.sp('def', r, guanya === r ? 'idle' : 'defensa', 270, yb, s, true);
+      const bx = guanya ? (guanya === a ? 150 + 56 : 270 - 56) : 210 + Math.sin(t * 16) * 3;
+      this.bola(bx, yb + 2, 2.4);
+    } else S.fons('color', { color: 0x0a0f2c });
+    const y0 = jugs ? 40 : 130;
+    S.gFront.fillStyle(parseInt(c.color.replace('#', ''), 16) || 0xffffff, 0.9); S.gFront.fillRect(S.ox, y0, W, 70);
+    S.text('tit', Bn.t, W / 2, y0 + 35, 16, COL.blanc, { z: 4000, s: Math.min(1, 15 / Math.max(15, Bn.t.length)) * rebot(seg(t, 0, 0.3)) });
   }
 
   /** Sons per beat; l'efecte visual només hi és als xuts especials i als gols. */

@@ -209,7 +209,7 @@ export function reiniciaAmbPorter(k: Jugador) {
 }
 export function iniciaBanner(o: any) {
   state.mode = 'CINEMATICA';
-  state.cine = { kind: 'banner', t: 0, dur: o.dur || 2.4, clau: o.clau, color: o.color || '#fff', despres: o.despres };
+  state.cine = { kind: 'banner', t: 0, dur: o.dur || 2.4, clau: o.clau, color: o.color || '#fff', despres: o.despres, jugs: o.jugs, guanya: o.guanya };
   emet('BANNER', { clau: o.clau });
 }
 /**
@@ -227,10 +227,10 @@ export function iniciaBully(x: number, y: number): void {
     const dd = Math.hypot(p.x - cx, p.y - cy); if (dd < 3) { p.x = clamp(cx + (p.x - cx) / (dd || 1) * 3.2, 1, 19); p.y = clamp(cy + (p.y - cy) / (dd || 1) * 3.2, 1, 39); }
   }
   state.stats.bullies = (state.stats.bullies || 0) + 1;
-  iniciaBanner({ clau: 'bully', dur: 1.6, color: '#ffe14a', despres: () => {
+  iniciaBanner({ clau: 'bully', dur: 1.6, color: '#ffe14a', jugs: [a, r], despres: () => {
     const va = efectiva(a, 'REG') * (1 + (rng() * 2 - 1) * tune.variance), vr = efectiva(r, 'REG') * (1 + (rng() * 2 - 1) * tune.variance);
     const guanya = va >= vr ? a : r; donaBola(guanya); state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
-    iniciaBanner({ clau: guanya.team === 0 ? 'bullyGuanyat' : 'bullyPerdut', dur: 1.4, color: guanya.team === 0 ? '#7dffa8' : '#ff8a8a' });
+    iniciaBanner({ clau: guanya.team === 0 ? 'bullyGuanyat' : 'bullyPerdut', dur: 1.4, color: guanya.team === 0 ? '#7dffa8' : '#ff8a8a', jugs: [a, r], guanya });
   } });
 }
 export function acabaPart() {
