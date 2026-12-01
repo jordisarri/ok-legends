@@ -99,9 +99,9 @@ export class Juice {
         case 'ATURADA': break;
         case 'FORA': so('fusta'); break;
         case 'REBOT_VIU': so('estrelles'); { const p = ptRadar(e.x, e.y); this.esclat(p.x, p.y, 12, { forma: 'estrella', cols: [0xffd23f, 0xffffff], vida: 0.8, g: 0, mida: 3 }); this.anell(p.x, p.y, 0xffd23f, 34, 3); } break;
-        case 'FALTA': so('xiulet'); this.vibra(60); break;
+        case 'FALTA': so('xiulet_falta'); this.vibra(60); break;
         case 'BANNER': so(e.clau === 'anul' ? 'buzzer' : 'xiulet'); break;
-        case 'PART': case 'FINAL': so('xiulet'); break;
+        case 'PART': case 'FINAL': so('xiulet_final'); break;
         case 'MENU_OBRE': so('clic'); break; case 'MENU_ENRERE': so('enrere'); break; case 'MENU_NO': so('no'); break;
         case 'MENU_TRIA': so('clic'); this.vibra(12); break; case 'TACTICA': so('ding'); break;
         case 'PENAL': case 'LLIURE_DIRECTE': so('xiulet'); break;

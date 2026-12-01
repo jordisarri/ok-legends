@@ -498,7 +498,7 @@ export class TopCinematicView {
   /** Sons per beat; l'efecte visual només hi és als xuts especials i als gols. */
   private sons(c: any, b: number): void {
     const f = c.fx || (c.fx = {}), d = c.d, J = this.juice, k = 'b' + b; if (f[k]) return; f[k] = 1;
-    if (c.kind === 'sacada') { if (b === 1) so('xiulet'); else if (b === 2) so('xoc'); else if (b === 3) so('ding'); return; }
+    if (c.kind === 'sacada') { if (b === 2) so('xoc'); else if (b === 3) so('ding'); return; }
     const shot = c.kind === 'shot', clau = shot ? 2 : (c.kind === 'dribble' ? 2 : 1);
     if (b === clau) { so('xoc'); if (this.especial(d)) { J.tremola(3); J.flaixa(0xffffff, 0.3); } }
     else if (b > 0) so('whoosh');
