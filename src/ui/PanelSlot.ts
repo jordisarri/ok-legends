@@ -2,7 +2,7 @@
 // llunyana del món (x >= 1000) on viu el seu contingut, així la càmera el retalla sola. La classe
 // guarda els objectes del visor (sprites, textos) amb identificador estable i els reaprofita.
 import * as Phaser from 'phaser';
-import { COL, TOP_H, W, Z, estilText, posaCamera } from './Estil';
+import { COL, TOP_H, W, Z, estilText, hashN, posaCamera } from './Estil';
 import { TEX } from './VectorArt';
 import { pxPerUnitat } from './Sprites';
 import { FK } from './Fons';
@@ -21,6 +21,8 @@ export class PanelSlot {
   readonly gFront: Phaser.GameObjects.Graphics;
   private objs = new Map<string, any>();
   private fonsObj: Record<string, any>;
+  /** Terra en perspectiva: franges d'alçada creixent (la fusta s'ensanxa cap a la càmera) i que es desplacen més de pressa com més a prop. */
+  private bandes: Phaser.GameObjects.TileSprite[] = [];
   private cr: Cam = { roll: 0, zoom: 1, dx: 0, dy: 0 };
 
   constructor(private scene: Phaser.Scene, idx: number) {
@@ -31,7 +33,8 @@ export class PanelSlot {
     this.gFront = scene.add.graphics().setDepth(100);
     const o = this.ox, mk = (clau: string, y: number, h: number, z: number) => scene.add.tileSprite(o - PAD, y, W + 2 * PAD, h, clau).setOrigin(0).setDepth(z).setTileScale(1 / FK, 1 / FK);
     // els fons s'estenen PAD píxels a cada costat (i amunt/avall) per poder girar i ampliar la càmera
-    this.fonsObj = { linies: mk('fons_linies', -PAD, TOP_H + 2 * PAD, -95), paret: mk('fons_paret', -PAD, 130 + PAD, -90), tanca: mk('fons_tanca', 130, 56, -89), terra: mk('fons_terra', 186, 190 + PAD, -88) };
+    this.fonsObj = { linies: mk('fons_linies', -PAD, TOP_H + 2 * PAD, -95), paret: mk('fons_paret', -PAD, 130 + PAD, -90), tanca: mk('fons_tanca', 130, 56, -89), };
+    { let y = 186; for (let i = 0; i < 7; i++) { const h = 10 * Math.pow(1.45, i) + (i === 6 ? PAD : 0), sc = (4 * Math.pow(1.45, i)) / 25; const t = mk('fons_terra', y, h, -88).setTileScale(sc / FK, sc / FK); this.bandes.push(t); y += h; } }
     this.fonsObj.paret.tilePositionY = ((PAD % 130)) * FK;
     this.rect(0, 0, W, TOP_H);
   }
@@ -54,6 +57,7 @@ export class PanelSlot {
     this.cr = { roll: 0, zoom: 1, dx: 0, dy: 0 };
     for (const o of this.objs.values()) o.setVisible(false);
     for (const k in this.fonsObj) this.fonsObj[k].setVisible(false);
+    for (const b of this.bandes) b.setVisible(false);
     this.gBack.clear(); this.gFront.clear();
   }
 
@@ -61,12 +65,24 @@ export class PanelSlot {
   fons(tipus: FonsTipus, p: { scroll?: number; color?: number } = {}): void {
     const F = this.fonsObj;
     if (tipus === 'pista') {
-      F.paret.setVisible(true); F.tanca.setVisible(true); F.terra.setVisible(true);
-      const s = p.scroll || 0; F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; F.terra.tilePositionX = (s - PAD) * FK;
+      F.paret.setVisible(true); F.tanca.setVisible(true); for (const b of this.bandes) b.setVisible(true);
+      const s = p.scroll || 0; F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = (s - PAD) * FK; // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
     } else if (tipus === 'linies') { F.linies.setVisible(true); F.linies.tilePositionX = ((p.scroll || 0) - PAD) * FK; }
     else { this.gBack.fillStyle(p.color ?? 0x0a0f2c, 1); this.gBack.fillRect(this.ox - PAD, -PAD, this.w + 2 * PAD, this.h + 2 * PAD); }
   }
 
+  /**
+   * Ratlles de velocitat al fons (estil anime): línies horitzontals clares que passen en sentit contrari al moviment, més llargues i ràpides com més a prop
+   * de la càmera (part baixa del terra). `v` unitats/s, `dir` +1 si l'acció avança cap a la dreta. Es dibuixen darrere dels sprites.
+   */
+  ratlles(v: number, dir: number, t: number): void {
+    const g = this.gBack, o = this.ox, ample = W + 320, ink = Math.min(1, v / 160);
+    for (let i = 0; i < 18; i++) {
+      const yy = 192 + hashN(i * 3.1) * 190, f = (yy - 186) / 190, vel = v * (0.35 + f * 1.5), llarg = (26 + hashN(i * 7.7) * 90) * (0.5 + f) * ink;
+      const x = (((hashN(i * 1.9) * ample - dir * t * vel) % ample) + ample) % ample - 160;
+      g.lineStyle(1 + 2.2 * f, 0xffffff, (0.14 + 0.16 * f) * ink); g.lineBetween(o + x, yy, o + x + llarg, yy);
+    }
+  }
   /** Sprite amb identificador estable; `s` és el factor sobre la mida lògica (les textures van a TEX vegades). */
   sprite(id: string, clau: string, frame: number | undefined, x: number, y: number, o: any = {}): any {
     let s = this.objs.get(id);

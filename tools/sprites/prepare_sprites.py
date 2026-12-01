@@ -74,11 +74,12 @@ def forats_grans(blanc: np.ndarray, fons: np.ndarray, area_min: float) -> np.nda
     return gran
 
 
-def treu_fons(rgb: np.ndarray) -> np.ndarray:
+def treu_fons(rgb: np.ndarray, buit_min: float = BUIT_MIN) -> np.ndarray:
     """RGB (h, w, 3) uint8 → RGBA amb el fons transparent i les vores desbarrejades del blanc."""
     blanc = (rgb >= BLANC).all(axis=2)
     fons = flood_fons(blanc)
-    fons = fons | forats_grans(blanc, fons, BUIT_MIN * (rgb.shape[1] / 1024.0) ** 2)
+    if buit_min > 0:
+        fons = fons | forats_grans(blanc, fons, buit_min * (rgb.shape[1] / 1024.0) ** 2)
     alfa = (~fons).astype(np.float32)
     img = rgb.astype(np.float32)
     # dues passades sobre la franja de vora: estima l'alfa pel que s'allunya del blanc i recupera el color del contorn
@@ -112,9 +113,9 @@ def blanc_a_alfa(rgb: np.ndarray, fosc: int = 90) -> np.ndarray:
     return out.astype(np.uint8)
 
 
-def prepara(path: str, mida: int, centre: bool, xarxa: bool = False) -> tuple[Image.Image, dict]:
+def prepara(path: str, mida: int, centre: bool, xarxa: bool = False, buit_min: float = BUIT_MIN) -> tuple[Image.Image, dict]:
     src = Image.open(path).convert('RGB')
-    rgba = Image.fromarray(blanc_a_alfa(np.asarray(src)) if xarxa else treu_fons(np.asarray(src)), 'RGBA')
+    rgba = Image.fromarray(blanc_a_alfa(np.asarray(src)) if xarxa else treu_fons(np.asarray(src), buit_min), 'RGBA')
     f = mida / src.width
     rgba = rgba.resize((round(src.width * f), round(src.height * f)), Image.LANCZOS)
     bb = rgba.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox()
@@ -132,6 +133,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('entrada'); ap.add_argument('sortida')
     ap.add_argument('--size', type=int, default=512)
+    ap.add_argument('--buit-min', type=float, default=BUIT_MIN, help="àrea mínima d'un forat blanc tancat per eliminar-lo (0 = no n'elimina cap; cal 0 al porter, que té les guardes blanques)")
     ap.add_argument('--xarxa', default='', help='noms (subcadenes) que es tracten com a objectes amb xarxa: el blanc és transparent a tot el quadre')
     ap.add_argument('--centre', default='cau,dive', help='noms (sense extensió) que es centren verticalment en lloc d\'alinear els peus')
     a = ap.parse_args()
@@ -143,7 +145,7 @@ def main() -> None:
         if not nom.lower().endswith('.png'):
             continue
         base = nom[:-4]
-        im, info = prepara(os.path.join(a.entrada, nom), a.size, any(c in base for c in centrats), any(x in base for x in xarxes))
+        im, info = prepara(os.path.join(a.entrada, nom), a.size, any(c in base for c in centrats), any(x in base for x in xarxes), a.buit_min)
         im.save(os.path.join(a.sortida, nom)); manifest[base] = info
         print(f'{nom}: {info["ancora"]} {info["bbox"]}')
     with open(os.path.join(a.sortida, 'manifest.json'), 'w', encoding='utf-8') as f:

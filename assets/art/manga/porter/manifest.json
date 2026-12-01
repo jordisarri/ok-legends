@@ -1,20 +1,50 @@
 {
-  "porter_atrapa": {
-    "bbox": [
-      77,
-      0,
-      435,
-      489
-    ],
-    "ancora": "peus",
-    "escala": 0.5
-  },
   "porter_base": {
     "bbox": [
       44,
       0,
       468,
       485
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_idle": {
+    "bbox": [
+      86,
+      0,
+      425,
+      491
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_guardes": {
+    "bbox": [
+      15,
+      55,
+      497,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_dive": {
+    "bbox": [
+      0,
+      194,
+      512,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_atrapa": {
+    "bbox": [
+      77,
+      0,
+      435,
+      489
     ],
     "ancora": "peus",
     "escala": 0.5
@@ -35,36 +65,6 @@
       0,
       464,
       498
-    ],
-    "ancora": "peus",
-    "escala": 0.5
-  },
-  "porter_dive": {
-    "bbox": [
-      0,
-      194,
-      512,
-      471
-    ],
-    "ancora": "peus",
-    "escala": 0.5
-  },
-  "porter_guardes": {
-    "bbox": [
-      15,
-      55,
-      497,
-      471
-    ],
-    "ancora": "peus",
-    "escala": 0.5
-  },
-  "porter_idle": {
-    "bbox": [
-      86,
-      0,
-      425,
-      491
     ],
     "ancora": "peus",
     "escala": 0.5

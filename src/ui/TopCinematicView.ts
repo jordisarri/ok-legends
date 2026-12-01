@@ -33,6 +33,8 @@ const OBJ_XUT: Record<string, [number, number]> = { x_ras: [-52, -8], x_cullera:
 /** Porteria en projecció oblíqua (vista de tres quarts): boca davanter x0..x1, travesser `top`, terra `yb`, fons desplaçat `DEP`. */
 const POR = { x0: 60, x1: 270, top: 140, yb: 316, cx: 165 };
 const DEP: [number, number] = [48, -30];
+/** Mida de la pilota respecte a l'escala que reben les escenes: una pilota de tennis, ~7 % de l'alçada d'un jugador (abans 14 %). */
+const BOLA_K = 0.42;
 const STICK = 22;                                       // la punta de l'estic és a ~22·escala píxels del cos
 const ease = (t: number): number => t * t * (3 - 2 * t);
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
@@ -64,12 +66,13 @@ export class TopCinematicView {
    * És la mateixa textura; només canvia l'escala i el gir, així no cal cap sprite per fotograma.
    */
   private bolaAnime(x: number, y: number, s: number, ang = 0, estira = 0, aixafa = 0, z = 900): void {
+    s *= BOLA_K;
     const sx = s * (1 + estira * 1.2) * (1 - aixafa * 0.3), sy = s * (1 - estira * 0.3) * (1 + aixafa * 0.35);
     this.S.sprite('bola', spriteBola(this.scene), undefined, x, y - 4.5 * s, { ox: 0.5, oy: 0.5, sx, sy, z, angle: estira > 0 ? ang : 0 });
   }
   /** Angle (graus) a la pantalla del moviment (x0, y0) → (x1, y1) en X normalitzada. */
   private angVol(x0: number, y0: number, x1: number, y1: number): number { return Math.atan2(y1 - y0, this.N(x1) - this.N(x0)) * 180 / Math.PI; }
-  private bola(x: number, y: number, s = 2, z = 900): void { this.S.sprite('bola', spriteBola(this.scene), undefined, x, y, { ox: 0.5, oy: 1, s, z }); }
+  private bola(x: number, y: number, s = 2, z = 900): void { this.S.sprite('bola', spriteBola(this.scene), undefined, x, y, { ox: 0.5, oy: 1, s: s * BOLA_K, z }); }
   /** Pose de patinar: UNA de sola (lliscant), sense cicle de fotogrames, perquè el jugador no canviï d'sprite tota l'estona; el moviment el dona el desplaçament i un petit balanceig (vegeu sp()). */
   private cadencia(_vel?: number): string { return 'patina_2'; }
   /** Per jugador: patina (true) o és quiet; amb histèresi perquè no parpellegi entre «quiet» i «patinant» al voltant d'una velocitat. */
@@ -149,7 +152,7 @@ export class TopCinematicView {
   /** Càmera normalitzada: gir (positiu = horari cap a l'atac), ampliació i punt de mira. */
   private camN(roll: number, zoom: number, fnx = 180, fy = TOP_H / 2): void { this.S.camera({ roll: roll * this.dir, zoom, dx: this.N(fnx) - W / 2, dy: fy - TOP_H / 2 }); }
   /** Fons de pista que es mou en sentit contrari a l'atac (el jugador «avança» sense moure's de la càmera). */
-  private pista(v: number): void { this.S.fons('pista', { scroll: this.dir * state.t * v }); }
+  private pista(v: number): void { this.S.fons('pista', { scroll: this.dir * state.t * v }); if (v >= 60) this.S.ratlles(v, this.dir, state.t); }
   /** Tall diagonal de manga (cobreix `k`=0..1 des de l'esquerra, o es retira `k`=1..0 si `surt`). Sense flaix blanc. */
   private tall(k: number): void {
     if (k <= 0) return;
