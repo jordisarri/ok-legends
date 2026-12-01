@@ -378,3 +378,6 @@
 
 - path: assets/art/manga/jugador/defensa.png, assets/art/manga/jugador/patina_2.png
   source: Nano Banana (Gemini), v2 dynamic poses from the single-face character sheet (docs/ok-legends/ref/personatge_full_v2.webp); run through tools/sprites/prepare_sprites.py
+
+- path: assets/art/manga/jugador/patina_1.png, patina_3.png, driblat.png
+  source: Nano Banana (Gemini), v2 dynamic poses (patina_1/3 mirrored horizontally to face right); prepare_sprites.py

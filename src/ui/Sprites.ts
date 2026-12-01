@@ -29,7 +29,7 @@ export function nomPng(pose: string): string | null { const n = ALIAS[pose] ?? p
  * Mesurat sobre cada imatge. Les poses que no hi són (caiguda, celebració, defensa d'esquena...) no porten pilota.
  */
 const PUNTA: Record<string, [number, number]> = {
-  idle: [412, 437], patina_1: [502, 378], patina_2: [459, 308], patina_3: [502, 355], driblat: [415, 458], defensa: [503, 442],
+  idle: [412, 437], patina_1: [470, 462], patina_2: [470, 462], patina_3: [497, 440], driblat: [495, 440], defensa: [446, 430],
   xut_pala_carrega: [462, 452], xut_pala_copeja: [502, 358], xut_ras_carrega: [420, 455], xut_ras_copeja: [505, 425],
   xut_reves_carrega: [445, 462], xut_reves_copeja: [400, 440], xut_giro_carrega: [400, 455], xut_giro_copeja: [469, 115],
   xut_lliscant_carrega: [430, 455], xut_lliscant_copeja: [487, 52], esq_xut0: [464, 351], esq_xut1: [443, 36],
