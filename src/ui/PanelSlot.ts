@@ -6,6 +6,7 @@ import { COL, TOP_H, W, Z, estilText, hashN, posaCamera } from './Estil';
 import { TEX } from './VectorArt';
 import { pxPerUnitat } from './Sprites';
 import { FK, CICLE_PUBLIC } from './Fons';
+import { TSUBASA } from '../look';
 
 export type FonsTipus = 'pista' | 'linies' | 'color';
 /** Marge extra dels fons a cada costat perquè una càmera girada o ampliada mai ensenyi vores buides. */
@@ -37,7 +38,10 @@ export class PanelSlot {
     const o = this.ox, mk = (clau: string, y: number, h: number, z: number) => scene.add.tileSprite(o - PAD, y, W + 2 * PAD, h, clau).setOrigin(0).setDepth(z).setTileScale(1 / FK, 1 / FK);
     // els fons s'estenen PAD píxels a cada costat (i amunt/avall) per poder girar i ampliar la càmera
     this.fonsObj = { linies: mk('fons_linies', -PAD, TOP_H + 2 * PAD, -95), paret: mk('fons_paret', -PAD, 130 + PAD, -90), tanca: mk('fons_tanca', 130, 56, -89), };
-    if (scene.textures.exists('fons_terra_pla')) {
+    if (TSUBASA && scene.textures.exists('fons_terra_h')) {
+      // terra pla de parquet en franges horitzontals que creixen cap avall (més a prop = més ample) i es desplacen amb la perspectiva
+      let y = 186; for (let i = 0; i < 6; i++) { const h = 11 * Math.pow(1.55, i) + (i === 5 ? PAD : 0), sc = (11 * Math.pow(1.55, i)) / 110; const t = scene.add.tileSprite(o - PAD, y, W + 2 * PAD, h, 'fons_terra_h').setOrigin(0).setDepth(-88).setTileScale(sc, sc); if (i % 2) t.setTint(0xe2c39a); this.bandes.push(t); y += h; }
+    } else if (scene.textures.exists('fons_terra_pla')) {
       this.terraCv = document.createElement('canvas'); this.terraCv.width = W + 2 * PAD; this.terraCv.height = TOP_H + PAD - TERRA_Y;
       this.terraTex = scene.textures.addCanvas('terra_proj' + idx, this.terraCv) as any;
       this.fonsObj.terra = scene.add.image(o - PAD, TERRA_Y, 'terra_proj' + idx).setOrigin(0).setDepth(-88);
@@ -52,7 +56,7 @@ export class PanelSlot {
    * Càmera d'aquest fotograma: gir `roll` (graus), ampliació `zoom` i punt de mira (`dx`, `dy` respecte al centre).
    * Es torna a posar al neutre a cada `comenca()`, així cada escena declara la seva perspectiva.
    */
-  camera(o: Partial<Cam>): void { this.cr = { roll: o.roll ?? 0, zoom: o.zoom ?? 1, dx: o.dx ?? 0, dy: o.dy ?? 0 }; }
+  camera(o: Partial<Cam>): void { if (TSUBASA) { this.cr = { roll: 0, zoom: 1, dx: 0, dy: 0 }; return; } this.cr = { roll: o.roll ?? 0, zoom: o.zoom ?? 1, dx: o.dx ?? 0, dy: o.dy ?? 0 }; }
   /** Aplica la càmera i la petita sacsejada (dx, dy) del fotograma. */
   mou(dx: number, dy: number): void {
     const c = this.cr;
@@ -75,7 +79,7 @@ export class PanelSlot {
       { const k = CICLE_PUBLIC[Math.floor(this.scene.time.now / (p.public_ms ?? 500)) % CICLE_PUBLIC.length], clau = 'fons_paret' + k; if (this.scene.textures.exists(clau) && F.paret.texture.key !== clau) F.paret.setTexture(clau); }
       if (F.terra) { F.terra.setVisible(true); { const sc = p.scroll || 0; if (this.ultScroll !== null) { const dd = Math.abs(sc - this.ultScroll); if (dd < 120) this.distMoguda += dd; } this.ultScroll = sc; this.projectaTerra(sc, p.avanc ?? this.distMoguda); } }
       F.paret.setVisible(true); F.tanca.setVisible(true); for (const b of this.bandes) b.setVisible(true);
-      const s = p.scroll || 0; F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = (s - PAD) * FK; // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
+      const s = p.scroll || 0; F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = TSUBASA ? s * 2.8 : (s - PAD) * FK; // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
     } else if (tipus === 'linies') { F.linies.setVisible(true); F.linies.tilePositionX = ((p.scroll || 0) - PAD) * FK; }
     else { this.gBack.fillStyle(p.color ?? 0x0a0f2c, 1); this.gBack.fillRect(this.ox - PAD, -PAD, this.w + 2 * PAD, this.h + 2 * PAD); }
   }

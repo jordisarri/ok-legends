@@ -3,6 +3,7 @@
 // arrodonides. La mida lògica és 360 x 640 (vertical 9:16) però es renderitza al doble (Z = 2)
 // perquè els vectors i els textos siguin nítids en qualsevol pantalla.
 import * as Phaser from 'phaser';
+import { TSUBASA } from '../look';
 
 export const W = 360, H = 640, TOP_H = 352;
 /**
@@ -37,6 +38,7 @@ export function estilText(mida = 8, color: string = COL.blanc, extra: any = {}):
 
 /** Panell esportiu: degradat blau fosc amb vora de color, brillantor a dalt i tall diagonal a la cantonada. */
 export function finestra(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, accent = 0xffffff): void {
+  if (TSUBASA) { g.fillStyle(0x000000, 1); g.fillRoundedRect(x, y, w, h, 9); g.lineStyle(3, 0xffffff, 1); g.strokeRoundedRect(x + 1.5, y + 1.5, w - 3, h - 3, 8); return; }   // aspecte Tsubasa: negre amb vora blanca
   g.fillStyle(0x000000, 0.35); g.fillRoundedRect(x + 1, y + 3, w, h, 8);
   g.fillGradientStyle(0x1b2a63, 0x1b2a63, 0x0a1030, 0x0a1030, 0.96); g.fillRoundedRect(x, y, w, h, 8);
   g.fillStyle(0xffffff, 0.07); g.fillRoundedRect(x + 2, y + 2, w - 4, Math.min(16, h / 3), { tl: 6, tr: 6, bl: 0, br: 0 });

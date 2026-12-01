@@ -13,6 +13,7 @@
 //    la porteria amb el porter. La pilota en vol avança sola (core/Beats.ts): la narració no l'atura.
 // Els efectes (línies de velocitat, flaix) només hi són als xuts especials i als gols.
 import * as Phaser from 'phaser';
+import { TSUBASA } from '../look';
 import { W, TOP_H, COL, seg, rebot, suau } from './Estil';
 import { state, tune } from '../core/rt';
 import { ACT } from '../data/accions';
@@ -33,7 +34,7 @@ const YB = (xm: number) => 236 + (xm / 20) * 84;       // línia de terra segons
  * Així la proporció amb la tanca de fusta (que no canvia) és sempre la mateixa i el jugador és més alt que la valla; el dramatisme
  * es fa amb el zoom de la càmera, no canviant la mida del jugador. A y = 190 (peus al peu de la tanca) fa 2,0; a y = 322, 3,4.
  */
-const ESC_Y = (yb: number): number => 0.01056 * yb;
+const ESC_Y = (yb: number): number => (TSUBASA ? 0.0092 : 0.01056) * yb;   // a l'aspecte Tsubasa el jugador és de mida mitjana (~45 % de l'escenari)
 const OBJ_XUT: Record<string, [number, number]> = { x_ras: [-52, -8], x_cullera: [52, -70], x_slap: [0, -40], xut_forcat: [0, -20], x_pati: [0, -12] };
 /** Porteria en projecció oblíqua (vista de tres quarts): boca davanter x0..x1, travesser `top`, terra `yb`, fons desplaçat `DEP`. */
 const POR = { x0: 60, x1: 270, top: 140, yb: 316, cx: 165 };

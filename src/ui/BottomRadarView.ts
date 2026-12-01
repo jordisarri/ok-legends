@@ -2,6 +2,7 @@
 // de l'usuari ataca cap a la dreta), el nom i l'energia del jugador que controles, el botó d'ACCIÓ i la
 // pausa. Cap número ni posició. Tocar o arrossegar pel mapa mou el jugador cap a aquell punt.
 import * as Phaser from 'phaser';
+import { TSUBASA } from '../look';
 import { COL, MARGE, BAIX_Y, estilText, finestra, barra } from './Estil';
 import { state, tune } from '../core/rt';
 import { rivalProper, dist, jugadorsPista } from '../core/MatchEngine';
@@ -59,7 +60,7 @@ export class BottomRadarView {
     if (!this.visible) return;
     const g = this.g; g.clear();
     for (const k in this.press) this.press[k] = Math.max(0, this.press[k] - 0.1);
-    g.fillStyle(0x070a24, 1); g.fillRect(0, 352, 360, 288);
+    g.fillStyle(TSUBASA ? 0x000000 : 0x070a24, 1); g.fillRect(0, 352, 360, 288);
     const sup = SUPERFICIES[PISTA_ACTUAL.superficie], { x, y, w, h, k } = RADAR;
     // pista en horitzontal: tanca, parquet i marques oficials (mig, cercle, àrees 9 x 5,40, punts 5,40 / 7,40)
     g.fillStyle(0x000000, 0.4); g.fillRoundedRect(x - 3, y - 1, w + 6, h + 8, 18);

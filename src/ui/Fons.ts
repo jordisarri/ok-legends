@@ -63,6 +63,10 @@ function terraPla(scene: Phaser.Scene): void {
   const c = cv.getContext('2d') as CanvasRenderingContext2D;
   for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { c.save(); c.translate(fx < 0 ? 2 * n : 0, fy < 0 ? 2 * n : 0); c.scale(fx, fy); c.drawImage(img, 0, 0); c.restore(); }
   scene.textures.addCanvas('fons_terra_pla', cv);
+  // versió girada 90°: els llistons queden horitzontals (per al terra de franges horitzontals de l'aspecte «Tsubasa»)
+  if (scene.textures.exists('fons_terra_h')) scene.textures.remove('fons_terra_h');
+  const h = document.createElement('canvas'); h.width = h.height = cv.width; const hc = h.getContext('2d') as CanvasRenderingContext2D;
+  hc.translate(h.width, 0); hc.rotate(Math.PI / 2); hc.drawImage(cv, 0, 0); scene.textures.addCanvas('fons_terra_h', h);
   // nivells reduïts a la meitat (mipmaps) perquè les files llunyanes, molt comprimides, no facin aliàsing
   let ant = cv;
   for (let l = 1; l <= 5; l++) {

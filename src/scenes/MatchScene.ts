@@ -10,6 +10,7 @@ import { obreMenuAccio, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancel
 import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
 import { BARRA_Y } from '../ui/Estil';
+import { TSUBASA } from '../look';
 import { BottomRadarView, BOTONS, BOTO_ENRERE, dinsBoto, dinsRadar, metresDeRadar, ptRadar } from '../ui/BottomRadarView';
 import { TacticalMenu } from '../ui/TacticalMenu';
 import { Narrator } from '../ui/Narrator';
@@ -34,7 +35,7 @@ export class MatchScene extends Phaser.Scene {
     escena.nom = 'play'; this.acc = 0; this.ovl = '';
     nouPartit(); sacadaOficial(0, 'inici');
     this.cameras.main.setBackgroundColor(0x000000); posaCamera(this.cameras.main, 0, 0, W, H, 0, 0);
-    this.add.rectangle(0, 352, W, 288, 0x070a24).setOrigin(0).setDepth(0);
+    this.add.rectangle(0, 352, W, 288, TSUBASA ? 0x000000 : 0x070a24).setOrigin(0).setDepth(0);
     this.top = new TopCinematicView(this, null as any);
     this.hud = new Hud(this);
     this.juice = new Juice(this); (this.top as any).juice = this.juice;
@@ -142,7 +143,7 @@ export class MatchScene extends Phaser.Scene {
     const s = state, m = s.mode, cine = m === 'CINEMATICA' ? s.cine : null;
     this.top.actualitza();
     this.hud.actualitza(dt);
-    this.bottom.mostra(m === 'PATINATGE' && !this.ovl || (this.ovl !== '' && m === 'PATINATGE') || !!s.eligeixCompany);
+    this.bottom.mostra((TSUBASA && m === 'CINEMATICA') || m === 'PATINATGE' && !this.ovl || (this.ovl !== '' && m === 'PATINATGE') || !!s.eligeixCompany);
     this.bottom.dibuixa(0);
     this.menu.dibuixa(dt);
     this.narr.dibuixa(cine);

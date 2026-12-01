@@ -3,6 +3,7 @@
 import * as Phaser from 'phaser';
 import { COL, W, MARGE, BARRA_Y, BAIX_Y, estilText, posaCamera } from './Estil';
 import { state } from '../core/rt';
+import { TSUBASA } from '../look';
 import { equipPowerPlay } from '../core/MatchEngine';
 import { T } from '../i18n/ca';
 
@@ -33,6 +34,6 @@ export class Hud {
     this.n0.setText(state.teams[0].name.toUpperCase().slice(0, 14)); this.n1.setText(state.teams[1].name.toUpperCase().slice(0, 13));
     const c = state.ctrl; this.frz.setText(c ? `FRZ ${Math.round(c.stamina)}` : '').setColor(c && c.stamina < 100 ? COL.roig : COL.blau);
     this.pp.setText(equipPowerPlay() >= 0 && Math.floor(state.t * 4) % 2 ? T.powerPlay : '');
-    this.g.clear(); this.g.fillStyle(0x070a1c, 1); this.g.fillRect(0, 0, W, BAIX_Y - BARRA_Y); this.g.fillStyle(0xffffff, 0.18); this.g.fillRect(0, 0, W, 1);
+    this.g.clear(); this.g.fillStyle(TSUBASA ? 0x000000 : 0x070a1c, 1); this.g.fillRect(0, 0, W, BAIX_Y - BARRA_Y); this.g.fillStyle(0xffffff, 0.18); this.g.fillRect(0, 0, W, 1);
   }
 }
