@@ -2,6 +2,7 @@
 // (no el connector de teclat de Phaser) perquè window.game.press() i una tecla real arribin igual.
 import * as Phaser from 'phaser';
 import { iniciaAudio } from './ui/Sfx';
+import { Z } from './ui/Estil';
 
 export const down = new Set<string>();
 export const hit = new Set<string>();
@@ -26,7 +27,7 @@ export function enganxaTeclat(): void {
 }
 /** Enganxa el punter (ratolí o tàctil) d'una escena de Phaser. */
 export function enganxaPunter(scene: Phaser.Scene): void {
-  scene.input.on('pointerdown', (p: Phaser.Input.Pointer) => { iniciaAudio(); ptr.down = true; ptr.x = p.x; ptr.y = p.y; taps.push({ x: p.x, y: p.y }); });
-  scene.input.on('pointermove', (p: Phaser.Input.Pointer) => { ptr.x = p.x; ptr.y = p.y; });
+  scene.input.on('pointerdown', (p: Phaser.Input.Pointer) => { iniciaAudio(); ptr.down = true; ptr.x = p.x / Z; ptr.y = p.y / Z; taps.push({ x: p.x / Z, y: p.y / Z }); });
+  scene.input.on('pointermove', (p: Phaser.Input.Pointer) => { ptr.x = p.x / Z; ptr.y = p.y / Z; });
   scene.input.on('pointerup', () => { ptr.down = false; });
 }

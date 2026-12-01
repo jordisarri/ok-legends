@@ -3,7 +3,7 @@
 // pantalla completa (món x = 3000) que dibuixa per sobre de tot. Tot és cosmètic i fa servir el seu
 // propi atzar (mai el del joc). Converteix els esdeveniments del nucli (state.fxq) en efectes.
 import * as Phaser from 'phaser';
-import { COL, H, W, estilText, rebot } from './Estil';
+import { COL, H, W, estilText, rebot, posaCamera } from './Estil';
 import { so } from './Sfx';
 import { ptRadar } from './BottomRadarView';
 
@@ -30,7 +30,7 @@ export class Juice {
   private pool: Phaser.GameObjects.Text[] = [];
 
   constructor(private scene: Phaser.Scene) {
-    this.cam = scene.cameras.add(0, 0, W, H); this.cam.setScroll(FX0, 0);
+    this.cam = scene.cameras.add(0, 0, 10, 10); posaCamera(this.cam, 0, 0, W, H, FX0, 0);
     this.g = scene.add.graphics().setDepth(1);
     this.rectFlaix = scene.add.rectangle(FX0, 0, W, H, 0xffffff, 0).setOrigin(0).setDepth(2);
   }
@@ -84,23 +84,23 @@ export class Juice {
   consumeix(cua: any[]): void {
     for (const e of cua) {
       switch (e.t) {
-        case 'DUEL': so('alerta'); this.tremola(5); this.flaixa(0xffffff, 0.55); this.congela(0.09); this.anell(W / 2, H / 2, 0xffd23f, 190, 6); this.vibra(40); break;
-        case 'JUGADA': so('whoosh'); break;
+        case 'DUEL': so('alerta'); this.vibra(30); break;
+        case 'JUGADA': break;
         case 'PASSADA': { so('whoosh'); const a = ptRadar(e.from.x, e.from.y); this.anell(a.x, a.y, e.bank ? 0xffd23f : 0x7dff9a, 24, 2); } break;
-        case 'REBOT_TANCA': { const p = ptRadar(e.x, e.y); so('fusta'); this.esclat(p.x, p.y, 6, { col: 0xffe9a8, vmin: 30, vmax: 100, vida: 0.3, g: 0 }); this.tremola(Math.min(3, e.v * 0.3)); } break;
-        case 'RECOLLIDA': { const p = ptRadar(e.p.x, e.p.y); this.anell(p.x, p.y, 0xffffff, 16, 2); so('pop'); if (e.robada) { this.textFlotant('ROBADA!', p.x, p.y - 12, COL.groc, 8); this.tremola(3); } } break;
+        case 'REBOT_TANCA': { const p = ptRadar(e.x, e.y); so('fusta'); } break;
+        case 'RECOLLIDA': { const p = ptRadar(e.p.x, e.p.y); this.anell(p.x, p.y, 0xffffff, 16, 2); so('pop'); if (e.robada) this.textFlotant('ROBADA!', p.x, p.y - 12, COL.groc, 8); } break;
         case 'ROBADA': { const p = ptRadar(e.p.x, e.p.y); this.esclat(p.x, p.y, 8, { col: 0xffd23f, vida: 0.4 }); } break;
-        case 'CONTROL': { const p = ptRadar(e.p.x, e.p.y); this.anell(p.x, p.y, 0x35c4ff, 18, 2); } break;
+        case 'CONTROL': break;
         case 'SACADA': so('xiulet'); break;
-        case 'GOL': so('gol'); this.tremola(12); this.flaixa(0xffffff, 0.95); this.congela(0.14); this.zoom = 0.06; this.vibra([80, 40, 120]);
-          this.esclat(W / 2, 120, 90, { forma: 'confeti', cols: [0xd7263d, 0xf2c200, 0x35c4ff, 0x7dff9a, 0xffffff, 0xff9ff3], vmin: 80, vmax: 320, g: 260, vida: 2.2, angle: -Math.PI / 2, obertura: 1.4, mida: 3 }); break;
-        case 'GOL_ANULAT': so('buzzer'); this.tremola(7); this.flaixa(0xffcf33, 0.5); break;
-        case 'ATURADA': so('parada'); this.tremola(7); break;
+        case 'GOL': so('gol'); this.tremola(4); this.flaixa(0xffffff, 0.35); this.vibra([80, 40, 120]);
+          this.esclat(W / 2, 120, 40, { forma: 'confeti', cols: [0xd7263d, 0xf2c200, 0x35c4ff, 0x7dff9a, 0xffffff, 0xff9ff3], vmin: 80, vmax: 320, g: 260, vida: 2.2, angle: -Math.PI / 2, obertura: 1.4, mida: 3 }); break;
+        case 'GOL_ANULAT': so('buzzer'); break;
+        case 'ATURADA': break;
         case 'REBOT_VIU': so('estrelles'); { const p = ptRadar(e.x, e.y); this.esclat(p.x, p.y, 12, { forma: 'estrella', cols: [0xffd23f, 0xffffff], vida: 0.8, g: 0, mida: 3 }); this.anell(p.x, p.y, 0xffd23f, 34, 3); } break;
-        case 'FALTA': so('xiulet'); this.flaixa(0xffd23f, 0.4); this.tremola(5); this.vibra(60); break;
-        case 'BANNER': so(e.clau === 'anul' ? 'buzzer' : 'xiulet'); this.tremola(4); break;
+        case 'FALTA': so('xiulet'); this.vibra(60); break;
+        case 'BANNER': so(e.clau === 'anul' ? 'buzzer' : 'xiulet'); break;
         case 'PART': case 'FINAL': so('xiulet'); break;
-        case 'MENU_OBRE': so('clic'); break; case 'MENU_ENRERE': so('enrere'); break; case 'MENU_NO': so('no'); this.tremola(2); break;
+        case 'MENU_OBRE': so('clic'); break; case 'MENU_ENRERE': so('enrere'); break; case 'MENU_NO': so('no'); break;
         case 'MENU_TRIA': so('clic'); this.vibra(12); break; case 'TACTICA': so('ding'); break;
         case 'PENAL': case 'LLIURE_DIRECTE': so('xiulet'); break;
         default: break;

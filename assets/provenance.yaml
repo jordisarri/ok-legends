@@ -168,5 +168,5 @@
   date: 2026-12-01
   ships: true
 
-# Tipografia de píxels (dependència npm, no es copia a assets/):
-# - package: @fontsource/press-start-2p 5.3.0 · licence: OFL-1.1 · fons: Press Start 2P (CodeMan38)
+# Els PNG de assets/art/ ja no es fan servir (el joc és vectorial). Es conserven.
+# Tipografies (dependències npm, no es copien a assets/): Rajdhani (OFL-1.1) i Bangers (OFL-1.1), via @fontsource.

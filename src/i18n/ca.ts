@@ -11,7 +11,7 @@ export const T: any = {
   half1: '1a PART', half2: '2a PART', golden: 'GOL D’OR',
   fouls: 'FALTES', energy: 'Energia', tactic: 'TÀCTICA', action: 'ACCIÓ / PAUSA', pause: 'PAUSA',
   paused: 'Pausa', resume: 'P o toca: continua',
-  powerPlay: 'POWER PLAY 4v3', blue: 'Targeta blava', red: 'Targeta vermella',
+  powerPlay: 'POWER PLAY', blue: 'Targeta blava', red: 'Targeta vermella',
   back: '< Enrere', continue: 'Continua el joc', continueSub: 'Tanca el menú',
   possession: 'Bola', rivalPrepares: 'El rival prepara:',
   yourTurnAtk: 'TRIA LA TEVA JUGADA', yourTurnDef: 'TRIA COM DEFENSAR', yourTurnKeeper: 'TRIA LA PARADA',

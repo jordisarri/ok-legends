@@ -32,8 +32,8 @@ export function creaEquip(idx, dades, kit, nom) {
     stats: { ...d.stats }, stick: EQUIP.sticks[d.stick], skates: EQUIP.skates[d.skates],
     maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(),
     x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,
-    keeper: d.role === 'PORTER', slot: i >= 1 && i <= 4 ? i - 1 : null,
-    blue: 0, susp: 0, out: false, red: false, bench: i === 5, stun: 0, noPick: 0, act: 0, hold: 0,
+    keeper: d.role === 'PORTER', slot: i >= 1 && i <= tune.jugadors_pista ? i - 1 : null,
+    blue: 0, susp: 0, out: false, red: false, bench: i === 5 || i > tune.jugadors_pista, stun: 0, noPick: 0, act: 0, hold: 0,
     skin: ['#f0c8a0', '#d9a273', '#b57b4f', '#8a5a3a'][(i + idx * 2) % 4],
   }));
   return { idx, name: nom, kit, formation: dades.formation, players, fouls: 0, subTimer: 0 };

@@ -3,10 +3,10 @@ import { T } from '../i18n/ca';
 // Formacions tàctiques i plantilles dels dos equips. Correspon a data/teams.json del GDD.
 
 export const FORM = { // [lateral 0..1, fondaria 0..1] per ordre: TANCA, ALA_ESQUERRE, ALA_DRET, PIVOT
-  QUADRAT_2_2:  [[.30, .28], [.30, .64], [.70, .28], [.70, .64]],
-  ROMBE_1_2_1:  [[.50, .22], [.20, .50], [.80, .50], [.50, .78]],
-  PRESSIO_ALTA: [[.35, .45], [.25, .65], [.75, .65], [.55, .80]],
-  CONTRAATAC:   [[.50, .25], [.20, .60], [.80, .60], [.50, .88]],
+  QUADRAT_2_2:  [[.30, .30], [.70, .62], [.70, .28], [.70, .64]],
+  ROMBE_1_2_1:  [[.35, .28], [.65, .60], [.80, .50], [.50, .78]],
+  PRESSIO_ALTA: [[.35, .46], [.65, .70], [.75, .65], [.55, .80]],
+  CONTRAATAC:   [[.30, .30], [.70, .82], [.80, .60], [.50, .88]],
 };
 export const FORM_ORDER = ['QUADRAT_2_2', 'ROMBE_1_2_1', 'PRESSIO_ALTA', 'CONTRAATAC'];
 

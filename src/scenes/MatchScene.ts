@@ -3,7 +3,7 @@
 // visor superior (quadres de manga), el radar o el menú/narrador a baix i els efectes de juice.
 // També gestiona la pausa, el descans i la pantalla final com a capes damunt del joc.
 import * as Phaser from 'phaser';
-import { W, H, COL, estilText, finestra, rebot, seg, clampN } from '../ui/Estil';
+import { W, H, COL, estilText, rebot, seg, clampN, posaCamera } from '../ui/Estil';
 import { state } from '../core/rt';
 import { nouPartit, pasPartit, emet } from '../core/MatchEngine';
 import { obreMenuAccio, menuTactica, tornaEnrere, teclaMenu } from '../core/MenuModels';
@@ -32,7 +32,7 @@ export class MatchScene extends Phaser.Scene {
   create(): void {
     escena.nom = 'play'; this.acc = 0; this.ovl = '';
     nouPartit();
-    this.cameras.main.setBackgroundColor(0x000000);
+    this.cameras.main.setBackgroundColor(0x000000); posaCamera(this.cameras.main, 0, 0, W, H, 0, 0);
     this.add.rectangle(0, 352, W, 288, 0x070a24).setOrigin(0).setDepth(0);
     this.top = new TopCinematicView(this, null as any);
     this.hud = new Hud(this);
@@ -131,7 +131,7 @@ export class MatchScene extends Phaser.Scene {
     this.bottom.dibuixa(0);
     this.menu.dibuixa(dt);
     this.narr.dibuixa(cine);
-    this.cameras.main.setScroll(this.juice.off.x, this.juice.off.y);
+    this.cameras.main.setScroll(this.juice.off.x - W / 2, this.juice.off.y - H / 2);
     this.dibuixaCapa();
   }
 }

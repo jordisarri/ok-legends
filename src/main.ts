@@ -2,7 +2,9 @@
 // el ganxo window.game que fan servir les comprovacions. La lògica és a src/core, el dibuix a src/ui
 // i les escenes a src/scenes. Phaser porta el seu propi bucle; amb ?manual=1 dorm i només
 // window.game.step() el mou, un fotograma exacte cada vegada.
-import '@fontsource/press-start-2p/index.css';
+import '@fontsource/rajdhani/600.css';
+import '@fontsource/rajdhani/700.css';
+import '@fontsource/bangers/index.css';
 import * as Phaser from 'phaser';
 import { clock, install, manual, params } from './hook';
 import { state } from './core/rt';
@@ -10,8 +12,9 @@ import { down, hit, enganxaTeclat } from './input';
 import { escena } from './escena';
 import { BootScene } from './scenes/BootScene';
 import { TitleScene } from './scenes/TitleScene';
+import { FiguresScene } from './scenes/FiguresScene';
 import { MatchScene, STEP } from './scenes/MatchScene';
-import { W, H } from './ui/Estil';
+import { W, H, Z } from './ui/Estil';
 
 enganxaTeclat();
 
@@ -23,13 +26,13 @@ function hasWebGL(): boolean {
 const game = new Phaser.Game({
   type: hasWebGL() ? Phaser.WEBGL : Phaser.CANVAS,
   canvas: document.querySelector<HTMLCanvasElement>('#game')!,
-  width: W, height: H, backgroundColor: '#000000',
-  pixelArt: true, // sense suavitzat: píxels nítids
+  width: W * Z, height: H * Z, backgroundColor: '#000000',
+  antialias: true, roundPixels: false, // gràfics vectorials suaus, renderitzats al doble de la mida lògica
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   input: { keyboard: false },
   audio: { noAudio: true }, // el so és Web Audio sintetitzat (ui/Sfx.ts)
   banner: false,
-  scene: [BootScene, TitleScene, MatchScene],
+  scene: [BootScene, TitleScene, MatchScene, FiguresScene],
 });
 
 // window.game.step(): un fotograma de Phaser amb el temps avançat exactament un pas.

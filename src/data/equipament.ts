@@ -3,7 +3,7 @@
 // Equipacions i equipament tècnic (estics i patins). Correspon a data/equipment.json del GDD.
 
 export const KITS = {
-  home: { shirt: '#d7263d', shorts: '#15151c', trim: '#ffffff', sock: '#d7263d', keeper: '#f2c200', name: 'titular' },
+  home: { shirt: '#d7263d', shorts: '#15151c', trim: '#ffffff', sock: '#15151c', keeper: '#f2c200', name: 'titular' },
   away: { shirt: '#f4f1ea', shorts: '#15151c', trim: '#15151c', sock: '#15151c', keeper: '#f2c200', name: 'suplent' },
   rival: { shirt: '#2d6cdf', shorts: '#f4f1ea', trim: '#0d2a66', sock: '#2d6cdf', keeper: '#24b070', name: 'rival' },
 };

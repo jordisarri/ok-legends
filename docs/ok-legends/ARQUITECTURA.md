@@ -1,7 +1,8 @@
 # OK Legends — Arquitectura (Phaser 4 + TypeScript + Vite)
 
-Joc d'hoquei patins tàctic amb duels estil JRPG i un aspecte de **píxel art de 16 bits a l'estil
-Captain Tsubasa** (Super Nintendo / NES). Vertical 9:16, es juga amb una mà. Idioma per defecte: català.
+Joc d'hoquei patins tàctic amb duels estil JRPG i un aspecte de **gràfics vectorials esquemàtics, manga i
+esportius**, amb la composició tranquil·la de Captain Tsubasa. Vertical 9:16, es juga amb una mà. Idioma per
+defecte: català.
 
 > El prototip original (JavaScript pla) continua intacte a `prototypes/ok-legends/` (etiqueta git
 > `one-shot/ok-legends`). Aquest és el joc de debò, a l'arrel del projecte.
@@ -35,8 +36,8 @@ src/core/                        NUCLI: regles i simulació. No toca ni el DOM n
 src/data/                        accions.ts, equips.ts, equipament.ts, pistes.ts (superfícies i pavellons)
 src/i18n/ca.ts                   ÚNIC lloc amb text visible (el multiidioma serà afegir un fitxer)
 src/ui/                          CAPA VISUAL (Phaser)
-  Art.ts · Fons.ts               Càrrega de l'art i fons generats per dades de pista
-  PanelSlot.ts                   Un "quadre de manga" = una càmera de Phaser amb el seu propi pla
+  VectorArt.ts · Fons.ts         Personatges vectorials per postura · fons generats per dades de pista
+  PanelSlot.ts                   El visor superior = una càmera de Phaser amb el seu propi món
   TopCinematicView.ts            Visor superior: patinatge, cara a cara i cinemàtiques per quadres
   BottomRadarView.ts             Radar 2:1, targetes i botons
   TacticalMenu.ts · Narrator.ts  Menú SNES · narrador estil Tsubasa amb text lletra a lletra
@@ -52,30 +53,30 @@ El nucli **no dibuixa ni sona**. Llegeix i escriu `state` (un objecte pla) i eme
 `state.fxq` (`emet('GOL', …)`). La capa visual els converteix en efectes (`Juice.consumeix`). Per això el
 nucli es prova sense pantalla (`tests/unit/core.test.ts`) i l'aspecte es pot canviar sense tocar les regles.
 
-## Com es composa la imatge (estil Tsubasa)
+## Com es composa la imatge
 
-- **Resolució interna 360 × 640**, píxels nítids (`pixelArt`), reescalada a la pantalla.
-- **Quadres de manga.** Cada quadre és una càmera de Phaser (`PanelSlot`) que mira una zona del món
-  allunyada; la càmera retalla sola el contingut. Les cinemàtiques parteixen la pantalla en 1 a 3 quadres.
-- **El xutador i el porter mai surten junts**: un quadre per al xutador, un altre per a la cara, un altre per
-  al porter i un altre per al resultat. Els defenses es veuen **d'esquena i grans** en primer pla.
-- **Sense grades**: només paret amb rètols, tanca i terra de pista (`src/data/pistes.ts`).
-- **Narrador** (finestra a baix, mai bombolles sobre l'afició), finestres blaves amb vora blanca i
-  tipografia *Press Start 2P*.
+- **Vectors nets**: tot es dibuixa en codi (`src/ui/VectorArt.ts`) a alta resolució i el joc es renderitza al
+  doble de la mida lògica (360 x 640), així es veu nítid a qualsevol pantalla.
+- **Tipografia**: *Rajdhani* (esportiva, condensada) per als textos i *Bangers* (còmic) per als títols.
+- **Pocs jugadors**: només **2 jugadors de camp per equip + porter** (`jugadors_pista` a `data/config.json`,
+  de 1 a 4). Així es pot passar o fer una paret sense omplir la pantalla.
+- **Escena tranquil·la**: vista lateral amb els jugadors a prop, sense grades. Només es mouen cames i braços en
+  córrer. Les línies de velocitat i el flaix surten **només als xuts especials i als gols**.
+- **Decisions sense cares**: quan cal triar, es veu l'escena del partit (l'atacant de perfil i el defensa
+  d'esquena en primer pla, o el xutador davant la porteria), no retrats.
+- **Cinemàtiques per talls**: el xutador en un pla, el porter en un altre (mai junts) i el resultat.
+- **Narrador** (finestra a baix, mai bombolles sobre l'afició) i panells blaus amb vora de color.
+- **Regles de l'esport**: la bola és sempre negra; els mitjons de l'Alpicat són negres; patins de quatre rodes.
 
-## Art i com ampliar-lo
+## Art generat amb IA (sense usar)
 
-Cada personatge té una carpeta amb fulles d'animació de 256 × 256 (graella de 4 columnes, 12 fotogrames),
-més `base`, `portrait` i `esquena`. Animacions actuals: `idle`, `patina`, `xut`, `ganxo`, `celebra`, `cau`
-(jugadors); `idle`, `estirada`, `guardes`, `atrapa`, `celebra` (porter); `parla` (narrador).
-Afegir una animació és posar-ne el PNG a la carpeta i fer-lo servir amb `clauAnim(personatge, nom)`.
+A `assets/art/` es conserven els PNG de pixel art generats amb AutoSprite (jugadors, porter, narrador, cares).
+**Ja no es fan servir** (s'ha passat a vectors), però es guarden per si es vol reprendre aquella línia.
 
 ## Pendent (conegut)
 
-- **Equipació suplent** (samarreta blanca amb detalls negres): el selector del títol ja existeix, però encara
-  no hi ha l'art; el joc usa la titular.
-- **Rols diferents** (tanca, ales, pivot): tots usen el mateix sprite de jugador; els separa el nom i les
-  estadístiques. Es poden generar variants de cabell i complexió.
+- **Equipació suplent** (samarreta blanca amb detalls negres): ja es dibuixa en vectors; falta comprovar-la en joc.
+- **Rols**: amb 2 jugadors de camp per equip es veuen el tanca i l'ala esquerre; ala dreta i pivot són a la banqueta.
 - **Superfícies i pavellons**: només parquet. `src/data/pistes.ts` està pensat per afegir rajola, plàstic
   i altres pavellons sense tocar la vista.
 - **Més idiomes**: afegir `src/i18n/es.ts`/`en.ts` amb la mateixa forma que `ca.ts`; els noms d'accions

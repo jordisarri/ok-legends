@@ -6,7 +6,8 @@ import { COL, estilText, finestra, barra, rebot, seg } from './Estil';
 import { state } from '../core/rt';
 import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
-import { clauAnim, nFrames, fpsAnim } from './Art';
+import { spriteNarrador } from './VectorArt';
+import { TEX } from './VectorArt';
 import { so } from './Sfx';
 
 export class Narrator {
@@ -20,8 +21,8 @@ export class Narrator {
 
   constructor(private scene: Phaser.Scene) {
     this.g = scene.add.graphics().setDepth(80);
-    this.tx = scene.add.text(150, 474, '', estilText(8, COL.blanc, { wordWrap: { width: 196 }, lineSpacing: 6 })).setDepth(90);
-    this.spr = scene.add.sprite(70, 600, clauAnim('narrador', 'parla'), 0).setOrigin(0.5, 1).setScale(0.5).setDepth(90);
+    this.tx = scene.add.text(150, 474, '', estilText(8, COL.blanc, { wordWrap: { width: 196 }, lineSpacing: 4 })).setDepth(90);
+    this.spr = scene.add.sprite(70, 600, spriteNarrador(scene, false), 0).setOrigin(0.5, 1).setScale(3.2 / TEX).setDepth(90);
     this.nom = scene.add.text(10, 618, T.narrador, estilText(8, COL.groc)).setDepth(95);
     this.ressum = [0, 1, 2, 3, 4, 5, 6].map(() => scene.add.text(0, 0, '', estilText(8, COL.blanc)).setDepth(90));
     this.mostra(false);
@@ -66,7 +67,7 @@ export class Narrator {
     const n = Math.max(0, Math.floor((t - cur.t0) * 36)), txt = cur.s.slice(0, n);
     this.tx.setText(txt).setPosition(150, y0 + 12).setWordWrapWidth(196);
     const parlant = n < cur.s.length;
-    this.spr.setFrame(parlant ? Math.floor(state.t * fpsAnim('parla')) % nFrames('parla') : 0);
+    this.spr.setTexture(spriteNarrador(this.scene, parlant && Math.floor(state.t * 8) % 2 === 0));
     const lletres = txt.length; if (lletres > this.ultimLletres && lletres % 2 === 0) so('text'); this.ultimLletres = c.t < 0.2 ? 0 : lletres;
   }
 }
