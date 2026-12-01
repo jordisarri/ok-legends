@@ -270,5 +270,7 @@ Cada carpeta té un `manifest.json` amb el quadre i l'àncora de cada sprite. To
 referència (3 crèdits). 3) Descarregar els PNG i passar-los per `python3 tools/sprites/prepare_sprites.py <entrada> <sortida>`: treu el fons blanc (també els forats
 entre braç i tors), neteja el halo, iguala l'escala i alinea els peus. Per a les porteries, `--xarxa porteria`. 4) Provar el recolorat amb `src/ui/Recolor.ts`.
 
+**Els sprites van SENSE pilota i sense línies d'efecte.** La pilota i els efectes (línies de velocitat, flaix d'impacte, estrelles) es dibuixen per codi: així la pilota es pot moure, estirar i aixafar com a l'anime sense dependre de cap pose. Cada prompt de pose ha de dir `NO ball anywhere in the image, no speed lines, no motion blur, no impact flash, no sparkles`.
+
 **Bones pràctiques que han funcionat.** Repetir a cada pose «same character, same outfit and colors (pure magenta jersey, pure cyan shorts, pure yellow socks, navy gloves, gray knee pads, black skate boots with 4 white wheels)».
 Per a les poses de cara o d'esquena, dir-ho explícitament. El cabell ros del porter ha de ser **platí clar** (saturació baixa), si no el recolorat de mitgetes el pot confondre.

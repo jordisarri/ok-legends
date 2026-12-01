@@ -27,13 +27,21 @@ export class BottomRadarView {
   private g: Phaser.GameObjects.Graphics;
   private txt = new Map<string, Phaser.GameObjects.Text>();
   private visible = true;
+  private nums = new Map<number, Phaser.GameObjects.Text>();
   private press: Record<string, number> = {};
 
   constructor(private scene: Phaser.Scene) { this.g = scene.add.graphics().setDepth(50); }
 
   premBoto(id: string): void { this.press[id] = 1; }
   mostra(v: boolean): void { this.visible = v; this.g.setVisible(v); if (!v) this.amagaTextos(); }
-  amagaTextos(): void { for (const t of this.txt.values()) t.setVisible(false); }
+  amagaTextos(numeros = true): void { for (const t of this.txt.values()) t.setVisible(false); if (numeros) for (const t of this.nums.values()) t.setVisible(false); }
+  /** Número del jugador al centre de la seva fitxa del mapa (blanc o fosc segons el color de la samarreta, perquè es llegeixi sempre). */
+  private numero(p: any, x: number, y: number, fons: string): void {
+    let t = this.nums.get(p.id);
+    if (!t) { t = this.scene.add.text(0, 0, '', estilText(6, COL.blanc, { strokeThickness: 0 })).setOrigin(0.5).setDepth(60); this.nums.set(p.id, t); }
+    const c = hexN(fons), clar = 0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255) > 150;
+    t.setText(String(p.number)).setColor(clar ? '#14121f' : '#ffffff').setPosition(x, y + 0.5).setVisible(true);
+  }
 
   private t(id: string, x: number, y: number, s: string, mida = 8, col: string = COL.blanc, ox = 0, oy = 0.5): void {
     let o = this.txt.get(id);
@@ -76,18 +84,19 @@ export class BottomRadarView {
     if (!b.carrier && b.recv) { const a = ptRadar(b.x, b.y), z = ptRadar(b.recv.x, b.recv.y); g.lineStyle(2, 0x5ee08a, 0.9); g.lineBetween(a.x, a.y, z.x, z.y); }
     // jugadors: fitxes rodones del color de l'equip (el porter, més clar); el que controles té un anell blau i una fletxa
     for (const p of state.players) {
-      if (p.out || p.bench) continue;
+      if (p.out || p.bench) { this.nums.get(p.id)?.setVisible(false); continue; }
       const q = ptRadar(p.x, p.y), kit = state.teams[p.team].kit, ctl = p === state.ctrl && state.mode === 'PATINATGE';
       if (ctl) { g.lineStyle(2.5, 0x35c4ff, 1); g.strokeCircle(q.x, q.y, 12 + (Math.floor(state.t * 6) % 2)); g.fillStyle(0x35c4ff, 1); g.fillTriangle(q.x, q.y - 15, q.x - 5, q.y - 22, q.x + 5, q.y - 22); }
       g.fillStyle(0x000000, 0.4); g.fillCircle(q.x + 1, q.y + 2, 8.5);
-      g.fillStyle(hexN(p.keeper ? kit.keeper : kit.shirt), 1); g.fillCircle(q.x, q.y, 8); g.lineStyle(2, 0xffffff, 1); g.strokeCircle(q.x, q.y, 8);
+      const colFitxa = p.keeper ? kit.keeper : kit.shirt;
+      g.fillStyle(hexN(colFitxa), 1); g.fillCircle(q.x, q.y, 8.5); g.lineStyle(2, 0xffffff, 1); g.strokeCircle(q.x, q.y, 8.5); this.numero(p, q.x, q.y, colFitxa);
       if (p.stun > 0 && Math.floor(state.t * 10) % 2) { g.fillStyle(0xffe14a, 1); g.fillCircle(q.x - 4, q.y - 12, 1.6); g.fillCircle(q.x + 4, q.y - 12, 1.6); }
     }
     const pb = ptRadar(b.x, b.y); g.fillStyle(0x000000, 1); g.fillCircle(pb.x, pb.y, 4.4); g.fillStyle(0xffffff, 0.5); g.fillCircle(pb.x - 1.2, pb.y - 1.2, 1.1);
     if (atenua > 0) { g.fillStyle(0x070a24, atenua); g.fillRect(0, 352, 360, 288); }
     const el = state.eligeixCompany;
     if (el) { // elecció del company de la passada: els companys s'il·luminen al mapa i es trien tocant-los
-      this.amagaTextos();
+      this.amagaTextos(false); // en triar el company els números es veuen
       for (const p of jugadorsPista(el.d.att.team)) {
         if (p === el.d.att) continue;
         const q = ptRadar(p.x, p.y), o = rivalProper(p), marcat = !!o && dist(o, p) < 3, r = 15 + (Math.floor(state.t * 6) % 2) * 2;

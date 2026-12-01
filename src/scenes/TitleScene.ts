@@ -13,10 +13,10 @@ import { so } from '../ui/Sfx';
 import { enganxaPunter, taps, pressed, hit } from '../input';
 import { escena } from '../escena';
 
-const BTN_INI = { x: 50, y: 562, w: 260, h: 42 };
+const BTN_INI = { x: 50, y: 580, w: 260, h: 36 };
 /** Tres files de mostres de color (samarreta, pantalons, mitgetes): 8 mostres de 30 x 26 px, dins la zona segura. */
-const PARTS = ['shirt', 'shorts', 'sock'] as const;
-const MOSTRA = { w: 30, h: 26, gap: 8 }, FILA_Y = [420, 472, 524], X0 = (W - (PALETA_EQUIP.length * 30 + (PALETA_EQUIP.length - 1) * 8)) / 2;
+const PARTS = ['shirt', 'shorts', 'sock', 'keeper'] as const;
+const MOSTRA = { w: 30, h: 24, gap: 8 }, FILA_Y = [410, 456, 502, 548], X0 = (W - (PALETA_EQUIP.length * 30 + (PALETA_EQUIP.length - 1) * 8)) / 2;
 const mostraRect = (fila: number, i: number) => ({ x: X0 + i * (MOSTRA.w + MOSTRA.gap), y: FILA_Y[fila], w: MOSTRA.w, h: MOSTRA.h });
 /** Desa/recupera el nom i els colors (si el navegador ho permet). */
 const CLAU = 'okl_equip';
@@ -49,7 +49,7 @@ export class TitleScene extends Phaser.Scene {
     this.g = this.add.graphics();
     this.tit = this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);
     this.add.text(W / 2, 112, T.subtitle.toUpperCase(), estilText(8, COL.blanc)).setOrigin(0.5);
-    this.add.text(W / 2, 346, T.teamName.toUpperCase(), estilText(8, COL.blau)).setOrigin(0.5);
+    this.add.text(W / 2, 344, T.teamName.toUpperCase(), estilText(8, COL.blau)).setOrigin(0.5);
     PARTS.forEach((k, f) => this.add.text(W / 2, FILA_Y[f] - 9, T.kitPart[k], estilText(8, COL.blau)).setOrigin(0.5));
     this.add.text(W / 2, BTN_INI.y + BTN_INI.h / 2, T.start, estilText(8, COL.blanc)).setOrigin(0.5);
     this.input_ = document.getElementById('nomEquip') as HTMLInputElement; this.input_.style.display = 'block'; this.input_.value = OPCIONS.name === T.nomPerDefecte ? '' : OPCIONS.name;
@@ -88,6 +88,6 @@ export class TitleScene extends Phaser.Scene {
     }));
     // el camp del nom és un <input> HTML damunt del llenç
     const r = this.game.canvas.getBoundingClientRect(), k = r.width / W;
-    Object.assign(this.input_.style, { display: 'block', left: `${r.left + 70 * k}px`, top: `${r.top + 358 * k}px`, width: `${220 * k}px`, height: `${34 * k}px`, fontSize: `${14 * k}px`, fontFamily: 'Rajdhani', fontWeight: '700' });
+    Object.assign(this.input_.style, { display: 'block', left: `${r.left + 70 * k}px`, top: `${r.top + 354 * k}px`, width: `${220 * k}px`, height: `${30 * k}px`, fontSize: `${14 * k}px`, fontFamily: 'Rajdhani', fontWeight: '700' });
   }
 }

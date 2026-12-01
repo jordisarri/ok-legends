@@ -262,10 +262,12 @@ describe('equipació personalitzada', () => {
   it("per defecte és la titular de l'Alpicat i el rival va de blau", () => {
     expect(kitPropi(COLORS_PER_DEFECTE)).toMatchObject({ shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, trim: '#ffffff', keeper: KITS.home.keeper });
     expect(kitRival(KITS.home.shirt)).toBe(KITS.rival);
+    expect(kitRival(KITS.home.shirt, '#24b070').keeper).not.toBe('#24b070'); // el porter rival no es confon amb el teu
   });
-  it("el rival no es confon amb la samarreta triada i el porter evita el groc si la samarreta ho és", () => {
+  it("el rival no es confon amb la samarreta triada; el porter porta el color que triïs (groc per defecte)", () => {
     const blau = kitRival('#2d6cdf'); expect(blau.shirt).not.toBe('#2d6cdf'); expect(distanciaColor(blau.shirt, '#2d6cdf')).toBeGreaterThan(150);
-    expect(kitPropi({ shirt: '#f2c200', shorts: '#15151c', sock: '#15151c' })).toMatchObject({ keeper: '#24b070', trim: '#15151c' });
+    expect(kitPropi({ shirt: '#f2c200', shorts: '#15151c', sock: '#15151c' })).toMatchObject({ keeper: '#f2c200', trim: '#15151c' });
+    expect(kitPropi({ shirt: '#d7263d', shorts: '#15151c', sock: '#15151c', keeper: '#8a3fd1' }).keeper).toBe('#8a3fd1');
   });
   it('el partit usa els colors triats a OPCIONS', () => {
     const abans = { ...OPCIONS.colors }; OPCIONS.colors.shirt = '#8a3fd1'; OPCIONS.colors.sock = '#f4f1ea';

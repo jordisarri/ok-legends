@@ -46,7 +46,7 @@ export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
   const kit0 = kitPropi(OPCIONS.colors);
   const t0 = creaEquip(0, TEAMS.alpicat, kit0, (OPCIONS.name || '').trim() || T.nomPerDefecte);
-  const t1 = creaEquip(1, TEAMS.olimpic, kitRival(kit0.shirt), TEAMS.olimpic.name);
+  const t1 = creaEquip(1, TEAMS.olimpic, kitRival(kit0.shirt, kit0.keeper), TEAMS.olimpic.name);
   resetState({
     t: 0, mode: 'PATINATGE', half: 1, clock: tune.minuts_part * 60, tickT: 0, golden: false, goldenT: 0, playT: 0,
     score: [0, 0], teams: [t0, t1], players: [...t0.players, ...t1.players],

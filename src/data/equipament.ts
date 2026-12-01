@@ -11,7 +11,7 @@ export const KITS = {
 /** Colors triables a la pantalla del títol per a la samarreta, els pantalons i les mitgetes (el primer de cada part és el de l'HC Alpicat titular). */
 export const PALETA_EQUIP = ['#d7263d', '#2d6cdf', '#f4f1ea', '#15151c', '#f2c200', '#24b070', '#ff7a2a', '#8a3fd1'];
 /** Equipació per defecte de l'equip de l'usuari: la titular de l'HC Alpicat. */
-export const COLORS_PER_DEFECTE = { shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock };
+export const COLORS_PER_DEFECTE = { shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, keeper: KITS.home.keeper };
 
 const rgb = (h: string): number[] => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 /** Distància entre dos colors `#rrggbb` (0 = iguals, ~441 = blanc contra negre). */
@@ -19,19 +19,21 @@ export function distanciaColor(a: string, b: string): number { const x = rgb(a),
 const esClar = (h: string): boolean => { const c = rgb(h); return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] > 150; };
 
 /**
- * Equipació pròpia a partir dels tres colors triats pel jugador. Els detalls (vores, números) són blancs o foscos segons
- * la samarreta, i el porter és groc tret que la samarreta sigui groga (llavors, verd).
+ * Equipació pròpia a partir dels colors triats pel jugador: samarreta, pantalons, mitgetes i samarreta del porter (groga per
+ * defecte). Els detalls (vores, números) són blancs o foscos segons la samarreta.
  */
-export function kitPropi(c: { shirt: string; shorts: string; sock: string }) {
-  return { shirt: c.shirt, shorts: c.shorts, sock: c.sock, trim: esClar(c.shirt) ? '#15151c' : '#ffffff', keeper: distanciaColor(c.shirt, '#f2c200') < 120 ? '#24b070' : '#f2c200', name: 'propi' };
+export function kitPropi(c: { shirt: string; shorts: string; sock: string; keeper?: string }) {
+  return { shirt: c.shirt, shorts: c.shorts, sock: c.sock, trim: esClar(c.shirt) ? '#15151c' : '#ffffff', keeper: c.keeper || '#f2c200', name: 'propi' };
 }
 /** Equipació del rival: la blava de sempre, o la més diferent de la samarreta de l'usuari si s'hi assemblés (que no es confonguin). */
-export function kitRival(shirtUsuari: string) {
-  if (distanciaColor(shirtUsuari, KITS.rival.shirt) >= 150) return KITS.rival;
+export function kitRival(shirtUsuari: string, porterUsuari: string = KITS.home.keeper) {
+  // el porter rival evita el color del porter de l'usuari
+  const porter = ['#24b070', '#ff7a2a', '#8a3fd1', '#f2c200'].find(c => distanciaColor(c, porterUsuari) >= 120) || '#24b070';
+  if (distanciaColor(shirtUsuari, KITS.rival.shirt) >= 150) return porter === KITS.rival.keeper ? KITS.rival : { ...KITS.rival, keeper: porter };
   const opcions = ['#f4f1ea', '#ff7a2a', '#24b070', '#2d6cdf', '#15151c'];
   const millor = opcions.reduce((m, c) => (distanciaColor(c, shirtUsuari) > distanciaColor(m, shirtUsuari) ? c : m));
   const clar = esClar(millor);
-  return { shirt: millor, shorts: clar ? '#15151c' : '#f4f1ea', trim: clar ? '#15151c' : '#ffffff', sock: millor, keeper: distanciaColor(shirtUsuari, '#24b070') < 120 ? '#ff7a2a' : '#24b070', name: 'rival' };
+  return { shirt: millor, shorts: clar ? '#15151c' : '#f4f1ea', trim: clar ? '#15151c' : '#ffffff', sock: millor, keeper: porter, name: 'rival' };
 }
 
 export const EQUIP = {
