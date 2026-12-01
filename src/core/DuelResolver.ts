@@ -86,7 +86,7 @@ export function clauResultat(d: Duel) {
 export function decideixFalta(d: Duel) {
   const def = d.def, tm = state.teams[def.team], D = ACT[d.defAct];
   tm.fouls++; d.card = null;
-  if (D.blue && rng() < tune.blue_chance) { def.blue++; d.card = def.blue >= 3 ? 'red' : 'blue'; }
+  // sense targetes: decisió de disseny (només faltes d'equip, lliure directe a la 10a i penal)
   const dinsArea = Math.abs(def.x - 10) <= 4.5 && Math.abs(def.y - defensaPorteriaY(def.team)) <= 5.4;
   d.after = dinsArea ? 'penal' : (tm.fouls >= tune.free_hit_from && (tm.fouls - tune.free_hit_from) % tune.free_hit_every === 0 ? 'free' : 'stop');
   emet('FALTA', { team: def.team, n: tm.fouls, card: d.card, after: d.after, p: def });

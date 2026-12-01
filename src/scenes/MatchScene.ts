@@ -9,6 +9,7 @@ import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista, sacadaOfic
 import { obreMenuAccio, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancelaEleccio } from '../core/MenuModels';
 import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
+import { BARRA_Y } from '../ui/Estil';
 import { BottomRadarView, BOTONS, BOTO_ENRERE, dinsBoto, dinsRadar, metresDeRadar, ptRadar } from '../ui/BottomRadarView';
 import { TacticalMenu } from '../ui/TacticalMenu';
 import { Narrator } from '../ui/Narrator';
@@ -73,6 +74,7 @@ export class MatchScene extends Phaser.Scene {
       if (s.mode !== 'PATINATGE') continue;
       if (dinsBoto(BOTONS.act, p.x, p.y)) { this.bottom.premBoto('act'); obreMenuAccio(); }
       else if (dinsBoto(BOTONS.pau, p.x, p.y)) { this.bottom.premBoto('pau'); this.mostraCapa('pause'); return; }
+      else if (p.y < BARRA_Y) { obreMenuAccio(); }                              // un toc a l'acció obre el menú (com el botó): el joc es pausa per decidir
       else if (dinsRadar(p.x, p.y) && s.ctrl) {
         const m = metresDeRadar(p.x, p.y);
         s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) };

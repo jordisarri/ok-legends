@@ -6,7 +6,8 @@ import * as Phaser from 'phaser';
 import { COL, MARGE, BAIX_Y, estilText, finestra, seg } from './Estil';
 import { state, tune } from '../core/rt';
 import { T } from '../i18n/ca';
-import { spriteNarrador, spriteArbitre, TEX } from './VectorArt';
+import { spriteNarrador, spriteArbitre, TEX, type Emocio } from './VectorArt';
+import { ACT } from '../data/accions';
 import { so } from './Sfx';
 import { guio } from './Guio';
 import { beatPla } from '../core/Beats';
@@ -40,6 +41,19 @@ export class Narrator {
   /** L'àrbitre només surt en un quadre (com el comentarista) quan xiula: l'inici de la sacada o una falta. Mai a la pista. */
   private arbitreParla(c: any): boolean { return !!c.d && ((c.kind === 'sacada' && c.beat === 1) || (!!c.d.foul && c.beat === c.nBeats - 1)); }
 
+  /** Expressió del locutor segons el moment: eufòric en gol o aturada, tens en lliure directe/penal/últims segons, sorprès en xuts especials, rebots o a la 9a falta. */
+  private emocio(c: any): Emocio {
+    const d = c.d, ultim = !!d && c.beat >= c.nBeats - 1;
+    if (c.kind === 'goal') return 'euforic';
+    if (c.clau === 'penal' || c.clau === 'lliure' || state.golden || (state.mode !== 'PATINATGE' && state.clock <= 10)) return 'tens';
+    if (!d) return 'neutre';
+    if (ultim && (d.res === 'goal' || d.res === 'save')) return 'euforic';
+    if (d.penal || d.free || d.especialTipus) return 'tens';
+    const A = ACT[d.atkAct];
+    if ((A && A.sig && c.beat >= 1) || (ultim && (d.res === 'rebound' || d.pal)) || (d.foul && state.teams[d.def.team].fouls === 9)) return 'sorpres';
+    return 'neutre';
+  }
+
   dibuixa(c: any): void {
     if (!c) { if (this.visible) this.mostra(false); return; }
     if (!this.visible) this.mostra(true);
@@ -53,7 +67,7 @@ export class Narrator {
     if (c.d) c.complet = complet; // el nucli sap si el clic ha de completar el text o passar de frase
     this.med.setText(s); this.tx.setText(s.slice(0, n)).setY(Math.max(BAIX_Y + 14, 596 - this.med.height));   // la frase queda a la part de baix del quadre
     const parla = !complet && Math.floor(state.t * 8) % 2 === 0;
-    this.spr.setTexture(arb ? spriteArbitre(this.scene, parla || complet) : spriteNarrador(this.scene, parla));
+    this.spr.setTexture(arb ? spriteArbitre(this.scene, parla || complet) : spriteNarrador(this.scene, parla, this.emocio(c)));
     this.marca.setVisible(!!c.d && !auto && complet && Math.floor(state.t * 2) % 2 === 0);
     if (n > this.ultimLletres && n % 3 === 0) so('text');
     this.ultimLletres = temps < 0.1 ? 0 : n;

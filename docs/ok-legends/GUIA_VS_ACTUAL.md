@@ -18,9 +18,9 @@ Decisió de l'usuari: **no s'implementen targetes blaves ni vermelles** (⛔). V
 | Marcador, rellotge, faltes d'equip (vermell a la 9a) | 🟡 | Marcador i rellotge a la franja; faltes `0/10` al panell, sense vermell a la 9a |
 | Indicador de targeta blava amb temporitzador | ⛔ | — |
 | Comentarista: retrat + caixa de màx. 2 línies | 🟡 | Retrat + quadre gran amb text ancorat a baix (fins a ~4 línies) |
-| Expressions del locutor (4) | ❌ | Només 2 estats (parla / callat) |
+| Expressions del locutor (4) | ✅ | Neutre, sorprès, tens i eufòric (`Narrator.emocio`, `VectorArt.narrador`); retrat encara vectorial |
 | Barra d'energia (FRZ) | ✅ | Número + barra del jugador actiu |
-| Durada: 2 parts de 25 min, 1 s real = 10 s | 🟡 | 2 parts de 600 s de joc; baixen 10 s cada 0,6 s reals (`minuts_part`, `tick_s`) |
+| Durada: 2 parts de 25 min, 1 s real = 10 s | ✅ | `minuts_part` 25, `tick_s` 1,0: el rellotge només corre patinant (~150 s reals per part) |
 
 ## 2. Bucle de joc
 | Guia | Estat | Actual |
@@ -71,7 +71,7 @@ Decisió de l'usuari: **no s'implementen targetes blaves ni vermelles** (⛔). V
 | Guia | Estat | Actual |
 |---|---|---|
 | Frases curtes i telegràfiques per beat | 🟡 | Hi ha una frase per beat (`Guio.ts`); falten les de la 9a falta, rebot a la tanca, etc. |
-| Estats facials (neutre, sorprès, tens, eufòric) | ❌ | Vegeu 1 |
+| Estats facials (neutre, sorprès, tens, eufòric) | ✅ | Vegeu 1 |
 
 ## 6. Art i so
 | Guia | Estat | Actual |
@@ -82,8 +82,12 @@ Decisió de l'usuari: **no s'implementen targetes blaves ni vermelles** (⛔). V
 | Banda sonora dual (jo / rival) | ❌ | — |
 | SFX: rodes, cop de pala, xoc amb tanca, xiulet | 🟡 | Hi ha efectes sintetitzats (`Sfx.ts`); per revisar quins de la llista |
 
-## Nota sobre les targetes
-La guia en parla i l'usuari ha decidit **no implementar-les**. Però el motor **ja té** blava i vermella: `d_entrada` pot donar blava (`blue_chance` 0,14), suspensió de 60 s, vermella amb suplent als 90 s (`DISSENY_JOC.md` §2.5). Si es vol que desapareguin del joc, el més segur és posar `blue_chance` a 0 i comprovar que no hi ha cap camí que doni vermella; no s'ha tocat res encara.
+## Decisions de l'usuari (actualitzat)
+- **Cap targeta**: s'han tret del motor (`decideixFalta` ja no en dona). Queden només faltes d'equip, lliure directe i penal.
+- **Dinàmica**: moure el jugador pel radar → en trobar un rival, o amb un toc a l'acció (part de dalt) o al botó, s'obre el menú i el temps es congela → s'executa i es continua jugant fins a una nova interrupció (voluntària o del rival).
+
+## Nota sobre les targetes (històric)
+Resolt: abans el motor tenia blava i vermella: `d_entrada` pot donar blava (`blue_chance` 0,14), suspensió de 60 s, vermella amb suplent als 90 s (`DISSENY_JOC.md` §2.5). Si es vol que desapareguin del joc, el més segur és posar `blue_chance` a 0 i comprovar que no hi ha cap camí que doni vermella; no s'ha tocat res encara.
 
 ## Resum
 - **Falta (sense targetes):** protegir bola, rematada a l'aire, engatellament, última jugada, expressions del locutor, música, cons de direcció, espurnes i estela, passada per darrere la porteria, flaix d'immunitat.

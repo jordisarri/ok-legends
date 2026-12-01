@@ -180,15 +180,24 @@ function arbitre(boca: boolean): HTMLCanvasElement {
 }
 
 // ---------------------------------------------------------------- narrador i bola
-function narrador(boca: boolean): HTMLCanvasElement {
+/** Expressions del locutor: neutre, sorprès (ulls grans, cella alta), tens (suor, cella baixa) i eufòric (braços amunt, ulls feliços). */
+export type Emocio = 'neutre' | 'sorpres' | 'tens' | 'euforic';
+function narrador(boca: boolean, emo: Emocio = 'neutre'): HTMLCanvasElement {
   const { cv, c } = llenç(32, 40);
+  if (emo === 'euforic') { for (const sx of [1, -1]) { const x0 = 16 + sx * 10; seg(c, [x0, 30], [16 + sx * 13, 17], 2.6, '#c2142f'); cercle(c, 16 + sx * 13, 15.4, 2.2, '#f0c8a0'); } } // braços alçats
   rr(c, 3, 25, 26, 15, 4, '#c2142f'); c.beginPath(); c.moveTo(12, 25); c.lineTo(16, 33); c.lineTo(20, 25); c.closePath(); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 0.8; c.strokeStyle = OUT; c.stroke();
   seg(c, [16, 28], [16, 36], 1.4, '#14121f');
-  seg(c, [26, 30], [26, 22], 2, '#9aa0bd'); cercle(c, 26, 20.4, 2.4, '#22222e');                                     // micròfon
+  if (emo !== 'euforic') { seg(c, [26, 30], [26, 22], 2, '#9aa0bd'); cercle(c, 26, 20.4, 2.4, '#22222e'); }                // micròfon
   cercle(c, 16, 14, 9.4, '#f0c8a0'); c.beginPath(); c.arc(16, 11, 9.6, Math.PI, Math.PI * 2); c.fillStyle = '#14121f'; c.fill();
-  for (const x of [11.6, 20.4]) { cercle(c, x, 14.4, 3.4, 'rgba(255,255,255,.85)'); cercle(c, x, 14.6, 1, '#14121f', false); }
-  seg(c, [15, 14.4], [17, 14.4], 0.8, OUT);
-  if (boca) { c.beginPath(); c.ellipse(16, 20.4, 2.8, 2, 0, 0, Math.PI * 2); c.fillStyle = '#7a1230'; c.fill(); } else seg(c, [13.6, 20.6], [18.4, 20.6], 0.9, '#8a3a2a');
+  if (emo === 'euforic') { for (const x of [11.6, 20.4]) { c.beginPath(); c.arc(x, 15.2, 2.4, Math.PI * 1.1, Math.PI * 1.9); c.lineWidth = 1.1; c.strokeStyle = OUT; c.stroke(); } }  // ulls ^ ^
+  else { const r = emo === 'sorpres' ? 4.2 : 3.4; for (const x of [11.6, 20.4]) { cercle(c, x, 14.4, r, 'rgba(255,255,255,.9)'); cercle(c, x, 14.6, emo === 'sorpres' ? 0.8 : 1, '#14121f', false); } }
+  if (emo === 'sorpres') { seg(c, [9, 8.6], [13.6, 7.8], 0.9, OUT); seg(c, [22.8, 8.6], [18.4, 7.8], 0.9, OUT); }
+  else if (emo === 'tens') { seg(c, [9, 9.6], [13.6, 11.4], 0.9, OUT); seg(c, [23, 9.6], [18.4, 11.4], 0.9, OUT); cercle(c, 6.4, 12, 1.1, '#7fd1ff'); cercle(c, 25.6, 17, 1, '#7fd1ff'); cercle(c, 7, 17.6, 0.8, '#7fd1ff'); }
+  else seg(c, [15, 14.4], [17, 14.4], 0.8, OUT);
+  if (emo === 'euforic') { c.beginPath(); c.arc(16, 19, 3.6, 0.1, Math.PI - 0.1); c.fillStyle = '#7a1230'; c.fill(); c.lineWidth = 0.8; c.strokeStyle = OUT; c.stroke(); }
+  else if (emo === 'sorpres') { c.beginPath(); c.ellipse(16, 20.8, 2.2, boca ? 2.6 : 2.2, 0, 0, Math.PI * 2); c.fillStyle = '#7a1230'; c.fill(); }
+  else if (emo === 'tens') { c.beginPath(); c.moveTo(13, 21.6); c.quadraticCurveTo(14.5, 19.6, 16, 21.6); c.quadraticCurveTo(17.5, 23.6, 19, 21.4); c.lineWidth = 0.9; c.strokeStyle = '#8a3a2a'; c.stroke(); if (boca) { c.beginPath(); c.ellipse(16, 22, 2, 1.4, 0, 0, Math.PI * 2); c.fillStyle = '#7a1230'; c.fill(); } }
+  else if (boca) { c.beginPath(); c.ellipse(16, 20.4, 2.8, 2, 0, 0, Math.PI * 2); c.fillStyle = '#7a1230'; c.fill(); } else seg(c, [13.6, 20.6], [18.4, 20.6], 0.9, '#8a3a2a');
   return cv;
 }
 function bola(): HTMLCanvasElement { // la bola d'hoquei és SEMPRE negra
@@ -216,4 +225,4 @@ export function spriteJugador(scene: Phaser.Scene, p: any, kit: any, pose: strin
 }
 export const spriteArbitre = (scene: Phaser.Scene, xiula: boolean): string => crea(scene, xiula ? 'arb_xiula' : 'arb_tanca', () => arbitre(xiula));
 export const spriteBola = (scene: Phaser.Scene): string => crea(scene, 'bola_v', bola);
-export const spriteNarrador = (scene: Phaser.Scene, boca: boolean): string => crea(scene, boca ? 'narr_boca' : 'narr_tanca', () => narrador(boca));
+export const spriteNarrador = (scene: Phaser.Scene, boca: boolean, emo: Emocio = 'neutre'): string => crea(scene, `narr_${emo}_${boca ? 'boca' : 'tanca'}`, () => narrador(boca, emo));
