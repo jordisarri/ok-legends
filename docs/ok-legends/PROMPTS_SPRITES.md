@@ -32,7 +32,7 @@ instruccions, en català.
 ## 1. Bloc base (enganxar al principi de TOTS els prompts)
 
 ```
-Full-body anime sports character sprite in the over-the-top style of 90s sports manga (Captain Tsubasa, Slam Dunk), adapted to ROLLER HOCKEY (rink hockey). EXAGGERATED MANGA PROPORTIONS: very tall slender body about 8.5 heads tall, small head, narrow waist, extremely long legs, oversized hands and thick gloves, oversized quad roller skates with big four-wheel plates in two rows, huge knee pads, a short curved wooden hockey stick and a BLACK ball. Huge expressive eyes with sharp star-shaped highlights, spiky glossy hair that flows with the motion, intense facial expression, sweat drops. Dynamic pose with strong foreshortening and wide-angle perspective, twisting spine, impossible but spectacular anatomy, the body breaking the frame outline. Thick dark outline with varying line weight, flat two-tone cel shading plus a bright rim light, saturated colors. KIT IN KEY COLORS: jersey pure magenta #FF00FF, shorts pure cyan #00FFFF, socks pure yellow #FFFF00, flat shading using only darker shades of the same hue, no numbers, no logos, no stripes. Plain transparent background, no floor shadow, no text. Not pixel art, not realistic, not 3D, not ice hockey.
+Full-body anime sports character sprite in the over-the-top style of 90s sports manga (Captain Tsubasa, Slam Dunk), adapted to ROLLER HOCKEY (rink hockey). EXAGGERATED MANGA PROPORTIONS: very tall slender body about 8.5 heads tall, small head, narrow waist, extremely long legs, oversized hands and thick gloves, oversized quad roller skates with big four-wheel plates in two rows, the wheels WHITE (or black), never yellow, magenta, cyan or green, dark skate boots (navy, gray or black), huge knee pads, a short curved wooden hockey stick and a BLACK ball. Huge expressive eyes with sharp star-shaped highlights, spiky glossy hair that flows with the motion, intense facial expression, sweat drops. Dynamic pose with strong foreshortening and wide-angle perspective, twisting spine, impossible but spectacular anatomy, the body breaking the frame outline. Thick dark outline with varying line weight, flat two-tone cel shading plus a bright rim light, saturated colors. KIT IN KEY COLORS: jersey pure magenta #FF00FF, shorts pure cyan #00FFFF, socks pure yellow #FFFF00, flat shading using only darker shades of the same hue, no numbers, no logos, no stripes. Plain transparent background, no floor shadow, no text. Not pixel art, not realistic, not 3D, not ice hockey.
 ```
 
 ### Receptes d'exageració (afegir segons la pose)
@@ -72,7 +72,7 @@ Regles perquè el recolorat funcioni:
 
 - Els colors clau han de ser **plans i purs** (només dos tons: base i ombra). Sense degradats, sense textura, sense brillantors blanques
   damunt la roba.
-- **Cap altre element** pot tenir un to magenta, cian, groc ni verd: ni cabell, ni ulls, ni rodes (blanques), ni estic (fusta marró), ni
+- **Cap altre element** pot tenir un to magenta, cian, groc ni verd: ni cabell, ni ulls, ni rodes (blanques o negres), ni guants ni botes (fosques), ni genolleres (grises o blau fosc), ni estic (fusta marró), ni
   bola (negra), ni cintes del cap (blanques o negres), ni les mascaretes (gris metàl·lic).
 - Detalls que **no** són recolorables i es queden tal com es dibuixen: contorn fosc, genolleres i guants (gris fosc), patins (negre i blanc),
   vora del coll (blanc), pell i cabell.
@@ -90,33 +90,37 @@ Paleta triable a la portada: vermell `#d7263d`, blau `#2d6cdf`, blanc `#f4f1ea`,
 taronja `#ff7a2a`, lila `#8a3fd1`. Si el jugador tria una samarreta massa semblant a la del rival, el rival canvia sol de color
 (`kitRival`). La bola és **sempre negra**.
 
-## 3. Els jugadors (un prompt base per jugador)
+## 3. Els jugadors: una cara per a tothom i una estrella per equip
 
-Cada jugador es genera **una sola vegada** en pose neutra (`idle`) i després es fa servir com a referència (imatge de
-referència / *character reference*) per a la resta de poses. Així es manté la cara i el pentinat. **Cap prompt parla de colors d'equip:**
-tots porten l'equipació en colors clau del bloc base. Les diferències entre jugadors són la cara, el cabell, la complexió i el rol.
+Decisió de disseny: dins de cada equip **tots els jugadors de pista són iguals** (mateixa cara, mateix cabell, mateixa complexió) i només es
+distingeixen pel **número** (que posa el joc) i pel **color de l'equipació** (que tria el jugador). Així l'equip es llegeix com un bloc,
+els sprites es generen **una sola vegada** i es reutilitzen per a tots, i **l'estrella destaca** a primera vista. Només tenen un disseny propi:
+
+- **L'estrella de cada equip** (la que fa la tècnica especial més vistosa).
+- **El porter** (casc, mascareta i protecció, per tant es veu diferent).
+
+Cada disseny es genera **una sola vegada** en pose neutra (`idle`) i després es fa servir com a referència (*character reference*) per a la resta de
+poses, per mantenir la cara. **Cap prompt parla de colors d'equip**: tots porten l'equipació en colors clau (§2).
 
 ### HC Alpicat
 
-| Jugador | Rol | Aspecte | Prompt (després del bloc base) |
+| Jugador | Rol | Disseny | Prompt (després del bloc base) |
 |---|---|---|---|
-| **Oriol** (1) | Porter | Fred i calculador | `goalkeeper, calm and calculating look, white face mask with dark visor pushed up, chest protector in pure green #00FF00 with a darker green shadow, enormous leg guards, huge keeper gloves, short stick, black hair, tanned skin, standing guard stance, gigantic presence filling the frame` |
-| **Pau** (4) | Tanca | Contundent | `defender, very broad shoulders and a huge torso, determined scowl, short black hair with a white headband, carbon stick, ready stance, towering and menacing` |
-| **Marc** (7) | Ala esquerra | Elèctric | `left winger, electric energetic look, brown spiky hair tied in a long flowing ponytail, big confident grin, light ash stick, leaning far forward, legs impossibly long` |
-| **Biel** (10) | Ala dreta | Tècnic | `right winger, technical clever look, black hair with a white headband, razor-sharp eyes, fiber stick, graceful stance` |
-| **Jordi** (9) | Pivot | Fred i calculador | `pivot, cold and calculating look, bald or very short buzzed hair, light stubble, carbon stick, wide stance, massive build` |
-| **Nil** (14) | Ala dreta (suplent) | Incansable | `right winger substitute, tireless cheerful look, black hair with a white headband, energetic bouncing stance` |
+| **Teo** (4), **Pol** (10), **Arnau** (9), **Nil** (14) | Tanca, ala dreta, pivot i suplent | **Tots el mateix:** morè, pell bronzejada, cabell **negre i curt**, cara decidida | `field player, tanned skin, short black hair, determined square-jawed face, athletic build, no headband, no beard, no ponytail` |
+| **Kenneth** (7) | Ala esquerra — **estrella** | Diferent: es veu de lluny | `STAR player, tanned skin, brown spiky hair tied in a long flowing ponytail with a lock over one eye, big confident grin, glowing sharp eyes, slightly taller and more muscular, the player the camera loves` |
+| **Adam** (1) | Porter | **Cabell ros** | `goalkeeper, blond hair visible under the mask pushed up, calm and calculating look, white face mask with dark visor, chest protector in pure green #00FF00 with a darker green shadow, enormous leg guards, huge keeper gloves, short stick, tanned skin` |
 
 ### Rival Olímpic
 
-| Jugador | Rol | Aspecte | Prompt |
+Noms amb més aura, gens típicament catalans. Una altra cara base perquè es distingeixi a l'instant de l'Alpicat.
+
+| Jugador | Rol | Disseny | Prompt |
 |---|---|---|---|
-| **Toni** (1) | Porter | Un mur | `goalkeeper, wall-like imposing look, chest protector in pure green #00FF00, mask, enormous leg guards, huge gloves, filling the whole goal` |
-| **Ramon** (5) | Tanca | Dur | `defender, hard tough look, scar on the cheek, black hair, carbon stick, thick neck` |
-| **Xavi** (8) | Ala esquerra | Canonada | `left winger, powerful shooter look, black ponytail, huge thighs, cannon-like stance` |
-| **Quim** (11) | Ala dreta | Ràpid | `right winger, fast and slim look, black spiky hair with a white headband, extremely long legs` |
-| **Dani** (6) | Pivot | Físic | `pivot, strong physical broad build, short buzzed hair, enormous arms` |
-| **Eloi** (13) | Ala dreta (suplent) | Suplent | `right winger substitute, neutral look, black short hair` |
+| **Ragnar** (5), **Orion** (11), **Lucian** (6), **Kaito** (13) | Tanca, ala dreta, pivot i suplent | **Tots el mateix** (proposta: pell clara, cabell **gris platejat curt i pentinat enrere**, mirada freda) | `field player, pale skin, short slicked-back silver hair, cold piercing eyes, sharp jawline, athletic build, no headband, no beard` |
+| **Dante** (8) | Ala esquerra — **estrella** | Diferent | `STAR player, pale skin, long black hair swept back with a white streak, a scar across the left eyebrow, fierce smirk, glowing sharp eyes, slightly taller and more muscular` |
+| **Zeno** (1) | Porter | Diferent del d'Alpicat | `goalkeeper, white face mask with dark visor, chest protector in pure green #00FF00, enormous leg guards, huge gloves, imposing wall-like presence, silver hair under the mask` |
+
+> Si més endavant vols més varietat, el primer pas és donar a cada equip dues o tres cares base (no una per jugador).
 
 ### Narrador i àrbitre (retrats que surten en un quadre, mai a la pista)
 
@@ -211,12 +215,12 @@ continua en colors clau.
 
 | Tècnica | Jugador | Prompt (després del bloc base i del jugador) |
 |---|---|---|
-| **Aixecada Fantasma** | Marc | `dramatic extreme close-up key frame from below, Marc lifting the ball with a ghostly after-image trail of three blurred copies of himself, blue-white energy trail along the stick, radial manga speed lines, intense determined smile, the lifted ball huge in the foreground` |
-| **Fuetada de Mitja Pista** | Pau | `dramatic key frame, Pau unleashing a full-swing slap shot from midcourt, stick bending like a bow, shockwave ring around the ball, orange impact flash, speed lines toward the goal, gritted teeth, wide-angle foreshortening on the stick` |
-| **Rebot de Tanca** | Jordi | `dramatic key frame, Jordi passing the ball against the wooden board, the black ball rebounding off the board with a bright flash and a curved trajectory line to a teammate, cold calculating look, dutch angle` |
-| **Estirada Fulminant** | Oriol | `dramatic key frame, Oriol in a full horizontal dive, glove and leg guard stretched to the limit, golden energy aura, speed lines, intense focused eyes, extreme perspective with the glove huge in the foreground` |
-| **Ganxo Olímpic** | Ramon | `dramatic key frame, Ramon in a deep hooking turn with the stick wrapped around the ball, blue-white sweep arc, sparks at the stick tip, hard tough face, camera spiraling around him` |
-| **Canonada** | Xavi | `dramatic key frame, Xavi firing a cannon shot from far away, explosion of speed lines and a yellow-white trail behind the black ball, wind blowing his ponytail, low-angle` |
+| **Aixecada Fantasma** | Kenneth | `dramatic extreme close-up key frame from below, Kenneth lifting the ball with a ghostly after-image trail of three blurred copies of himself, blue-white energy trail along the stick, radial manga speed lines, intense determined smile, the lifted ball huge in the foreground` |
+| **Fuetada de Mitja Pista** | Teo | `dramatic key frame, Teo unleashing a full-swing slap shot from midcourt, stick bending like a bow, shockwave ring around the ball, orange impact flash, speed lines toward the goal, gritted teeth, wide-angle foreshortening on the stick` |
+| **Rebot de Tanca** | Arnau | `dramatic key frame, Arnau passing the ball against the wooden board, the black ball rebounding off the board with a bright flash and a curved trajectory line to a teammate, cold calculating look, dutch angle` |
+| **Estirada Fulminant** | Adam | `dramatic key frame, Adam in a full horizontal dive, glove and leg guard stretched to the limit, golden energy aura, speed lines, intense focused eyes, extreme perspective with the glove huge in the foreground` |
+| **Ganxo Olímpic** | Ragnar | `dramatic key frame, Ragnar in a deep hooking turn with the stick wrapped around the ball, blue-white sweep arc, sparks at the stick tip, hard tough face, camera spiraling around him` |
+| **Canonada** | Dante | `dramatic key frame, Dante firing a cannon shot from far away, explosion of speed lines and a yellow-white trail behind the black ball, wind blowing his ponytail, low-angle` |
 
 ## 6. Elements i fons
 
@@ -242,7 +246,7 @@ continua en colors clau.
 
 ## 8. Llista de comprovació (abans d'acceptar un sprite)
 
-- [ ] Patins de **4 rodes** (no línia, no gel); rodes blanques.
+- [ ] Patins de **4 rodes** (no línia, no gel); **rodes blanques o negres** i botes fosques (mai groc, magenta, cian ni verd).
 - [ ] Genolleres i guants visibles.
 - [ ] Estic de **fusta corbat i curt** (marró, no groc ni taronja).
 - [ ] **Bola negra.**

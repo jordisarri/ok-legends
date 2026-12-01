@@ -250,7 +250,7 @@ describe('regat guanyat', () => {
   it("el jugador continua cap a la porteria rival, encara que l'usuari hagués tocat un destí enrere", () => {
     nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1];
     state.ctrl = att; state.target = { x: 10, y: att.y + 9 }; att.vy = 5.5; donaBola(att);
-    aplicaResultat({ kind: 'dribble', att, def, atkAct: 'sig_marc', win: true, foul: false, special: null, res: 'win' } as any);
+    aplicaResultat({ kind: 'dribble', att, def, atkAct: 'sig_kenneth', win: true, foul: false, special: null, res: 'win' } as any);
     expect(state.target).toBeNull(); expect(att.vy).toBeLessThan(0); // l'equip 0 ataca cap a y = 0
     const rival = state.teams[1].players[2]; rival.vy = -4;
     aplicaResultat({ kind: 'dribble', att: rival, def: att, atkAct: 'regat', win: true, foul: false, special: null, res: 'win' } as any);

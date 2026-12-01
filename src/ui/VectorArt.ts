@@ -52,11 +52,9 @@ function cap(c: CanvasRenderingContext2D, pal: Paleta, rol: string, hx: number, 
     c.beginPath(); c.moveTo(hx - 1, hy + 2); c.lineTo(hx + 5.4, hy + 2); c.stroke();
   } else {
     c.beginPath(); c.moveTo(hx - 5.4, hy + 0.5); c.quadraticCurveTo(hx - 5.6, hy - 6.4, hx, hy - 6); c.quadraticCurveTo(hx + 5.4, hy - 6, hx + 5.2, hy - 2); // cabell de dalt
-    if (rol === 'PIVOT') c.quadraticCurveTo(hx + 1, hy - 4.8, hx - 3.4, hy - 3.2); else c.quadraticCurveTo(hx + 1, hy - 2.2, hx - 2.6, hy - 2.6);
-    c.lineTo(hx - 5.4, hy + 0.5); c.fillStyle = rol === 'PIVOT' ? pal.skin : pal.hair; c.fill(); c.lineWidth = 0.8; c.strokeStyle = OUT; c.stroke();
-    if (rol !== 'PIVOT') { c.beginPath(); c.moveTo(hx + 2.6, hy - 5.6); c.lineTo(hx + 4.4, hy - 8); c.lineTo(hx + 0.6, hy - 6); c.moveTo(hx - 1.8, hy - 6); c.lineTo(hx - 0.8, hy - 8.6); c.lineTo(hx - 3.8, hy - 5.2); c.fillStyle = pal.hair; c.fill(); }
-    if (rol === 'ALA_DRET') seg(c, [hx - 5, hy - 1.6], [hx + 5, hy - 1.6], 1.5, pal.trim);                     // cinta del cap
-    if (rol === 'PIVOT') { c.beginPath(); c.moveTo(hx - 3.4, hy + 2.4); c.quadraticCurveTo(hx + 1, hy + 6.8, hx + 4.6, hy + 2); c.lineTo(hx + 3, hy + 2); c.quadraticCurveTo(hx + 1, hy + 4, hx - 2, hy + 2.4); c.fillStyle = pal.hair; c.fill(); } // barba
+    c.quadraticCurveTo(hx + 1, hy - 2.2, hx - 2.6, hy - 2.6);
+    c.lineTo(hx - 5.4, hy + 0.5); c.fillStyle = pal.hair; c.fill(); c.lineWidth = 0.8; c.strokeStyle = OUT; c.stroke();
+    { c.beginPath(); c.moveTo(hx + 2.6, hy - 5.6); c.lineTo(hx + 4.4, hy - 8); c.lineTo(hx + 0.6, hy - 6); c.moveTo(hx - 1.8, hy - 6); c.lineTo(hx - 0.8, hy - 8.6); c.lineTo(hx - 3.8, hy - 5.2); c.fillStyle = pal.hair; c.fill(); }
   }
   c.beginPath(); c.ellipse(hx + 2.6, hy - 0.2, 1.5, 2, 0, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 0.5; c.strokeStyle = OUT; c.stroke();  // ull de manga
   c.beginPath(); c.ellipse(hx + 2.9, hy, 0.9, 1.5, 0, 0, Math.PI * 2); c.fillStyle = '#1b1530'; c.fill(); cercle(c, hx + 3.2, hy - 0.6, 0.4, '#fff', false);
@@ -120,9 +118,9 @@ function esquena(pal: Paleta, rol: string, numero: number, bracos: number, estic
     guant(c, m[0], m[1], 2.3);
   }
   rr(c, 23.4, 14.6, 5.2, 4.4, 1, pal.skin, false);
-  c.beginPath(); c.ellipse(26, 11, 6.2, 6.6, 0, 0, Math.PI * 2); c.fillStyle = rol === 'PORTER' ? '#f4f4f8' : (rol === 'PIVOT' ? pal.skin : pal.hair); c.fill(); c.lineWidth = 0.9; c.strokeStyle = OUT; c.stroke();
+  c.beginPath(); c.ellipse(26, 11, 6.2, 6.6, 0, 0, Math.PI * 2); c.fillStyle = rol === 'PORTER' ? '#f4f4f8' : pal.hair; c.fill(); c.lineWidth = 0.9; c.strokeStyle = OUT; c.stroke();
   cercle(c, 19.6, 11.6, 1.5, pal.skin); cercle(c, 32.4, 11.6, 1.5, pal.skin);
-  if (rol === 'ALA_DRET') seg(c, [20, 9.4], [32, 9.4], 1.6, pal.trim); else if (rol === 'ALA_ESQUERRE') seg(c, [26, 14], [26, 22], 3.4, pal.hair);
+  if (rol === 'ALA_ESQUERRE') seg(c, [26, 14], [26, 22], 3.4, pal.hair);
   return cv;
 }
 

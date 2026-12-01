@@ -29,12 +29,12 @@ export const ACT: any = {
   k_bloca:         { cat: 'GOALKEEPER', kind: 'keeper', name: 'Aturar', stat: 'BLC', cost: 0, mult: 1.05, foul: 0, verb: 'atura', hint: 'Atura la bola amb les guardes' },
   k_desvia:        { cat: 'GOALKEEPER', kind: 'keeper', name: 'Desviar', stat: 'DES', cost: 70, mult: 1.10, foul: 0, verb: 'desvia', hint: 'Allunya el perill, però deixa rebot' },
   // ---- Tècniques especials: copien una acció base i la milloren (cost 160-200 FRZ)
-  sig_marc:  { base: 'regat', sig: true, cat: 'DRIBBLE', kind: 'dribble', name: 'Aixecada Fantasma', stat: 'REG', cost: 180, mult: 1.45, foul: 0, verb: 'fa l’Aixecada Fantasma', hint: 'Marc: gairebé imparable', effect: 'AIXECADA_IMPARABLE' },
-  sig_pau:   { base: 'x_slap', sig: true, cat: 'SHOOT', kind: 'shot', name: 'Fuetada de Mitja Pista', stat: 'XUT', cost: 200, mult: 1.42, foul: 0, verb: 'fa la Fuetada de Mitja Pista', hint: 'Pau: potència des de lluny', effect: 'XUT_ATURADOR' },
-  sig_jordi: { base: 'p_tanca', sig: true, cat: 'PASS', kind: 'pass', name: 'Rebot de Tanca', stat: 'PAS', cost: 120, mult: 1.40, foul: 0, verb: 'fa el Rebot de Tanca', hint: 'Jordi: la tanca fa la passada', effect: 'REBOT_TANCA', bank: true },
-  sig_oriol: { base: 'k_desvia', sig: true, cat: 'GOALKEEPER', kind: 'keeper', name: 'Estirada Fulminant', stat: 'DES', cost: 160, mult: 1.40, foul: 0, verb: 'fa l’Estirada Fulminant', hint: 'Oriol: arriba a tot', effect: 'REFUS_DIRIGIT' },
-  sig_ramon: { base: 'ganxo', sig: true, cat: 'DRIBBLE', kind: 'dribble', name: 'Ganxo Olímpic', stat: ['PAT', 'REG'], cost: 170, mult: 1.40, foul: 0, verb: 'fa el Ganxo Olímpic', hint: 'Ramon: el seu ganxo marca', effect: 'AIXECADA_IMPARABLE' },
-  sig_xavi:  { base: 'x_slap', sig: true, cat: 'SHOOT', kind: 'shot', name: 'Canonada', stat: 'XUT', cost: 190, mult: 1.38, foul: 0, verb: 'fa la Canonada', hint: 'Xavi: tir de molt lluny', effect: 'XUT_ATURADOR' },
+  sig_kenneth:  { base: 'regat', sig: true, cat: 'DRIBBLE', kind: 'dribble', name: 'Aixecada Fantasma', stat: 'REG', cost: 180, mult: 1.45, foul: 0, verb: 'fa l’Aixecada Fantasma', hint: 'Kenneth: gairebé imparable', effect: 'AIXECADA_IMPARABLE' },
+  sig_teo:   { base: 'x_slap', sig: true, cat: 'SHOOT', kind: 'shot', name: 'Fuetada de Mitja Pista', stat: 'XUT', cost: 200, mult: 1.42, foul: 0, verb: 'fa la Fuetada de Mitja Pista', hint: 'Teo: potència des de lluny', effect: 'XUT_ATURADOR' },
+  sig_arnau: { base: 'p_tanca', sig: true, cat: 'PASS', kind: 'pass', name: 'Rebot de Tanca', stat: 'PAS', cost: 120, mult: 1.40, foul: 0, verb: 'fa el Rebot de Tanca', hint: 'Arnau: la tanca fa la passada', effect: 'REBOT_TANCA', bank: true },
+  sig_adam: { base: 'k_desvia', sig: true, cat: 'GOALKEEPER', kind: 'keeper', name: 'Estirada Fulminant', stat: 'DES', cost: 160, mult: 1.40, foul: 0, verb: 'fa l’Estirada Fulminant', hint: 'Adam: arriba a tot', effect: 'REFUS_DIRIGIT' },
+  sig_ragnar: { base: 'ganxo', sig: true, cat: 'DRIBBLE', kind: 'dribble', name: 'Ganxo Olímpic', stat: ['PAT', 'REG'], cost: 170, mult: 1.40, foul: 0, verb: 'fa el Ganxo Olímpic', hint: 'Ragnar: el seu ganxo marca', effect: 'AIXECADA_IMPARABLE' },
+  sig_dante:  { base: 'x_slap', sig: true, cat: 'SHOOT', kind: 'shot', name: 'Canonada', stat: 'XUT', cost: 190, mult: 1.38, foul: 0, verb: 'fa la Canonada', hint: 'Dante: tir de molt lluny', effect: 'XUT_ATURADOR' },
 };
 
 // bonus (en %) per a l'atac segons la resposta del defensor / porter: pedra-paper-tisora
