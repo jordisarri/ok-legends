@@ -80,8 +80,8 @@ nucli es prova sense pantalla (`tests/unit/core.test.ts`) i l'aspecte es pot can
 - **Vectors nets**: tot es dibuixa en codi (`src/ui/VectorArt.ts`) a alta resolució i el joc es renderitza al
   doble de la mida lògica (360 x 640), així es veu nítid a qualsevol pantalla.
 - **Tipografia**: *Rajdhani* (esportiva, condensada) per als textos i *Bangers* (còmic) per als títols.
-- **Pocs jugadors**: només **2 jugadors de camp per equip + porter** (`jugadors_pista` a `data/config.json`,
-  de 1 a 4). Així es pot passar o fer una paret sense omplir la pantalla.
+- **5 per equip al mapa, pocs a la vista**: cada equip té 4 jugadors de pista + porter (`jugadors_pista` a `data/config.json`) i
+  el mapa els mostra tots; la vista lateral només ensenya els 2 més propers a la bola de cada equip (i els porters a prop).
 - **Escena tranquil·la**: vista lateral amb els jugadors a prop, sense grades. Només es mouen cames i braços en
   córrer. Les línies de velocitat i el flaix surten **només als xuts especials i als gols**.
 - **Decisions sense cares**: quan cal triar, es veu l'escena del partit (l'atacant de perfil i el defensa

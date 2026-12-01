@@ -53,8 +53,11 @@ export class TopCinematicView {
     const X = (ym: number) => FOCUS_X + (focus - ym) * S_M;
     S.fons('pista', { scroll: -(focus * S_M) });
     this.porteries(X);
+    // com a Captain Tsubasa: no es veu tothom, només 1 o 2 jugadors de cada equip (els més propers a la bola) i els porters a prop
+    const visibles = new Set<any>();
+    for (const t of [0, 1]) state.players.filter((p: any) => p.team === t && !p.keeper && !p.out && !p.bench).sort((a: any, b2: any) => Math.hypot(a.x - b.x, a.y - b.y) - Math.hypot(b2.x - b.x, b2.y - b.y)).slice(0, 2).forEach((p: any) => visibles.add(p));
     for (const p of state.players) {
-      if (p.out || p.bench) continue;
+      if (p.out || p.bench || (!p.keeper && !visibles.has(p))) continue;
       const x = X(p.y); if (x < -50 || x > W + 50) continue;
       const vel = Math.hypot(p.vx, p.vy), dreta = p.vy < -0.35 ? true : p.vy > 0.35 ? false : p.team === 0;
       const pose = p.keeper ? 'k_idle' : p.stun > 0 ? 'cau' : (vel > 0.7 ? this.cadencia(vel) : 'idle');
