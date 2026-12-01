@@ -77,6 +77,29 @@ export function sacada(equip: any) {
   emet('SACADA', { equip });
 }
 
+/**
+ * Sacada de centre OFICIAL: col·loca els equips (sacada) i obre la cinemàtica de l'inici: l'àrbitre col·loca la
+ * pilota, xiula, i el sacador la toca enrere cap a un company (o se la passen dos jugadors al mig de la pista).
+ * Cada frase espera un clic, tret de la passada en vol (core/Beats.ts). `motiu`: inici | segona | gol | daurat.
+ */
+export function sacadaOficial(equip: number, motiu: string = 'inici'): void {
+  sacada(equip);
+  const b = state.ball, c: Jugador | null = b.carrier;
+  const comp = c ? jugadorsPista(equip).filter((p: Jugador) => p !== c && !p.keeper) : [];
+  if (!c || !comp.length) { state.mode = 'PATINATGE'; return; }
+  const enrere = equip === 0 ? 1 : -1; // «enrere» = cap a la pròpia porteria (l'equip 0 ataca cap a y = 0)
+  const mate = comp.sort((p: Jugador, q: Jugador) => (q.y - p.y) * enrere)[0];
+  const variant = (state.score[0] + state.score[1] + state.half) % 2 ? 'dos' : 'enrere';
+  const fi = variant === 'dos' ? c : mate; // qui acaba amb la pilota
+  state.mode = 'CINEMATICA'; state.duel = null; state.menu = null;
+  const d = { sacada: true, att: c, target: mate, def: null as any, variant, motiu, fi };
+  state.cine = { kind: 'sacada', t: 0, d, beat: 0, bt: 0, nBeats: 4, complet: false, forcaText: false, despres: () => {
+    if (fi === mate) { mate.x = 10 - 1.5; mate.y = clamp(c.y + enrere * 3, 1.5, 38.5); mate.vx = mate.vy = 0; }
+    donaBola(fi); state.mode = 'PATINATGE'; state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); actualitzaControl();
+  } };
+  emet('XIULET_SACADA', { equip, motiu });
+}
+
 /** Qui controla l'usuari: el portador si l'equip té la bola, si no el jugador més proper a la bola. */
 export function actualitzaControl() {
   const b = state.ball, meus = jugadorsPista(0);
@@ -200,7 +223,7 @@ export function golMarcat(equip: number, perPati: boolean) {
   state.mode = 'CINEMATICA';
   state.cine = { kind: 'goal', t: 0, dur: 2.6, team: equip, scorer: state.lastShooter && state.lastShooter.team === equip ? state.lastShooter : jugadorsPista(equip)[0], despres: () => {
     if (state.golden) { acabaPartit(); return; }
-    sacada(1 - equip); state.mode = 'PATINATGE';
+    sacadaOficial(1 - equip, 'gol');
   } };
 }
 export function reiniciaAmbPorter(k: Jugador) {
@@ -241,11 +264,11 @@ export function acabaPart() {
       state.half = 2; state.clock = tune.minuts_part * 60; for (const p of state.players) p.stamina = p.maxStamina; // el descans recupera tota la FRZ
       state.teams[0].fouls = 0; state.teams[1].fouls = 0;
       state.teams[1].formation = 'PRESSIO_ALTA'; // el rival aprieta a la 2a part
-      sacada(1); state.mode = 'PATINATGE'; state.sceneReq = 'halftime';
+      sacadaOficial(1, 'segona'); state.sceneReq = 'halftime';
     } });
   } else if (state.score[0] === state.score[1]) { // empat: gol d'or
     state.golden = true; state.goldenT = 0;
-    iniciaBanner({ clau: 'golDor', dur: 2.6, color: '#ffcf33', despres: () => { sacada(1); state.mode = 'PATINATGE'; } });
+    iniciaBanner({ clau: 'golDor', dur: 2.6, color: '#ffcf33', despres: () => { sacadaOficial(1, 'daurat'); } });
   } else acabaPartit();
 }
 export function acabaPartit() {
@@ -339,6 +362,15 @@ export function llancaPassada(des: Jugador, a: Jugador, A: any) {
   des.noPick = 0.6;
   emet('PASSADA', { from: des, to: a, bank: !!A.bank, skate: !!A.skate });
 }
+/**
+ * Després de guanyar un regat (o una paret) el jugador continua AVANÇANT cap a la porteria rival: s'esborra el punt de
+ * destí que l'usuari havia tocat abans del duel (si era enrere, el jugador es girava i corria cap a la seva porteria)
+ * i se li dona un petit impuls cap a l'atac, amb la mirada cap allà.
+ */
+function avancaSol(p: Jugador): void {
+  if (p === state.ctrl) state.target = null;
+  p.vx = 0; p.vy = avant(p.team) * 3; p.hd = p.team === 0 ? -Math.PI / 2 : Math.PI / 2;
+}
 export function aplicaResultat(d: Duel) {
   state.duel = null; state.cine = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
   const A = ACT[d.atkAct], att = d.att, def = d.def;
@@ -355,11 +387,12 @@ export function aplicaResultat(d: Duel) {
     if (d.win) {
       const f = avant(att.team), pas = d.atkAct === 'conduir' ? 1.6 : 2.8;
       att.y = clamp(att.y + f * pas, 1.5, 38.5);
+      avancaSol(att);
       if (def) { att.x = clamp(att.x + (att.x < def.x ? -1 : 1) * 0.9, 1.5, 18.5); def.stun = 1.8; }
     } else if (def) { donaBola(def); att.stun = 1.5; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
   } else if (A.kind === 'pass') {
     if (A.wall) { // paret: el company torna la bola i el portador guanya metres
-      if (d.win) { att.y = clamp(att.y + avant(att.team) * 4.2, 1.5, 38.5); if (def) def.stun = 1.6; }
+      if (d.win) { att.y = clamp(att.y + avant(att.team) * 4.2, 1.5, 38.5); avancaSol(att); if (def) def.stun = 1.6; }
       else if (def) { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
     } else if (d.win || !def) llancaPassada(att, d.target, A);
     else { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }

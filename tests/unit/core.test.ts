@@ -3,7 +3,7 @@
 // es pot provar així. Cada prova obre un partit nou amb la mateixa llavor.
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
-import { nouPartit, pasPartit, iniciaBully, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
+import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { rivalTallaPassada } from '../../src/core/consultes';
@@ -220,5 +220,38 @@ describe("pilota en vol: la narració no atura l'escena", () => {
   it('la passada té un sol beat en vol (el 2)', () => {
     expect([0, 1, 2, 3].map(b => beatPla('pass', b).auto)).toEqual([false, false, true, false]);
     expect([0, 1, 2, 3].map(b => beatPla('dribble', b).auto)).toEqual([false, false, false, false]);
+  });
+});
+
+describe('sacada oficial', () => {
+  it("l'inici és una cinemàtica amb xiulet: espera clics, la passada enrere va sola i el partit comença amb la pilota a un company", () => {
+    nou(1); sacadaOficial(0, 'inici');
+    expect(state.mode).toBe('CINEMATICA'); expect(state.cine.kind).toBe('sacada'); expect(state.cine.nBeats).toBe(4);
+    const sacador = state.cine.d.att, mate = state.cine.d.target;
+    expect(mate).not.toBe(sacador); expect(mate.team).toBe(sacador.team);
+    for (let i = 0; i < 600; i++) pasPartit(1 / 60);
+    expect(state.cine.beat).toBe(0); // sense clic no avança
+    for (const b of [0, 1]) { expect(state.cine.beat).toBe(b); state.cine.complet = true; avancaCinematica(); }
+    expect(state.cine.beat).toBe(2); state.cine.complet = true; avancaCinematica(); expect(state.cine.beat).toBe(2); // en vol: el clic no fa res
+    for (let t = 0; t < beatPla('sacada', 2).dur + 0.05; t += 1 / 60) pasPartit(1 / 60);
+    expect(state.cine.beat).toBe(3);
+    state.cine.complet = true; avancaCinematica();
+    expect(state.mode).toBe('PATINATGE'); expect(state.ball.carrier).toBe(state.cine ? null : state.ball.carrier); expect(state.ball.carrier.team).toBe(sacador.team);
+  });
+  it('després d\'un gol, treu l\'equip que l\'ha encaixat, també amb cinemàtica', () => {
+    nou(1); const f = state.teams[0]; golMarcat(0, false); const despres = state.cine.despres; state.cine = null; despres();
+    expect(state.mode).toBe('CINEMATICA'); expect(state.cine.kind).toBe('sacada'); expect(state.cine.d.att.team).toBe(1); void f;
+  });
+});
+
+describe('regat guanyat', () => {
+  it("el jugador continua cap a la porteria rival, encara que l'usuari hagués tocat un destí enrere", () => {
+    nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1];
+    state.ctrl = att; state.target = { x: 10, y: att.y + 9 }; att.vy = 5.5; donaBola(att);
+    aplicaResultat({ kind: 'dribble', att, def, atkAct: 'sig_marc', win: true, foul: false, special: null, res: 'win' } as any);
+    expect(state.target).toBeNull(); expect(att.vy).toBeLessThan(0); // l'equip 0 ataca cap a y = 0
+    const rival = state.teams[1].players[2]; rival.vy = -4;
+    aplicaResultat({ kind: 'dribble', att: rival, def: att, atkAct: 'regat', win: true, foul: false, special: null, res: 'win' } as any);
+    expect(rival.vy).toBeGreaterThan(0); // l'equip 1 ataca cap a y = 40
   });
 });

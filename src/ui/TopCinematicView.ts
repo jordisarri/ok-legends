@@ -43,7 +43,7 @@ export class TopCinematicView {
     this.S.rect(0, 0, W, TOP_H);
   }
 
-  private kit(p: any): any { return state.teams[p.team].kit; }
+  private kit(p: any): any { return p.kit || state.teams[p.team].kit; }
   /** Dibuixa un jugador a la vista (x i terra en píxels de la pantalla). */
   private sp(id: string, p: any, pose: string, x: number, yb: number, s: number, flip = false, o: any = {}): void {
     this.S.sprite(id, spriteJugador(this.scene, p, this.kit(p), pose), undefined, x, yb, { ox: pose === 'cau' || pose === 'esquena' ? 0.5 : 0.42, oy: pose === 'cau' ? 1 : 0.93, s, flip, z: o.z ?? yb, alpha: o.alpha });
@@ -148,9 +148,45 @@ export class TopCinematicView {
     this.dir = c.d.att.team === 0 ? 1 : -1;
     const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
     this.sons(c, b);
-    if (c.kind === 'dribble') this.cineRegat(c, b, p); else if (c.kind === 'pass') this.cinePassada(c, b, p); else this.cineXut(c, b, p);
+    if (c.kind === 'sacada') this.cineSacada(c, b, p); else if (c.kind === 'dribble') this.cineRegat(c, b, p); else if (c.kind === 'pass') this.cinePassada(c, b, p); else this.cineXut(c, b, p);
   }
   private especial(d: any): boolean { const A = ACT[d.atkAct]; return !!A.sig || (A.base || d.atkAct) === 'x_slap'; }
+
+  // ---------------------------------------------------------------- sacada de centre
+  /**
+   * Sacada oficial: cercle central, l'àrbitre (de negre) i els dos equips. 0 l'àrbitre col·loca la pilota; 1 primer pla de
+   * l'àrbitre i el xiulet; 2 el sacador la toca ENRERE (a un company enrere i a prop de la càmera, o entre dos jugadors); 3 controla.
+   * Qui treu mira cap a l'atac; els rivals esperen fora del cercle mirant cap a la seva porteria.
+   */
+  private cineSacada(c: any, b: number, p: number): void {
+    const d = c.d, S = this.S, a = d.att, m = d.target, dos = d.variant === 'dos', e = ease(p), g = S.gBack, o = S.ox;
+    const rivals = state.players.filter((q: any) => q.team !== a.team && !q.keeper && !q.out && !q.bench).slice(0, 2);
+    S.fons('pista', { scroll: 0 });
+    // cercle central i línia de mig en perspectiva
+    g.lineStyle(3, 0xffffff, 0.85); g.strokeEllipse(o + 180, 296, 330, 64); g.lineBetween(o + 180, 214, o + 180, 392);
+    g.fillStyle(0xffffff, 0.9); g.fillCircle(o + 180, 296, 3);
+    const A = { x: 118, y: 296, s: 2.9 }, ARB = { x: 238, y: 286, s: 2.3 };                  // sacador (el seu estic toca la pilota al centre) i àrbitre
+    const M = dos ? { x: 28, y: 344, s: 3.9 } : { x: 6, y: 348, s: 4.2 };                  // company: enrere, gran i a prop de la càmera
+    const bola0 = { x: A.x + STICK * A.s, y: A.y - 4 }, bolaM = { x: M.x + STICK * M.s, y: M.y - 4 };
+    const arbitre = { id: 99, team: -1, role: 'ALA_DRET', number: 0, skin: '#d9a273', name: 'Àrbitre', kit: { shirt: '#26262e', trim: '#ffe14a', shorts: '#14121f', sock: '#14121f', keeper: '#26262e' } };
+    rivals.forEach((q: any, i: number) => this.spn('riv' + i, q, 'defensa', 300 + i * 38, 292 + i * 26, 2.6 + i * 0.3, -1));
+    const arb = (pose: string): void => this.spn('arb', arbitre, pose, ARB.x, ARB.y, ARB.s, -1);
+    const companys = (poseA: string, poseM: string): void => { this.spn('att', a, poseA, A.x, A.y, A.s, 1); this.spn('tg', m, poseM, M.x, M.y, M.s, 1); };
+    if (b === 0) { // l'àrbitre col·loca la pilota; tothom és al seu lloc
+      this.camN(-4, 1.0, 190, 182); arb('idle'); companys('idle', 'idle'); this.bn(bola0.x, bola0.y, 2.6);
+    } else if (b === 1) { // xiulet: primer pla baix de l'àrbitre, horitzó inclinat
+      this.camN(7, lerp(1.45, 1.75, e), 232, 252); arb('celebra'); companys('idle', 'idle'); this.bn(bola0.x, bola0.y, 2.6);
+      S.text('xiulet', T.sacada.xiuletText, W / 2 + this.dir * 30, 96, 16, COL.groc, { z: 4000, s: rebot(seg(p, 0, 0.35)) * 1.5, angle: -6 * this.dir });
+    } else if (b === 2) { // la passada enrere (en vol): la càmera la segueix cap a la càmera
+      const w = dos ? (p < 0.55 ? seg(p, 0, 0.55) : 1 - seg(p, 0.55, 1)) : e, q = { x: lerp(bola0.x, bolaM.x, w), y: lerp(bola0.y, bolaM.y, w), s: lerp(2.6, 3.4, w) };
+      this.camN(lerp(7, -6, e), lerp(1.45, 1.25, e), lerp(235, dos ? 150 : 120, e), lerp(252, 285, e));
+      arb('idle'); companys(p < 0.3 ? 'copeja' : 'idle', dos && p > 0.55 ? 'copeja' : 'idle'); this.bn(q.x, q.y, q.s);
+    } else { // qui acaba amb la pilota la controla
+      const h = d.fi, H = dos ? A : M, base = dos ? bola0 : bolaM;
+      this.camN(-5, 1.45, H.x + 40, 275); arb('idle'); companys('idle', 'idle'); this.bn(base.x, base.y, dos ? 2.6 : 3.4);
+      void h;
+    }
+  }
 
   // ---------------------------------------------------------------- regat
   /** Regat: persecució baixa, el defensa creix des del fons, primer pla de peus i pilota, i la sortida (o la robada). */
@@ -332,6 +368,7 @@ export class TopCinematicView {
   /** Sons per beat; l'efecte visual només hi és als xuts especials i als gols. */
   private sons(c: any, b: number): void {
     const f = c.fx || (c.fx = {}), d = c.d, J = this.juice, k = 'b' + b; if (f[k]) return; f[k] = 1;
+    if (c.kind === 'sacada') { if (b === 1) so('xiulet'); else if (b === 2) so('xoc'); else if (b === 3) so('ding'); return; }
     const shot = c.kind === 'shot', clau = shot ? 2 : (c.kind === 'dribble' ? 2 : 1);
     if (b === clau) { so('xoc'); if (this.especial(d)) { J.tremola(3); J.flaixa(0xffffff, 0.3); } }
     else if (b > 0) so('whoosh');

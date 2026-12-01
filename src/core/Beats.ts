@@ -12,12 +12,13 @@ import { tune } from './rt';
  */
 export interface BeatPla { auto: boolean; dur: number }
 
-/** Beats d'un xut: 0 s'enfila · 1 xuta · 2 la pilota surt de l'escena · 3 vola cap al porter · 4 resultat. */
+/** Beats de la sacada: 0 l'àrbitre col·loca la pilota · 1 xiulet · 2 passada enrere (en vol) · 3 controla.
+ *  Beats d'un xut: 0 s'enfila · 1 xuta · 2 la pilota surt de l'escena · 3 vola cap al porter · 4 resultat. */
 export function beatPla(kind: string, beat: number): BeatPla {
   if (kind === 'shot') {
     if (beat === 2) return { auto: true, dur: tune.vol_xut_s };
     if (beat === 3) return { auto: true, dur: tune.vol_porteria_s };
-  } else if (kind === 'pass') {
+  } else if (kind === 'pass' || kind === 'sacada') { // la passada (o la de la sacada) en vol avança sola
     if (beat === 2) return { auto: true, dur: tune.vol_passada_s };
   }
   return { auto: false, dur: 0 };
