@@ -362,16 +362,17 @@ export class TopCinematicView {
       for (const w of [6, 3]) { g.lineStyle(w, w === 6 ? 0x14121f : 0xff7a2a, 1); g.lineBetween(gx0, gb, gx0, gtop); g.lineBetween(gx0, gtop, gx1, gtop); g.lineBetween(gx1, gtop, gx1, gb); }
     }
     // ---- objectiu del xut dins de la porteria (finals)
-    const tgPla = OBJ_XUT[base] || [0, -40], tx = fora ? CX + (tgPla[0] >= 0 ? 1 : -1) * 108 : CX + tgPla[0] * 1.3, fr = Math.min(0.9, Math.max(0.1, -tgPla[1] / 80)), ty = fora ? GB - GH * 0.5 : GB - fr * GH;
-    const cap = erra ? (tgPla[0] > 0 ? -1 : 1) : (tgPla[0] > 0 ? 1 : -1);                       // cap on es llança el porter (+1 = dreta de la pantalla)
+    const tgPla = OBJ_XUT[base] || [0, -40], salva = !erra && !fora && !d.pal, fr = Math.min(0.9, Math.max(0.1, -tgPla[1] / 80));
+    const tx = fora ? CX + (tgPla[0] >= 0 ? 1 : -1) * 108 : CX + (salva ? Math.max(-GW * 0.2, Math.min(GW * 0.2, tgPla[0] * 1.3)) : tgPla[0] * 1.3), ty = fora ? GB - GH * 0.5 : GB - fr * GH;
     // ---- porter, de cara
     const ks = (gh * 0.98) / 48, defA = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca';
     const porter = (u: number): void => {
       if (!def) return;
       const ue = ease(u), shuffle = b <= 1 ? Math.sin(t * 3) * 5 : 0;
-      if (fora) this.sp('por', def, 'kf0', CX + shuffle, gb - 2, ks, false);
-      else if (defA === 'k_desvia' && u > 0) this.sp('por', def, 'kf0', CX + cap * GW * 0.38 * ue, gb - gh * 0.5 - gh * 0.2 * ue, ks, false, { oy: 0.5, angle: cap * 72 * ue });
-      else this.sp('por', def, u > 0.45 && fr > 0.45 ? 'kf1' : 'kf0', CX + cap * GW * 0.2 * ue + shuffle, gb - 2, ks, false);
+      if (fora) { this.sp('por', def, 'kf0', CX + shuffle, gb - 2, ks, false); return; }
+      // no es llança: es desplaça uns passos i aixeca els braços; si para, és just on arriba la pilota; si és gol, hi arriba tard
+      const x = lerp(CX, salva ? tx : CX + (tx - CX) * 0.35, ue);
+      this.sp('por', def, u > 0.45 && fr > 0.45 ? 'kf1' : 'kf0', x + shuffle, gb - 2, ks, false);
     };
     // ---- xutador, d'esquena en primer pla (el seu estic és dins la textura)
     const sx = 100, syb = 340 + (b === 0 ? Math.sin(t * 9) * 2 : 0), ss = 2.8;
@@ -406,7 +407,9 @@ export class TopCinematicView {
     const d = c.d, att = d.att, A = ACT[d.atkAct], base = A.base || d.atkAct, S = this.S, esp = this.especial(d), e = ease(p);
     if (this.perspectivaXut(d) === 'darrere') return this.cineXutDarrere(c, b, p);
     const erra = d.res === 'goal' || d.res === 'anul', fora = d.res === 'fora', yb = 324;
-    const tgPla = OBJ_XUT[base] || [0, -40], tgx = fora ? POR.cx + (tgPla[0] >= 0 ? 1 : -1) * 175 : POR.cx + tgPla[0], tgy = fora ? POR.top - 10 : 292 + tgPla[1] * 1.6;
+    const tgPla = OBJ_XUT[base] || [0, -40], salva = !erra && !fora && !d.pal;                              // salva: la pilota va a l'abast del porter (un braç o una cama)
+    const tgx = fora ? POR.cx + (tgPla[0] >= 0 ? 1 : -1) * 175 : POR.cx + (salva ? Math.max(-34, Math.min(34, tgPla[0])) : tgPla[0]);
+    const tgy = fora ? POR.top - 10 : salva ? Math.max(POR.yb - 124, Math.min(POR.yb - 29, 292 + tgPla[1] * 1.6)) : 292 + tgPla[1] * 1.6;
     if (b <= 2) { // ---- escena del xutador: SENSE porteria
       const nx0 = 130, v = this.varXut(d), pCar = `xut_${v}_carrega`, pCop = `xut_${v}_copeja`;
       if (b === 1 && esp) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else this.pista(b === 0 ? 85 : b === 2 ? 220 : 0);
@@ -430,13 +433,14 @@ export class TopCinematicView {
     }
     // ---- escena de la porteria i el porter (un sol tall): la pilota hi entra des del costat per on ha sortit
     this.pista(0); this.porteriaObliqua();
-    const def = d.def, defA = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca', cap = erra ? (tgPla[0] > 0 ? -1 : 1) : (tgPla[0] > 0 ? 1 : -1);
-    const kx = POR.cx, ky = POR.yb - 4, ks = 2.8;
-    const porter = (u: number): void => { // postura del porter segons la seva resposta
+    const def = d.def, kx = POR.cx, ky = POR.yb - 4, ks = 2.8, alt = tgy < ky - 70;                           // pilota alta: es treu la mà; baixa: la cama
+    // El porter d'hoquei no es llança: es desplaça uns passos i treu una mà o un peu. Si para, la mà/peu coincideix amb la pilota; si és gol, hi arriba tard.
+    const kxT = salva ? tgx + 12 : kx + (tgx - kx) * 0.35;
+    const porter = (u: number): void => {
       if (!def) return;
-      if (fora) this.spn('por', def, 'k_idle', kx, ky, ks, -1);
-      else if (defA === 'k_desvia') this.spn('por', def, u > 0.3 ? 'k_dive' : 'k_idle', kx + cap * 70 * ease(seg(u, 0.3, 1)), ky - 18 * ease(seg(u, 0.3, 1)), ks, u > 0.3 ? cap : -1);
-      else this.spn('por', def, u > 0.45 ? (base === 'x_cullera' ? 'k_atrapa' : 'k_guardes') : 'k_idle', kx, ky, ks, -1);
+      if (fora) { this.spn('por', def, 'k_idle', kx, ky, ks, -1); return; }
+      const x = lerp(kx, kxT, ease(seg(u, 0.1, 0.7)));
+      this.spn('por', def, u > 0.5 ? (alt ? 'k_atrapa' : 'k_guardes') : 'k_idle', x, ky, ks, -1);
     };
     if (b === 3) { // la pilota hi entra volant per l'esquerra normalitzada i arriba al porter
       const pb = lerp(-40, tgx, p * p * 0.35 + p * 0.65), yBola = lerp(tgy - 70, tgy, p) - (base === 'x_cullera' ? 30 * Math.sin(p * Math.PI) : 0);
@@ -458,7 +462,7 @@ export class TopCinematicView {
       bx = r > 0 ? lerp(post, post - 90, r) : lerp(tgx, post, k); by = r > 0 ? lerp(tgy, 304, r) - 44 * Math.sin(r * Math.PI) : lerp(tgy, tgy - 6, k);
       if (r > 0 && r < 0.45) { const g = S.gFront, o = S.ox; g.lineStyle(3, 0xffffff, 1 - r / 0.45); g.strokeCircle(o + this.N(post), tgy, 6 + r * 40); }
     } else if (d.res === 'rebound') { bx = lerp(tgx, kx - 95, e); by = lerp(tgy, 300, e) - 70 * Math.sin(e * Math.PI); }
-    else { bx = kx + cap * 18; by = ky - 34; bs = 2.6; } // atrapada: la pilota queda a les mans/estic del porter
+    else { bx = tgx; by = tgy; bs = 2.3; } // atrapada: la pilota queda a la mà o al peu del porter, on ha arribat
     this.bn(bx, by, bs);
   }
 
