@@ -91,7 +91,7 @@ export function planificaAtacIA(d: Duel) {
   const potPagar = (a: string) => !ACT[a].sig || c.stamina >= ACT[a].cost;
   const signatura = (cat: string) => c.sig.find((s: string) => ACT[s].cat === cat && potPagar(s));
   let act = null;
-  if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? pick(['p_rasa', 'p_aixecada', 'p_tanca']) : null; }
+  if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? triaPassadaIA() : null; }
   if (!act && (d.forcat === 'shot' || d.special)) {
     act = d.special ? (dg < 6.5 ? 'x_ras' : pick(['x_cullera', 'x_slap'])) : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
     const sg = signatura('SHOOT'); if (sg && rng() < tune.ai_prob_signatura) act = sg;
@@ -102,7 +102,7 @@ export function planificaAtacIA(d: Duel) {
   }
   if (!act && !d.forcat && rng() < tune.ai_prob_xut_lluny) {
     const tg = objectiuPassada(c);
-    if (tg) { act = marcat ? 'passada_forcada' : pick(['p_rasa', 'p_aixecada', 'p_tanca']); d.target = tg; }
+    if (tg) { act = marcat ? 'passada_forcada' : triaPassadaIA(); d.target = tg; }
   }
   if (!act) { act = pick(['regat', 'ganxo', 'regat']); const sg = signatura('DRIBBLE'); if (sg && rng() < tune.ai_prob_signatura) act = sg; }
   if (!potPagar(act)) act = 'conduir'; // sense energia: protegeix la bola (no costa FRZ)
@@ -134,4 +134,10 @@ export function triaDefensaIA(def: Jugador | null, atkId: string, pool: string[]
   let a = pick(cand);
   if (a === 'd_entrada' && rng() < tune.ai_prob_entrada_suau) a = 'd_marcatge'; // l'entrada agressiva és rara: dificultat suau
   return a;
+}
+
+/** Passada de la IA: gairebé sempre arran de terra (rasa o a la tanca); l'aixecada per centrar és poc habitual. */
+function triaPassadaIA(): string {
+  if (rng() < tune.ai_prob_aixecada) return 'p_aixecada';
+  return rng() < 0.75 ? 'p_rasa' : 'p_tanca';
 }

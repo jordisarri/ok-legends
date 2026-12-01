@@ -132,7 +132,7 @@ export class TopCinematicView {
     let bx = 80 + 54, by = ypas - 4;
     if (b === 2) {
       if (A.bank) { if (p < 0.5) { bx = lerp(134, 215, p * 2); by = lerp(ypas - 4, 192, p * 2); } else { bx = lerp(215, 288, (p - 0.5) * 2); by = lerp(192, yrec - 4, (p - 0.5) * 2); } }
-      else { bx = lerp(134, ok ? 288 : 214, p); by = lerp(ypas - 4, ok ? yrec - 4 : ydef - 4, p) - 36 * Math.sin(p * Math.PI); }
+      else { bx = lerp(134, ok ? 288 : 214, p); by = lerp(ypas - 4, ok ? yrec - 4 : ydef - 4, p) - (d.atkAct === 'p_aixecada' ? 36 : 0) * Math.sin(p * Math.PI); } // només l'aixecada fa arc; la resta va arran de terra
     } else if (b === 3) { bx = ok ? 288 : 214; by = (ok ? yrec : ydef) - 4; }
     this.bola(bx, by, 2);
   }

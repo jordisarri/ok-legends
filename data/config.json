@@ -311,5 +311,12 @@
     "max": 1.1,
     "step": 0.01,
     "desc": "Velocitat dels companys de l'usuari respecte al rival"
+  },
+  "ai_prob_aixecada": {
+    "value": 0.08,
+    "min": 0,
+    "max": 0.3,
+    "step": 0.01,
+    "desc": "Probabilitat que la IA faci una passada aixecada per centrar (0 = mai)"
   }
 }
