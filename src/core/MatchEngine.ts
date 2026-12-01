@@ -343,7 +343,8 @@ export function pasCinematica(dt: number) {
  */
 export function avancaCinematica() {
   const c = state.cine; if (!c || !c.d) return;
-  if (beatPla(c.kind, c.beat).auto) return; // pilota en vol: l'escena no s'atura ni s'accelera amb un clic
+  if (c.kind === 'sacada' && c.beat === 0) { passaBeat(c); return; } // el xiulet de la sacada es pot saltar amb un clic
+  if (beatPla(c.kind, c.beat).auto) return; // els beats avancen sols: un clic no els accelera
   if (!c.complet) { c.forcaText = true; return; }
   passaBeat(c);
 }

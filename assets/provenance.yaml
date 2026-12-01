@@ -384,3 +384,6 @@
 
 - path: assets/art/manga/jugador/esq_xut0.png, esq_xut1.png, xut_pala_carrega.png, xut_pala_copeja.png
   source: Nano Banana (Gemini), v2 dynamic poses (pala poses mirrored to face right); prepare_sprites.py
+
+- path: assets/art/manga/jugador/esquena.png, celebra.png, cau.png, idle.png
+  source: Nano Banana (Gemini), v2 dynamic poses; prepare_sprites.py
