@@ -1,0 +1,153 @@
+# The one-shot's small check (check-run/1).
+# Written by one-shot-check.sh --record: the results are /prototype's reading of
+# evidence/self-check.tsv; never edited by hand.
+kind: check-run/1
+engine: web
+browser: "HeadlessChrome/158.0.0.0"
+time: "2026-12-01 12:31:16"
+checks:
+  - id: boots
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: shot
+    result: pass
+    evidence:
+      - "evidence/play.png"
+  - id: outlines
+    result: pass
+    evidence:
+      - "evidence/figures.png"
+  - id: brief-words
+    result: pass
+    evidence:
+      - "evidence/brief-words.tsv"
+  - id: emoji
+    result: pass
+    evidence:
+      - "evidence/self-check.tsv"
+  - id: nearest-game
+    result: pass
+    evidence:
+      - "evidence/nearest-game.txt"
+brief_checklist:
+  - id: L1
+    result: pass
+    evidence: "evidence/radar.png"
+    item: "Look: còmic vectorial retro 16 bits amb **estil anime**. Pista de parquet càlid amb la tanca de fusta, cada rol amb la seva pròpia silueta, ulls grans d'anime, línies de concentració, trames de punts, fotogrames d'impacte i text de còmic. Cada figura dibuixada, sense emojis ni cercles llisos. *(you said)*"
+  - id: L2
+    result: not_run
+    mark: not assessed
+    why: "la equipació titular es veu a radar.png; la suplent no s ha vist en cap captura"
+    item: "Equipació: HC Alpicat amb samarreta vermella i pantaló negre. Suplent amb samarreta blanca i detalls negres. El rival va de blau. *(you said / guessed)*"
+  - id: L3
+    result: pass
+    evidence: "evidence/play.png"
+    item: "References: *Captain Tsubasa* (els duels dramàtics) i *Final Fantasy* (menús amb la tira de torns)."
+  - id: L4
+    result: pass
+    evidence: "evidence/radar.png"
+    item: "View: 2D · Camera: vertical 9:16. A dalt, visor lateral amb paral·laxi (55%). A baix, radar 2:1 i menús (45%)."
+  - id: F1
+    result: pass
+    evidence: "evidence/play.png"
+    item: "Tot el joc en català (HUD, menús, narració i resultats), amb els textos en un únic fitxer de cadenes"
+  - id: F2
+    result: pass
+    evidence: "evidence/radar.png"
+    item: "Pista 2:1 amb àrees 9×5,40, semicercle del porter, punts de 5,40 i 7,40 m, tanca amb cantonades arrodonides i rebot real"
+  - id: F3
+    result: pass
+    evidence: "evidence/run3.png"
+    item: "Radar tàctil, menú JRPG amb energia i duels resolts amb les fórmules del GDD"
+  - id: F4
+    result: pass
+    evidence: "evidence/run3.png"
+    item: "Visor superior amb animacions vectorials d'anime, text narratiu, onomatopeies i barres de xoc"
+  - id: F5
+    result: not_run
+    mark: not assessed
+    why: "regla del patí a src/core/DuelResolver.js i menú, però cap gol anul·lat vist en una execució"
+    item: "Regla del patí (`GOL_ANULAT_PATI`) i «Passada amb el patí»"
+  - id: F6
+    result: not_run
+    mark: not assessed
+    why: "faltes, targetes, lliure directe i power play a src/core/MatchEngine.js, no exercits en una execució"
+    item: "Faltes d'equip (lliure directe 1v1 a la 5a), targetes blaves i power play 4v3"
+  - id: F7
+    result: pass
+    evidence: "evidence/title.png"
+    item: "Equips: HC Alpicat (nom editable, samarreta vermella i pantaló negre; suplent blanca amb detalls negres) contra el Rival Olímpic, amb IA que tria accions per distància i energia"
+  - id: F8
+    result: pass
+    evidence: "evidence/radar.png"
+    item: "Marcador, rellotge de 2×3 min i HUD de faltes i power play"
+  - id: F9
+    result: not_run
+    mark: not assessed
+    why: "sacsejada, hit-stop, partícules, sons i vibració no es poden veure en una captura fixa"
+    item: "Game juice d'anime: sacsejada, hit-stop, fotogrames d'impacte, partícules, sons i vibració"
+  - id: S1
+    result: not_run
+    mark: not assessed
+    why: "reglament complet no exercit (veure F5 i F6)"
+    item: "Partit i reglament (faltes, targetes, lliure directe) · in the slice"
+  - id: S2
+    result: pass
+    evidence: "evidence/radar.png"
+    item: "Equipació del jugador (estic i patins amb modificadors) · thin stand-in"
+  - id: S3
+    result: pass
+    evidence: "evidence/radar.png"
+    item: "Tàctiques d'equip (*QUADRAT*, *ROMBE*, *PRESSIÓ*) · thin stand-in *(guessed)*"
+  - id: M1
+    result: pass
+    evidence: "evidence/radar.png"
+    item: "Sacada de centre."
+  - id: M2
+    result: pass
+    evidence: "evidence/title.png"
+    item: "Al títol es pot posar nom a l'equip, amb «HC Alpicat» per defecte."
+  - id: M3
+    result: not_run
+    mark: not assessed
+    why: "el toc al radar no s ha provat; el moviment amb fletxes sí"
+    item: "Toques el radar i el teu jugador patina amb la bola amb línies de velocitat i pols a les rodes."
+  - id: M4
+    result: pass
+    evidence: "evidence/play.png"
+    item: "El primer rival t'atrapa: sona una alarma, la pantalla salta amb un cartell VS d'anime, el temps es congela i s'obre el menú JRPG en català amb la barra d'**Energia**."
+  - id: M5
+    result: pass
+    evidence: "evidence/run3.png"
+    item: "Tries un *Ganxo lateral* i el visor ho anima amb barres de xoc, onomatopeia i sacsejada."
+  - id: M6
+    result: not_run
+    mark: not assessed
+    why: "el text REGAT SUPERAT no s ha vist en cap captura"
+    item: "Superes el rival i apareix el primer «REGAT SUPERAT!»."
+  - id: C1
+    result: not_run
+    mark: not assessed
+    why: "la dificultat és tema de joc, no d una captura"
+    item: "Suau: el rival no aprieta fins a la meitat de la primera part, amb el primer duel difícil cap al minut 1:30."
+  - id: C2
+    result: not_run
+    mark: not assessed
+    why: "les faltes arriben amb calma: no es pot veure en una captura"
+    item: "Les faltes arriben amb calma."
+  - id: C3
+    result: not_run
+    mark: not assessed
+    why: "la pantalla final amb tornar-ho a provar no s ha vist"
+    item: "Una derrota ofereix tornar-ho a provar des de la sacada de centre."
+  - id: C4
+    result: pass
+    evidence: "src/core/MatchEngine.js"
+    item: "Més endavant puja la pressió, amb *PRESSIO_ALTA* a la segona part."
+measures:
+  - id: step-time
+    value: 3.300
+    unit: ms
+    by: browser
+    detail: "mean 0.034 ms, slowest 3.300 ms, 338 steps"

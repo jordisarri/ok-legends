@@ -1,0 +1,26 @@
+L1	pass	evidence/radar.png	parquet, siluetes per rol, ulls d anime i línies de concentració visibles; trames i fotograma d impacte només al codi (Juice.js)
+L2	not_assessed	-	la equipació titular es veu a radar.png; la suplent no s ha vist en cap captura
+L3	pass	evidence/play.png	menús JRPG amb tira de torns (Marc > Dani > Resultat) i anunci del rival; sense l art de Final Fantasy
+L4	pass	evidence/radar.png	visor 55% i radar 2:1 45% en vertical
+F1	pass	evidence/play.png	HUD, menús, narració i resultats en català; textos a src/data/textos.ca.js
+F2	pass	evidence/radar.png	pista 2:1 amb àrees, semicercle, punts 5,40 i 7,40 i tanca arrodonida; el rebot real és al codi, no provat en joc
+F3	pass	evidence/run3.png	menú, energia i duel resolt amb les fórmules (48 contra 82)
+F4	pass	evidence/run3.png	bocadillos, barres de xoc, onomatopeia i text de resultat al visor
+F5	not_assessed	-	regla del patí a src/core/DuelResolver.js i menú, però cap gol anul·lat vist en una execució
+F6	not_assessed	-	faltes, targetes, lliure directe i power play a src/core/MatchEngine.js, no exercits en una execució
+F7	pass	evidence/title.png	nom editable amb HC Alpicat per defecte, equips i plantilles a figures.png
+F8	pass	evidence/radar.png	marcador, rellotge 2:59 i faltes visibles
+F9	not_assessed	-	sacsejada, hit-stop, partícules, sons i vibració no es poden veure en una captura fixa
+S1	not_assessed	-	reglament complet no exercit (veure F5 i F6)
+S2	pass	evidence/radar.png	targeta amb estic i patins del jugador; modificadors a efectiva() a MatchEngine.js
+S3	pass	evidence/radar.png	xip de tàctica Quadrat 2-2 i formacions a src/data/equips.js
+M1	pass	evidence/radar.png	sacada de centre amb Marc a la bola
+M2	pass	evidence/title.png	camp del nom amb HC Alpicat
+M3	not_assessed	-	el toc al radar no s ha provat; el moviment amb fletxes sí
+M4	pass	evidence/play.png	menú en català amb Energia obert quan Dani arriba; l alarma i el cartell VS són transitoris
+M5	pass	evidence/run3.png	barres de xoc i onomatopeia
+M6	not_assessed	-	el text REGAT SUPERAT no s ha vist en cap captura
+C1	not_assessed	-	la dificultat és tema de joc, no d una captura
+C2	not_assessed	-	les faltes arriben amb calma: no es pot veure en una captura
+C3	not_assessed	-	la pantalla final amb tornar-ho a provar no s ha vist
+C4	pass	src/core/MatchEngine.js	PRESSIO_ALTA a la 2a part (codi)

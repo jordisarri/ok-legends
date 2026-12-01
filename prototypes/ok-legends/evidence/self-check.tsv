@@ -1,0 +1,77 @@
+time	2026-12-01 12:31:16
+keep	lines	0	pinned	0
+briefword	vector	unlisted
+checklist	L1	unlisted	-	Look: còmic vectorial retro 16 bits amb **estil anime**. Pista de parquet càlid amb la tanca de fusta, cada rol amb la seva pròpia silueta, ulls grans d'anime, línies de concentració, trames de punts, fotogrames d'impacte i text de còmic. Cada figura dibuixada, sense emojis ni cercles llisos. *(you said)*	
+checklist	L2	unlisted	-	Equipació: HC Alpicat amb samarreta vermella i pantaló negre. Suplent amb samarreta blanca i detalls negres. El rival va de blau. *(you said / guessed)*	
+checklist	L3	unlisted	-	References: *Captain Tsubasa* (els duels dramàtics) i *Final Fantasy* (menús amb la tira de torns).	
+checklist	L4	unlisted	-	View: 2D · Camera: vertical 9:16. A dalt, visor lateral amb paral·laxi (55%). A baix, radar 2:1 i menús (45%).	
+checklist	F1	unlisted	-	Tot el joc en català (HUD, menús, narració i resultats), amb els textos en un únic fitxer de cadenes	
+checklist	F2	unlisted	-	Pista 2:1 amb àrees 9×5,40, semicercle del porter, punts de 5,40 i 7,40 m, tanca amb cantonades arrodonides i rebot real	
+checklist	F3	unlisted	-	Radar tàctil, menú JRPG amb energia i duels resolts amb les fórmules del GDD	
+checklist	F4	unlisted	-	Visor superior amb animacions vectorials d'anime, text narratiu, onomatopeies i barres de xoc	
+checklist	F5	unlisted	-	Regla del patí (`GOL_ANULAT_PATI`) i «Passada amb el patí»	
+checklist	F6	unlisted	-	Faltes d'equip (lliure directe 1v1 a la 5a), targetes blaves i power play 4v3	
+checklist	F7	unlisted	-	Equips: HC Alpicat (nom editable, samarreta vermella i pantaló negre; suplent blanca amb detalls negres) contra el Rival Olímpic, amb IA que tria accions per distància i energia	
+checklist	F8	unlisted	-	Marcador, rellotge de 2×3 min i HUD de faltes i power play	
+checklist	F9	unlisted	-	Game juice d'anime: sacsejada, hit-stop, fotogrames d'impacte, partícules, sons i vibració	
+checklist	S1	unlisted	-	Partit i reglament (faltes, targetes, lliure directe) · in the slice	
+checklist	S2	unlisted	-	Equipació del jugador (estic i patins amb modificadors) · thin stand-in	
+checklist	S3	unlisted	-	Tàctiques d'equip (*QUADRAT*, *ROMBE*, *PRESSIÓ*) · thin stand-in *(guessed)*	
+checklist	M1	unlisted	-	Sacada de centre.	
+checklist	M2	unlisted	-	Al títol es pot posar nom a l'equip, amb «HC Alpicat» per defecte.	
+checklist	M3	unlisted	-	Toques el radar i el teu jugador patina amb la bola amb línies de velocitat i pols a les rodes.	
+checklist	M4	unlisted	-	El primer rival t'atrapa: sona una alarma, la pantalla salta amb un cartell VS d'anime, el temps es congela i s'obre el menú JRPG en català amb la barra d'**Energia**.	
+checklist	M5	unlisted	-	Tries un *Ganxo lateral* i el visor ho anima amb barres de xoc, onomatopeia i sacsejada.	
+checklist	M6	unlisted	-	Superes el rival i apareix el primer «REGAT SUPERAT!».	
+checklist	C1	unlisted	-	Suau: el rival no aprieta fins a la meitat de la primera part, amb el primer duel difícil cap al minut 1:30.	
+checklist	C2	unlisted	-	Les faltes arriben amb calma.	
+checklist	C3	unlisted	-	Una derrota ofereix tornar-ho a provar des de la sacada de centre.	
+checklist	C4	unlisted	-	Més endavant puja la pressió, amb *PRESSIO_ALTA* a la segona part.	
+browser	HeadlessChrome/158.0.0.0
+scene	play	0	title
+scene	play	1	play
+digits	log	19px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	italic 58px Impact, "Arial Black", "Trebuchet MS", sans-serif	proportional	9.317
+digits	log	bold 20px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	bold 28px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	bold 21px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	italic 27px Impact, "Arial Black", "Trebuchet MS", sans-serif	proportional	4.337
+digits	log	italic 36px Impact, "Arial Black", "Trebuchet MS", sans-serif	proportional	5.783
+digits	log	18px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	17px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	bold 22px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	italic 34px Impact, "Arial Black", "Trebuchet MS", sans-serif	proportional	5.462
+digits	log	21px "Trebuchet MS", Verdana, sans-serif	tabular	0
+digits	log	italic 24px Impact, "Arial Black", "Trebuchet MS", sans-serif	proportional	3.855
+measure	step-time	play	0.034	3.300	338
+lane	play	stop	5.6	329
+uncaught	play	0
+text	play	canvas	459,15,525,28	18.6	19.57	inside	HC Alpicat
+text	play	canvas	739,15,821,28	18.6	19.57	inside	Rival Olímpic
+text	play	canvas	617,18,675,45	43.9	18.49	inside	0 - 0
+text	play	canvas	620,7,662,15	15.2	13.54	inside	1a PART
+text	play	canvas	624,44,657,55	21.9	19.57	inside	2:59
+text	play	canvas	452,44,512,53	16.0	10.94	inside	FALTES 0/5
+text	play	canvas	768,44,829,53	16.0	10.94	inside	FALTES 0/5
+text	play	canvas	453,409,570,417	15.2	7.31	inside	TRIA LA TEVA JUGADA
+text	play	canvas	454,424,521,439	25.3	18.49	inside	Marc #7
+text	play	canvas	454,444,560,454	16.0	8.18	inside	Dani #6 et pressiona
+text	play	canvas	753,409,792,419	15.2	19.33	inside	Energia
+text	play	canvas	665,463,689,471	15.2	18.49	inside	Marc
+text	play	canvas	724,462,745,470	15.2	8.62	inside	Dani
+text	play	canvas	782,462,822,470	15.2	8.62	inside	Resultat
+text	play	canvas	812,487,816,495	15.2	9.23	inside	1
+text	play	canvas	467,488,665,502	20.3	12.01	inside	Conduir / Protegir d’esquena
+text	play	canvas	467,509,638,520	15.2	7.03	inside	Energia 3 · Avança protegint la bola
+text	play	canvas	812,540,818,548	15.2	9.23	inside	2
+text	play	canvas	467,541,541,555	20.3	11.81	inside	Driblatge >
+text	play	canvas	467,562,583,572	15.2	6.91	inside	Ganxo, aixecada, revers
+text	play	canvas	812,593,817,601	15.2	14.65	inside	3
+text	play	canvas	467,594,531,605	20.3	10.35	inside	Passada >
+text	play	canvas	467,614,594,625	15.2	6.91	inside	Directa, tanca, patí, paret
+text	play	canvas	811,646,818,654	15.2	6.53	inside	4
+text	play	canvas	466,647,575,661	20.3	11.81	inside	Xut a porteria >
+text	play	canvas	467,668,571,677	15.2	6.83	inside	Pala, cullera, fuetada
+screen	play	drawn
+shot	play	prototypes/ok-legends/evidence/play.png
+responds	changed	4

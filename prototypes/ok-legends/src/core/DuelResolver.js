@@ -1,0 +1,85 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Question: És divertit llegir el duel i triar bé la jugada en un partit curt?
+// Date: 2026-12-01
+// Resolució matemàtica dels duels atac contra defensa (fórmules del GDD, apartat 4.3), faltes i
+// targetes. Port: src/core/DuelResolver.ts.
+'use strict';
+
+const POOL_DEF = ['d_flotar', 'd_robatori', 'd_estic', 'd_bloqueig', 'd_entrada'];
+const POOL_PORTER = ['k_angle', 'k_guant', 'k_guardes', 'k_desvia'];
+
+/**
+ * Calcula V_atk i V_def amb variància, i decideix el resultat del duel. Escriu a `d`:
+ * vatk, vdef, win, res ('goal'|'anul'|'save'|'rebound') per als xuts, foul (bool).
+ *   V_atk = ((StatAtac + BonusEquip) * MultAcció) * FactorEnergia * BonusTàctic
+ *   V_def = ((StatDef + BonusEquip) * MultDef) * FactorEnergia * FactorDistància
+ */
+function avalua(d) {
+  const A = ACT[d.atkAct], base = A.base || d.atkAct, att = d.att, def = d.def;
+  // factor de distància: els xuts llunyans costen més, excepte la fuetada des de mitja pista
+  let fDist = 1;
+  if (A.kind === 'shot' && !d.special) {
+    const dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));
+    fDist = (base === 'x_fuetada' || A.effect === 'XUT_ATURADOR') ? 1 + 0.01 * Math.max(0, dg - 16) : 1 + 0.025 * Math.max(0, dg - 7);
+    fDist = Math.min(fDist, 1.4);
+  }
+  // bonus tàctic: pedra-paper-tisora entre la jugada i la resposta
+  let bonus = 0;
+  if (d.defAct) {
+    bonus = (COUNTER[base] || {})[d.defAct] || 0;
+    if (A.effect === 'AIXECADA_IMPARABLE' && d.defAct === 'd_estic') bonus = Math.max(bonus, 50);
+  }
+  let vatk = efectiva(att, A.stat) * A.mult * factorEnergia(att) * (1 + bonus / 100) * (att.team === 1 ? forcaAtacIA() : 1);
+  if (d.phase === 2) vatk *= 1.25; // segon torn del lliure directe: porter ja superat
+  if (A.kind === 'shot' && !d.special) { const o = rivalProper(att); if (o && dist(o, att) < 3) vatk *= 0.92; }
+  let vdef = 0;
+  if (def && d.defAct) {
+    const D = ACT[d.defAct];
+    vdef = efectiva(def, D.stat) * D.mult * factorEnergia(def) * fDist * (def.team === 1 ? lerp(0.9, 1, nivellIA()) : 1);
+    if (d.special && A.kind === 'dribble') vdef *= 0.85;
+  }
+  const v = tune.variance; // variància controlada
+  vatk *= 1 + (rng() * 2 - 1) * v; vdef *= 1 + (rng() * 2 - 1) * v;
+  d.vatk = vatk; d.vdef = vdef;
+  if (A.kind === 'shot') {
+    const marge = vdef - vatk;
+    if (vatk > vdef) d.res = A.skate ? 'anul' : 'goal'; // regla del patí: gol anul·lat
+    else if (d.defAct === 'k_desvia') { d.res = 'rebound'; d.corner = true; } // desviació cap a la tanca
+    else if (marge < tune.rebound_margin || (d.defAct === 'k_guardes' && base === 'x_fuetada')) d.res = 'rebound'; // REBOT_VIU
+    else d.res = 'save';
+    d.win = d.res === 'goal' || d.res === 'anul';
+  } else {
+    d.win = !def || !d.defAct || vatk > vdef;
+    if (def && d.defAct && !d.special) {
+      const D = ACT[d.defAct];
+      if (D.foul > 0 && rng() < D.foul * (d.win ? 1.4 : 0.6)) d.foul = true;
+    }
+  }
+}
+
+/** Clau del text del resultat (la capa visual la tradueix amb textos.ca.js). */
+function clauResultat(d) {
+  if (d.foul) return 'falta';
+  const A = ACT[d.atkAct];
+  if (d.special && A.kind === 'dribble') return d.win ? 'free2' : 'freeDribbleFail';
+  if (A.kind === 'dribble') return d.win ? 'dribbleWin' : 'dribbleLose';
+  if (A.kind === 'pass') return d.win ? 'passWin' : 'passLose';
+  return d.res === 'anul' ? 'anul' : d.res;
+}
+
+/** Falta del defensor: suma la falta d'equip, decideix la targeta i què passa després. */
+function decideixFalta(d) {
+  const def = d.def, tm = state.teams[def.team], D = ACT[d.defAct];
+  tm.fouls++; d.card = null;
+  if (D.blue && rng() < tune.blue_chance) { def.blue++; d.card = def.blue >= 3 ? 'red' : 'blue'; }
+  const dinsArea = Math.abs(def.x - 10) <= 4.5 && Math.abs(def.y - defensaPorteriaY(def.team)) <= 5.4;
+  d.after = dinsArea ? 'penal' : (tm.fouls >= tune.free_hit_from && (tm.fouls - tune.free_hit_from) % tune.free_hit_every === 0 ? 'free' : 'stop');
+  emet('FALTA', { team: def.team, n: tm.fouls, card: d.card, after: d.after, p: def });
+}
+/** Treu el jugador de la pista: blava = suspensió temporal; vermella = fora i entra el suplent després. */
+function expulsa(p, card) {
+  const tm = state.teams[p.team];
+  p.out = true;
+  if (card === 'red') { p.red = true; tm.subTimer = tune.red_seconds; } else p.susp = tune.blue_seconds;
+  p.x = -5; p.y = -5; p.vx = p.vy = 0;
+}

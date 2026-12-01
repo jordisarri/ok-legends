@@ -1,0 +1,361 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Question: És divertit llegir el duel i triar bé la jugada en un partit curt?
+// Date: 2026-12-01
+// Màquina d'estats del partit: PATINATGE (temps real al radar), DUEL (temps congelat, menú JRPG)
+// i CINEMATICA (el visor superior resol la jugada). També gols, parts, faltes i lliures directes.
+//
+// REGLA D'OR PER AL PORT A PHASER: aquest nucli no toca el DOM ni el canvas ni l'àudio. Només
+// llegeix/escriu `state` i emet esdeveniments amb emet() perquè la capa visual els converteixi
+// en animacions i sons. Dependències globals: state, tune, rng, params, CONFIG (injectables).
+// Port: src/core/MatchEngine.ts.
+'use strict';
+
+const OPCIONS = { name: 'HC Alpicat', kit: 'home' }; // nom i equipació triats al títol
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const pick = arr => arr[Math.floor(rng() * arr.length)];
+
+/** Cua d'esdeveniments cap a la capa visual (tremolor, partícules, sons...). */
+function emet(t, dades) { if (state && state.fxq) state.fxq.push({ t, ...(dades || {}) }); }
+
+// ---------------------------------------------------------------- jugadors i consultes
+function creaEquip(idx, dades, kit, nom) {
+  const players = dades.players.map((d, i) => ({
+    id: idx * 10 + i, team: idx, i, role: d.role, name: d.name, number: d.number, personality: d.personality,
+    stats: { ...d.stats }, stick: EQUIP.sticks[d.stick], skates: EQUIP.skates[d.skates],
+    maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(),
+    x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,
+    keeper: d.role === 'PORTER', slot: i >= 1 && i <= 4 ? i - 1 : null,
+    blue: 0, susp: 0, out: false, red: false, bench: i === 5, stun: 0, noPick: 0, act: 0, hold: 0,
+    skin: ['#f0c8a0', '#d9a273', '#b57b4f', '#8a5a3a'][(i + idx * 2) % 4],
+  }));
+  return { idx, name: nom, kit, formation: dades.formation, players, fouls: 0, subTimer: 0 };
+}
+const jugadorsPista = t => state.teams[t].players.filter(p => !p.keeper && !p.out && !p.bench);
+const porterDe = t => state.teams[t].players[0];
+/** Estadística efectiva = base + modificadors de l'estic i dels patins. */
+const efectiva = (p, k) => (p.stats[k] || 0) + (p.stick.statModifiers[k] || 0) + (p.skates.statModifiers[k] || 0);
+const factorEnergia = p => 0.6 + 0.4 * (p.stamina / p.maxStamina);
+const teBola = t => !!(state.ball.carrier && state.ball.carrier.team === t);
+const rivalProper = p => { let o = null, od = 1e9; for (const q of jugadorsPista(1 - p.team)) { const d = dist(p, q); if (d < od) { od = d; o = q; } } return o; };
+const fondariaBola = t => clamp(t === 0 ? (37 - state.ball.y) / 34 : (state.ball.y - 3) / 34, 0, 1);
+
+/** Crea un partit nou. L'estat és un objecte pla (serialitzable) per facilitar tests i el port. */
+function nouPartit() {
+  seed = Number(params.get('seed')) || CONFIG.seed;
+  const kit0 = OPCIONS.kit === 'away' ? KITS.away : KITS.home;
+  const t0 = creaEquip(0, TEAMS.alpicat, kit0, (OPCIONS.name || '').trim() || 'HC Alpicat');
+  const t1 = creaEquip(1, TEAMS.olimpic, KITS.rival, TEAMS.olimpic.name);
+  state = {
+    t: 0, mode: 'PATINATGE', half: 1, clock: tune.half_seconds, golden: false, goldenT: 0, playT: 0,
+    score: [0, 0], teams: [t0, t1], players: [...t0.players, ...t1.players],
+    ball: { x: 10, y: 20, vx: 0, vy: 0, carrier: null, skate: false, lastTeam: 0, recv: null },
+    ctrl: null, target: null, duel: null, cine: null, menu: null, duelCool: 0, introT: 0, cineSpeed: 1,
+    scroll: 0, gained: '', winner: null, sceneReq: null, lastShooter: null, fxq: [],
+    stats: { xuts: [0, 0], duelsGuanyats: [0, 0], robades: [0, 0] },
+  };
+  sacada(0);
+}
+
+// ---------------------------------------------------------------- posicions i possessió
+function donaBola(p) {
+  const b = state.ball; b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
+  if (p.keeper) p.hold = 1.1;
+}
+function sacada(equip) {
+  const b = state.ball; b.x = 10; b.y = 20; b.vx = b.vy = 0; b.skate = false; b.recv = null; b.carrier = null;
+  colocaEquip(0, true); colocaEquip(1, true);
+  const fs = jugadorsPista(equip);
+  const c = fs.find(p => p.role === 'ALA_ESQUERRE') || fs[0];
+  c.x = 10; c.y = 20 + (equip === 0 ? 0.5 : -0.5);
+  donaBola(c);
+  state.ctrl = null; state.target = null; state.duelCool = 1.2;
+  actualitzaControl();
+  emet('SACADA', { equip });
+}
+
+/** Qui controla l'usuari: el portador si l'equip té la bola, si no el jugador més proper a la bola. */
+function actualitzaControl() {
+  const b = state.ball, meus = jugadorsPista(0);
+  if (b.carrier && b.carrier.team === 0 && !b.carrier.keeper) {
+    if (state.ctrl !== b.carrier) { state.ctrl = b.carrier; state.target = null; emet('CONTROL', { p: b.carrier }); }
+    return;
+  }
+  const ref = b.carrier || b;
+  let millor = null, bd = 1e9;
+  for (const p of meus) { const d = Math.hypot(p.x - ref.x, p.y - ref.y); if (d < bd) { bd = d; millor = p; } }
+  const c = state.ctrl;
+  if (!c || c.out || c.bench || c.team !== 0 || (millor !== c && Math.hypot(c.x - ref.x, c.y - ref.y) - bd > 2.0)) {
+    state.ctrl = millor; state.target = null; if (millor) emet('CONTROL', { p: millor });
+  }
+}
+function velocitat(p) {
+  let s = tune.speed_base + tune.speed_stat * efectiva(p, 'patinatge') / 100;
+  if (p.team === 1) s *= velocitatIA();
+  if (state.ball.carrier === p) s *= tune.carry_penalty;
+  if (p.stun > 0) s *= 0.35;
+  return s;
+}
+/** Mou un jugador cap a un punt amb acceleració suau, dins dels límits de la pista. */
+function mouA(p, tx, ty, dt, vel) {
+  const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy);
+  let dvx = 0, dvy = 0;
+  if (d > 0.2) { const s = Math.min(vel, d * 4); dvx = dx / d * s; dvy = dy / d * s; }
+  const k = Math.min(1, 9 * (1 / 60));
+  p.vx += (dvx - p.vx) * k; p.vy += (dvy - p.vy) * k;
+  p.x = clamp(p.x + p.vx * dt, 1, 19); p.y = clamp(p.y + p.vy * dt, 1.2, 38.8);
+  if (Math.hypot(p.vx, p.vy) > 0.4) p.hd = Math.atan2(p.vy, p.vx);
+}
+
+// ---------------------------------------------------------------- pas de simulació
+function pasPartit(dt) {
+  const s = state;
+  s.t += dt;
+  if (s.mode === 'CINEMATICA') { pasCinematica(dt); return; }
+  if (s.mode === 'DUEL') { s.introT = Math.max(0, s.introT - dt); return; }
+  // ---- PATINATGE: temps real
+  s.playT += dt;
+  s.scroll += (Math.hypot(s.ball.carrier ? s.ball.carrier.vx : 1, s.ball.carrier ? s.ball.carrier.vy : 1) * 60 + 30) * dt;
+  s.duelCool = Math.max(0, s.duelCool - dt);
+  actualitzaControl();
+  const c = s.ctrl;
+  if (c && s.target) mouA(c, s.target.x, s.target.y, dt, velocitat(c));
+  else if (c) { c.vx *= 0.88; c.vy *= 0.88; }
+  movimentIA(dt);
+  for (const p of s.players) {
+    if (p.out || p.bench) continue;
+    p.stun = Math.max(0, p.stun - dt); p.noPick = Math.max(0, p.noPick - dt);
+    p.stamina = Math.min(p.maxStamina, p.stamina + tune.stamina_regen * dt);
+  }
+  pasBola(dt);
+  if (s.mode !== 'PATINATGE') return;
+  const k = s.ball.carrier;
+  if (k && k.keeper) { k.hold -= dt; if (k.hold <= 0) porterRepartix(k); }
+  if (s.mode === 'PATINATGE') comprovaDuel();
+  temporitzadorsTargetes(dt);
+  if (s.mode !== 'PATINATGE') return;
+  if (s.golden) { s.goldenT += dt; if (s.goldenT >= tune.golden_cap) acabaPartit(); }
+  else { s.clock -= dt; if (s.clock <= 0) { s.clock = 0; acabaPart(); } }
+}
+/** Un rival dins del radi d'enfrontament del portador obre el duel. */
+function comprovaDuel() {
+  const c = state.ball.carrier;
+  if (!c || c.keeper || state.duelCool > 0 || c.stun > 0) return;
+  let o = null, od = 1e9;
+  for (const p of jugadorsPista(1 - c.team)) { if (p.stun > 0) continue; const d = dist(p, c); if (d < od) { od = d; o = p; } }
+  if (o && od < tune.duel_radius) iniciaDuel(c, o, false);
+}
+function porterRepartix(k) {
+  let millor = null, ms = -1e9;
+  for (const p of jugadorsPista(k.team)) { const sc = (k.team === 0 ? -p.y : p.y) - dist(p, k) * 0.1; if (sc > ms) { ms = sc; millor = p; } }
+  if (millor) llancaPassada(k, millor, ACT.p_directa);
+}
+function temporitzadorsTargetes(dt) {
+  for (const t of [0, 1]) {
+    const tm = state.teams[t];
+    for (const p of tm.players) {
+      if (p.out && !p.red && p.susp > 0) { p.susp -= dt; if (p.susp <= 0) { p.out = false; p.x = 1.5; p.y = 20; p.stun = 0; emet('RETORN', { p }); } }
+    }
+    if (tm.subTimer > 0) { // després d'una vermella entra el suplent
+      tm.subTimer -= dt;
+      if (tm.subTimer <= 0) {
+        const sub = tm.players.find(p => p.bench), usats = tm.players.filter(p => p.slot != null && !p.out).map(p => p.slot);
+        if (sub) { sub.bench = false; sub.slot = [0, 1, 2, 3].find(s => !usats.includes(s)); sub.x = 1.5; sub.y = 20; emet('RETORN', { p: sub }); }
+      }
+    }
+  }
+}
+/** Equip amb més jugadors de pista que el rival (power play), o -1. */
+function equipPowerPlay() {
+  const a = jugadorsPista(0).length, b = jugadorsPista(1).length;
+  return a > b ? 0 : (b > a ? 1 : -1);
+}
+
+// ---------------------------------------------------------------- gols, parts i final
+function golMarcat(equip, perPati) {
+  const b = state.ball; b.carrier = null; b.vx = b.vy = 0; b.recv = null;
+  if (perPati) { // regla del patí: gol anul·lat, lliure indirecte per al porter rival
+    emet('GOL_ANULAT', { equip });
+    iniciaBanner({ clau: 'anul', dur: 2.6, color: '#ffcf33', despres: () => reiniciaAmbPorter(porterDe(1 - equip)) });
+    return;
+  }
+  state.score[equip]++;
+  const altre = state.teams[1 - equip];
+  if (equipPowerPlay() === equip) { // un gol en power play allibera un jugador suspès
+    const p = altre.players.find(q => q.out && !q.red && q.susp > 0);
+    if (p) { p.out = false; p.susp = 0; p.x = 1.5; p.y = 20; emet('RETORN', { p }); }
+  }
+  emet('GOL', { equip, score: state.score.slice() });
+  state.mode = 'CINEMATICA';
+  state.cine = { kind: 'goal', t: 0, dur: 3.4, team: equip, scorer: state.lastShooter && state.lastShooter.team === equip ? state.lastShooter : jugadorsPista(equip)[0], despres: () => {
+    if (state.golden) { acabaPartit(); return; }
+    sacada(1 - equip); state.mode = 'PATINATGE';
+  } };
+}
+function reiniciaAmbPorter(k) {
+  colocaEquip(0, false); colocaEquip(1, false);
+  const b = state.ball; b.x = k.x; b.y = k.y; donaBola(k); k.hold = 1.0;
+  state.mode = 'PATINATGE'; state.duelCool = 1.0; state.ctrl = null; actualitzaControl();
+}
+function iniciaBanner(o) {
+  state.mode = 'CINEMATICA';
+  state.cine = { kind: 'banner', t: 0, dur: o.dur || 2.4, clau: o.clau, color: o.color || '#fff', despres: o.despres };
+  emet('BANNER', { clau: o.clau });
+}
+function acabaPart() {
+  if (state.half === 1) {
+    emet('PART', { half: 1 });
+    iniciaBanner({ clau: 'descans', dur: 2.0, color: '#7fd1ff', despres: () => {
+      state.half = 2; state.clock = tune.half_seconds; state.teams[0].fouls = 0; state.teams[1].fouls = 0;
+      state.teams[1].formation = 'PRESSIO_ALTA'; // el rival aprieta a la 2a part
+      sacada(1); state.mode = 'PATINATGE'; state.sceneReq = 'halftime';
+    } });
+  } else if (state.score[0] === state.score[1]) { // empat: gol d'or
+    state.golden = true; state.goldenT = 0;
+    iniciaBanner({ clau: 'golDor', dur: 2.6, color: '#ffcf33', despres: () => { sacada(1); state.mode = 'PATINATGE'; } });
+  } else acabaPartit();
+}
+function acabaPartit() {
+  const [a, b] = state.score;
+  state.winner = a > b ? 0 : (b > a ? 1 : -1);
+  state.gained = state.winner === 0 ? 'victoria' : (state.winner === 1 ? 'derrota' : 'empat');
+  emet('FINAL', { winner: state.winner });
+  iniciaBanner({ clau: 'final', dur: 2.2, color: '#fff', despres: () => { state.sceneReq = 'results'; state.mode = 'PATINATGE'; } });
+}
+
+// ---------------------------------------------------------------- duels
+/** Obre un duel. `forcat` ('shot'|'pass') força el tipus quan el rival juga sense defensor a prop. */
+function iniciaDuel(att, def, manual, forcat) {
+  const d = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat };
+  state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.9;
+  emet('DUEL', { att, def, manual });
+  if (att.team === 0) { empenyMenu(menuAtac(d)); return; }
+  planificaAtacIA(d);
+  atacantDecideix(d);
+}
+/** L'atacant ha triat: paga l'energia i fixa el defensor. El rival respon sol o li toca a l'usuari. */
+function atacantDecideix(d) {
+  const A = ACT[d.atkAct], att = d.att;
+  att.stamina = Math.max(0, att.stamina - A.cost);
+  if (A.kind === 'shot') d.def = porterDe(1 - att.team);
+  else if (!d.def && d.target) { const o = rivalProper(att); d.def = o && dist(o, att) < 4 ? o : null; }
+  if (att.team === 1) { // l'usuari defensa: veu què prepara el rival (tira de torns del GDD)
+    if (!d.def) { llancaJugada(d); return; }
+    empenyMenu(d.kind === 'shot' ? menuPorter(d) : menuDefensa(d));
+  } else {
+    if (d.special && d.kind === 'dribble') d.defAct = 'k_angle';
+    else if (d.kind === 'shot') d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_PORTER);
+    else if (d.def) d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_DEF);
+    llancaJugada(d);
+  }
+}
+function defensorDecideix(d, did) {
+  d.defAct = did; d.def.stamina = Math.max(0, d.def.stamina - ACT[did].cost);
+  llancaJugada(d);
+}
+/** Resol el duel i obre la cinemàtica (la capa visual dibuixa la seqüència). */
+function llancaJugada(d) {
+  avalua(d);
+  if (d.foul) decideixFalta(d);
+  d.clauRes = clauResultat(d);
+  state.mode = 'CINEMATICA'; state.menu = null;
+  state.cine = { kind: ACT[d.atkAct].kind, t: 0, dur: 3.6, d, despres: () => aplicaResultat(d) };
+  if (ACT[d.atkAct].kind === 'shot') state.stats.xuts[d.att.team]++;
+  emet('JUGADA', { d });
+}
+function pasCinematica(dt) {
+  const c = state.cine; if (!c) { state.mode = 'PATINATGE'; return; }
+  c.t += dt * (state.cineSpeed || 1);
+  if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
+}
+
+// ---------------------------------------------------------------- aplicar el resultat al partit
+function llancaPassada(des, a, A) {
+  const b = state.ball, S = tune.pass_speed;
+  b.carrier = null; b.x = des.x; b.y = des.y; b.recv = a; b.skate = !!A.skate; b.lastTeam = des.team;
+  let tx = a.x + a.vx * 0.4, ty = a.y + a.vy * 0.4;
+  if (A.bank) { const paret = a.x < 10 ? 0 : 20; tx = paret === 0 ? -tx : 40 - tx; } // passada a la tanca: apunta al mirall
+  const dx = tx - b.x, dy = ty - b.y, dd = Math.hypot(dx, dy) || 1;
+  b.vx = dx / dd * S; b.vy = dy / dd * S;
+  des.noPick = 0.6;
+  emet('PASSADA', { from: des, to: a, bank: !!A.bank, skate: !!A.skate });
+}
+function aplicaResultat(d) {
+  state.duel = null; state.cine = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
+  const A = ACT[d.atkAct], att = d.att, def = d.def;
+  if (d.card) expulsa(def, d.card);
+  if (d.foul) {
+    att.stun = 0; if (def && !def.out) def.stun = 1.4;
+    if (d.after === 'penal' || d.after === 'free') iniciaEspecial(d.after, att.team);
+    return;
+  }
+  if (d.special) { aplicaEspecial(d); return; }
+  if (A.kind !== 'shot' && def) state.stats.duelsGuanyats[d.win ? att.team : def.team]++;
+  if (A.kind === 'dribble') {
+    if (d.win) {
+      const f = avant(att.team), pas = d.atkAct === 'conduir' ? 1.6 : 2.8;
+      att.y = clamp(att.y + f * pas, 1.5, 38.5);
+      if (def) { att.x = clamp(att.x + (att.x < def.x ? -1 : 1) * 0.9, 1.5, 18.5); def.stun = 1.8; }
+    } else if (def) { donaBola(def); att.stun = 1.5; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
+  } else if (A.kind === 'pass') {
+    if (A.wall) { // paret: el company torna la bola i el portador guanya metres
+      if (d.win) { att.y = clamp(att.y + avant(att.team) * 4.2, 1.5, 38.5); if (def) def.stun = 1.6; }
+      else if (def) { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
+    } else if (d.win || !def) llancaPassada(att, d.target, A);
+    else { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
+  } else resultatXut(d);
+}
+function resultatXut(d) {
+  const att = d.att, def = d.def, b = state.ball;
+  att.stun = 0.6; state.lastShooter = att;
+  if (d.res === 'goal' || d.res === 'anul') {
+    b.carrier = null; b.x = 10; b.y = atacPorteriaY(att.team) + (att.team === 0 ? -0.4 : 0.4); b.vx = b.vy = 0;
+    b.skate = ACT[d.atkAct].skate; golMarcat(att.team, d.res === 'anul');
+  } else if (d.res === 'save') { donaBola(def); emet('ATURADA', { p: def }); }
+  else { // rebot viu: la bola surt solta dins l'àrea de 9 x 5,40 (o cap a la tanca si el porter la desvia)
+    const gl = defensaPorteriaY(def.team), endins = def.team === 0 ? -1 : 1;
+    b.carrier = null; b.recv = null; b.skate = false; b.lastTeam = def.team;
+    if (d.corner) { b.x = rng() < 0.5 ? 3 : 17; b.y = gl + (def.team === 0 ? 1 : -1) * 0.5; b.vx = (b.x < 10 ? -1 : 1) * 3; b.vy = (def.team === 0 ? 1 : -1) * 2; }
+    else { b.x = 10 + (rng() * 2 - 1) * 3.5; b.y = gl + endins * (1.5 + rng() * 3.5); b.vx = (rng() * 2 - 1) * 2.5; b.vy = endins * (1 + rng() * 2); }
+    att.noPick = 0.5; def.noPick = 0.5; att.stun = 0;
+    emet('REBOT_VIU', { x: b.x, y: b.y });
+  }
+}
+
+// ---------------------------------------------------------------- lliure directe i penal
+function iniciaEspecial(tipus, equip) {
+  const fs = jugadorsPista(equip);
+  let xutador = fs[0]; for (const p of fs) if (efectiva(p, 'potenciaXut') > efectiva(xutador, 'potenciaXut')) xutador = p;
+  const gl = atacPorteriaY(equip), endins = equip === 0 ? 1 : -1, porter = porterDe(1 - equip);
+  const puntY = gl + endins * (tipus === 'penal' ? 5.4 : 7.4);
+  let a = 0;
+  for (const p of fs) { if (p === xutador) continue; p.x = 4 + a * 6; p.y = 20; p.vx = p.vy = 0; a++; }
+  a = 0; for (const p of jugadorsPista(1 - equip)) { p.x = 3 + a * 4.5; p.y = 21; p.vx = p.vy = 0; a++; }
+  xutador.x = 10; xutador.y = puntY; xutador.vx = xutador.vy = 0; xutador.hd = equip === 0 ? -Math.PI / 2 : Math.PI / 2; xutador.stun = 0;
+  porter.x = 10; porter.y = gl + endins * 0.8; porter.vx = porter.vy = 0;
+  donaBola(xutador);
+  emet(tipus === 'penal' ? 'PENAL' : 'LLIURE_DIRECTE', { equip });
+  const d = { kind: 'shot', att: xutador, def: porter, atkAct: null, defAct: null, target: null, special: tipus, phase: 1, manual: false };
+  state.duel = d; state.duelCool = 1.5; state.ctrl = equip === 0 ? xutador : state.ctrl;
+  iniciaBanner({ clau: tipus === 'penal' ? 'penal' : 'lliure', dur: 1.8, color: '#ffcf33', despres: () => {
+    state.mode = 'DUEL'; state.cine = null; state.menu = { stack: [] }; state.introT = 0.5;
+    if (equip === 0) empenyMenu(menuEspecial(d));
+    else { planificaAtacIA(d); atacantDecideix(d); }
+  } });
+}
+function aplicaEspecial(d) {
+  const A = ACT[d.atkAct], att = d.att, def = d.def;
+  if (A.kind === 'dribble') { // primer torn del lliure directe: arrencar i driblar el porter
+    if (d.win) {
+      d.phase = 2; d.atkAct = null; d.defAct = null; d.foul = false;
+      state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.4;
+      att.y += avant(att.team) * 3.2;
+      if (att.team === 0) empenyMenu(menuXuts(d, true));
+      else { planificaAtacIA(d); atacantDecideix(d); }
+      return;
+    }
+    donaBola(def); att.stun = 1; emet('ATURADA', { p: def }); return;
+  }
+  d.special = null; resultatXut(d);
+}

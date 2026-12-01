@@ -1,0 +1,135 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Question: És divertit llegir el duel i triar bé la jugada en un partit curt?
+// Date: 2026-12-01
+// IA tàctica: moviment autònom dels jugadors sense bola (formacions), pressió, i decisions del
+// rival (quina jugada fa, com defensa). Dificultat SUAU: el rival creix amb el temps de partit.
+// Port: src/core/TacticsAI.ts.
+'use strict';
+
+// nivell de pressió del rival: 0 al principi, 1 a plena pressió (i sempre 1 a la 2a part)
+const nivellIA = () => (state.half >= 2 ? 1 : clamp((state.playT - tune.ai_ramp_start) / tune.ai_ramp_len, 0, 1));
+const velocitatIA = () => lerp(tune.ai_speed_min, tune.ai_speed_max, nivellIA());
+const forcaAtacIA = () => lerp(tune.ai_atk_min, tune.ai_atk_max, nivellIA());
+const probLecturaIA = () => lerp(tune.ai_read_min, tune.ai_read_max, nivellIA());
+
+/** Posició base d'un jugador segons la formació, on és la bola i si el seu equip té possessió. */
+function posicioBase(p, sacada) {
+  const f = FORM[state.teams[p.team].formation][p.slot == null ? 0 : p.slot];
+  let d = f[1] + (fondariaBola(p.team) - 0.5) * 0.5 + (teBola(p.team) ? 0.06 : 0);
+  if (sacada) d = Math.min(d, 0.42); // a la sacada cadascú és a la seva meitat
+  d = clamp(d, 0.1, 0.92);
+  return { x: 2 + f[0] * 16, y: p.team === 0 ? 37 - d * 34 : 3 + d * 34 };
+}
+function colocaEquip(t, sacada) {
+  for (const p of jugadorsPista(t)) {
+    const h = posicioBase(p, sacada);
+    p.x = h.x; p.y = h.y; p.vx = p.vy = 0; p.hd = t === 0 ? -Math.PI / 2 : Math.PI / 2; p.stun = 0; p.noPick = 0;
+  }
+  const k = porterDe(t); k.x = 10; k.y = defensaPorteriaY(t) + (t === 0 ? -0.8 : 0.8); k.vx = k.vy = 0; k.hold = 0;
+}
+
+/** Mou tots els jugadors que no controla l'usuari (i els porters). */
+function movimentIA(dt) {
+  const b = state.ball;
+  for (const t of [0, 1]) {
+    const fs = jugadorsPista(t);
+    for (const p of fs) {
+      if (t === 0 && p === state.ctrl) continue;
+      const vel = velocitat(p) * (t === 0 ? 0.92 : 1);
+      if (b.carrier === p) { portadorIA(p, dt); continue; }
+      if (b.recv === p) { mouA(p, b.x + b.vx * 0.3, b.y + b.vy * 0.3, dt, vel * 1.05); continue; }
+      let objectiu = posicioBase(p);
+      if (!b.carrier) { // bola solta: la persegueix qui n'és més a prop
+        let prop = null, pd = 1e9;
+        for (const q of fs) { if (t === 0 && q === state.ctrl) continue; const d = Math.hypot(q.x - b.x, q.y - b.y); if (d < pd) { pd = d; prop = q; } }
+        if (prop === p) objectiu = { x: b.x, y: b.y };
+      } else if (b.carrier.team !== t) { // el rival té la bola: el més proper pressiona
+        const c = b.carrier;
+        let prop = null, pd = 1e9;
+        for (const q of fs) { if (t === 0 && q === state.ctrl) continue; const d = dist(q, c); if (d < pd) { pd = d; prop = q; } }
+        if (prop === p && (t === 0 || pd < tune.ai_press_radius * (0.6 + 0.4 * nivellIA()))) {
+          const gy = defensaPorteriaY(t);
+          objectiu = { x: c.x + (10 - c.x) * 0.15, y: c.y + (gy - c.y) * 0.12 };
+        }
+      }
+      mouA(p, objectiu.x, objectiu.y, dt, vel * 0.9);
+    }
+    const k = porterDe(t); // el porter segueix la bola pel marge de la porteria
+    mouA(k, clamp(b.x, 8.2, 11.8), defensaPorteriaY(t) + (t === 0 ? -0.8 : 0.8), dt, 4.2);
+    k.hd = t === 0 ? -Math.PI / 2 : Math.PI / 2;
+  }
+}
+
+/** El rival amb bola avança cap a la porteria, esquivant el defensa més proper. */
+function portadorIA(c, dt) {
+  const gy = atacPorteriaY(c.team);
+  let tx = 10 + Math.sin(state.t * 0.7) * 3.5, ty = gy + (c.team === 0 ? 6 : -6);
+  const o = rivalProper(c);
+  if (o && dist(o, c) < 5) tx = c.x + (c.x >= o.x ? 4 : -4);
+  mouA(c, clamp(tx, 2, 18), ty, dt, velocitat(c));
+  c.act += dt;
+  if (c.act > tune.ai_act_interval && state.mode === 'PATINATGE' && state.duelCool <= 0) {
+    c.act = 0;
+    if (!o || dist(o, c) > tune.duel_radius + 0.2) jugadaLliureIA(c);
+  }
+}
+/** Jugada del rival sense defensor a prop: xuta si és a distància, o passa. Si no, no fa res. */
+function jugadaLliureIA(c) {
+  const dg = Math.abs(c.y - atacPorteriaY(c.team));
+  if (dg <= tune.ai_shot_dist && state.playT > tune.ai_ramp_start * 0.5) iniciaDuel(c, null, false, 'shot');
+  else if (rng() < 0.3 && objectiuPassada(c)) iniciaDuel(c, null, false, 'pass');
+}
+
+/** Tria la jugada d'atac del rival: xut a prop de la porteria, a vegades passada, sinó regat. */
+function planificaAtacIA(d) {
+  const c = d.att, dg = Math.abs(c.y - atacPorteriaY(c.team));
+  const potPagar = a => c.stamina >= ACT[a].cost;
+  const signatura = cat => c.sig.find(s => ACT[s].cat === cat && potPagar(s));
+  let act = null;
+  if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? pick(['p_directa', 'p_tanca', 'p_paret']) : null; }
+  if (!act && (d.forcat === 'shot' || d.special)) {
+    act = d.special ? (dg < 6.5 ? 'x_pala' : pick(['x_cullera', 'x_fuetada', 'x_revers'])) : (dg < 7 ? 'x_pala' : dg < 12 ? pick(['x_cullera', 'x_revers', 'x_pala']) : 'x_fuetada');
+    const sg = signatura('SHOOT'); if (sg && rng() < 0.3) act = sg;
+  }
+  if (!act && !d.forcat && dg <= tune.ai_shot_dist + 2 && state.playT > tune.ai_ramp_start * 0.5) {
+    act = dg < 7 ? 'x_pala' : dg < 12 ? pick(['x_cullera', 'x_revers', 'x_pala']) : 'x_fuetada';
+    const sg = signatura('SHOOT'); if (sg && rng() < 0.3) act = sg;
+  }
+  if (!act && !d.forcat && rng() < 0.25) {
+    const tg = objectiuPassada(c);
+    if (tg) { act = pick(['p_directa', 'p_tanca', 'p_paret']); d.target = tg; }
+  }
+  if (!act) {
+    act = pick(['conduir', 'ganxo', 'aixecada', 'revers', 'conduir']);
+    const sg = signatura('DRIBBLE'); if (sg && rng() < 0.3) act = sg;
+  }
+  if (!potPagar(act)) act = 'conduir';
+  d.atkAct = act; d.kind = ACT[act].kind;
+}
+/** Company desmarcat (cap rival a menys de 3 m) més avançat. */
+function objectiuPassada(c) {
+  let millor = null, ms = -1e9;
+  for (const p of jugadorsPista(c.team)) {
+    if (p === c) continue;
+    const o = rivalProper(p);
+    if (o && dist(o, p) < 3) continue;
+    const sc = (c.team === 0 ? c.y - p.y : p.y - c.y);
+    if (sc > ms) { ms = sc; millor = p; }
+  }
+  return ms > 0 ? millor : null;
+}
+
+/** El rival tria com defensa: amb una probabilitat creixent encerta la contra, si no, a l'atzar. */
+function triaDefensaIA(def, atkId, pool) {
+  const base = ACT[atkId].base || atkId;
+  const ok = pool.filter(a => def.stamina >= ACT[a].cost);
+  const cand = ok.length ? ok : [pool[0]];
+  if (rng() < probLecturaIA()) {
+    let millor = cand[0], bv = 1e9;
+    for (const a of cand) { const v = (COUNTER[base] || {})[a] || 0; if (v < bv) { bv = v; millor = a; } }
+    return millor;
+  }
+  let a = pick(cand);
+  if (a === 'd_entrada' && rng() < 0.6) a = 'd_flotar'; // l'entrada agressiva és rara: dificultat suau
+  return a;
+}

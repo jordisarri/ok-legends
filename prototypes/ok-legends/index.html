@@ -1,0 +1,315 @@
+<!doctype html>
+<!-- PROTOTYPE - NOT FOR PRODUCTION -->
+<!-- Question: És divertit llegir el duel i triar bé la jugada en un partit curt? -->
+<!-- Date: 2026-12-01 -->
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>OK Legends</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #05060f; overflow: hidden; touch-action: none; }
+  body { font-variant-numeric: tabular-nums; }
+  canvas { display: block; margin: 0 auto; touch-action: none; }
+  #nomEquip { position: absolute; display: none; box-sizing: border-box; text-align: center; font: bold 28px "Trebuchet MS", Verdana, sans-serif;
+    color: #fff; background: #1c2244; border: 4px solid #14121f; border-radius: 14px; outline: 3px solid #35c4ff; padding: 0 10px; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<input id="nomEquip" maxlength="22" placeholder="HC Alpicat" autocomplete="off" spellcheck="false">
+<!-- Ordre de càrrega: configuració, dades, nucli (sense dibuix), capa visual i, al final, aquest fitxer. -->
+<script src="config.js"></script>
+<script src="src/data/textos.ca.js"></script>
+<script src="src/data/equipament.js"></script>
+<script src="src/data/accions.js"></script>
+<script src="src/data/equips.js"></script>
+<script src="src/core/types.js"></script>
+<script src="src/core/PhysicsRadar.js"></script>
+<script src="src/core/TacticsAI.js"></script>
+<script src="src/core/DuelResolver.js"></script>
+<script src="src/core/MatchEngine.js"></script>
+<script src="src/ui/Dibuix.js"></script>
+<script src="src/ui/Juice.js"></script>
+<script src="src/ui/MenuTactic.js"></script>
+<script src="src/ui/RadarInferior.js"></script>
+<script src="src/ui/VisorSuperior.js"></script>
+<script>
+'use strict';
+// Peu del joc: bucle de pas fix, entrada (tàctil i teclat), escenes i els ganxos que fa servir la
+// comprovació (window.game). La lògica és a src/core i el dibuix a src/ui.
+
+// ---- Preparat per ser comprovat -----------------------------------------------------------
+const params = new URLSearchParams(location.search);
+const tune = new Proxy({}, { get: (_, k) => CONFIG[k].value }); // viu: tune.speed_base és CONFIG.speed_base.value
+const STEP = 1 / 60;            // pas de simulació en segons; el moviment és per segon, mai per fotograma
+const W = 720, H = 1280;        // mida lògica: vertical 9:16
+const PIXEL = false;
+const TITLE = 'OK Legends';
+const clock = window.GAME_CLOCK || { now: () => performance.now() / 1000 }; // una comprovació pot injectar-lo
+const CHEAP = params.get('render') === 'cheap';
+let seed;
+function rng() { // mulberry32; tot l'atzar del joc passa per aquí, mai per Math.random
+  seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const events = []; // window.game.events: res que el joc vulgui que una comprovació vegi
+
+// ---- Pantalla -------------------------------------------------------------------------------
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const inputNom = document.getElementById('nomEquip');
+function fit() { // omple la finestra a qualsevol mida i densitat de píxels
+  const k = Math.min(innerWidth / W, innerHeight / H);
+  const r = k * (devicePixelRatio || 1);
+  canvas.width = Math.round(W * r); canvas.height = Math.round(H * r);
+  canvas.style.width = Math.round(W * k) + 'px'; canvas.style.height = Math.round(H * k) + 'px';
+  canvas.style.marginTop = Math.max(0, Math.floor((innerHeight - H * k) / 2)) + 'px';
+  ctx.setTransform(r, 0, 0, r, 0, 0); ctx.imageSmoothingEnabled = true;
+}
+addEventListener('resize', fit); fit();
+
+// ---- Entrada: tecles per posició (event.code) i punter (tàctil/ratolí) ----------------------------
+const down = new Set(), hit = new Set();
+const pressed = code => hit.has(code);   // cert durant un pas després de prémer
+const taps = []; let pointerDown = false, pointerPos = { x: 0, y: 0 };
+const alLogic = e => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+addEventListener('keydown', e => {
+  startAudio();
+  if (e.target === inputNom && e.code !== 'Enter') return;               // escrivint el nom de l'equip
+  if (!e.repeat) { down.add(e.code); hit.add(e.code); }
+  if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
+});
+addEventListener('keyup', e => down.delete(e.code));
+canvas.addEventListener('pointerdown', e => { startAudio(); const p = alLogic(e); pointerDown = true; pointerPos = p; taps.push(p); e.preventDefault(); });
+addEventListener('pointermove', e => { if (pointerDown) pointerPos = alLogic(e); });
+addEventListener('pointerup', () => { pointerDown = false; });
+addEventListener('blur', () => { down.clear(); pointerDown = false; });
+
+// ---- Àudio: s'inicia amb la primera entrada; mute amb M --------------------------------------------
+let audio = null, muted = false;
+function startAudio() {
+  if (!audio) {
+    const ac = window.GAME_AUDIO || new (window.AudioContext || window.webkitAudioContext)(); // una comprovació pot injectar-lo
+    const out = ac.createGain(); out.gain.value = muted ? 0 : tune.volume;
+    out.connect(ac.destination); audio = { ac, out };
+  }
+  if (audio.ac.state === 'suspended') audio.ac.resume();
+}
+function setMuted(m) { muted = m; if (audio) audio.out.gain.value = m ? 0 : tune.volume; }
+addEventListener('tune', () => setMuted(muted)); // el panell d'ajust, si s'afegeix, ha mogut un valor: el volum el segueix
+
+// ---- Escenes ------------------------------------------------------------------------------------
+let scene, state;
+function reset() { nouPartit(); }
+
+/** Dreceres de teclat i de punter durant el joc. */
+function entradaJoc() {
+  const s = state;
+  while (taps.length) {
+    const p = taps.shift();
+    if (s.mode === 'DUEL') { tocMenu(p.x, p.y); continue; }
+    if (s.mode !== 'PATINATGE') continue;
+    if (dinsBoto(BOTONS.act, p.x, p.y)) { premBoto('act'); obreMenuAccio(); }
+    else if (dinsBoto(BOTONS.tac, p.x, p.y)) { premBoto('tac'); s.mode = 'DUEL'; s.duel = { kind: 'tactics' }; s.menu = { stack: [menuTactica()] }; s.introT = 0.25; emet('MENU_OBRE'); }
+    else if (dinsBoto(BOTONS.pau, p.x, p.y)) { premBoto('pau'); scene = 'pause'; }
+    else if (dinsRadar(p.x, p.y) && s.ctrl) {
+      const q = ptRadar(s.ctrl.x, s.ctrl.y);
+      if (Math.hypot(p.x - q.x, p.y - q.y) < 22) obreMenuAccio();
+      else { const m = metresDeRadar(p.x, p.y); s.target = { x: clamp(m.x, 1, 19), y: clamp(m.y, 1.2, 38.8) }; anell(p.x, p.y, '#35c4ff', 46, 4); esclat(p.x, p.y, 5, { col: '#35c4ff', vmin: 40, vmax: 140, vida: 0.3, g: 0 }); }
+    }
+  }
+  if (s.mode === 'PATINATGE' && pointerDown && dinsRadar(pointerPos.x, pointerPos.y) && s.ctrl && !dinsBoto(BOTONS.act, pointerPos.x, pointerPos.y)) {
+    const m = metresDeRadar(pointerPos.x, pointerPos.y); s.target = { x: clamp(m.x, 1, 19), y: clamp(m.y, 1.2, 38.8) };
+  }
+  s.cineSpeed = pointerDown ? 3 : 1;
+  if (s.mode === 'PATINATGE') {
+    if (pressed('KeyP') || pressed('Escape')) { scene = 'pause'; return; }
+    if (pressed('Space')) { premBoto('act'); obreMenuAccio(); }
+    const dx = (down.has('ArrowRight') ? 1 : 0) - (down.has('ArrowLeft') ? 1 : 0), dy = (down.has('ArrowDown') ? 1 : 0) - (down.has('ArrowUp') ? 1 : 0);
+    if ((dx || dy) && s.ctrl) s.target = { x: clamp(s.ctrl.x + dx * 4, 1, 19), y: clamp(s.ctrl.y + dy * 4, 1.2, 38.8) };
+  } else if (s.mode === 'DUEL') {
+    for (let i = 0; i < 9; i++) if (pressed('Digit' + (i + 1))) { premBoto('m' + i); teclaMenu(i); }
+    if (pressed('Escape') || pressed('Backspace')) tornaEnrere();
+  }
+}
+function pasEscenaJoc(dt) {
+  const s = state;
+  entradaJoc();
+  if (scene !== 'play') return;
+  pasPartit(dt);
+  if (s.mode === 'CINEMATICA' && s.cine) disparadorsCine(s.cine);
+  J.menuT = (J.menuT || 0) + dt;
+  const b = s.ball, p = ptRadar(b.x, b.y);
+  if (!b.carrier || Math.hypot(b.vx, b.vy) > 1) J.estela.push({ x: p.x, y: p.y }); else if (J.estela.length) J.estela.shift();
+  if (J.estela.length > 12) J.estela.shift();
+  if (s.sceneReq) { scene = s.sceneReq; s.sceneReq = null; }
+}
+
+/** Targeta d'informació de la jugada durant la cinemàtica (meitat inferior). */
+function dibuixaResumCine(c) {
+  const d = c.d; if (!d) return;
+  const col = COLOR_CAT[ACT[d.atkAct].cat];
+  rect(14, 730, 692, 330, 20); ctx.fillStyle = 'rgba(10,12,32,.92)'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = col; ctx.stroke();
+  textAjustat(`${T.atac}: ${d.att.name} #${d.att.number}`, 36, 768, 640, 26, '#ff8fa3', 'left');
+  textAjustat(ACT[d.atkAct].name, 36, 802, 640, 24, '#fff', 'left');
+  if (d.defAct) { textAjustat(`${d.def.keeper ? T.porter : T.defensa}: ${d.def.name} #${d.def.number}`, 36, 850, 640, 26, '#7fd1ff', 'left'); textAjustat(ACT[d.defAct].name, 36, 884, 640, 24, '#fff', 'left'); }
+  if (c.t > 1.25) textComic(`${Math.round(d.vatk)}  ${T.contra}  ${Math.round(d.vdef)}`, 360, 960, 58, '#ffe14a', '#c2142f', 'center', -0.03, sobrepassa(seg(c.t, 1.25, 1.55)));
+  if (c.t > 1.9) textAjustat(T.res[d.clauRes] || '', 360, 1020, 640, 28, '#fff', 'center');
+  textCos(T.accelera, 360, 1086, 18, '#6f77a0', 'center', false);
+}
+function dibuixaJoc() {
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 704); ctx.clip();
+  const m = state.mode;
+  if (m === 'CINEMATICA' && state.cine) dibuixaCine(state.cine);
+  else if (m === 'DUEL' && state.duel && state.duel.att) dibuixaVisorDuel();
+  else dibuixaVisorJoc();
+  ctx.restore();
+  dibuixaMarcador();
+  dibuixaRadar(m === 'CINEMATICA' ? 0.4 : 0);
+  if (m === 'PATINATGE') dibuixaInterficieInferior();
+  if (m === 'DUEL') dibuixaMenu();
+  if (m === 'CINEMATICA' && state.cine && state.cine.d) dibuixaResumCine(state.cine);
+  dibuixaPresentacioDuel();
+}
+function fonsEscena(alfa) { ctx.fillStyle = `rgba(6,8,22,${alfa})`; ctx.fillRect(0, 0, W, H); }
+
+const BOTO_COMENCA = { id: 'ini', x: 150, y: 980, w: 420, h: 110 };
+const BOTO_KIT = { id: 'kit', x: 140, y: 790, w: 440, h: 70 };
+const scenes = {
+  // Totes les figures juntes, amb el nom a sota (comprovació de silueta pròpia per rol i equip).
+  figures: {
+    update(dt) { state.t += dt; },
+    draw() {
+      ctx.fillStyle = '#12162e'; ctx.fillRect(0, 0, W, H); trama(0, 0, W, H, 'rgba(255,255,255,.05)', 16);
+      textComic('PLANTILLES', 360, 60, 54, '#ffe14a', '#c2142f', 'center', -0.04, 1);
+      for (const t of [0, 1]) {
+        const tm = state.teams[t];
+        textCos(tm.name, 360, 130 + t * 560, 30, '#fff', 'center');
+        tm.players.slice(0, 5).forEach((p, i) => {
+          const x = 78 + i * 141, y = 380 + t * 540;
+          figura(p, x, y, 0.95, 1, { fase: state.t * 2 + i, ajup: 0.3, barra: Math.sin(state.t * 2 + i) * 0.4 });
+          textCos(p.name, x, y + 36, 22, '#fff', 'center'); textCos(T.roles[p.role], x, y + 62, 17, '#b8c0e8', 'center', false);
+        });
+      }
+    },
+  },
+  title: {
+    update(dt) {
+      state.t += dt;
+      while (taps.length) {
+        const p = taps.shift();
+        if (dinsBoto(BOTO_KIT, p.x, p.y)) { OPCIONS.kit = OPCIONS.kit === 'home' ? 'away' : 'home'; J.premut.kit = 1; so('clic'); }
+        else if (dinsBoto(BOTO_COMENCA, p.x, p.y)) { J.premut.ini = 1; comencaPartit(); return; }
+      }
+      if (pressed('Enter')) comencaPartit();
+    },
+    draw() {
+      dibuixaPavello(state.t * 40, 'rgba(8,6,28,.5)'); fonsEscena(0.35);
+      ctx.fillStyle = '#fff'; liniesVelocitat(360, 330, 0.5, 'rgba(255,255,255,.32)');
+      const kit = OPCIONS.kit === 'away' ? KITS.away : KITS.home;
+      const fake = { rol: 'ALA_ESQUERRE', kit, cara: 1, fase: state.t * 4, inclina: 0.2, ajup: 0.4, barra: Math.sin(state.t * 3) * 0.3, enfadat: true };
+      dibuixaPatinador(210, 640, 1.9, fake); dibuixaBola(210 + 150, 628, 15);
+      dibuixaPatinador(530, 640, 1.9, Object.assign({}, fake, { rol: 'TANCA', kit: KITS.rival, cara: -1, fase: state.t * 4 + 2 }));
+      textComic(T.title, 360, 190, 96, '#ffe14a', '#c2142f', 'center', -0.06, 1 + 0.02 * Math.sin(state.t * 3), true);
+      textComic(T.subtitle, 360, 270, 36, '#fff', CONTORN, 'center', -0.03, 1);
+      textCos(T.teamName, 360, 724, 22, '#b8c0e8', 'center');
+      const pr = J.premut.kit || 0; ctx.save(); ctx.translate(360, 825); ctx.scale(1 - 0.08 * pr, 1 - 0.08 * pr);
+      rect(-220, -35, 440, 70, 16); ctx.fillStyle = '#1c2244'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = CONTORN; ctx.stroke();
+      ctx.fillStyle = kit.shirt; ctx.fillRect(-196, -22, 30, 44); ctx.strokeRect(-196, -22, 30, 44); ctx.fillStyle = kit.shorts; ctx.fillRect(-196, 8, 30, 14);
+      textCos(`${T.kit}: ${OPCIONS.kit === 'away' ? T.kitAway : T.kitHome}`, -140, 2, 26, '#fff', 'left'); ctx.restore();
+      dibuixaBoto(BOTO_COMENCA, T.start, '', '#ff5470', '#c2142f', true);
+      T.controls.forEach((s, i) => textCos(s, 360, 1135 + i * 30, 19, '#b8c0e8', 'center', false));
+      textCos(T.startKey, 360, 1240, 20, '#ffe14a', 'center');
+      // el camp de text real és un <input> posat damunt del llenç
+      const r = canvas.getBoundingClientRect(), k = r.width / W;
+      Object.assign(inputNom.style, { display: 'block', left: (r.left + 140 * k) + 'px', top: (r.top + 740 * k) + 'px', width: (440 * k) + 'px', height: (48 * k) + 'px', fontSize: (26 * k) + 'px' });
+    },
+  },
+  play: { update: pasEscenaJoc, draw: dibuixaJoc },
+  pause: {
+    update() { while (taps.length) { taps.shift(); scene = 'play'; } if (pressed('KeyP') || pressed('Escape')) scene = 'play'; },
+    draw() { dibuixaJoc(); fonsEscena(0.7); textComic(T.paused.toUpperCase(), 360, 560, 100, '#fff', CONTORN, 'center', -0.05, 1, true); textCos(T.resume, 360, 660, 24, '#ffe14a', 'center'); },
+  },
+  halftime: {
+    update() { while (taps.length) { taps.shift(); scene = 'play'; so('xiulet'); } if (pressed('Enter')) { scene = 'play'; so('xiulet'); } },
+    draw() {
+      dibuixaJoc(); fonsEscena(0.82);
+      textComic(T.halftimeTitle, 360, 330, 100, '#7fd1ff', CONTORN, 'center', -0.05, 1, true);
+      textCos(`${state.teams[0].name}  ${state.score[0]} - ${state.score[1]}  ${state.teams[1].name}`, 360, 440, 28, '#fff', 'center');
+      textCos(T.halftimeTip, 360, 520, 24, '#ffd23f', 'center');
+      textCos(T.halftimeKey, 360, 700, 26, '#fff', 'center');
+    },
+  },
+  results: {
+    update() {
+      while (taps.length) { taps.shift(); torna(); return; }
+      if (pressed('Enter')) torna();
+      function torna() { reset(); scene = 'play'; }
+    },
+    draw() {
+      dibuixaJoc(); fonsEscena(0.82);
+      const g = state.gained, col = g === 'victoria' ? '#7dff9a' : g === 'derrota' ? '#ff6b7d' : '#ffd23f';
+      textComic(T.fin[g], 360, 300, 110, col, CONTORN, 'center', -0.05, 1 + 0.02 * Math.sin(state.t * 4), true);
+      textCos(`${state.teams[0].name}  ${state.score[0]} - ${state.score[1]}  ${state.teams[1].name}`, 360, 410, 30, '#fff', 'center');
+      const e = state.stats, f = [state.teams[0].fouls, state.teams[1].fouls];
+      [[T.stats.xuts, e.xuts], [T.stats.duels, e.duelsGuanyats], [T.stats.robades, e.robades]].forEach(([n, v], i) => {
+        textCos(String(v[0]), 150, 500 + i * 56, 34, '#ff8fa3', 'center'); textCos(n, 360, 500 + i * 56, 24, '#b8c0e8', 'center'); textCos(String(v[1]), 570, 500 + i * 56, 34, '#7fd1ff', 'center');
+      });
+      textCos(T.endKey, 360, 760, 26, '#fff', 'center');
+    },
+  },
+};
+function comencaPartit() {
+  OPCIONS.name = inputNom.value.trim() || 'HC Alpicat'; inputNom.style.display = 'none'; inputNom.blur();
+  reset(); scene = 'play'; so('xiulet');
+}
+
+// ---- Bucle: pas fix, temps de fotograma limitat -------------------------------------------------
+function step() {
+  if (pressed('KeyM')) { setMuted(!muted); hit.delete('KeyM'); }
+  if (scene !== 'title') inputNom.style.display = 'none';
+  if (J.parada > 0) { J.parada -= STEP; if (state && state.t != null) state.t += STEP; }   // hit-stop: el joc es congela uns instants
+  else scenes[scene].update(STEP);
+  actualitzaJuice(STEP);
+  if (state && state.fxq) consumeixFx();
+  hit.clear();
+}
+let last, acc = 0, ALPHA = 1; // ALPHA: quant ha avançat el fotograma entre els dos darrers passos
+function tick() {
+  const now = clock.now();
+  acc += Math.min(now - last, 0.25); last = now; // una aturada mai accelera el joc
+  while (acc >= STEP) { step(); acc -= STEP; }
+  ALPHA = acc / STEP;
+  drawFrame();
+}
+function drawFrame() { iniciCamera(); scenes[scene].draw(); dibuixaJuice(); fiCamera(); }
+function frame() { tick(); requestAnimationFrame(frame); }
+// Un navegador sense capçalera, amb poc temps, executa temporitzadors però gairebé cap fotograma:
+// un temporitzador avança si fa 100 ms que no ha vingut cap fotograma en una pàgina visible.
+function timer() { if (document.visibilityState === 'visible' && clock.now() - last > 0.1) tick(); }
+
+// ---- El que una comprovació pot llegir i dirigir (?manual=1 atura el bucle) -------------------------
+window.game = {
+  get scene() { return scene; },
+  get state() { return state; },
+  press(code) { hit.add(code); },
+  hold(code, on) { on ? down.add(code) : down.delete(code); },
+  tap(x, y) { taps.push({ x, y }); },
+  get events() { return events; }, // el bucle avança; una comprovació el buida
+  step(n = 1, draw = true, alpha = 1) {
+    for (let i = 0; i < n; i++) step();
+    if (draw) { ALPHA = alpha; drawFrame(); }
+  },
+};
+
+reset();
+scene = params.get('scene') || 'title';
+last = clock.now();
+if (params.get('manual') === '1') drawFrame();
+else { requestAnimationFrame(frame); setInterval(timer, 50); }
+</script>
+</body>
+</html>
