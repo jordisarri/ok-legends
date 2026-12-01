@@ -30,9 +30,9 @@ export function nomPng(pose: string): string | null { const n = ALIAS[pose] ?? p
  */
 const PUNTA: Record<string, [number, number]> = {
   idle: [412, 437], patina_1: [470, 462], patina_2: [470, 462], patina_3: [497, 440], driblat: [495, 440], defensa: [446, 430],
-  xut_pala_carrega: [462, 452], xut_pala_copeja: [502, 358], xut_ras_carrega: [420, 455], xut_ras_copeja: [505, 425],
+  xut_pala_carrega: [492, 458], xut_pala_copeja: [500, 440], xut_ras_carrega: [420, 455], xut_ras_copeja: [505, 425],
   xut_reves_carrega: [445, 462], xut_reves_copeja: [400, 440], xut_giro_carrega: [400, 455], xut_giro_copeja: [469, 115],
-  xut_lliscant_carrega: [430, 455], xut_lliscant_copeja: [487, 52], esq_xut0: [464, 351], esq_xut1: [443, 36],
+  xut_lliscant_carrega: [430, 455], xut_lliscant_copeja: [487, 52], esq_xut0: [380, 440], esq_xut1: [443, 36],
 };
 /** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
 export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
@@ -41,7 +41,7 @@ export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
   return { x: ((t[0] - 256) / PX) * cara, y: (t[1] - BASE * 512) / PX };
 }
 /** On es dibuixa el número del jugador a les vistes d'esquena (centre de la samarreta), en píxels del PNG. */
-export const NUM_ESQUENA: Record<string, [number, number]> = { esquena: [245, 140], esq_xut0: [250, 150], esq_xut1: [230, 141] };
+export const NUM_ESQUENA: Record<string, [number, number]> = { esquena: [245, 140], esq_xut0: [310, 160], esq_xut1: [276, 160] };
 
 /** Afegeix al carregador de Phaser tots els PNG (es crida a BootScene.preload). */
 export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); }
