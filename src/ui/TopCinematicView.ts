@@ -50,6 +50,16 @@ export class TopCinematicView {
     const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
     this.S.sprite(id, spriteJugador(this.scene, p, this.kit(p), pose), undefined, x, yb, { ox: centrat ? 0.5 : 0.42, oy: o.oy ?? (pose === 'cau' ? 1 : 0.93), s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle });
   }
+  /**
+   * Pilota d'anime: s'ESTIRA en la direcció del vol (`estira` 0..1.5, `ang` en graus a la pantalla) i s'AIXAFA al cop (`aixafa` 0..1).
+   * És la mateixa textura; només canvia l'escala i el gir, així no cal cap sprite per fotograma.
+   */
+  private bolaAnime(x: number, y: number, s: number, ang = 0, estira = 0, aixafa = 0, z = 900): void {
+    const sx = s * (1 + estira * 1.2) * (1 - aixafa * 0.3), sy = s * (1 - estira * 0.3) * (1 + aixafa * 0.35);
+    this.S.sprite('bola', spriteBola(this.scene), undefined, x, y - 4.5 * s, { ox: 0.5, oy: 0.5, sx, sy, z, angle: estira > 0 ? ang : 0 });
+  }
+  /** Angle (graus) a la pantalla del moviment (x0, y0) → (x1, y1) en X normalitzada. */
+  private angVol(x0: number, y0: number, x1: number, y1: number): number { return Math.atan2(y1 - y0, this.N(x1) - this.N(x0)) * 180 / Math.PI; }
   private bola(x: number, y: number, s = 2, z = 900): void { this.S.sprite('bola', spriteBola(this.scene), undefined, x, y, { ox: 0.5, oy: 1, s, z }); }
   private cadencia(vel: number): string { return 'corre' + (Math.floor(state.t * (5 + vel * 1.6)) % 4); }
 
@@ -256,7 +266,7 @@ export class TopCinematicView {
       this.spn('att', att, p < 0.35 ? 'copeja' : 'idle', P0.x, P0.y, P0.s, 1);
       if (tg) this.spn('tg', tg, ok ? this.cadencia(3) : 'idle', P1.x, P1.y, P1.s, 1);
       if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
-      this.bn(q.x, q.y, q.s);
+      const q2 = bola(Math.min(1, w + 0.03)); this.bolaAnime(this.N(q.x), q.y, q.s, this.angVol(q.x, q.y, q2.x, q2.y), 0.8);
     } else { // resultat: el receptor la rep, o el defensa la talla / hi ha falta
       if (d.foul) { this.camN(-6, 1.3, P0.x + 110, 290); this.spn('att', att, 'cau', P0.x, P0.y, P0.s, 1); if (def) this.spn('def', def, 'defensa', P0.x + 150, P0.y - 8, 3.3, -1); this.bn(b0.x + 40, b0.y, 2.9); if (tg) this.spn('tg', tg, 'idle', P1.x, P1.y, P1.s, 1); return; }
       if (ok) { this.camN(5, 1.4, P1.x + 5, 262); this.spn('att', att, 'idle', P0.x, P0.y, P0.s, 1); if (tg) this.spn('tg', tg, 'idle', P1.x, P1.y, P1.s, 1); if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1); this.bn(b1.x, b1.y, 1.8); }
@@ -334,8 +344,11 @@ export class TopCinematicView {
     // ---- pilota: del seu estic al lloc de la porteria, en un sol vol continu (b2 + b3)
     const S0 = { x: 156, y: 344 }, camina = (u: number) => ({ x: lerp(S0.x, tx, u), y: lerp(S0.y, ty, u) - 12 * Math.sin(Math.PI * u), s: lerp(2.8, 1.0, u) });
     if (b <= 1) { this.bola(S0.x, S0.y, 2.8, 900); porter(0); }
-    else if (b === 2) { const q = camina(Math.min(1, seg(p, 0.1, 1)) * 0.5); this.bola(q.x, q.y, q.s, 900); porter(0); }
-    else if (b === 3) { const q = camina(0.5 + 0.5 * p); this.bola(q.x, q.y, q.s, 900); porter(seg(p, 0.1, 1)); }
+    else if (b === 2) { // al cop s'aixafa; després surt estirada cap a la porteria
+      const u = Math.min(1, seg(p, 0.1, 1)) * 0.5, q = camina(u), q2 = camina(u + 0.03), ang = Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI;
+      if (p < 0.1) this.bolaAnime(q.x, q.y, q.s, 0, 0, 1); else this.bolaAnime(q.x, q.y, q.s, ang, 0.7); porter(0);
+    }
+    else if (b === 3) { const u = 0.5 + 0.5 * p, q = camina(u), q2 = camina(Math.min(1, u + 0.03)); this.bolaAnime(q.x, q.y, q.s, Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI, lerp(0.7, 0.2, p)); porter(seg(p, 0.1, 1)); }
     else {
       porter(1); const gF = S.gFront; let bx = tx, by = ty, bs = 1.0;
       const surt = (cap2: number) => { bx = lerp(tx, tx + cap2 * 70, e); by = lerp(ty, 332, e) - 50 * Math.sin(Math.PI * e); bs = lerp(1.1, 3.0, e); };
@@ -372,7 +385,8 @@ export class TopCinematicView {
         const k = seg(p, 0.16, 0.85), kk = k * k, xBola = lerp(nx0 + 24 * 4.0, nx0 + 700, kk), yBola = lerp(yb - 5, yb - 60 + (base === 'x_cullera' ? -40 : 0), k);
         this.camN(lerp(-13, 7, seg(p, 0.1, 0.9)), lerp(1.95, 1.2, ease(seg(p, 0.05, 0.8))), lerp(nx0 + 40, nx0 + 230, ease(seg(p, 0.12, 0.85))), lerp(270, 235, e));
         this.spn('att', att, 'copeja', nx0, yb, 4.0, 1);
-        if (p < 0.16) this.bn(nx0 + 25 * 4.0, yb - 5, 3.4); else this.bn(xBola, yBola, lerp(3.4, 1.4, k));
+        if (p < 0.16) this.bolaAnime(this.N(nx0 + 25 * 4.0), yb - 5, 3.4, 0, 0, 1); // aixafada al cop
+        else this.bolaAnime(this.N(xBola), yBola, lerp(3.4, 1.4, k), this.dir === 1 ? -12 : 12, 0.9); // surt estirada
         if (esp && p > 0.1 && p < 0.2) this.flaix(0.55);
         this.tall(seg(p, 0.78, 1));
       }
@@ -391,7 +405,7 @@ export class TopCinematicView {
     if (b === 3) { // la pilota hi entra volant per l'esquerra normalitzada i arriba al porter
       const pb = lerp(-40, tgx, p * p * 0.35 + p * 0.65), yBola = lerp(tgy - 70, tgy, p) - (base === 'x_cullera' ? 30 * Math.sin(p * Math.PI) : 0);
       this.camN(lerp(7, 9, e), lerp(1.0, 1.22, e), lerp(150, tgx - 20, e), lerp(190, tgy + 10, e));
-      porter(p); this.bn(pb, yBola, lerp(3.4, 2.3, p));
+      porter(p); this.bolaAnime(this.N(pb), yBola, lerp(3.4, 2.3, p), this.angVol(pb, yBola, tgx, tgy), lerp(1.2, 0.2, p));
       this.tallSurt(seg(p, 0, 0.16));
       return;
     }
