@@ -98,7 +98,7 @@ export function menuEspecial(d: Duel) {
 export function menuDefensa(d: Duel) {
   const p = d.def;
   return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'DEFENSE', headline: '',
-    items: POOL_DEF.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
+    items: POOL_DEF.filter(id => !(d.intercepta && id === 'd_entrada')).map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
 }
 export function menuPorter(d: Duel) {
   const p = d.def, ids = POOL_PORTER.concat(p.sig.filter((s: string) => ACT[s].cat === 'GOALKEEPER'));

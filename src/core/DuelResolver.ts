@@ -60,7 +60,7 @@ export function avalua(d: Duel) {
     d.win = d.res === 'goal' || d.res === 'anul';
   } else {
     d.win = !def || !d.defAct || vatk > vdef;
-    if (def && d.defAct && !d.special) {
+    if (def && d.defAct && !d.special && !d.intercepta) {
       const D = ACT[d.defAct];
       if (D.foul > 0 && rng() < D.foul * (d.win ? 1.4 : 0.6)) d.foul = true;
     }

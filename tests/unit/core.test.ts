@@ -6,6 +6,7 @@ import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { nouPartit, pasPartit, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
+import { rivalTallaPassada } from '../../src/core/consultes';
 import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter, alTriarAtac, triaCompany } from '../../src/core/MenuModels';
 
 const VARIANCE0 = CONFIG.variance.value;
@@ -156,5 +157,23 @@ describe('narració de faltes i passades', () => {
     const d: any = { att, def: null, manual: true, kind: 'attack' };
     const it = menuAtac(d).items.find((x: any) => x.label === 'Passar');
     expect(it).toBeTruthy(); expect(it.enabled).toBe(false);
+  });
+});
+
+describe('passades tallades mentre viatgen', () => {
+  it('un rival sobre la trajectòria és el defensor de la passada i no pot fer falta', () => {
+    nou(1); const att = state.teams[0].players[2], tg = state.teams[0].players[3], riv = state.teams[1].players[2];
+    att.x = 10; att.y = 30; tg.x = 10; tg.y = 14; riv.x = 10.5; riv.y = 22;
+    for (const p of state.teams[1].players) if (p !== riv) { p.x = 1; p.y = 2; } // la resta de rivals, lluny de la trajectòria
+    expect(rivalTallaPassada(att, tg, 2.2)).toBe(riv);
+    riv.x = 18; expect(rivalTallaPassada(att, tg, 2.2)).not.toBe(riv);
+  });
+  it('en iniciar la passada el tallador queda com a defensor', () => {
+    nou(1); const att = state.teams[0].players[2], tg = state.teams[0].players[3], riv = state.teams[1].players[2];
+    att.x = 10; att.y = 30; tg.x = 10; tg.y = 14; riv.x = 10.5; riv.y = 22;
+    for (const p of state.teams[1].players) if (p !== riv) { p.x = 1; p.y = 2; }
+    const d: any = { kind: 'pass', att, def: null, target: tg, atkAct: 'p_rasa', special: null, phase: 1, manual: false };
+    state.duel = d; atacantDecideix(d);
+    expect(d.def).toBe(riv); expect(d.intercepta).toBe(true); expect(d.foul).toBeFalsy();
   });
 });

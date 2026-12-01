@@ -13,7 +13,7 @@ export const ACT: any = {
   xut_forcat:      { cat: 'SHOOT', kind: 'shot', name: 'Xutar', stat: 'XUT', cost: 130, mult: 1.0, foul: 0, verb: 'fa un xut forçat', hint: 'XUT contra BLQ: pot ser bloquejat' },
   // ---- Atac lliure
   conduir:         { cat: 'DRIBBLE', kind: 'dribble', name: 'Protegir', stat: 'PAT', cost: 0, mult: 0.9, foul: 0, verb: 'protegeix la pilota d’esquena', hint: 'No costa energia' },
-  p_rasa:          { cat: 'PASS', kind: 'pass', name: 'Passar', stat: 'PAS', cost: 10, mult: 1.05, foul: 0, verb: 'fa una passada rasa', hint: 'Ràpida i neta, arran de terra' },
+  p_rasa:          { cat: 'PASS', kind: 'pass', name: 'Passar', stat: 'PAS', cost: 10, mult: 1.05, foul: 0, verb: 'fa una passada rasa', hint: 'Ràpida i neta' },
   p_aixecada:      { cat: 'PASS', kind: 'pass', name: 'Passada aixecada', stat: 'PAS', cost: 50, mult: 1.0, foul: 0, verb: 'fa una passada aixecada', hint: 'Supera els estics rivals' },
   p_tanca:         { cat: 'PASS', kind: 'pass', name: 'Passada a la tanca', stat: 'PAS', cost: 60, mult: 1.1, foul: 0, verb: 'fa una passada a la tanca', hint: 'Rebot a la fusta per sorprendre', bank: true },
   p_pati:          { cat: 'PASS', kind: 'pass', name: 'Passada amb el patí', stat: 'REG', cost: 30, mult: 1.0, foul: 0, verb: 'fa una passada amb el patí', hint: 'Toc de peu si l’estic és bloquejat', skate: true },

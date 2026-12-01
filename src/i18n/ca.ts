@@ -57,7 +57,7 @@ export const T: any = {
   defLine: (n: string, a: string) => `${n} respon amb ${a}!`,
   duelVs: 'DUEL!', resultat: 'Resultat', accelera: 'Mantén premut per accelerar',
   cap: 'Cap', suspes: 'Suspès', fora: 'Fora',
-  menuPassar: 'Passar >', menuPassarSub: 'Arran de terra', menuXutar: 'Xutar >', menuXutarSub: 'Ras, de pala o de cullera',
+  menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
   menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat',
   duelMarcat: (n: string) => `${n} et tanca el pas`, headlineDuel: 'DUEL! TRIA LA TEVA JUGADA',

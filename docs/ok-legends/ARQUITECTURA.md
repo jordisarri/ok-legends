@@ -65,7 +65,7 @@ nucli es prova sense pantalla (`tests/unit/core.test.ts`) i l'aspecte es pot can
 - **FRZ (energia)**: 500 punts, visibles a dalt. Baixa lentament en patinar (`frz_patinar`) i es recupera quan s'atura
   (`frz_recupera`); les tècniques costen 120-200 punts.
 - **Estadístiques**: PAT, REG, PAS, XUT, BLQ, ENT; porter: BLC i DES (`src/data/accions.ts`, `equips.ts`).
-- **Menú d'atac lliure**: Passar (arran de terra; l'aixecada per centrar només la fa la IA, poc sovint) · Xutar (des de mitja pista: ras col·locat, de pala, de cullera, amb el patí) ·
+- **Menú d'atac lliure**: Passar (les passades es poden tallar mentre viatgen: un rival a prop de la trajectòria fa de defensor; l'aixecada per centrar només la fa la IA, poc sovint) · Xutar (des de mitja pista: ras col·locat, de pala, de cullera, amb el patí) ·
   Passada a la tanca · Tècnica especial · Avançar.
 - **Duel ofensiu** (un defensa et marca): Regat (REG vs ENT) · Ganxo / Protecció (PAT+REG vs ENT) · Passada forçada (PAS vs BLQ) ·
   Xut forçat (XUT vs BLQ) · Tècnica especial · Protegir la bola (gratis).

@@ -3,7 +3,7 @@ import { state, tune, rng, setSeed, resetState, CONFIG, seedFrom } from './rt';
 import { T } from '../i18n/ca';
 import { defensaPorteriaY, atacPorteriaY, avant } from './types';
 import { clamp, lerp, dist, pick, emet } from './util';
-import { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola } from './consultes';
+import { rivalTallaPassada, jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola } from './consultes';
 export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola }; // compatibilitat
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
@@ -249,6 +249,12 @@ export function atacantDecideix(d: Duel) {
   const A = ACT[d.atkAct], att = d.att;
   att.stamina = Math.max(0, att.stamina - A.cost);
   if (A.kind === 'shot') d.def = porterDe(1 - att.team);
+  else if (A.kind === 'pass' && d.target) { // la passada es pot tallar mentre viatja per la pista (com a Tsubasa)
+    const tallador = rivalTallaPassada(att, d.target, tune.intercepta_radi);
+    const o = rivalProper(att);
+    d.intercepta = !!tallador;
+    d.def = tallador || (o && dist(o, att) < 4 ? o : null);
+  }
   else if (!d.def && d.target) { const o = rivalProper(att); d.def = o && dist(o, att) < 4 ? o : null; }
   if (att.team === 1) { // l'usuari defensa: veu què prepara el rival (tira de torns del GDD)
     if (!d.def) { llancaJugada(d); return; }
@@ -256,7 +262,7 @@ export function atacantDecideix(d: Duel) {
   } else {
     if (d.special && d.kind === 'dribble') d.defAct = 'k_bloca';
     else if (d.kind === 'shot') d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_PORTER);
-    else if (d.def) d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_DEF);
+    else if (d.def) d.defAct = triaDefensaIA(d.def, d.atkAct, d.intercepta ? POOL_DEF.filter(a => a !== 'd_entrada') : POOL_DEF);
     if (d.def && d.defAct) d.def.stamina = Math.max(0, d.def.stamina - ACT[d.defAct].cost); // el rival també paga la seva defensa
     llancaJugada(d);
   }
