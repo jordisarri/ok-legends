@@ -102,7 +102,7 @@ Format de fitxer: `jugador_pose_N.png` (p. ex. `marc_corre_1.png`, `marc_corre_2
 | `k_idle` | 2 | Posició base | `goalkeeper in ready crouch, leg guards together, big gloves open, stick on the floor in front` |
 | `k_guardes` | 2 | Atura amb les guardes | `goalkeeper dropping to one knee and stopping the ball with the leg guards (not with the hands), stick down, concentrated face` |
 | `k_dive` | 2 | Estirada | `goalkeeper flying sideways in a full dive, leg guard stretched out, stick extended, speed lines` |
-| `k_atrapa` | 2 | **Fora de joc** (no es fa servir al joc nou) | — |
+| `k_atrapa` | 2 | Aturada alta (xut de cullera, aixecat) | `goalkeeper stretching one arm and the stick high to knock down a lifted ball, body stretched upward, glove open but NOT holding the ball, tense face` |
 
 > Important: al hoquei patins els porters **no agafen la bola amb la mà** (és falta tècnica); només l'**aturen** amb el
 > cos i les guardes o la **desvien**. No generar mai un porter amb la bola agafada a la mà.
