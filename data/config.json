@@ -253,7 +253,7 @@
     "step": 0.1
   },
   "pausa_possessio": {
-    "value": 1,
+    "value": 0,
     "min": 0,
     "max": 1,
     "step": 1

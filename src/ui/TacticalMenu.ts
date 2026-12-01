@@ -89,11 +89,10 @@ export class TacticalMenu {
     // panell esquerre: el jugador que actua, de cos sencer (mai la cara), amb nom, rol i energia
     const p = m.actor;
     if (p) {
-      const clauCos = spriteJugador(this.scene, p, state.teams[p.team].kit, p.keeper ? 'k_idle' : 'idle');
-      this.cos.setTexture(clauCos); ajustaSprite(this.scene, this.cos, clauCos, 1.8, TEX); this.cos.setPosition(XL + 46, Y0 + 92 + desl).setVisible(true);
-      this.esq[0].setText(String(p.name).toUpperCase().slice(0, 10)).setPosition(XL + 8, Y0 + 102 + desl);
-      this.esq[1].setText(T.energy.toUpperCase()).setPosition(XL + 8, Y0 + 122 + desl).setColor(COL.blau);
-      barra(g, XL + 8, Y0 + 135, WL - 16, 9, p.stamina / p.maxStamina);
+      this.cos.setVisible(false);                                   // sense imatge del jugador: ja es veu a dalt i és sempre la mateixa
+      this.esq[0].setText(String(p.name).toUpperCase().slice(0, 10)).setPosition(XL + 8, Y0 + 22 + desl);
+      this.esq[1].setText(T.energy.toUpperCase()).setPosition(XL + 8, Y0 + 44 + desl).setColor(COL.blau);
+      barra(g, XL + 8, Y0 + 58, WL - 16, 9, p.stamina / p.maxStamina);
       this.esq[2].setText('');
       this.estadistiques(p, m, desl);
     }
@@ -113,10 +112,10 @@ export class TacticalMenu {
     else files = atac
       ? [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.regat, v(p, 'REG'), rival ? contra(rival) : null], [T.estad.passada, v(p, 'PAS'), rival ? contra(rival) : null], [T.estad.xut, v(p, 'XUT'), rival ? contra(rival) : null]]
       : [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.defensa, defensa(p), rival ? atacNivell(rival) : null]];
-    this.est[18].setText(rival ? rival.name.toUpperCase().slice(0, 9) : '').setColor(COL.gris).setOrigin(1, 0).setPosition(XL + WL - 8, Y0 + 148 + desl);
+    this.est[18].setText(rival ? rival.name.toUpperCase().slice(0, 9) : '').setColor(COL.gris).setOrigin(1, 0).setPosition(XL + WL - 8, Y0 + 84 + desl);
     this.est.forEach((t, i) => { if (i < 18) t.setText(''); });
     files.forEach(([nom, mine, theirs], i) => {
-      const y = Y0 + 163 + i * 13 + desl, a = Math.round(mine), b = theirs == null ? null : Math.round(theirs);
+      const y = Y0 + 104 + i * 17 + desl, a = Math.round(mine), b = theirs == null ? null : Math.round(theirs);
       const col = b == null ? COL.blanc : a > b ? COL.verd : a < b ? COL.roig : COL.blanc;
       this.est[i * 3].setText(nom).setColor(COL.gris).setOrigin(0, 0).setPosition(XL + 8, y);
       this.est[i * 3 + 1].setText(String(a)).setColor(col).setOrigin(1, 0).setPosition(XL + 84, y);
