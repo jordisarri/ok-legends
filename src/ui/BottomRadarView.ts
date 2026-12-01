@@ -1,6 +1,6 @@
 // Meitat inferior en patinatge, simplificada: un MAPA gran en horitzontal (com la vista de dalt: l'equip
 // de l'usuari ataca cap a la dreta), el nom i l'energia del jugador que controles, el botó d'ACCIÓ i la
-// pausa. Cap número ni posició. Tocar o arrossegar pel mapa mou el jugador cap a aquell punt.
+// pausa. Cada fitxa porta el número del jugador. Tocar o arrossegar pel mapa mou el jugador cap a aquell punt.
 import * as Phaser from 'phaser';
 import { TSUBASA } from '../look';
 import { COL, MARGE, BAIX_Y, estilText, finestra, barra } from './Estil';
@@ -39,7 +39,7 @@ export class BottomRadarView {
   /** Número del jugador al centre de la seva fitxa del mapa (blanc o fosc segons el color de la samarreta, perquè es llegeixi sempre). */
   private numero(p: any, x: number, y: number, fons: string): void {
     let t = this.nums.get(p.id);
-    if (!t) { t = this.scene.add.text(0, 0, '', estilText(6, COL.blanc, { strokeThickness: 0 })).setOrigin(0.5).setDepth(60); this.nums.set(p.id, t); }
+    if (!t) { t = this.scene.add.text(0, 0, '', estilText(8, COL.blanc, { strokeThickness: 0 })).setOrigin(0.5).setDepth(60); this.nums.set(p.id, t); }
     const c = hexN(fons), clar = 0.299 * ((c >> 16) & 255) + 0.587 * ((c >> 8) & 255) + 0.114 * (c & 255) > 150;
     t.setText(String(p.number)).setColor(clar ? '#14121f' : '#ffffff').setPosition(x, y + 0.5).setVisible(true);
   }
@@ -64,16 +64,19 @@ export class BottomRadarView {
     const sup = SUPERFICIES[PISTA_ACTUAL.superficie], { x, y, w, h, k } = RADAR;
     // pista en horitzontal: tanca, parquet i marques oficials (mig, cercle, àrees 9 x 5,40, punts 5,40 / 7,40)
     g.fillStyle(0x000000, 0.4); g.fillRoundedRect(x - 3, y - 1, w + 6, h + 8, 18);
-    g.fillStyle(hexN(sup.tanca.fusta), 1); g.fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 18);
-    g.fillStyle(hexN(sup.terra.a), 1); g.fillRoundedRect(x, y, w, h, 14);
-    g.fillStyle(hexN(sup.terra.b), 0.55); for (let i = 0; i < 40; i += 2) g.fillRect(x + i * k, y + 6, k, h - 12);
+    g.fillStyle(hexN(sup.tanca.fusta), 1); g.fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 3 * k + 4);   // cantonades arrodonides de 3 m (World Skate, art. 1)
+    g.fillStyle(hexN(sup.terra.a), 1); g.fillRoundedRect(x, y, w, h, 3 * k);
+    g.fillStyle(hexN(sup.terra.b), 0.55); for (let i = 3; i < 37; i += 2) g.fillRect(x + i * k, y + 6, k, h - 12);
+    // marques oficials d'hoquei patins (World Skate, art. 2 «Rink markings»): mig, cercle central de 3 m radi + punt, àrea de penal de 9 x 5,40 m
+    // des de la tanca del fons, línia de gol de 1,70 m a 3 m del fons amb la semicircumferència del porter, punt de penal a 5,40 m i de lliure directe a 7,40 m del centre de la línia de gol
     g.lineStyle(1.5, 0xffffff, 0.95);
-    g.lineBetween(x + w / 2, y, x + w / 2, y + h); g.strokeCircle(x + w / 2, y + h / 2, 3 * k);
+    g.lineBetween(x + w / 2, y, x + w / 2, y + h); g.strokeCircle(x + w / 2, y + h / 2, 3 * k); g.fillStyle(0xffffff, 1); g.fillCircle(x + w / 2, y + h / 2, 2);
     for (const dreta of [false, true]) {
-      const gx = x + (dreta ? 37 : 3) * k, s = dreta ? -1 : 1, cy = y + 10 * k;
-      g.strokeRect(dreta ? gx - 5.4 * k : gx, y + 5.5 * k, 5.4 * k, 9 * k); g.lineBetween(gx, y, gx, y + h);
-      g.beginPath(); g.arc(gx, cy, 3 * k, dreta ? Math.PI / 2 : -Math.PI / 2, dreta ? Math.PI * 1.5 : Math.PI / 2); g.strokePath();
-      g.fillStyle(0xffffff, 1); g.fillCircle(gx + s * 5.4 * k, cy, 2); g.fillRect(gx + s * 7.4 * k - 0.5, cy - 4, 1.2, 8);
+      const gx = x + (dreta ? 37 : 3) * k, s = dreta ? -1 : 1, cy = y + 10 * k, fons = dreta ? x + w : x;
+      g.strokeRect(dreta ? fons - 5.4 * k : fons, y + 5.5 * k, 5.4 * k, 9 * k);                                  // àrea de penal (des de la tanca del fons)
+      g.lineBetween(gx, cy - 0.85 * k, gx, cy + 0.85 * k);                                                       // línia de gol: només entre els dos pals
+      g.beginPath(); g.arc(gx, cy, 0.85 * k, dreta ? Math.PI / 2 : -Math.PI / 2, dreta ? Math.PI * 1.5 : Math.PI / 2); g.strokePath();   // zona de protecció del porter
+      g.fillStyle(0xffffff, 1); g.fillCircle(gx + s * 5.4 * k, cy, 2); g.fillCircle(gx + s * 7.4 * k, cy, 2);
       g.fillStyle(dreta ? 0xff4d5e : 0x58a8ff, 0.9); g.fillRoundedRect(dreta ? gx : gx - 0.9 * k, y + (10 - 0.85) * k, 0.9 * k, 1.7 * k, 1.5);
     }
     const b = state.ball, c = b.carrier;
@@ -109,7 +112,7 @@ export class BottomRadarView {
       finestra(g, BOTO_ENRERE.x, BOTO_ENRERE.y, BOTO_ENRERE.w, BOTO_ENRERE.h, 0x8890c0); this.t('enrere', BOTO_ENRERE.x + BOTO_ENRERE.w / 2, BOTO_ENRERE.y + 15, 'ENRERE', 7, COL.blanc, 0.5);
       return;
     }
-    if (state.mode !== 'PATINATGE') { this.amagaTextos(); return; }
+    if (state.mode !== 'PATINATGE') { this.amagaTextos(false); return; }   // els números de les fitxes es veuen sempre; només s'amaguen els textos dels controls
 
     // controls: jugador (només el nom i l'energia), botó d'acció gran i pausa
     const cc = state.ctrl, tm0 = state.teams[0], tm1 = state.teams[1];

@@ -73,9 +73,8 @@ export class TopCinematicView {
    * És la mateixa textura; només canvia l'escala i el gir, així no cal cap sprite per fotograma.
    */
   private bolaAnime(x: number, y: number, s: number, ang = 0, estira = 0, aixafa = 0, z = 900): void {
-    s *= BOLA_K;
-    const sx = s * (1 + estira * 1.2) * (1 - aixafa * 0.3), sy = s * (1 - estira * 0.3) * (1 + aixafa * 0.35);
-    this.S.sprite('bola', spriteBola(this.scene), undefined, x, y - 4.5 * s, { ox: 0.5, oy: 0.5, sx, sy, z, angle: estira > 0 ? ang : 0 });
+    s *= BOLA_K; void ang; void estira; void aixafa;   // la pilota no es deforma mai: sempre rodona i sense gir
+    this.S.sprite('bola', spriteBola(this.scene), undefined, x, y - 4.5 * s, { ox: 0.5, oy: 0.5, s, z });
   }
   /** Angle (graus) a la pantalla del moviment (x0, y0) → (x1, y1) en X normalitzada. */
   private angVol(x0: number, y0: number, x1: number, y1: number): number { return Math.atan2(y1 - y0, this.N(x1) - this.N(x0)) * 180 / Math.PI; }

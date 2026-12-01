@@ -50,7 +50,7 @@ export function generaFons(scene: Phaser.Scene): void {
   // públic animat: 4 fotogrames del pavelló (la grada canvia, la resta és igual) que PanelSlot alterna cada mig segon
   for (let k = 0; k < FRAMES_PUBLIC; k++) fonDePng(scene, 'fons_paret' + k, 'pavello_' + k, 260, 130, [0, 0, 1600, 800]);
   if (scene.textures.exists('fons_paret0')) fonDePng(scene, 'fons_paret', 'pavello_0', 260, 130, [0, 0, 1600, 800]);
-  fonDePng(scene, 'fons_tanca', 'tanca', 360, 56, [0, 205, 1024, 160]);
+  fonDePng(scene, 'fons_tanca', 'tanca', 360, 56, [0, 205, 1024, 160], 'hue-rotate(185deg) saturate(1.1) brightness(0.9)');   // valla blava: s'ha de distingir del parquet
   fonDePng(scene, 'fons_terra', 'parquet', 360, 190, [0, 540, 1024, 484]);
   terraPla(scene);
 }
@@ -77,11 +77,11 @@ function terraPla(scene: Phaser.Scene): void {
 }
 
 /** Substitueix la textura `clau` per la zona `tall` del PNG `nom` escalada a w x h i repetida en mirall (2 períodes: normal + girada). */
-function fonDePng(scene: Phaser.Scene, clau: string, nom: string, w: number, h: number, tall: [number, number, number, number]): void {
+function fonDePng(scene: Phaser.Scene, clau: string, nom: string, w: number, h: number, tall: [number, number, number, number], filtre?: string): void {
   const img = fonsPng(scene, nom); if (!img) return;
   if (scene.textures.exists(clau)) scene.textures.remove(clau);
   const cv = document.createElement('canvas'); cv.width = w * FK * 2; cv.height = h * FK;
-  const c = cv.getContext('2d') as CanvasRenderingContext2D;
+  const c = cv.getContext('2d') as CanvasRenderingContext2D; if (filtre) c.filter = filtre;
   c.drawImage(img, tall[0], tall[1], tall[2], tall[3], 0, 0, w * FK, h * FK);
   c.save(); c.translate(w * FK * 2, 0); c.scale(-1, 1); c.drawImage(img, tall[0], tall[1], tall[2], tall[3], 0, 0, w * FK, h * FK); c.restore();
   scene.textures.addCanvas(clau, cv);

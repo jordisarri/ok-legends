@@ -45,7 +45,7 @@ export class PanelSlot {
     }
     if (TSUBASA && scene.textures.exists('fons_terra_h')) {
       // terra pla de parquet en franges horitzontals que creixen cap avall (més a prop = més ample) i es desplacen amb la perspectiva
-      let y = 140; for (let i = 0; i < 11; i++) { const base = 5 * Math.pow(1.28, i), h = base + (i === 10 ? PAD : 0), sc = base / 100; const t = scene.add.tileSprite(o - PAD, y, W + 2 * PAD, h, 'fons_terra_h').setOrigin(0).setDepth(-88).setTileScale(sc, sc); if (i % 2) t.setTint(0xe2c39a); this.bandes.push(t); y += base; }
+      let y = 140; for (let i = 0; i < 11; i++) { const base = 5 * Math.pow(1.28, i), h = base + (i === 10 ? PAD : 0), sc = base / 190; const t = scene.add.tileSprite(o - PAD, y, W + 2 * PAD, h, 'fons_terra_h').setOrigin(0).setDepth(-88).setTileScale(sc, sc); if (i % 2) t.setTint(0xe2c39a); this.bandes.push(t); y += base; }
     } else if (scene.textures.exists('fons_terra_pla')) {
       this.terraCv = document.createElement('canvas'); this.terraCv.width = W + 2 * PAD; this.terraCv.height = TOP_H + PAD - TERRA_Y;
       this.terraTex = scene.textures.addCanvas('terra_proj' + idx, this.terraCv) as any;
