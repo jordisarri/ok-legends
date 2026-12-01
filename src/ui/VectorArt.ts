@@ -5,7 +5,6 @@
 // guants, estic de fusta corbat i patins de QUATRE rodes (de perfil se'n veuen dues). La bola és
 // SEMPRE negra. Els mitjons de l'Alpicat són negres (data/equipament.ts).
 import * as Phaser from 'phaser';
-import { KITS } from '../data/equipament';
 
 /** Factor de resolució de les textures respecte a la mida lògica (les mides de sprite es divideixen per això). */
 export const TEX = 4;
@@ -14,7 +13,7 @@ const OUT = '#14121f';
 type P2 = [number, number];
 interface Paleta { shirt: string; trim: string; shorts: string; sock: string; skin: string; hair: string; keeper: string }
 function paleta(kit: any, p: any): Paleta {
-  const rival = kit === KITS.rival;
+  const rival = p.team === 1;
   return { shirt: kit.shirt, trim: kit.trim, shorts: kit.shorts, sock: kit.sock, skin: p.skin || '#f0c8a0', hair: p.role === 'ALA_ESQUERRE' ? '#6a3a22' : rival ? '#1b1b26' : '#2a1a14', keeper: kit.keeper };
 }
 
@@ -203,7 +202,8 @@ function crea(scene: Phaser.Scene, clau: string, f: () => HTMLCanvasElement): st
   if (!scene.textures.exists(clau)) scene.textures.addCanvas(clau, f());
   return clau;
 }
-const quinKit = (kit: any): string => (kit === KITS.home ? 'h' : kit === KITS.away ? 'a' : 'r');
+/** Clau de la textura segons els colors de l'equipació (cada combinació de colors té les seves textures). */
+const quinKit = (kit: any): string => `${kit.shirt}${kit.shorts}${kit.sock}${kit.trim}${kit.keeper}`.replace(/#/g, '');
 
 /** Clau de la textura d'un jugador (camp o porter) en una postura; es dibuixa la primera vegada. */
 export function spriteJugador(scene: Phaser.Scene, p: any, kit: any, pose: string): string {

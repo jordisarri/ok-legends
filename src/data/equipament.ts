@@ -8,6 +8,32 @@ export const KITS = {
   rival: { shirt: '#2d6cdf', shorts: '#f4f1ea', trim: '#0d2a66', sock: '#2d6cdf', keeper: '#24b070', name: 'rival' },
 };
 
+/** Colors triables a la pantalla del títol per a la samarreta, els pantalons i les mitgetes (el primer de cada part és el de l'HC Alpicat titular). */
+export const PALETA_EQUIP = ['#d7263d', '#2d6cdf', '#f4f1ea', '#15151c', '#f2c200', '#24b070', '#ff7a2a', '#8a3fd1'];
+/** Equipació per defecte de l'equip de l'usuari: la titular de l'HC Alpicat. */
+export const COLORS_PER_DEFECTE = { shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock };
+
+const rgb = (h: string): number[] => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+/** Distància entre dos colors `#rrggbb` (0 = iguals, ~441 = blanc contra negre). */
+export function distanciaColor(a: string, b: string): number { const x = rgb(a), y = rgb(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }
+const esClar = (h: string): boolean => { const c = rgb(h); return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] > 150; };
+
+/**
+ * Equipació pròpia a partir dels tres colors triats pel jugador. Els detalls (vores, números) són blancs o foscos segons
+ * la samarreta, i el porter és groc tret que la samarreta sigui groga (llavors, verd).
+ */
+export function kitPropi(c: { shirt: string; shorts: string; sock: string }) {
+  return { shirt: c.shirt, shorts: c.shorts, sock: c.sock, trim: esClar(c.shirt) ? '#15151c' : '#ffffff', keeper: distanciaColor(c.shirt, '#f2c200') < 120 ? '#24b070' : '#f2c200', name: 'propi' };
+}
+/** Equipació del rival: la blava de sempre, o la més diferent de la samarreta de l'usuari si s'hi assemblés (que no es confonguin). */
+export function kitRival(shirtUsuari: string) {
+  if (distanciaColor(shirtUsuari, KITS.rival.shirt) >= 150) return KITS.rival;
+  const opcions = ['#f4f1ea', '#ff7a2a', '#24b070', '#2d6cdf', '#15151c'];
+  const millor = opcions.reduce((m, c) => (distanciaColor(c, shirtUsuari) > distanciaColor(m, shirtUsuari) ? c : m));
+  const clar = esClar(millor);
+  return { shirt: millor, shorts: clar ? '#15151c' : '#f4f1ea', trim: clar ? '#15151c' : '#ffffff', sock: millor, keeper: distanciaColor(shirtUsuari, '#24b070') < 120 ? '#ff7a2a' : '#24b070', name: 'rival' };
+}
+
 export const EQUIP = {
   sticks: {
     freixe:  { id: 'freixe',  name: 'Canya de freixe',   shaftMaterial: 'FUSTA_FREIXE',      shaftThickness: 'M', bladeCurve: 'CORBA_SUAU', statModifiers: { REG: 4, XUT: -2 } },

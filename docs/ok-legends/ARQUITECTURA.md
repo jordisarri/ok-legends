@@ -104,7 +104,9 @@ A `assets/art/` es conserven els PNG de pixel art generats amb AutoSprite (jugad
 - **Narració de la pilota solta** durant el patinatge («va a per la pilota», «la recull X» després d'un rebot) encara
   no té cinemàtica pròpia: ara només hi ha frases dins de les jugades. No he pogut veure el gameplay de referència
   (vídeo de YouTube); el guió es basa en les captures i en la descripció.
-- **Equipació suplent** (samarreta blanca amb detalls negres): ja es dibuixa en vectors; falta comprovar-la en joc.
+- **Equipació personalitzada:** a la portada es tria el nom de l'equip i el color de la samarreta, dels pantalons i de les mitgetes
+  (`OPCIONS.colors`, `kitPropi`/`kitRival` a `src/data/equipament.ts`, desat al navegador). Els sprites vectorials s'acoloreixen per codi;
+  els d'art final es recoloraran amb `src/ui/Recolor.ts` (colors clau, vegeu `PROMPTS_SPRITES.md` §2).
 - **Rols**: amb 2 jugadors de camp per equip es veuen el tanca i l'ala esquerre; ala dreta i pivot són a la banqueta.
 - **Superfícies i pavellons**: només parquet. `src/data/pistes.ts` està pensat per afegir rajola, plàstic
   i altres pavellons sense tocar la vista.

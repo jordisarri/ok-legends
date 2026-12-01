@@ -4,75 +4,130 @@ Document de treball per a l'art final del joc (substitueix els gràfics vectoria
 Tot en català, igual que el joc. Els prompts van en anglès perquè els generadors d'imatges l'entenen millor; les notes i les
 instruccions, en català.
 
+> **Què ha canviat respecte a la versió anterior**
+> 1. L'equipació **ja no es genera amb els colors d'un equip**: el jugador tria el color de la samarreta, dels pantalons i de les
+>    mitgetes a la portada. Els sprites es generen amb **colors clau** (§2) i el joc els recolora (`src/ui/Recolor.ts`).
+> 2. L'estil és **manga esportiu exagerat** (desproporcions, perspectives impossibles, línies de força), no un anime «net» de perfil (§1).
+> 3. Hi ha **vistes noves** que ja fa servir el joc: d'esquena, porter de cara, retrat de l'àrbitre i primers plans (§4.3 i §5).
+
 ## 0. Regles que s'han de complir SEMPRE
 
 - **Esport:** hoquei patins (rink hockey), **NO** hoquei gel, **NO** hoquei línia.
-  - **Patins de 4 rodes** en dues línies (quad roller skates), botes altes de cuir i rodes ben visibles.
+  - **Patins de 4 rodes** en dues línies (quad roller skates), botes altes i rodes ben visibles (grans: és un element d'estil).
   - **Genolleres** grans i **guants** gruixuts.
   - **Estic de fusta corbat** (curt a la punta, no com el de gel) i **bola SEMPRE NEGRA** (mai blanca, mai taronja).
   - Porter: mascareta, **guardes de les cames** grosses, guants de porter, peto acolchat, estic curt.
-- **Estil:** anime esportiu, a la manera de *Captain Tsubasa* (proporcions llargues i estilitzades, ulls grans i expressius,
-  línia de contorn fosca i gruixuda, ombres de color planes en 2 tons, cabells punxeguts amb brillantor, moviment exagerat).
-  Adaptat a l'hoquei patins i amb un to modern i net (colors saturats, sense soroll de textura).
-- **NO** pixel art, **NO** fotorealisme, **NO** 3D, **NO** text ni logotips dins la imatge.
-- **Vista:** lateral (perfil) mirant a la **dreta**; càmera quasi a l'alçada del jugador. Els del rival es giren per codi (flip),
-  no cal generar-los mirant a l'esquerra.
+- **Estil:** manga esportiu dels 90 (*Captain Tsubasa*) amb **desproporcions i exageració** (bloc base, §1). Adaptat a l'hoquei patins,
+  amb colors saturats i sense soroll de textura.
+- **NO** pixel art, **NO** fotorealisme, **NO** 3D, **NO** text, números ni logotips dins la imatge (el joc posa els números).
+- **Vista:** el perfil mirant a la **dreta** és només la vista **base**. Cada pose té la seva càmera (taules 4 i 5): contrapicat, tres quarts,
+  d'esquena, de cara, des de dalt en diagonal. Els del rival es giren per codi (flip), no cal generar-los mirant a l'esquerra.
 - **Fons:** transparent (o un sol color pla per treure'l després). Cap pista, cap públic, cap ombra al terra.
-- **Llum:** des de dalt a l'esquerra; ombra de color pla per sota.
-- **Mida de treball:** 512 × 512 px, cos sencer dins del quadre, peus a 8% del límit de baix i la mateixa escala en totes
-  les poses (el jugador ha de fer la mateixa alçada en cada imatge). Exportar també a 256 × 256.
+- **Llum:** des de dalt a l'esquerra; ombra de color pla per sota i **llum de contorn** (*rim light*) clara a la vora oposada.
+- **Mida de treball:** 512 × 512 px, cos sencer dins del quadre (fins i tot amb l'exageració), peus a 8% del límit de baix i la mateixa
+  escala en totes les poses. Exportar també a 256 × 256. Les poses amb perspectiva extrema (primers plans) poden retallar el cos, però
+  han de seguir fent servir el mateix quadre de 512 × 512.
+- **Colors clau obligatoris** a l'equipació (§2) i **cap altre element** del dibuix pot ser magenta, cian, groc ni verd pur.
 
 ## 1. Bloc base (enganxar al principi de TOTS els prompts)
 
 ```
-Full-body anime sports character sprite, in the style of Captain Tsubasa (90s anime football manga) adapted to ROLLER HOCKEY (rink hockey): quad roller skates with four wheels in two rows, big knee pads, thick gloves, short curved wooden hockey stick, a BLACK ball. Side view facing right, clean thick dark outline, flat two-tone cel shading, saturated colors, long stylized proportions, large expressive eyes, spiky glossy hair. Plain transparent background, no shadow on the floor, no text, no logo. Not pixel art, not realistic, not 3D, not ice hockey.
+Full-body anime sports character sprite in the over-the-top style of 90s sports manga (Captain Tsubasa, Slam Dunk), adapted to ROLLER HOCKEY (rink hockey). EXAGGERATED MANGA PROPORTIONS: very tall slender body about 8.5 heads tall, small head, narrow waist, extremely long legs, oversized hands and thick gloves, oversized quad roller skates with big four-wheel plates in two rows, huge knee pads, a short curved wooden hockey stick and a BLACK ball. Huge expressive eyes with sharp star-shaped highlights, spiky glossy hair that flows with the motion, intense facial expression, sweat drops. Dynamic pose with strong foreshortening and wide-angle perspective, twisting spine, impossible but spectacular anatomy, the body breaking the frame outline. Thick dark outline with varying line weight, flat two-tone cel shading plus a bright rim light, saturated colors. KIT IN KEY COLORS: jersey pure magenta #FF00FF, shorts pure cyan #00FFFF, socks pure yellow #FFFF00, flat shading using only darker shades of the same hue, no numbers, no logos, no stripes. Plain transparent background, no floor shadow, no text. Not pixel art, not realistic, not 3D, not ice hockey.
 ```
 
-## 2. Equipacions (colors)
+### Receptes d'exageració (afegir segons la pose)
 
-| Equip | Samarreta | Pantaló | Mitjons | Detalls | Porter |
-|---|---|---|---|---|---|
-| **HC Alpicat** (titular) | vermell `#d7263d` | negre `#15151c` | **negres** `#15151c` | blanc `#ffffff` | groc `#f2c200` |
-| **HC Alpicat** (suplent) | blanc `#f4f1ea` | negre `#15151c` | **negres** `#15151c` | negre `#15151c` | groc `#f2c200` |
-| **Rival Olímpic** | blau `#2d6cdf` | blanc `#f4f1ea` | blaus `#2d6cdf` | blau fosc `#0d2a66` | verd `#24b070` |
+| Recurs de manga | Frase per al prompt |
+|---|---|
+| Cames gegants en perspectiva | `extreme foreshortening, the front leg and skate enormous in the foreground, the head small in the distance` |
+| Contrapicat (*low angle*) | `dramatic low-angle shot from the floor, looking up at the player, towering figure` |
+| Horitzó inclinat (*dutch angle*) | `tilted dutch angle camera, dynamic diagonal composition` |
+| Línies de força | `bold manga speed lines radiating from the point of impact, motion blur on the stick` |
+| Imatges residuals | `three fading after-images of the player trailing behind` |
+| Suor i tensió | `sweat drops flying, clenched jaw, veins on the forearm` |
+| Impacte | `white impact flash and shockwave ring at the contact between stick and ball` |
+| Energia (només tècniques especials) | `glowing energy aura in a single flat color, comic-style burst shapes` |
 
-> Els mitjons de l'Alpicat són **sempre negres**. La bola és **sempre negra**.
+## 2. Equipacions: colors clau i recolorat al joc
 
-Notes de color als prompts: «red jersey (#d7263d), black shorts, black socks, white trim» (Alpicat titular), etc.
+**Es pot fer, i és la manera de fer-ho bé:** el jugador tria **tres colors independents** (samarreta, pantalons, mitgetes) i el nom de
+l'equip a la portada (`src/scenes/TitleScene.ts`, desat al navegador). Els mateixos sprites serveixen per a qualsevol equip.
+
+**Per què no «equipació blanca».** Una equipació tota blanca només es pot acolorir d'un sol color (multiplicant tot el sprite) i no permet
+separar samarreta, pantalons i mitgetes. Per això els sprites es generen en **colors clau**: tres tons purs que no apareixen enlloc més del
+dibuix, i el joc els substitueix píxel a píxel:
+
+| Peça | Color clau al sprite | To (HSV) | S'acoloreix amb |
+|---|---|---|---|
+| Samarreta | **magenta pur** `#FF00FF` (ombra: el mateix to més fosc, p. ex. `#B200B2`) | 300° | color de samarreta triat |
+| Pantalons | **cian pur** `#00FFFF` (ombra `#00B2B2`) | 180° | color de pantalons triat |
+| Mitgetes | **groc pur** `#FFFF00` (ombra `#B2B200`) | 60° | color de mitgetes triat |
+| Samarreta del porter | **verd pur** `#00FF00` (ombra `#00B200`) | 120° | groc (o verd si la samarreta de l'equip és groga) |
+
+Funcionament (`src/ui/Recolor.ts`, provat a `tests/unit/core.test.ts`): per a cada píxel prou saturat (S ≥ 0,45) amb el to a ± 22° d'un color clau,
+el color triat se li aplica multiplicat pel valor del píxel; així la zona base queda del color exacte i l'ombra una mica més fosca. La pell, la
+fusta de l'estic, el negre i el blanc no es toquen. Els vorets suavitzats es barregen.
+
+Regles perquè el recolorat funcioni:
+
+- Els colors clau han de ser **plans i purs** (només dos tons: base i ombra). Sense degradats, sense textura, sense brillantors blanques
+  damunt la roba.
+- **Cap altre element** pot tenir un to magenta, cian, groc ni verd: ni cabell, ni ulls, ni rodes (blanques), ni estic (fusta marró), ni
+  bola (negra), ni cintes del cap (blanques o negres), ni les mascaretes (gris metàl·lic).
+- Detalls que **no** són recolorables i es queden tal com es dibuixen: contorn fosc, genolleres i guants (gris fosc), patins (negre i blanc),
+  vora del coll (blanc), pell i cabell.
+- **Cap número ni logotip** dins la imatge; el joc el dibuixa. A les vistes d'esquena, l'espatlla queda llisa per posar-hi el número per codi.
+- Perquè la samarreta quedi bé amb tots els colors, el dibuix no ha de portar franges ni ratlles: només la forma i l'ombra.
+
+**Equipacions per defecte** (valors del joc a `src/data/equipament.ts`; ja no es dibuixen als sprites, són només els colors que el joc aplica):
+
+| Equip | Samarreta | Pantaló | Mitgetes | Porter |
+|---|---|---|---|---|
+| **HC Alpicat** (per defecte) | vermell `#d7263d` | negre `#15151c` | **negres** `#15151c` | groc `#f2c200` |
+| **Rival Olímpic** | blau `#2d6cdf` | blanc `#f4f1ea` | blaves `#2d6cdf` | verd `#24b070` |
+
+Paleta triable a la portada: vermell `#d7263d`, blau `#2d6cdf`, blanc `#f4f1ea`, negre `#15151c`, groc `#f2c200`, verd `#24b070`,
+taronja `#ff7a2a`, lila `#8a3fd1`. Si el jugador tria una samarreta massa semblant a la del rival, el rival canvia sol de color
+(`kitRival`). La bola és **sempre negra**.
 
 ## 3. Els jugadors (un prompt base per jugador)
 
 Cada jugador es genera **una sola vegada** en pose neutra (`idle`) i després es fa servir com a referència (imatge de
-referència / *character reference*) per a la resta de poses. Així es manté la cara i el pentinat.
+referència / *character reference*) per a la resta de poses. Així es manté la cara i el pentinat. **Cap prompt parla de colors d'equip:**
+tots porten l'equipació en colors clau del bloc base. Les diferències entre jugadors són la cara, el cabell, la complexió i el rol.
 
 ### HC Alpicat
 
 | Jugador | Rol | Aspecte | Prompt (després del bloc base) |
 |---|---|---|---|
-| **Oriol** (1) | Porter | Fred i calculador | `goalkeeper, calm and calculating look, white-and-yellow face mask with dark visor pushed up, yellow (#f2c200) padded chest protector, large leg guards, big keeper gloves, short stick, black hair, tanned skin, standing guard stance` |
-| **Pau** (4) | Tanca | Contundent | `defender, strong broad build, determined scowl, short black hair with a headband, red jersey number 4, black shorts, black socks, carbon stick, ready stance` |
-| **Marc** (7) | Ala esquerra | Elèctric | `left winger, electric energetic look, brown spiky hair tied in a ponytail, big confident grin, red jersey number 7, black shorts, black socks, light ash stick, leaning forward` |
-| **Biel** (10) | Ala dreta | Tècnic | `right winger, technical clever look, black hair with a white headband, sharp eyes, red jersey number 10, black shorts, black socks, fiber stick` |
-| **Jordi** (9) | Pivot | Fred i calculador | `pivot, cold and calculating look, bald or very short buzzed hair, light stubble, red jersey number 9, black shorts, black socks, carbon stick, wide stance` |
-| **Nil** (14) | Ala dreta (suplent) | Incansable | `right winger substitute, tireless cheerful look, black hair with a white headband, red jersey number 14, black shorts, black socks` |
+| **Oriol** (1) | Porter | Fred i calculador | `goalkeeper, calm and calculating look, white face mask with dark visor pushed up, chest protector in pure green #00FF00 with a darker green shadow, enormous leg guards, huge keeper gloves, short stick, black hair, tanned skin, standing guard stance, gigantic presence filling the frame` |
+| **Pau** (4) | Tanca | Contundent | `defender, very broad shoulders and a huge torso, determined scowl, short black hair with a white headband, carbon stick, ready stance, towering and menacing` |
+| **Marc** (7) | Ala esquerra | Elèctric | `left winger, electric energetic look, brown spiky hair tied in a long flowing ponytail, big confident grin, light ash stick, leaning far forward, legs impossibly long` |
+| **Biel** (10) | Ala dreta | Tècnic | `right winger, technical clever look, black hair with a white headband, razor-sharp eyes, fiber stick, graceful stance` |
+| **Jordi** (9) | Pivot | Fred i calculador | `pivot, cold and calculating look, bald or very short buzzed hair, light stubble, carbon stick, wide stance, massive build` |
+| **Nil** (14) | Ala dreta (suplent) | Incansable | `right winger substitute, tireless cheerful look, black hair with a white headband, energetic bouncing stance` |
 
 ### Rival Olímpic
 
 | Jugador | Rol | Aspecte | Prompt |
 |---|---|---|---|
-| **Toni** (1) | Porter | Un mur | `goalkeeper, wall-like imposing look, green (#24b070) padded chest protector, mask, large leg guards, big gloves, blue socks` |
-| **Ramon** (5) | Tanca | Dur | `defender, hard tough look, scar on the cheek, black hair, blue jersey number 5, white shorts, blue socks, carbon stick` |
-| **Xavi** (8) | Ala esquerra | Canonada | `left winger, powerful shooter look, black ponytail, blue jersey number 8, white shorts, blue socks` |
-| **Quim** (11) | Ala dreta | Ràpid | `right winger, fast and slim look, black spiky hair with a blue headband, blue jersey number 11, white shorts, blue socks` |
-| **Dani** (6) | Pivot | Físic | `pivot, strong physical broad build, short buzzed hair, blue jersey number 6, white shorts, blue socks` |
-| **Eloi** (13) | Ala dreta (suplent) | Suplent | `right winger substitute, neutral look, black short hair, blue jersey number 13, white shorts, blue socks` |
+| **Toni** (1) | Porter | Un mur | `goalkeeper, wall-like imposing look, chest protector in pure green #00FF00, mask, enormous leg guards, huge gloves, filling the whole goal` |
+| **Ramon** (5) | Tanca | Dur | `defender, hard tough look, scar on the cheek, black hair, carbon stick, thick neck` |
+| **Xavi** (8) | Ala esquerra | Canonada | `left winger, powerful shooter look, black ponytail, huge thighs, cannon-like stance` |
+| **Quim** (11) | Ala dreta | Ràpid | `right winger, fast and slim look, black spiky hair with a white headband, extremely long legs` |
+| **Dani** (6) | Pivot | Físic | `pivot, strong physical broad build, short buzzed hair, enormous arms` |
+| **Eloi** (13) | Ala dreta (suplent) | Suplent | `right winger substitute, neutral look, black short hair` |
 
-### Narrador
+### Narrador i àrbitre (retrats que surten en un quadre, mai a la pista)
+
+L'àrbitre **no es veu mai a la pista**: quan xiula (inici de la sacada, faltes) surt en un quadre, igual que el narrador. Dos retrats cadascun:
 
 ```
-Anime sports announcer, bust shot behind a desk microphone, short dark hair, round glasses, red blazer, white shirt, wide excited eyes, mouth open as if shouting a play-by-play, thick dark outline, flat cel shading, transparent background, no text.
+Narrador — Anime sports announcer, bust shot behind a desk microphone, short dark hair, round glasses, red blazer, white shirt, wide excited eyes with star highlights, mouth open as if shouting a play-by-play, exaggerated manga expression, thick dark outline, flat cel shading, transparent background, no text.
+Àrbitre — Anime rink hockey referee, bust shot, black jersey with two thin horizontal yellow stripes, black cap, serious thick eyebrows, silver whistle in the mouth, cheeks puffed, small yellow sound-lines coming out of the whistle, exaggerated manga expression, thick dark outline, flat cel shading, transparent background, no text.
 ```
-Dues versions: **boca tancada** i **boca oberta** (2 frames per fer-lo «parlar»).
+Dues versions de cada un: **boca tancada** i **boca oberta/xiulant** (2 frames per fer-los «parlar»). Fitxers: `narrador_1.png`, `narrador_2.png`, `arbitre_1.png`, `arbitre_2.png`.
+En aquests retrats el color de la roba **no** és un color clau (no es recolora).
 
 ## 4. Poses i animacions (2 a 4 fotogrames, sense *spritesheets*)
 
@@ -82,69 +137,86 @@ quadre** (peus a la mateixa altura) perquè no «salti» en alternar-los.
 
 Format de fitxer: `jugador_pose_N.png` (p. ex. `marc_corre_1.png`, `marc_corre_2.png`).
 
-### 4.1 Poses del jugador de pista (les que fa servir el joc)
+### 4.1 Poses del jugador de pista (vista lateral: les de base)
+
+Cada una porta una **càmera** pensada per ser espectacular (l'últim paràgraf del prompt).
 
 | Pose (codi) | Fotogrames | Què es veu | Frase del prompt (afegir al jugador) |
 |---|---|---|---|
-| `idle` | 2 | Esperant, balanceig suau | `standing ready on quad skates, knees bent, stick low in front. Frame 2: same pose with the body 1px higher and the stick tip slightly moved` |
-| `corre` (patina) | **4** | Patinant amb la bola | `skating fast with the ball on the stick, body leaning forward, one leg pushing back, the other gliding. Frame 1: right leg pushing back. Frame 2: legs together gliding. Frame 3: left leg pushing back. Frame 4: legs together gliding` |
-| `carrega` | 2 | Prepara el xut | `winding up for a shot, stick pulled back behind the body, torso rotated, eyes locked on the target` |
-| `copeja` | 2 | Cop de xut | `follow-through of a powerful shot, stick swung forward and down, speed lines, body stretched` |
-| `driblat` | 2 | Fa un regat | `dribbling pose, ball close to the stick, hips twisted to one side, quick feint, sly smile` |
-| `defensa` | 2 | Defensa/aguanta | `defensive stance, low crouch, stick flat on the floor blocking the lane, arms wide, focused scowl` |
-| `cau` | 2 | Cau o perd la bola | `falling backwards after losing the ball, skates in the air, surprised face, stick flying` |
-| `celebra` | 2 | Celebra un gol | `celebrating a goal, one fist raised high, mouth open shouting, other arm with the stick pointing up, huge smile` |
+| `idle` | 2 | Esperant, balanceig suau | `standing ready on quad skates, knees deeply bent, stick low in front, one shoulder dropped, confident stare. Frame 2: same pose with the body 1px higher and the stick tip slightly moved. Slight low-angle camera` |
+| `corre` (patina) | **4** | Patinant amb la bola | `skating at full speed with the ball on the stick, body leaning forward at an extreme angle, one gigantic leg pushing back, the other gliding, hair and ponytail streaming back, speed lines. Frame 1: right leg pushing back. Frame 2: legs together gliding. Frame 3: left leg pushing back. Frame 4: legs together gliding. Chase camera slightly below, front skate enlarged by perspective` |
+| `carrega` | 2 | Prepara el xut | `winding up for a monstrous shot, stick pulled far back behind the body, torso twisted like a spring, eyes locked on the target, veins on the forearm, sweat flying. Dutch angle camera` |
+| `copeja` | 2 | Cop de xut | `follow-through of a powerful shot, stick swung forward and down so fast it blurs, white impact flash at the ball, speed lines, body stretched like a bow. Extreme foreshortening on the stick` |
+| `driblat` | 2 | Fa un regat | `dribbling pose, ball glued to the stick, hips twisted impossibly to one side, a quick feint with an after-image trail of two ghost copies, sly smile` |
+| `defensa` | 2 | Defensa/aguanta | `defensive stance, low crouch, stick flat on the floor blocking the lane, arms wide like a wall, focused scowl, looming and huge. Low-angle camera` |
+| `cau` | 2 | Cau o perd la bola | `falling backwards after losing the ball, skates flying high in the air, surprised wide-eyed face, stick spinning away, dust-cloud shapes` |
+| `celebra` | 2 | Celebra un gol | `celebrating a goal, one fist raised high, mouth wide open shouting, other arm with the stick pointing up, huge smile, glittering sparkle shapes. Strong low-angle camera` |
 
-### 4.2 Poses del porter
+### 4.2 Poses del porter (vista lateral)
 
 | Pose (codi) | Fotogrames | Què es veu | Prompt |
 |---|---|---|---|
-| `k_idle` | 2 | Posició base | `goalkeeper in ready crouch, leg guards together, big gloves open, stick on the floor in front` |
-| `k_guardes` | 2 | Atura amb les guardes | `goalkeeper dropping to one knee and stopping the ball with the leg guards (not with the hands), stick down, concentrated face` |
-| `k_dive` | 2 | Estirada | `goalkeeper flying sideways in a full dive, leg guard stretched out, stick extended, speed lines` |
+| `k_idle` | 2 | Posició base | `goalkeeper in ready crouch, enormous leg guards together, huge gloves open, stick on the floor in front, imposing` |
+| `k_guardes` | 2 | Atura amb les guardes | `goalkeeper dropping to one knee and stopping the ball with the leg guards (not with the hands), stick down, concentrated face, impact flash` |
+| `k_dive` | 2 | Estirada | `goalkeeper flying sideways in a full horizontal dive, leg guard stretched out, stick extended, speed lines, extreme wide-angle perspective` |
 | `k_atrapa` | 2 | Aturada alta (xut de cullera, aixecat) | `goalkeeper stretching one arm and the stick high to knock down a lifted ball, body stretched upward, glove open but NOT holding the ball, tense face` |
 
 > Important: al hoquei patins els porters **no agafen la bola amb la mà** (és falta tècnica); només l'**aturen** amb el
 > cos i les guardes o la **desvien**. No generar mai un porter amb la bola agafada a la mà.
 
-### 4.3 Poses noves recomanades (per al bully i les faltes)
+### 4.3 Vistes noves que ja fa servir el joc (perspectives)
+
+El joc ja mostra aquestes vistes amb els gràfics vectorials provisionals; l'art final les ha de substituir.
+
+| Pose (codi) | Fotogrames | Vista | Prompt |
+|---|---|---|---|
+| `esquena` | 2 | Defensa **d'esquena** en primer pla, braços oberts | `viewed from directly behind, defender with arms spread wide to block, huge back filling the frame, plain back of the jersey with NO number, big quad skates seen from behind, low angle` |
+| `esq_xut0` | 2 | Xutador **d'esquena**, estic enrere (arma el xut) | `viewed from behind and slightly from the side, shooter with his stick low and pulled back, plain jersey back with NO number, shoulders tense, about to strike, the empty goal direction ahead of him` |
+| `esq_xut1` | 2 | Xutador d'esquena, xut fet | `viewed from behind, shooter following through, stick swung forward and up, body twisted, plain jersey back with NO number` |
+| `kf0` | 2 | Porter **de cara** (vist des del xutador) | `goalkeeper seen from the front, arms held wide with huge open gloves, enormous leg guards together, mask with visor and eyes glaring at the camera, chest protector in pure green #00FF00, stick across the floor, towering` |
+| `kf1` | 2 | Porter de cara, braços amunt | `goalkeeper seen from the front, both arms thrown high to block a high shot, huge gloves, leg guards, glaring through the mask` |
+| `idle_34` | 2 | Tres quarts davanters en contrapicat (portada, sacada) | `three-quarter front view from a very low angle, player towering over the camera, one skate enormous in the foreground, stick across the body` |
+| `bully` | 2 | Cara a cara | `face-off crouch (rink hockey bully), body bent forward, stick flat on the floor 20 cm from the ball, intense stare at the opponent, feet planted wide, dramatic low angle` |
+
+### 4.4 Poses noves recomanades (faltes)
 
 | Pose | Fotogrames | Prompt |
 |---|---|---|
-| `bully` | 2 | `face-off crouch (rink hockey bully), body bent forward, stick flat on the floor 20 cm from the ball, intense stare at the opponent, feet planted wide` |
-| `falta_rep` | 2 | `player knocked off balance after a foul, one hand on the floor, annoyed face, stick sliding away` |
-| `falta_fa` | 2 | `defender hooking the opponent's stick, slightly late, guilty wide-eyed look` |
-| `targeta` | 1 | `referee raising a blue card, whistle in mouth, black-and-white striped outfit, anime style` (vermella en una altra versió) |
+| `falta_rep` | 2 | `player knocked off balance after a foul, one hand on the floor, annoyed face, stick sliding away, dust shapes` |
+| `falta_fa` | 2 | `defender hooking the opponent's stick, slightly late, guilty wide-eyed look, sweat drop` |
 | `rebot` | 2 | `defender clearing a loose ball with a quick short swing, scrambling pose` |
 
-## 5. Jugades (una escena per jugada — les que veu el jugador)
+> Les targetes (blava/vermella) les ensenya l'àrbitre al **quadre-retrat** (§3), no a la pista.
 
-Cada jugada té de 4 a 5 beats (un per frase del narrador). Per a cada beat, composar **dues poses** del catàleg anterior
-al motor; només cal generar **un fotograma clau extra** per a les tècniques especials, que es mostren a pantalla gran.
+## 5. Jugades: perspectiva de cada escena
 
-### 5.1 Jugades normals (se serveixen amb les poses de la taula 4)
+El joc mostra cada jugada amb **càmeres diferents** (gir, ampliació i primers plans). L'art ha de permetre aquestes composicions: el sprite
+es retalla, gira i escala per codi, així que **cal generar la pose neta i completa**, i el joc fa el primer pla.
 
-| Jugada | Beats | Poses utilitzades |
+| Jugada | Perspectiva a la pantalla | Poses utilitzades |
 |---|---|---|
-| **Regat** | avança → el defensa surt → regat → el deixa enrere / li roba | `corre`, `defensa`, `driblat`, `cau` |
-| **Protegir** | avança → protegeix d'esquena | `corre`, `defensa` |
-| **Passada** | busca el company → passa → la bola viatja → la recull o la tallen | `idle`, `copeja`, `corre`, `defensa`, `cau` |
-| **Xut** | enfila → xut → la bola va → porter respon → resultat | `carrega`, `copeja`, `k_idle`, `k_dive`, `k_guardes`, `celebra` |
-| **Bully** | bàner → cara a cara → qui guanya | `bully`, `idle`, `cau` |
+| **Sacada** | Cercle central amb **només sacador i company** (sense rival, sense àrbitre); passada enrere cap a la càmera | `idle`, `copeja`, `corre` |
+| **Regat** | Persecució en contrapicat → el defensa creix des del fons → **primer pla extrem dels peus i la bola** → sortida o robada | `corre`, `defensa`, `driblat`, `cau` |
+| **Protegir** | Avança → protegeix d'esquena | `corre`, `defensa` |
+| **Passada** | Perspectiva forçada en diagonal: qui passa **enorme** a prop de la càmera, el receptor **petit** al fons; el defensa només surt si talla | `idle`, `carrega`, `copeja`, `corre`, `defensa`, `cau` |
+| **Xut ràpid / forçat / amb el patí** | **Des de darrere del xutador**: ell d'esquena en primer pla, la porteria al fons que s'apropa i el porter **de cara**; una sola escena | `esq_xut0`, `esq_xut1`, `kf0`, `kf1` |
+| **Xut de pala / cullera / especials** | **De costat en contrapicat**: primer pla del xutador, la pilota **surt de l'escena** i un tall diagonal porta a la **porteria en tres quarts** amb el porter | `carrega`, `copeja`, `k_idle`, `k_dive`, `k_guardes`, `celebra` |
+| **Bully** | Cara a cara | `bully`, `idle`, `cau` |
 
-### 5.2 Tècniques especials (un fotograma clau a pantalla gran, estil Tsubasa)
+### 5.1 Tècniques especials (un fotograma clau a pantalla gran, estil Tsubasa)
 
 Cada tècnica té un fotograma clau dramàtic (vista **més propera**, línies de velocitat, fons d'impacte). Generar la imatge
-amb el jugador corresponent de referència.
+amb el jugador corresponent de referència. Aquí **sí** que es pot afegir energia i efectes en un sol color pla, però l'equipació
+continua en colors clau.
 
 | Tècnica | Jugador | Prompt (després del bloc base i del jugador) |
 |---|---|---|
-| **Aixecada Fantasma** | Marc | `dramatic close-up key frame, Marc lifting the ball with a ghostly after-image trail of three blurred copies of himself, blue-white energy trail along the stick, manga speed lines, intense determined smile` |
-| **Fuetada de Mitja Pista** | Pau | `dramatic key frame, Pau unleashing a full-swing slap shot from midcourt, stick bending, shockwave ring around the ball, orange impact flash, speed lines toward the goal, gritted teeth` |
-| **Rebot de Tanca** | Jordi | `dramatic key frame, Jordi passing the ball against the wooden board, the black ball rebounding off the board with a bright flash and a curved trajectory line to a teammate, cold calculating look` |
-| **Estirada Fulminant** | Oriol | `dramatic key frame, Oriol in a full horizontal dive, glove and leg guard stretched to the limit, golden energy aura, speed lines, intense focused eyes` |
-| **Ganxo Olímpic** | Ramon | `dramatic key frame, Ramon in a deep hooking turn with the stick wrapped around the ball, blue-white sweep arc, sparks at the stick tip, hard tough face` |
-| **Canonada** | Xavi | `dramatic key frame, Xavi firing a cannon shot from far away, explosion of speed lines and a yellow-white trail behind the black ball, wind blowing his ponytail` |
+| **Aixecada Fantasma** | Marc | `dramatic extreme close-up key frame from below, Marc lifting the ball with a ghostly after-image trail of three blurred copies of himself, blue-white energy trail along the stick, radial manga speed lines, intense determined smile, the lifted ball huge in the foreground` |
+| **Fuetada de Mitja Pista** | Pau | `dramatic key frame, Pau unleashing a full-swing slap shot from midcourt, stick bending like a bow, shockwave ring around the ball, orange impact flash, speed lines toward the goal, gritted teeth, wide-angle foreshortening on the stick` |
+| **Rebot de Tanca** | Jordi | `dramatic key frame, Jordi passing the ball against the wooden board, the black ball rebounding off the board with a bright flash and a curved trajectory line to a teammate, cold calculating look, dutch angle` |
+| **Estirada Fulminant** | Oriol | `dramatic key frame, Oriol in a full horizontal dive, glove and leg guard stretched to the limit, golden energy aura, speed lines, intense focused eyes, extreme perspective with the glove huge in the foreground` |
+| **Ganxo Olímpic** | Ramon | `dramatic key frame, Ramon in a deep hooking turn with the stick wrapped around the ball, blue-white sweep arc, sparks at the stick tip, hard tough face, camera spiraling around him` |
+| **Canonada** | Xavi | `dramatic key frame, Xavi firing a cannon shot from far away, explosion of speed lines and a yellow-white trail behind the black ball, wind blowing his ponytail, low-angle` |
 
 ## 6. Elements i fons
 
@@ -152,27 +224,34 @@ amb el jugador corresponent de referència.
 |---|---|---|
 | **Bola** | 1 | `a small solid black rink hockey ball, glossy highlight, thick dark outline, transparent background` |
 | **Estic** | 1 | `short curved wooden rink hockey stick, light wood, tape at the grip, side view, transparent background` |
-| **Porteria** | 1 | `rink hockey goal, red frame, white net, low and wide (1.70 m x 1.05 m), front three-quarter view, transparent background` |
+| **Porteria de cara** | 1 | `rink hockey goal seen from the front, orange frame, white net, low and wide (1.70 m x 1.05 m), transparent background` |
+| **Porteria en tres quarts** | 1 | `rink hockey goal in three-quarter oblique view, orange frame, white net with depth, transparent background` |
 | **Pista (fons lateral)** | 1 | `side view of a rink hockey court, light parquet floor, wooden board with rounded corners, simple dark arena background, soft blur, very little crowd, no text` |
+| **Pista des de darrere** | 1 | `rink hockey court viewed from behind the shooter, parquet lines converging toward a far goal, wooden board, dark arena wall, no text` |
 | **Bàner de gol** | 1 | `bold comic-style GOL banner shape, yellow and red, manga burst, no letters (text added by the game)` |
 
 ## 7. Com treballar (ordre recomanat)
 
-1. Generar **cada jugador en `idle`** fins que la cara, el cabell i l'equipament siguin els bons.
+1. Generar **cada jugador en `idle`** fins que la cara, el cabell i les proporcions de manga siguin els bons, **amb l'equipació en colors clau**.
 2. Fixar-lo com a **referència** i generar les altres poses amb la mateixa referència i la mateixa llavor (*seed*).
 3. Per a cada acció, generar els **2 o 4 fotogrames** seguits i comprovar que els peus no «salten».
 4. Treure el fons i exportar PNG transparents a `assets/art/<equip>/<jugador>/`.
-5. Provar cada animació al joc alternant els fotogrames a 6–10 per segon.
-6. Registrar l'origen i la llicència de cada fitxer a `assets/provenance.yaml`.
+5. **Provar el recolorat** (`recolorEquip`, `src/ui/Recolor.ts`) amb la paleta sencera (§2): si una peça no canvia, o canvia la pell o la fusta, el sprite no és vàlid.
+6. Provar cada animació al joc alternant els fotogrames a 6–10 per segon i cada vista de la taula 5 en el seu context.
+7. Registrar l'origen i la llicència de cada fitxer a `assets/provenance.yaml`.
 
 ## 8. Llista de comprovació (abans d'acceptar un sprite)
 
-- [ ] Patins de **4 rodes** (no línia, no gel).
+- [ ] Patins de **4 rodes** (no línia, no gel); rodes blanques.
 - [ ] Genolleres i guants visibles.
-- [ ] Estic de **fusta corbat i curt**.
+- [ ] Estic de **fusta corbat i curt** (marró, no groc ni taronja).
 - [ ] **Bola negra.**
-- [ ] Mitjons de l'Alpicat **negres**.
+- [ ] **Estil manga exagerat:** cames molt llargues, mans i patins grossos, ulls enormes amb brillantor, perspectiva forta; no un dibuix «correcte» de perfil.
+- [ ] **Colors clau purs i plans:** samarreta magenta, pantalons cian, mitgetes grogues (porter: samarreta verda), només base i ombra.
+- [ ] **Cap altre element** magenta, cian, groc o verd.
+- [ ] **Sense números, logotips ni franges** a la roba.
+- [ ] Recolorat provat amb tota la paleta: només canvien la samarreta, els pantalons i les mitgetes.
 - [ ] Porter **sense la bola a la mà**.
 - [ ] Mateixa alçada i mateix quadre en totes les poses.
 - [ ] Fons transparent, sense text ni ombra al terra.
-- [ ] Estil anime (contorn gruixut, ombres planes), **no** pixel art.
+- [ ] Estil de línia gruixuda i ombres planes, **no** pixel art ni 3D.

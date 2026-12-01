@@ -3,6 +3,9 @@
 // es pot provar així. Cada prova obre un partit nou amb la mateixa llavor.
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
+import { recolorEquip, hsv } from '../../src/ui/Recolor';
+import { OPCIONS } from '../../src/core/MatchEngine';
+import { COLORS_PER_DEFECTE, KITS, distanciaColor, kitPropi, kitRival } from '../../src/data/equipament';
 import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
@@ -253,4 +256,36 @@ describe('regat guanyat', () => {
     aplicaResultat({ kind: 'dribble', att: rival, def: att, atkAct: 'regat', win: true, foul: false, special: null, res: 'win' } as any);
     expect(rival.vy).toBeGreaterThan(0); // l'equip 1 ataca cap a y = 40
   });
+});
+
+describe('equipació personalitzada', () => {
+  it("per defecte és la titular de l'Alpicat i el rival va de blau", () => {
+    expect(kitPropi(COLORS_PER_DEFECTE)).toMatchObject({ shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, trim: '#ffffff', keeper: KITS.home.keeper });
+    expect(kitRival(KITS.home.shirt)).toBe(KITS.rival);
+  });
+  it("el rival no es confon amb la samarreta triada i el porter evita el groc si la samarreta ho és", () => {
+    const blau = kitRival('#2d6cdf'); expect(blau.shirt).not.toBe('#2d6cdf'); expect(distanciaColor(blau.shirt, '#2d6cdf')).toBeGreaterThan(150);
+    expect(kitPropi({ shirt: '#f2c200', shorts: '#15151c', sock: '#15151c' })).toMatchObject({ keeper: '#24b070', trim: '#15151c' });
+  });
+  it('el partit usa els colors triats a OPCIONS', () => {
+    const abans = { ...OPCIONS.colors }; OPCIONS.colors.shirt = '#8a3fd1'; OPCIONS.colors.sock = '#f4f1ea';
+    try { nou(1); expect(state.teams[0].kit).toMatchObject({ shirt: '#8a3fd1', sock: '#f4f1ea' }); }
+    finally { Object.assign(OPCIONS.colors, abans); nou(1); }
+  });
+});
+
+describe("recolorat de l'equipació dels sprites (colors clau)", () => {
+  const px = (...c: number[][]) => new Uint8ClampedArray(c.flatMap(x => [...x, 255]));
+  const colors = { shirt: '#2d6cdf', shorts: '#f4f1ea', sock: '#f2c200', keeper: '#24b070' };
+  it('canvia cada color clau pel triat, conserva el to d\'ombra i no toca pell, fusta, negre ni blanc', () => {
+    const d = px([255, 0, 255], [178, 0, 178], [0, 255, 255], [255, 255, 0], [0, 255, 0], [240, 200, 160], [200, 146, 74], [20, 18, 31], [255, 255, 255]);
+    recolorEquip(d, colors);
+    expect([d[0], d[1], d[2]]).toEqual([0x2d, 0x6c, 0xdf]);                          // magenta pur → samarreta triada
+    expect(d[4]).toBeLessThan(0x2d); expect(d[6]).toBeLessThan(0xdf); expect(d[6]).toBeGreaterThan(0x80); // ombra: mateix color, més fosc
+    expect([d[8], d[9], d[10]]).toEqual([0xf4, 0xf1, 0xea]);                          // cian pur → pantalons
+    expect([d[12], d[13], d[14]]).toEqual([0xf2, 0xc2, 0x00]);                        // groc pur → mitgetes
+    expect([d[16], d[17], d[18]]).toEqual([0x24, 0xb0, 0x70]);                        // verd pur → samarreta del porter
+    for (const k of [5, 6, 7, 8]) { const o = k * 4; expect([d[o], d[o + 1], d[o + 2]]).toEqual([[240, 200, 160], [200, 146, 74], [20, 18, 31], [255, 255, 255]][k - 5]); }
+  });
+  it('detecta bé el to', () => { expect(Math.round(hsv(255, 0, 255)[0])).toBe(300); expect(Math.round(hsv(0, 255, 255)[0])).toBe(180); expect(Math.round(hsv(255, 255, 0)[0])).toBe(60); });
 });

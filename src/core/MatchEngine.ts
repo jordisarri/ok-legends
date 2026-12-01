@@ -12,7 +12,7 @@ import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, no
 import { beatPla } from './Beats';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
-import { KITS, EQUIP } from '../data/equipament';
+import { EQUIP, COLORS_PER_DEFECTE, kitPropi, kitRival } from '../data/equipament';
 import { obreMenuAccio, empenyMenu, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter } from './MenuModels';
 
 // Màquina d'estats del partit: PATINATGE (temps real al radar), DUEL (temps congelat, menú JRPG)
@@ -23,7 +23,8 @@ import { obreMenuAccio, empenyMenu, menuAtac, menuXuts, menuEspecial, menuDefens
 // en animacions i sons. Dependències globals: state, tune, rng, params, CONFIG (injectables).
 // Port: src/core/MatchEngine.ts.
 
-export const OPCIONS = { name: T.nomPerDefecte, kit: 'home' }; // nom i equipació triats al títol
+/** Nom de l'equip i colors de l'equipació (samarreta, pantalons, mitgetes) triats al títol. */
+export const OPCIONS = { name: T.nomPerDefecte, colors: { ...COLORS_PER_DEFECTE } };
 
 /** Cua d'esdeveniments cap a la capa visual (tremolor, partícules, sons...). */
 
@@ -43,9 +44,9 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string) {
 /** Crea un partit nou. L'estat és un objecte pla (serialitzable) per facilitar tests i el port. */
 export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
-  const kit0 = OPCIONS.kit === 'away' ? KITS.away : KITS.home;
+  const kit0 = kitPropi(OPCIONS.colors);
   const t0 = creaEquip(0, TEAMS.alpicat, kit0, (OPCIONS.name || '').trim() || T.nomPerDefecte);
-  const t1 = creaEquip(1, TEAMS.olimpic, KITS.rival, TEAMS.olimpic.name);
+  const t1 = creaEquip(1, TEAMS.olimpic, kitRival(kit0.shirt), TEAMS.olimpic.name);
   resetState({
     t: 0, mode: 'PATINATGE', half: 1, clock: tune.minuts_part * 60, tickT: 0, golden: false, goldenT: 0, playT: 0,
     score: [0, 0], teams: [t0, t1], players: [...t0.players, ...t1.players],

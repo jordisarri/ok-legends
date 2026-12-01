@@ -9,6 +9,7 @@ export const T: any = {
   teamName: "Nom de l'equip", kit: 'Equipació', kitHome: 'Titular', kitAway: 'Suplent',
   start: 'COMENÇA EL PARTIT', startKey: 'Enter: comença',
   half1: '1a PART', half2: '2a PART', golden: 'GOL D’OR',
+  kitPart: { shirt: 'SAMARRETA', shorts: 'PANTALONS', sock: 'MITGETES' } as Record<string, string>,
   fouls: 'FALTES', energy: 'Energia', tactic: 'TÀCTICA', action: 'ACCIÓ', tocaContinua: 'toca per continuar', triaCompany: 'TOCA EL COMPANY AL MAPA', pause: 'PAUSA',
   paused: 'Pausa', resume: 'P o toca: continua',
   powerPlay: 'POWER PLAY', blue: 'Targeta blava', red: 'Targeta vermella',
