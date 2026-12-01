@@ -1,7 +1,8 @@
 // Catàleg d'accions i taula pedra-paper-tisora (bonus en %), segons l'especificació d'hoquei patins
 // estil Captain Tsubasa III. Estadístiques: PAT patinatge · REG regat/control d'estic · PAS passada ·
 // XUT xut · BLQ bloqueig · ENT entrada/robatori; porter: BLC blocar · DES desviar. Les despeses són
-// punts d'energia (FRZ, sobre 500). `stat` pot ser una llista: es fa la mitjana.
+// punts d'energia (FRZ, sobre 500). Les accions bàsiques SEMPRE es poden fer (si falta energia, es gasta
+// la que queda i la FRZ baixa el rendiment); només les tècniques especials exigeixen tota l'energia. `stat` pot ser una llista: es fa la mitjana.
 // Correspon a data/actions.json del GDD.
 
 export const ACT: any = {
@@ -12,7 +13,7 @@ export const ACT: any = {
   xut_forcat:      { cat: 'SHOOT', kind: 'shot', name: 'Xut forçat', stat: 'XUT', cost: 130, mult: 1.0, foul: 0, verb: 'fa un xut forçat', hint: 'XUT contra BLQ: pot ser bloquejat' },
   // ---- Atac lliure
   conduir:         { cat: 'DRIBBLE', kind: 'dribble', name: 'Protegir la bola', stat: 'PAT', cost: 0, mult: 0.9, foul: 0, verb: 'protegeix la pilota d’esquena', hint: 'No costa energia' },
-  p_rasa:          { cat: 'PASS', kind: 'pass', name: 'Passada rasa', stat: 'PAS', cost: 30, mult: 1.05, foul: 0, verb: 'fa una passada rasa', hint: 'Ràpida i neta, arran de terra' },
+  p_rasa:          { cat: 'PASS', kind: 'pass', name: 'Passada rasa', stat: 'PAS', cost: 10, mult: 1.05, foul: 0, verb: 'fa una passada rasa', hint: 'Ràpida i neta, arran de terra' },
   p_aixecada:      { cat: 'PASS', kind: 'pass', name: 'Passada aixecada', stat: 'PAS', cost: 50, mult: 1.0, foul: 0, verb: 'fa una passada aixecada', hint: 'Supera els estics rivals' },
   p_tanca:         { cat: 'PASS', kind: 'pass', name: 'Passada a la tanca', stat: 'PAS', cost: 60, mult: 1.1, foul: 0, verb: 'fa una passada a la tanca', hint: 'Rebot a la fusta per sorprendre', bank: true },
   p_pati:          { cat: 'PASS', kind: 'pass', name: 'Passada amb el patí', stat: 'REG', cost: 30, mult: 1.0, foul: 0, verb: 'fa una passada amb el patí', hint: 'Toc de peu si l’estic és bloquejat', skate: true },
@@ -23,9 +24,9 @@ export const ACT: any = {
   // ---- Defensa (duel defensiu)
   d_entrada:       { cat: 'DEFENSE', kind: 'def', name: 'Entrada d’estic', stat: 'ENT', cost: 90, mult: 1.15, foul: 0.30, verb: 'va a per la bola amb l’estic', hint: 'ENT contra REG: risc de falta', blue: true },
   d_bloqueig:      { cat: 'DEFENSE', kind: 'def', name: 'Bloqueig de trajectòria', stat: 'BLQ', cost: 60, mult: 1.05, foul: 0.08, verb: 'tanca l’angle amb l’estic a terra', hint: 'BLQ contra PAS/XUT: talla passades i xuts' },
-  d_marcatge:      { cat: 'DEFENSE', kind: 'def', name: 'Marcatge / Aguantar posició', stat: 'PAT', cost: 20, mult: 0.95, foul: 0, verb: 'aguanta la posició', hint: 'PAT contra REG: sense risc' },
+  d_marcatge:      { cat: 'DEFENSE', kind: 'def', name: 'Marcatge / Aguantar posició', stat: 'PAT', cost: 0, mult: 0.95, foul: 0, verb: 'aguanta la posició', hint: 'PAT contra REG: sense risc' },
   // ---- Porter
-  k_bloca:         { cat: 'GOALKEEPER', kind: 'keeper', name: 'Blocar', stat: 'BLC', cost: 40, mult: 1.05, foul: 0, verb: 'bloca', hint: 'Atura i s’agafa la bola' },
+  k_bloca:         { cat: 'GOALKEEPER', kind: 'keeper', name: 'Blocar', stat: 'BLC', cost: 0, mult: 1.05, foul: 0, verb: 'bloca', hint: 'Atura i s’agafa la bola' },
   k_desvia:        { cat: 'GOALKEEPER', kind: 'keeper', name: 'Desviar amb les guardes', stat: 'DES', cost: 70, mult: 1.10, foul: 0, verb: 'desvia', hint: 'Allunya el perill, però deixa rebot' },
   // ---- Tècniques especials: copien una acció base i la milloren (cost 160-200 FRZ)
   sig_marc:  { base: 'regat', sig: true, cat: 'DRIBBLE', kind: 'dribble', name: 'Aixecada Fantasma', stat: 'REG', cost: 180, mult: 1.45, foul: 0, verb: 'fa l’Aixecada Fantasma', hint: 'Marc: gairebé imparable', effect: 'AIXECADA_IMPARABLE' },

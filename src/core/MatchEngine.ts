@@ -78,6 +78,7 @@ export function sacada(equip) {
   const c = fs.find(p => p.role === 'ALA_ESQUERRE') || fs[0];
   c.x = 10; c.y = 20 + (equip === 0 ? 0.5 : -0.5);
   donaBola(c);
+  for (const p of state.players) p.stamina = Math.min(p.maxStamina, p.stamina + 100); // a cada sacada es recupera una mica
   state.ctrl = null; state.target = null; state.duelCool = 1.2;
   actualitzaControl();
   emet('SACADA', { equip });
@@ -223,7 +224,8 @@ export function acabaPart() {
   if (state.half === 1) {
     emet('PART', { half: 1 });
     iniciaBanner({ clau: 'descans', dur: 2.0, color: '#7fd1ff', despres: () => {
-      state.half = 2; state.clock = tune.minuts_part * 60; state.teams[0].fouls = 0; state.teams[1].fouls = 0;
+      state.half = 2; state.clock = tune.minuts_part * 60; for (const p of state.players) p.stamina = p.maxStamina; // el descans recupera tota la FRZ
+      state.teams[0].fouls = 0; state.teams[1].fouls = 0;
       state.teams[1].formation = 'PRESSIO_ALTA'; // el rival aprieta a la 2a part
       sacada(1); state.mode = 'PATINATGE'; state.sceneReq = 'halftime';
     } });

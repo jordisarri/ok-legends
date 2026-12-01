@@ -85,7 +85,7 @@ export function jugadaLliureIA(c) {
 /** Tria la jugada d'atac del rival: xut a prop de la porteria, a vegades passada, sinó regat. */
 export function planificaAtacIA(d) {
   const c = d.att, dg = Math.abs(c.y - atacPorteriaY(c.team)), marcat = !!d.def;
-  const potPagar = a => c.stamina >= ACT[a].cost;
+  const potPagar = a => !ACT[a].sig || c.stamina >= ACT[a].cost;
   const signatura = cat => c.sig.find(s => ACT[s].cat === cat && potPagar(s));
   let act = null;
   if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? pick(['p_rasa', 'p_aixecada', 'p_tanca']) : null; }
@@ -121,7 +121,7 @@ export function objectiuPassada(c) {
 /** El rival tria com defensa: amb una probabilitat creixent encerta la contra, si no, a l'atzar. */
 export function triaDefensaIA(def, atkId, pool) {
   const base = ACT[atkId].base || atkId;
-  const ok = pool.filter(a => def.stamina >= ACT[a].cost);
+  const ok = pool.filter(a => !ACT[a].sig || def.stamina >= ACT[a].cost);
   const cand = ok.length ? ok : [pool[0]];
   if (rng() < probLecturaIA()) {
     let millor = cand[0], bv = 1e9;

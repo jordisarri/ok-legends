@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { nouPartit, pasPartit, donaBola, resultatXut } from '../../src/core/MatchEngine';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
-import { botonsMenu, escullBoto, menuActual } from '../../src/core/MenuModels';
+import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter } from '../../src/core/MenuModels';
 
 const nou = (llavor = 1): void => { setSeed(llavor); nouPartit(); };
 
@@ -101,5 +101,17 @@ describe('xuts que van fora', () => {
     resultatXut({ att, def, atkAct: 'x_slap', res: 'fora' } as any);
     expect(state.ball.carrier).toBeNull();
     for (let i = 0; i < 300; i++) { pasPartit(1 / 60); expect(state.ball.y).toBeGreaterThanOrEqual(0); expect(state.ball.y).toBeLessThanOrEqual(40); }
+  });
+});
+
+describe('energia (FRZ)', () => {
+  it('amb 0 de FRZ sempre queda alguna opció disponible a tots els menús', () => {
+    nou(1); const a = state.teams[0].players[2], r = state.teams[1].players[1], k = state.teams[0].players[0];
+    for (const p of state.players) p.stamina = 0; a.x = 10; a.y = 20; r.x = 10.5; r.y = 20.5;
+    const lliures = (m: any) => m.items.filter((i: any) => i.enabled !== false).length;
+    expect(lliures(menuAtac({ att: a, def: r, manual: true, special: null }))).toBeGreaterThan(0);
+    expect(lliures(menuAtac({ att: a, def: null, manual: true, special: null }))).toBeGreaterThan(0);
+    expect(lliures(menuDefensa({ att: r, def: a, atkAct: 'regat' }))).toBeGreaterThan(0);
+    expect(lliures(menuPorter({ att: r, def: k, atkAct: 'x_ras' }))).toBeGreaterThan(0);
   });
 });

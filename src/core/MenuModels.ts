@@ -31,9 +31,11 @@ export function escullBoto(it, i) {
 export function teclaMenu(i) { const m = menuActual(); if (!m || state.introT > 0) return; escullBoto(botonsMenu(m)[i], i); }
 
 // ---------------------------------------------------------------- constructors de menús
+/** Una acció es pot fer si és bàsica (sempre) o, si és una tècnica especial, si hi ha tota l'energia. */
+export const potUsar = (p, id) => !ACT[id].sig || p.stamina >= ACT[id].cost;
 export const botoAccio = (d, id, on) => {
   const A = ACT[id];
-  return { label: A.name, sub: `${T.energy} ${A.cost} · ${A.hint}`, enabled: d.att.stamina >= A.cost, accent: A.cat, on: () => on(id) };
+  return { label: A.name, sub: `${T.energy} ${A.cost} · ${A.hint}`, enabled: potUsar(d.att, id), accent: A.cat, on: () => on(id) };
 };
 export function triaAtac(d, id) {
   d.atkAct = id; d.kind = ACT[id].kind;
@@ -100,12 +102,12 @@ export function menuEspecial(d) {
 export function menuDefensa(d) {
   const p = d.def;
   return { title: `${p.name} #${p.number}`, sub: `${T.rivalPrepares} ${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'DEFENSE', headline: T.yourTurnDef,
-    items: POOL_DEF.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: p.stamina >= ACT[id].cost, accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
+    items: POOL_DEF.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
 }
 export function menuPorter(d) {
   const p = d.def, ids = POOL_PORTER.concat(p.sig.filter(s => ACT[s].cat === 'GOALKEEPER'));
   return { title: `${p.name} #${p.number}`, sub: `${T.rivalPrepares} ${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'GOALKEEPER', headline: T.yourTurnKeeper,
-    items: ids.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: p.stamina >= ACT[id].cost, accent: 'GOALKEEPER', on: () => defensorDecideix(d, id) })) };
+    items: ids.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'GOALKEEPER', on: () => defensorDecideix(d, id) })) };
 }
 export function menuTactica() {
   const tm = state.teams[0];
