@@ -9,6 +9,9 @@ defecte: català.
 
 ## Com executar-lo
 
+**Més pràctic:** doble clic a `Jugar.bat` (a l'arrel). Obre el joc al navegador i el servidor es recarrega sol
+quan canvies codi; no cal compilar. (L'`index.html` de l'arrel NO s'obre directament: carrega TypeScript.)
+
 ```powershell
 npm run dev          # servidor de desenvolupament (http://localhost:5173)
 npm test             # proves del nucli (Vitest) i d'arrencada (Playwright)
