@@ -11,6 +11,8 @@ export const W = 360, H = 640, TOP_H = 352;
  * Lateral: MARGE per banda. Inferior: H - MARGE_BAIX.
  */
 export const MARGE = 22, MARGE_BAIX = 22;
+/** La part de dalt (0..TOP_H) és només per a l'acció. Sota hi ha una franja petita de marcador (BARRA_Y..BAIX_Y) i després els textos, el menú i el mapa. */
+export const BARRA_Y = 352, BAIX_Y = 388;
 /** Zona segura de la meitat inferior (menú, narrador, mapa i botons): x de MARGE a W - MARGE, y fins a H - MARGE_BAIX. */
 export const SEGUR = { x: MARGE, w: W - 2 * MARGE, y1: H - MARGE_BAIX };
 /** Factor de supermostreig: el joc es renderitza a Z vegades la mida lògica. */

@@ -2,23 +2,23 @@
 // de l'usuari ataca cap a la dreta), el nom i l'energia del jugador que controles, el botó d'ACCIÓ i la
 // pausa. Cap número ni posició. Tocar o arrossegar pel mapa mou el jugador cap a aquell punt.
 import * as Phaser from 'phaser';
-import { COL, MARGE, estilText, finestra, barra } from './Estil';
+import { COL, MARGE, BAIX_Y, estilText, finestra, barra } from './Estil';
 import { state, tune } from '../core/rt';
 import { rivalProper, dist, jugadorsPista } from '../core/MatchEngine';
 import { T } from '../i18n/ca';
 import { SUPERFICIES, PISTA_ACTUAL } from '../data/pistes';
 
 /** Mapa: 7,7 píxels per metre; la seva vora (4 px) queda dins la zona segura (a MARGE de les vores); la pista de 40 m va d'esquerra (la teva porteria) a dreta (la del rival). */
-export const RADAR = { x: MARGE + 4, y: 362, w: 308, h: 154, k: 7.7 };
+export const RADAR = { x: MARGE + 4, y: BAIX_Y + 2, w: 308, h: 154, k: 7.7 };
 /** Posició de la pista (x = amplada 0..20, y = llargada 0..40) al mapa: l'atac de l'usuari (y → 0) va cap a la dreta. */
 export const ptRadar = (x: number, y: number) => ({ x: RADAR.x + (40 - y) * RADAR.k, y: RADAR.y + x * RADAR.k });
 export const metresDeRadar = (px: number, py: number) => ({ x: (py - RADAR.y) / RADAR.k, y: 40 - (px - RADAR.x) / RADAR.k });
 export const dinsRadar = (px: number, py: number) => px >= RADAR.x - 4 && px <= RADAR.x + RADAR.w + 4 && py >= RADAR.y - 4 && py <= RADAR.y + RADAR.h + 4;
 export const BOTONS = {
-  act: { id: 'act', x: 166, y: 530, w: 360 - MARGE - 166, h: 56 },
-  pau: { id: 'pau', x: 166, y: 592, w: 360 - MARGE - 166, h: 26 },
+  act: { id: 'act', x: 166, y: 546, w: 354 - 166, h: 56 },
+  pau: { id: 'pau', x: 166, y: 606, w: 354 - 166, h: 28 },
 };
-export const BOTO_ENRERE = { id: 'enrere', x: 360 - MARGE - 78, y: 584, w: 78, h: 30 };
+export const BOTO_ENRERE = { id: 'enrere', x: 354 - 78, y: 604, w: 78, h: 30 };
 export const dinsBoto = (b: { x: number; y: number; w: number; h: number }, x: number, y: number) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
 export const proximaFalta = (f: number): number => (f < tune.free_hit_from ? tune.free_hit_from : tune.free_hit_from + Math.ceil((f - tune.free_hit_from + 1) / tune.free_hit_every) * tune.free_hit_every);
 const hexN = (s: string): number => parseInt(s.replace('#', ''), 16);
@@ -103,8 +103,8 @@ export class BottomRadarView {
         g.lineStyle(3, marcat ? 0xffb43b : 0x5ee08a, 1); g.strokeCircle(q.x, q.y, r); g.fillStyle(marcat ? 0xffb43b : 0x5ee08a, 0.25); g.fillCircle(q.x, q.y, r);
       }
       const a = ptRadar(el.d.att.x, el.d.att.y); g.lineStyle(2, 0xffffff, 0.9); g.strokeCircle(a.x, a.y, 13);
-      finestra(g, MARGE, 530, 360 - 2 * MARGE, 88, 0x5ee08a);
-      this.t('hint', 138, 556, T.triaCompany, 9, COL.verd, 0.5); this.t('hintC', 138, 584, 'verd = lliure · taronja = marcat', 7, COL.gris, 0.5);
+      finestra(g, 6, 546, 348, 88, 0x5ee08a);
+      this.t('hint', 138, 570, T.triaCompany, 9, COL.verd, 0.5); this.t('hintC', 138, 598, 'verd = lliure · taronja = marcat', 7, COL.gris, 0.5);
       finestra(g, BOTO_ENRERE.x, BOTO_ENRERE.y, BOTO_ENRERE.w, BOTO_ENRERE.h, 0x8890c0); this.t('enrere', BOTO_ENRERE.x + BOTO_ENRERE.w / 2, BOTO_ENRERE.y + 15, 'ENRERE', 7, COL.blanc, 0.5);
       return;
     }
@@ -112,11 +112,11 @@ export class BottomRadarView {
 
     // controls: jugador (només el nom i l'energia), botó d'acció gran i pausa
     const cc = state.ctrl, tm0 = state.teams[0], tm1 = state.teams[1];
-    finestra(g, MARGE, 530, 140, 88, cc ? hexN(tm0.kit.shirt) : 0xffffff);
+    finestra(g, 6, 546, 156, 88, cc ? hexN(tm0.kit.shirt) : 0xffffff);
     if (cc) {
-      this.t('cNom', MARGE + 10, 550, cc.name.toUpperCase().slice(0, 11), 9, COL.groc); this.t('cEn', MARGE + 10, 570, T.energy.toUpperCase(), 7, COL.blau);
-      barra(g, MARGE + 10, 580, 120, 9, cc.stamina / cc.maxStamina);
-      const f0 = tm0.fouls, f1 = tm1.fouls; this.t('fal', MARGE + 10, 600, `${T.fouls.toLowerCase()} ${f0}/${proximaFalta(f0)} · ${f1}/${proximaFalta(f1)}`, 7, COL.gris);
+      this.t('cNom', MARGE + 10, 562, cc.name.toUpperCase().slice(0, 11), 9, COL.groc); this.t('cEn', MARGE + 10, 581, T.energy.toUpperCase(), 7, COL.blau);
+      barra(g, MARGE + 10, 591, 120, 9, cc.stamina / cc.maxStamina);
+      const f0 = tm0.fouls, f1 = tm1.fouls; this.t('fal', MARGE + 10, 608, `${T.fouls.toLowerCase()} ${f0}/${proximaFalta(f0)} · ${f1}/${proximaFalta(f1)}`, 7, COL.gris);
     }
     const teva = state.ball.carrier === cc && cc && rivalProper(cc) && dist(rivalProper(cc), cc) < 5, rival = c && c.team === 1 && cc && dist(c, cc) < 5;
     this.boto(BOTONS.act, 0xff5470, !!(teva || rival)); this.t('act', BOTONS.act.x + BOTONS.act.w / 2, BOTONS.act.y + 28, T.action, 11, COL.blanc, 0.5);
