@@ -248,7 +248,7 @@ export class TopCinematicView {
     this.camN(0, 1.1, 150, 200);
     if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(bola0.x, bola0.y, 2.6); }                       // xiulet: només el sacador
     else if (b === 1) { const q = { x: lerp(bola0.x, 340, e), y: lerp(bola0.y, bolaM.y, e), s: 2.6 };   // passada enrere: la pilota creua la pantalla cap al company
-      this.spn('att', a, p < 0.35 ? 'copeja' : 'idle', A.x, A.y, A.s, 1); this.bn(q.x, q.y, q.s); }
+      this.spn('att', a, p < 0.35 ? 'passada' : 'idle', A.x, A.y, A.s, 1); this.bn(q.x, q.y, q.s); }
     else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(-30, bolaM.x, w), y: bolaM.y, s: 2.6 };   // el company la rep patinant (l'altre jugador ja no es veu)
       this.spn('tg', m, 'patina_2', M.x, M.y, M.s, 1); this.bn(q.x, q.y, q.s); }
   }
@@ -315,13 +315,13 @@ export class TopCinematicView {
       if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
     } else if (b === 1) { // passa: primer pla del xutador amb l'estic enrere
       this.camN(-9, 1.5, P0.x + 70, 270);
-      this.spn('att', att, p < 0.7 ? 'carrega' : 'copeja', P0.x, P0.y, P0.s, 1); this.bn(b0.x, b0.y, 2.9);
+      this.spn('att', att, p < 0.7 ? 'driblat' : 'passada', P0.x, P0.y, P0.s, 1);   // passada: prepara amb l'estic baix i escombra (pose pròpia) this.bn(b0.x, b0.y, 2.9);
       if (tg) this.spn('tg', tg, 'idle', P1.x, P1.y, P1.s, 1);
       if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
     } else if (b === 2) { // la pilota viatja (la càmera la segueix): avança sola
       const w = ok ? e : e * WI, q = bola(w);
       this.camN(lerp(-9, 4, e), lerp(1.5, 1.1, e), lerp(P0.x + 70, 235, e), lerp(275, 262, e));
-      this.spn('att', att, p < 0.35 ? 'copeja' : 'idle', P0.x, P0.y, P0.s, 1);
+      this.spn('att', att, p < 0.35 ? 'passada' : 'idle', P0.x, P0.y, P0.s, 1);
       if (tg) this.spn('tg', tg, ok ? this.cadencia(3) : 'idle', P1.x, P1.y, P1.s, 1);
       if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
       const q2 = bola(Math.min(1, w + 0.03)); this.bolaAnime(this.N(q.x), q.y, q.s, this.angVol(q.x, q.y, q2.x, q2.y), 0.8);

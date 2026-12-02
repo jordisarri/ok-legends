@@ -6,6 +6,7 @@ import { TSUBASA } from '../look';
 import { COL, MARGE, BAIX_Y, estilText, finestra, barra } from './Estil';
 import { state, tune } from '../core/rt';
 import { rivalProper, dist, jugadorsPista } from '../core/MatchEngine';
+import { accioPossible } from '../core/MenuModels';
 import { T } from '../i18n/ca';
 import { SUPERFICIES, PISTA_ACTUAL } from '../data/pistes';
 
@@ -120,6 +121,7 @@ export class BottomRadarView {
       barra(g, MARGE + 10, 591, 120, 9, cc.stamina / cc.maxStamina);
     }
     const teva = state.ball.carrier === cc && cc && rivalProper(cc) && dist(rivalProper(cc), cc) < 5, rival = c && c.team === 1 && cc && dist(c, cc) < 5;
-    this.boto(BOTONS.act, 0xff5470, !!(teva || rival)); this.t('act', BOTONS.act.x + BOTONS.act.w / 2, BOTONS.act.y + 28, T.action, 11, COL.blanc, 0.5);
+    const pot = accioPossible(); void rival;   // ACCIÓ només s'activa quan hi ha acció possible (tens la pilota); si no, apagat
+    this.boto(BOTONS.act, pot ? 0xff5470 : 0x3a3f5c, !!(pot && teva)); this.t('act', BOTONS.act.x + BOTONS.act.w / 2, BOTONS.act.y + 28, T.action, 11, pot ? COL.blanc : '#5c6285', 0.5);
   }
 }

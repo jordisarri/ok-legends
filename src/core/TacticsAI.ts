@@ -45,9 +45,9 @@ export function movimentIA(dt: number) {
       if (b.carrier === p) { portadorIA(p, dt); continue; }
       if (b.recv === p) { mouA(p, b.x + b.vx * 0.3, b.y + b.vy * 0.3, dt, vel * 1.05); continue; }
       let objectiu = posicioBase(p);
-      if (!b.carrier && t === 1) { // bola solta: la persegueix el rival més proper; l'equip de l'usuari no la persegueix sol: l'ha d'anar a buscar l'usuari movent-se
+      if (!b.carrier) { // bola solta: hi va el més proper de cada equip (a l'equip de l'usuari, el company més proper que no controla l'usuari)
         let prop = null, pd = 1e9;
-        for (const q of fs) { const d = Math.hypot(q.x - b.x, q.y - b.y); if (d < pd) { pd = d; prop = q; } }
+        for (const q of fs) { if (t === 0 && q === state.ctrl) continue; const d = Math.hypot(q.x - b.x, q.y - b.y); if (d < pd) { pd = d; prop = q; } }
         if (prop === p) objectiu = { x: b.x, y: b.y };
       } else if (b.carrier && b.carrier.team !== t) { // el rival té la bola: el més proper pressiona
         const c = b.carrier;
@@ -69,12 +69,16 @@ export function movimentIA(dt: number) {
 /** El rival amb bola avança cap a la porteria, esquivant el defensa més proper. */
 export function portadorIA(c: Jugador, dt: number) {
   const gy = atacPorteriaY(c.team);
-  let tx = 10 + Math.sin(state.t * 0.7) * 3.5, ty = gy + (c.team === 0 ? 6 : -6);
-  const o = rivalProper(c);
-  if (o && dist(o, c) < 5) tx = c.x + (c.x >= o.x ? 4 : -4);
+  let tx = 10 + Math.sin(state.t * 0.7 + c.id * 1.9) * 3.5, ty = gy + (c.team === 0 ? 6 : -6);   // cada portador fa la seva ziga-zaga
+  const o = rivalProper(c), ca = c as any;
+  if (o && dist(o, c) < 5) { // finta: tria un costat i el manté una estona (si no, tremola quan està alineat amb el defensa)
+    ca.fintaT = (ca.fintaT || 0) - dt; if (ca.fintaT <= 0) { ca.fintaDir = c.x >= o.x ? 1 : -1; ca.fintaT = 0.8; }
+    tx = c.x + ca.fintaDir * 4;
+  }
   mouA(c, clamp(tx, 2, 18), ty, dt, velocitat(c));
   c.act += dt;
-  if (c.act > tune.ai_act_interval && state.mode === 'PATINATGE' && state.duelCool <= 0) {
+  const interval = Math.abs(c.y - gy) < 9 ? Math.min(1.8, tune.ai_act_interval) : tune.ai_act_interval;   // a prop de la porteria decideix abans (no es queda plantat)
+  if (c.act > interval && state.mode === 'PATINATGE' && state.duelCool <= 0) {
     c.act = 0;
     if (!o || dist(o, c) > tune.duel_radius + 0.2) jugadaLliureIA(c);
   }

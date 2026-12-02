@@ -125,6 +125,10 @@ export function menuTactica() {
   return { title: T.tacticsTitle, sub: tm.name, actor: state.ctrl, accent: 'PASS', headline: '', items };
 }
 /** Botó «ACCIÓ / PAUSA»: amb bola obre el menú d'atac; sense bola, la tàctica de l'equip. */
+/** Hi ha alguna acció per triar ara: l'usuari té la pilota amb el jugador que controla (passar, xutar, regatejar...). */
+export function accioPossible(): boolean {
+  const b = state.ball; return state.mode === 'PATINATGE' && !!b.carrier && b.carrier.team === 0 && !b.carrier.keeper && b.carrier === state.ctrl;
+}
 export function obreMenuAccio() {
   if (state.mode !== 'PATINATGE') return;
   const b = state.ball;

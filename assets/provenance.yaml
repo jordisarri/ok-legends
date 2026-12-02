@@ -390,3 +390,6 @@
 
 - path: assets/art/manga/jugador/patinac_00..11.png, assets/art/manga/jugador_v/patinac_00..11_v2..v4.png
   source: AutoSprite (turbo custom animation, 12 frames, loop) from driblat and driblat_v2..v4; sliced and aligned (feet at 471)
+
+- path: assets/art/manga/jugador/passada.png, assets/art/manga/jugador_v/passada_v2..v4.png
+  source: AutoSprite generate_pose (sweeping flat pass) from driblat and driblat_v2..v4; prepare_sprites.py; shown at 1.3x (escalaExtra)

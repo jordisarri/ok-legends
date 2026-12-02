@@ -41,12 +41,20 @@ const PUNTA: Record<string, [number, number]> = {
   xut_lliscant_carrega: [430, 455], xut_lliscant_copeja: [487, 52], esq_xut0: [380, 440], esq_xut1: [443, 36],
 };
 // el cicle de patinar porta la pilota a la pala, al mateix lloc a tots els fotogrames (perquè no tremoli)
+PUNTA.passada = [470, 455];
 for (let i = 0; i < 12; i++) PUNTA[`patinac_${String(i).padStart(2, '0')}`] = [494, 446];
+/**
+ * Poses que el PNG no pot dibuixar a la mida de les altres sense sortir del quadre (p. ex. la passada, molt allargada): el joc les
+ * mostra més grans perquè el jugador faci la mateixa alçada que a la resta de poses.
+ */
+const ESCALA_EXTRA: Record<string, number> = { passada: 1.3 };
+export const escalaExtra = (nom: string): number => ESCALA_EXTRA[nom.replace(/_v\d+$/, '')] ?? 1;
 /** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
 export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
   const n = nomPng(pose), t = n ? PUNTA[n] : undefined;
   if (!t) return { x: 22 * cara, y: -1.5 };
-  return { x: ((t[0] - 256) / PX) * cara, y: (t[1] - BASE * 512) / PX };
+  const k = escalaExtra(n as string);
+  return { x: ((t[0] - 256) / PX) * cara * k, y: ((t[1] - BASE * 512) / PX) * k };
 }
 /** On es dibuixa el número del jugador a les vistes d'esquena (centre de la samarreta), en píxels del PNG. */
 export const NUM_ESQUENA: Record<string, [number, number]> = { esquena: [265, 162], esq_xut0: [313, 166], esq_xut1: [288, 164] };
@@ -66,7 +74,7 @@ export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit): string
   c.drawImage(font, 0, 0);
   const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper, hair: kit.hair, skin: kit.skin }); c.putImageData(dades, 0, 0);
   const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
-  (tex as any).customData = { u: cv.width / QUADRE, ox: 0.5, oy: BASE };
+  (tex as any).customData = { u: cv.width / QUADRE / escalaExtra(nom), ox: 0.5, oy: BASE };
   return clau;
 }
 /** Píxels de textura per unitat lògica d'una textura (els PNG i els vectors en tenen de diferents). */
@@ -85,5 +93,5 @@ export function ajustaSprite(scene: Phaser.Scene, spr: Phaser.GameObjects.Image,
 
 /** Dóna a les textures PNG sense recolorar (porteries) les dades d'escala i origen (cridar un cop carregades, a BootScene.create). */
 export function preparaTextures(scene: Phaser.Scene): void {
-  for (const nom of Object.keys(IMATGES)) { if (nom.startsWith('fons_')) continue; const t = scene.textures.get('png_' + nom) as any; if (t && t.key !== '__MISSING') t.customData = { u: 512 / QUADRE, ox: 0.5, oy: BASE }; }
+  for (const nom of Object.keys(IMATGES)) { if (nom.startsWith('fons_')) continue; const t = scene.textures.get('png_' + nom) as any; if (t && t.key !== '__MISSING') t.customData = { u: 512 / QUADRE / escalaExtra(nom), ox: 0.5, oy: BASE }; }
 }
