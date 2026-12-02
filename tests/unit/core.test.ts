@@ -78,10 +78,10 @@ describe('faltes', () => {
 });
 
 describe('ritme pausat (Captain Tsubasa III)', () => {
-  it('el rellotge baixa de segon en segon (continu) i cada part dura 3 minuts', () => {
-    nou(1); expect(state.clock).toBe(180); const abans = state.clock; state.duelCool = 99;
+  it('el rellotge baixa de segon en segon (continu) i cada part marca 20 minuts i dura 2 minuts reals', () => {
+    nou(1); expect(state.clock).toBe(1200); const abans = state.clock; state.duelCool = 99;
     for (let i = 0; i < 60 * 5; i++) { if (state.mode === 'PATINATGE') pasPartit(1 / 60); }
-    expect(abans - state.clock).toBeCloseTo(5, 1);
+    expect(abans - state.clock).toBeCloseTo(50, 0);
   });
   it("la FRZ baixa en patinar i es recupera quan el jugador s'atura", () => {
     nou(1); state.duelCool = 99; const c = state.ctrl; state.target = { x: c.x, y: c.y - 8 };

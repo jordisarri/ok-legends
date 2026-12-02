@@ -3,7 +3,7 @@
 // una barra en diagonal, cost d'energia i ajuda de l'opció). Mostra només el MODEL que construeix el
 // nucli (core/MenuModels.ts); no decideix res de la partida.
 import * as Phaser from 'phaser';
-import { COL, COLOR_CAT, MARGE, BAIX_Y, estilText, finestra, barra } from './Estil';
+import { COL, FONT_UI, COLOR_CAT, MARGE, BAIX_Y, estilText, finestra, barra } from './Estil';
 import { state } from '../core/rt';
 import { botonsMenu, menuActual, escullBoto } from '../core/MenuModels';
 import { emet } from '../core/MatchEngine';
@@ -36,7 +36,7 @@ export class TacticalMenu {
     this.g = scene.add.graphics().setDepth(80);
     this.ajuda = scene.add.text(0, 0, '', estilText(7, COL.gris)).setVisible(false);
     this.esq = [0, 1, 2, 3, 4].map(() => scene.add.text(0, 0, '', estilText(8, COL.blanc)).setDepth(90));
-    this.est = Array.from({ length: 19 }, (_, i) => scene.add.text(0, 0, '', estilText(i === 18 ? 6 : (i % 3 === 0 ? 7 : 8), COL.blanc)).setDepth(90));
+    this.est = Array.from({ length: 19 }, (_, i) => scene.add.text(0, 0, '', estilText(i === 18 ? 7 : (i % 3 === 0 ? 6 : 12), COL.blanc)).setDepth(90));
     this.cos = scene.add.image(0, 0, 'fons_color').setDepth(90).setVisible(false);
     this.mostra(false);
   }
@@ -50,7 +50,7 @@ export class TacticalMenu {
     for (const t of [...this.fila, ...this.cost, ...this.cap]) t.destroy();
     this.fila = []; this.cost = []; this.cap = [];
     const items = botonsMenu(m);
-    this.cap.push(this.scene.add.text(X0 + 14, Y0 + 12, (m.title || '').toUpperCase(), estilText(16, COL.blanc, { fontSize: '22px', strokeThickness: 4 })).setDepth(90));
+    this.cap.push(this.scene.add.text(X0 + 14, Y0 + 12, (m.title || '').toUpperCase(), estilText(16, COL.blanc, { fontFamily: FONT_UI, fontStyle: 'bold', fontSize: '24px', strokeThickness: 4 })).setDepth(90));
     this.cap.push(this.scene.add.text(X0 + 14, Y0 + 38, m.sub || '', estilText(8, COL.groc)).setDepth(90));
     items.forEach((it: any, i: number) => {
       const y = Y0 + YF + i * FILA;
@@ -93,8 +93,7 @@ export class TacticalMenu {
       this.esq[0].setText(String(p.name).toUpperCase().slice(0, 10)).setPosition(XL + 8, Y0 + 22 + desl);
       this.esq[1].setText(T.energy.toUpperCase()).setPosition(XL + 8, Y0 + 44 + desl).setColor(COL.blau);
       barra(g, XL + 8, Y0 + 58, WL - 16, 9, p.stamina / p.maxStamina);
-      this.esq[2].setText('');
-      this.estadistiques(p, m, desl);
+            this.estadistiques(p, m, desl);
     }
   }
 
@@ -112,14 +111,16 @@ export class TacticalMenu {
     else files = atac
       ? [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.regat, v(p, 'REG'), rival ? contra(rival) : null], [T.estad.passada, v(p, 'PAS'), rival ? contra(rival) : null], [T.estad.xut, v(p, 'XUT'), rival ? contra(rival) : null]]
       : [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.defensa, defensa(p), rival ? atacNivell(rival) : null]];
-    this.est[18].setText(rival ? rival.name.toUpperCase().slice(0, 9) : '').setColor(COL.gris).setOrigin(1, 0).setPosition(XL + WL - 8, Y0 + 84 + desl);
+    // capçalera de columnes: «TU» (el jugador que actua) i el nom del rival, damunt dels seus números
+    this.esq[2].setText(rival ? 'TU' : '').setColor(COL.blau).setOrigin(1, 0).setPosition(XL + 54, Y0 + 80 + desl);
+    this.est[18].setText(rival ? rival.name.toUpperCase().slice(0, 8) : '').setColor(COL.groc).setOrigin(1, 0).setPosition(XL + WL - 8, Y0 + 80 + desl);
     this.est.forEach((t, i) => { if (i < 18) t.setText(''); });
     files.forEach(([nom, mine, theirs], i) => {
-      const y = Y0 + 104 + i * 17 + desl, a = Math.round(mine), b = theirs == null ? null : Math.round(theirs);
-      const col = b == null ? COL.blanc : a > b ? COL.verd : a < b ? COL.roig : COL.blanc;
+      const y = Y0 + 96 + i * 30 + desl, a = Math.round(mine), b = theirs == null ? null : Math.round(theirs);
+      const colA = b == null ? COL.blanc : a > b ? COL.verd : a < b ? COL.roig : COL.blanc, colB = b == null ? COL.blanc : b > a ? COL.verd : b < a ? COL.roig : COL.blanc;   // cada número en verd si guanya i en vermell si perd (també el del rival)
       this.est[i * 3].setText(nom).setColor(COL.gris).setOrigin(0, 0).setPosition(XL + 8, y);
-      this.est[i * 3 + 1].setText(String(a)).setColor(col).setOrigin(1, 0).setPosition(XL + 84, y);
-      this.est[i * 3 + 2].setText(b == null ? '' : String(b)).setColor(COL.gris).setOrigin(1, 0).setPosition(XL + WL - 8, y);
+      this.est[i * 3 + 1].setText(String(a)).setColor(colA).setOrigin(1, 0).setPosition(XL + 54, y + 9);
+      this.est[i * 3 + 2].setText(b == null ? '' : String(b)).setColor(colB).setOrigin(1, 0).setPosition(XL + WL - 8, y + 9);
     });
   }
 

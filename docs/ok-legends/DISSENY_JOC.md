@@ -33,7 +33,7 @@
 - Àrea (per a penals): |x − 10| ≤ 4,5 i |y − yPorteria| ≤ 5,4 (`decideixFalta`).
 
 ### 2.2 Temps (`MatchEngine.ts`, `pasPartit`, `acabaPart`, `acabaPartit`)
-- 2 parts. Cada part: `minuts_part` (10) x 60 = **600 s de rellotge de joc**.
+- 2 parts. Cada part: `minuts_part` (20) x 60 = **1200 s de rellotge de joc**, que passen en `durada_part_s` (120) segons reals de patinatge (el rellotge baixa 10 s per cada segon real; s'atura en duels, cinemàtiques i menús).
 - **Rellotge pausat**: només corre en mode PATINATGE. Cada `tick_s` (0,6 s reals) el rellotge baixa **10 s** de joc (test: "el rellotge baixa de 10 en 10 segons"). Per tant una part dura 60 tics = **36 s reals de patinatge** (més duels/cinemàtiques, que no compten).
 - En DUEL i CINEMATICA el rellotge està congelat.
 - Final de la 1a part (`acabaPart`): banner `descans` (2,0 s) i després: `half = 2`, rellotge a 600, **FRZ de tothom a màxim**, **faltes d'equip a 0** (les suspensions i targetes NO es reinicien), formació del rival → `PRESSIO_ALTA`, sacada oficial del **rival** (equip 1, motiu `segona`), i `sceneReq = 'halftime'` (pantalla DESCANS a `MatchScene`).
@@ -414,7 +414,7 @@ Format de cada entrada: `{ value, min, max, step, [desc] }`. `tune.<clau>` llege
 | `carry_penalty` | 0,92 | 0,6–1 | Multiplicador de velocitat del portador | feel |
 | `duel_radius` | 1,7 | 1–4 | Radi (m) en què un rival obre un duel | feel |
 | `pilota_solta_radi` | 3,0 | 1,5–5 | Radi (m) al voltant de la pilota solta en què l'usuari i un rival obren el duel per la pilota | feel |
-| `duel_cooldown` | 7 | 0–12 | Segons sense duels després d'una jugada | gate |
+| `duel_cooldown` | 3 | 0–12 | Segons sense duels després d'una jugada | gate |
 | `variance` | 0,12 | 0–0,3 | Variació ± aplicada a V_atk, V_def i bully | curve |
 | `rebound_margin` | 15 | 0–40 | Marge V_def−V_atk per sota del qual una aturada és rebot | curve |
 | `ball_friction` | 0,35 | 0–1,5 | Fricció de la bola lliure | feel |
@@ -445,7 +445,8 @@ Format de cada entrada: `{ value, min, max, step, [desc] }`. `tune.<clau>` llege
 | `vol_xut_s` | 0,9 | 0,4–2 | Durada del vol del xut | feel |
 | `vol_porteria_s` | 1,2 | 0,4–2,5 | Durada del vol cap al porter | feel |
 | `vol_passada_s` | 1,3 | 0,5–2,5 | Durada del vol de la passada | feel |
-| `minuts_part` | 10 | 1–45 | Minuts del rellotge de cada part | gate |
+| `minuts_part` | 20 | 1–45 | Minuts que marca el rellotge de cada part | gate |
+| `durada_part_s` | 120 | 30–1200 | Segons reals de patinatge que duren aquests minuts | gate |
 | `tick_s` | 0,6 | 0,2–3 | Segons reals per tic (−10 s de joc) | gate |
 | `frz_patinar` | 1,0 | 0–12 | FRZ/s perduda en patinar | curve |
 | `frz_recupera` | 3,5 | 0–8 | FRZ/s recuperada aturat | curve |

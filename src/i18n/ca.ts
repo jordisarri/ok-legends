@@ -61,6 +61,8 @@ export const T: any = {
   defLine: (n: string, a: string) => `${n} respon amb ${a}!`,
   duelVs: 'DUEL!', resultat: 'Resultat', accelera: 'Mantén premut per accelerar',
   cap: 'Cap', suspes: 'Suspès', fora: 'Fora',
+  /** Nom de l'opció d'una tècnica especial al menú (el nom propi surt només quan s'executa). */
+  especial: { SHOOT: 'Xut especial', DRIBBLE: 'Regat especial', PASS: 'Passada especial', GOALKEEPER: 'Parada especial', DEFENSE: 'Defensa especial' },
   menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
   menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,

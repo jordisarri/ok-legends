@@ -276,3 +276,21 @@ entre braç i tors), neteja el halo, iguala l'escala i alinea els peus. Per a le
 Per a les poses de cara o d'esquena, dir-ho explícitament. El cabell ros del porter ha de ser **platí clar** (saturació baixa), si no el recolorat de mitgetes el pot confondre.
 
 **Punta de l'estic.** Com que les poses no porten pilota, el joc la col·loca a la punta de la pala de cada pose (`PUNTA` a `src/ui/Sprites.ts`, mesurada sobre cada PNG de 512). Si es regenera una pose, cal repassar-ne la punta. La variant de xut es tria per acció (`varXut` a `TopCinematicView.ts`).
+
+## 3 bis. Variants de cara i pentinat (desembre 2026)
+
+La decisió de dalt (una sola cara) queda substituïda: els jugadors de pista tenen **4 aspectes** i **cap porta cabell llarg ni cua de cavall** (no és habitual a l'hoquei patins).
+Cada aspecte té les 13 poses (`assets/art/manga/jugador/` = aspecte 0; `assets/art/manga/jugador_v/<pose>_v2|v3|v4.png`):
+
+| `cara` | Aspecte | Prompt de canvi (AutoSprite `generate_pose`, sobre la pose original) |
+|---|---|---|
+| 0 | Base: cabell fosc, curt i punxegut | — |
+| 2 | Cabell rapat, cara rodona | `ONLY change the head: very short buzz-cut dark brown hair, round friendly face, thick eyebrows` |
+| 3 | Barba curta i cabell mig | `ONLY change the head: medium-length messy dark brown hair, a full short dark beard and moustache` |
+| 4 | Cabell curt pentinat de costat, cara fina | `ONLY change the head: short neatly combed side-parted dark brown hair, narrow serious eyes, thin clean-shaven face` |
+
+Procés: pujar cada pose actual (`request_upload_url` + `curl -X PUT` + `upload_character`), `generate_pose` amb «Exactly the same pose ... ONLY change the head», baixar,
+**normalitzar el fons** (els resultats arriben amb fons blanc, negre o escacat; només s'elimina el negre pur `<= 10` perquè el contorn fosc no es perdi) i passar
+`tools/sprites/prepare_sprites.py --size 512 --centre cau,celebra`; finalment s'alinea amb la pose original pels peus.
+Cada jugador té el camp `cara` a `src/data/equips.ts` (Arnau i Dante, 0); `nomPng(pose, cara)` tria `<pose>_v<cara>` i cau al PNG base si no hi és.
+El porter i el cabell de l'equip (recolorat) no canvien.

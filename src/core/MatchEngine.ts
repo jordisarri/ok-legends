@@ -32,7 +32,7 @@ export const OPCIONS = { name: T.nomPerDefecte, colors: { ...COLORS_PER_DEFECTE 
 // ---------------------------------------------------------------- jugadors i consultes
 export function creaEquip(idx: number, dades: any, kit: any, nom: string) {
   const players = dades.players.map((d: any, i: number) => ({
-    id: idx * 10 + i, team: idx, i, role: d.role, name: d.name, number: d.number, personality: d.personality,
+    id: idx * 10 + i, team: idx, i, role: d.role, name: d.name, number: d.number, cara: (d as any).cara ?? 0, personality: d.personality,
     stats: { ...d.stats }, stick: (EQUIP.sticks as any)[d.stick], skates: (EQUIP.skates as any)[d.skates],
     maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(),
     x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,
@@ -170,7 +170,7 @@ export function pasPartit(dt: number) {
   if (s.mode !== 'PATINATGE') return;
   // rellotge continu: baixa segon a segon mentre es patina (queda aturat durant duels, cinemàtiques i menús)
   if (s.golden) { s.goldenT += dt; if (s.goldenT >= tune.golden_cap) acabaPartit(); }
-  else { s.clock = Math.max(0, s.clock - dt); if (s.clock <= 0) acabaPart(); }
+  else { s.clock = Math.max(0, s.clock - dt * tune.minuts_part * 60 / tune.durada_part_s); if (s.clock <= 0) acabaPart(); }
 }
 /** Un rival dins del radi d'enfrontament del portador obre el duel. */
 export function comprovaDuel() {

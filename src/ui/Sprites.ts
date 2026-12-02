@@ -25,7 +25,10 @@ const ALIAS: Record<string, string> = {
   k_idle: 'porter_idle', k_guardes: 'porter_guardes', k_dive: 'porter_dive', k_atrapa: 'porter_atrapa', kf0: 'porter_cara', kf1: 'porter_cara_amunt',
 };
 /** Nom del PNG d'una pose del joc, o null si encara no té art (llavors es dibuixa el vector provisional). */
-export function nomPng(pose: string): string | null { const n = ALIAS[pose] ?? pose; return IMATGES[n] ? n : null; }
+export function nomPng(pose: string, cara = 0): string | null {
+  const n = ALIAS[pose] ?? pose, v = cara > 0 ? `${n}_v${cara}` : '';   // `cara`: variant de cara i pentinat del jugador (0 = la base; 2-4 = cabell curt, barba, pentinat de costat)
+  return v && IMATGES[v] ? v : IMATGES[n] ? n : null;
+}
 
 /**
  * Punt on seria la pilota en cada pose (la punta de la pala o, a les poses d'armar, on caurà el cop), en píxels del PNG de 512.
@@ -44,7 +47,7 @@ export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
   return { x: ((t[0] - 256) / PX) * cara, y: (t[1] - BASE * 512) / PX };
 }
 /** On es dibuixa el número del jugador a les vistes d'esquena (centre de la samarreta), en píxels del PNG. */
-export const NUM_ESQUENA: Record<string, [number, number]> = { esquena: [260, 154], esq_xut0: [310, 160], esq_xut1: [276, 160] };
+export const NUM_ESQUENA: Record<string, [number, number]> = { esquena: [265, 162], esq_xut0: [313, 166], esq_xut1: [288, 164] };
 
 /** Afegeix al carregador de Phaser tots els PNG (es crida a BootScene.preload). */
 export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); }

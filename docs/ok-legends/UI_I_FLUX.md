@@ -366,3 +366,9 @@ Buits:
 - **Quadre del jugador:** «dorsal - nom».
 - **Sacada:** càmera fixa; el sacador, la pilota que se'n va i el company que la rep surten al mateix quadre.
 - **Patinar:** cicle de 3 poses (`patina_1..3`) amb una fase diferent per jugador i per equip; quiet, l'equip amb pilota fa `idle` i l'altre `defensa`.
+
+## Menú de duel: estadístiques i opcions especials (desembre 2026)
+- El panell esquerre mostra, per a cada aspecte, l'etiqueta petita, el número del jugador sota la columna «TU» i el del rival sota el seu nom. Cada número va en **verd si guanya i en vermell si perd** (també el del rival).
+- El títol del menú (nom del jugador) usa Rajdhani en negreta (no la lletra de còmic).
+- Les tècniques especials surten com a **«Xut especial» / «Regat especial» / «Passada especial»…** (`T.especial`); el nom propi (p. ex. «Fuetada de Mitja Pista») només es mostra en executar-la.
+- Mentre es decideix, el fons segueix en moviment: parquet ràpid i tanca/públic més lents (`scroll_decisio`, 130).

@@ -152,7 +152,7 @@ export class TopCinematicView {
 
   // ---------------------------------------------------------------- decisió: l'escena del duel (sense cares)
   private duel(): void {
-    const d = state.duel, S = this.S; this.dir = d.att.team === 0 ? 1 : -1; S.fons('pista', { scroll: 0 });
+    const d = state.duel, S = this.S; this.dir = d.att.team === 0 ? 1 : -1; this.pista(tune.scroll_decisio);   // mentre decideixes, la pista segueix passant (parquet ràpid, tanca i públic més lents): s'està patinant
     const t = state.t;
     if (d.def && !d.def.keeper) { // atacant al fons i defensa d'esquena en primer pla (sobre l'espatlla), càmera inclinada
       this.camN(-5, 1.12, 190, 190);
@@ -225,18 +225,17 @@ export class TopCinematicView {
   private cineSacada(c: any, b: number, p: number): void {
     const d = c.d, S = this.S, a = d.att, m = d.target, e = ease(p), g = S.gBack, o = S.ox;
     S.fons('pista', { scroll: 0 });
-    // cercle central i línia de mig en perspectiva
-    g.lineStyle(3, 0xffffff, 0.85); g.strokeEllipse(o + 180, 296, 330, 64); g.lineBetween(o + 180, 138, o + 180, TOP_H + 260);   // la línia de mig va de la tanca fins al marge de sota
-    g.fillStyle(0xffffff, 0.9); g.fillCircle(o + 180, 296, 3);
-    // càmera FIXA durant tota la sacada (sense girs ni zooms): el sacador, la pilota que se'n va i el company que la rep surten al mateix lloc
-    const A = { x: 130, y: 296, s: 2.9 }, M = { x: 130, y: 296, s: 2.9 };
-    const bola0 = this.punta('idle', A.x, A.y, A.s), bolaM = this.punta('idle', M.x, M.y, M.s);
+    // línia de mig i cercle central: es veuen al xiulet i durant la passada; quan el company (lluny del mig del camp) rep la pilota ja no hi són
+    if (b <= 1) { g.lineStyle(3, 0xffffff, 0.85); g.strokeEllipse(o + 180, 296, 330, 64); g.lineBetween(o + 180, 138, o + 180, TOP_H + 260); g.fillStyle(0xffffff, 0.9); g.fillCircle(o + 180, 296, 3); }
+    // càmera FIXA durant tota la sacada (sense girs ni zooms)
+    const A = { x: 90, y: 296, s: 2.9 }, M = { x: 245, y: 300, s: 3.1 };   // sacador a l'esquerra, company (altre jugador, altra postura) a la dreta
+    const bola0 = this.punta('idle', A.x, A.y, A.s), bolaM = this.punta('patina_2', M.x, M.y, M.s);
     this.camN(0, 1.1, 150, 200);
     if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(bola0.x, bola0.y, 2.6); }                       // xiulet: només el sacador
-    else if (b === 1) { const q = { x: lerp(bola0.x, bola0.x - 120, e), y: lerp(bola0.y, 400, e), s: lerp(2.6, 4.2, e) };   // passada enrere: la pilota se'n va cap a la càmera
+    else if (b === 1) { const q = { x: lerp(bola0.x, 340, e), y: lerp(bola0.y, bolaM.y, e), s: 2.6 };   // passada enrere: la pilota creua la pantalla cap al company
       this.spn('att', a, p < 0.35 ? 'copeja' : 'idle', A.x, A.y, A.s, 1); this.bn(q.x, q.y, q.s); }
-    else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(bolaM.x - 90, bolaM.x, w), y: lerp(bolaM.y + 90, bolaM.y, w), s: lerp(4.2, 2.6, w) };   // un altre jugador rep la pilota (mateix quadre)
-      this.spn('tg', m, 'idle', M.x, M.y, M.s, 1); this.bn(q.x, q.y, q.s); }
+    else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(-30, bolaM.x, w), y: bolaM.y, s: 2.6 };   // el company la rep patinant (l'altre jugador ja no es veu)
+      this.spn('tg', m, 'patina_2', M.x, M.y, M.s, 1); this.bn(q.x, q.y, q.s); }
   }
 
   // ---------------------------------------------------------------- regat
