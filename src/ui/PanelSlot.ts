@@ -15,6 +15,8 @@ export const PAD = 260;
 export interface Cam { roll: number; zoom: number; dx: number; dy: number }
 
 const TERRA_Y = 186;
+/** Paral·laxi de l'aspecte Tsubasa respecte al terra que trepitja el jugador (1): grades/públic molt lents, tanca lenta, parquet ràpid. */
+const RITME_PARET = 0.15, RITME_TANCA = 0.4;
 export class PanelSlot {
   readonly cam: Phaser.Cameras.Scene2D.Camera;
   readonly ox: number;
@@ -25,6 +27,8 @@ export class PanelSlot {
   private fonsObj: Record<string, any>;
   /** Terra en perspectiva: franges d'alçada creixent (la fusta s'ensanxa cap a la càmera) i que es desplacen més de pressa com més a prop. */
   private bandes: Phaser.GameObjects.TileSprite[] = [];
+  /** Per franja de terra (aspecte Tsubasa): escala de la textura i ritme de desplaçament respecte a la línia dels peus (1 = el jugador). */
+  private bandaSc: number[] = []; private bandaRitme: number[] = [];
   private distMoguda = 0; private ultScroll: number | null = null;   // distància recorreguda (el terra sempre baixa cap a l'espectador quan hi ha moviment)
   private terraCv?: HTMLCanvasElement; private terraTex?: any;
   private cr: Cam = { roll: 0, zoom: 1, dx: 0, dy: 0 };
@@ -50,8 +54,12 @@ export class PanelSlot {
       let y = 140, base = 3; while (y < TOP_H + PAD) {
         const y0 = Math.round(y), y1 = Math.round(y + base), darrera = y1 >= TOP_H, sc = base / 190;
         const t = scene.add.tileSprite(o - PAD, y0, W + 2 * PAD, (darrera ? y1 + PAD : y1) - y0 + 1, 'fons_terra_h').setOrigin(0).setDepth(-88).setTileScale(sc, sc);
-        this.bandes.push(t); if (darrera) break; y += base; base *= 1.12;
+        this.bandes.push(t); this.bandaSc.push(sc); if (darrera) break; y += base; base *= 1.12;
       }
+      // ritme de cada franja: proporcional a la seva escala (perspectiva), 1 a la línia dels peus (y ~ 290) i igual que la tanca a la franja
+      // del fons, així el terra no fa cap salt de velocitat en tocar la tanca. Les franges de sota (més a prop) van més de pressa que el jugador.
+      const sc0 = this.bandaSc[0], scRef = (() => { let yy = 140, b = 3; while (yy + b < 290) { yy += b; b *= 1.12; } return b / 190; })();
+      this.bandaRitme = this.bandaSc.map(sc => RITME_TANCA + (1 - RITME_TANCA) * (sc - sc0) / (scRef - sc0));
     } else if (scene.textures.exists('fons_terra_pla')) {
       this.terraCv = document.createElement('canvas'); this.terraCv.width = W + 2 * PAD; this.terraCv.height = TOP_H + PAD - TERRA_Y;
       this.terraTex = scene.textures.addCanvas('terra_proj' + idx, this.terraCv) as any;
@@ -62,7 +70,12 @@ export class PanelSlot {
   }
 
   /** Col·loca i mida el quadre a la pantalla (coordenades lògiques). */
-  rect(x: number, y: number, w: number, h: number): void { this.w = w; this.h = h; posaCamera(this.cam, x, y, w, h, this.ox, 0); }
+  rect(x: number, y: number, w: number, h: number): void { this.w = w; this.h = h; this.rx = x; this.ry = y; posaCamera(this.cam, x, y, w, h, this.ox, 0); }
+  private rx = 0; private ry = 0;
+  /** Punt del visor (coordenades lògiques de l'escena) → coordenades lògiques de la pantalla, per als efectes de Juice. No té en compte el gir. */
+  aPantalla(x: number, y: number): { x: number; y: number } {
+    const c = this.cr; return { x: this.rx + this.w / 2 + (x - this.w / 2 - c.dx) * c.zoom, y: this.ry + this.h / 2 + (y - this.h / 2 - c.dy) * c.zoom };
+  }
   /**
    * Càmera d'aquest fotograma: gir `roll` (graus), ampliació `zoom` i punt de mira (`dx`, `dy` respecte al centre).
    * Es torna a posar al neutre a cada `comenca()`, així cada escena declara la seva perspectiva.
@@ -84,13 +97,23 @@ export class PanelSlot {
   }
 
   /** Fons: pavelló amb pista (per defecte), línies de velocitat (només xuts especials) o color pla. */
-  fons(tipus: FonsTipus, p: { scroll?: number; color?: number; public_ms?: number; avanc?: number } = {}): void {
+  /**
+   * `scroll`: desplaçament lateral en píxels de pantalla a la línia dels peus (el parquet hi va a ritme 1, la tanca i el públic més lents).
+   * `flux` (aspecte Tsubasa): desplaçament vertical del parquet a la línia dels peus (positiu = el terra puja: la càmera avança cap al fons
+   * o segueix el jugador que s'apropa); fa fluir el terra quan el moviment és en diagonal o cap a la càmera.
+   */
+  fons(tipus: FonsTipus, p: { scroll?: number; color?: number; public_ms?: number; avanc?: number; flux?: number } = {}): void {
     const F = this.fonsObj;
     if (tipus === 'pista') {
       { const k = CICLE_PUBLIC[Math.floor(this.scene.time.now / (p.public_ms ?? 500)) % CICLE_PUBLIC.length], clau = 'fons_paret' + k; if (this.scene.textures.exists(clau) && F.paret.texture.key !== clau) F.paret.setTexture(clau); }
       if (F.terra) { F.terra.setVisible(true); { const sc = p.scroll || 0; if (this.ultScroll !== null) { const dd = Math.abs(sc - this.ultScroll); if (dd < 120) this.distMoguda += dd; } this.ultScroll = sc; this.projectaTerra(sc, p.avanc ?? this.distMoguda); } }
       F.paret.setVisible(true); F.tanca.setVisible(true); for (const b of this.bandes) b.setVisible(true);
-      const s = p.scroll || 0; F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = TSUBASA ? s * 2.2 : (s - PAD) * FK; // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
+      const s = p.scroll || 0;
+      if (TSUBASA && this.bandaRitme.length) { // desplaçament en pantalla = tilePosition · tileScale: cada franja avança al seu ritme de perspectiva
+        const fl = p.flux || 0;
+        F.paret.tilePositionX = (s * RITME_PARET - PAD) * FK; F.tanca.tilePositionX = (s * RITME_TANCA - PAD) * FK;
+        this.bandes.forEach((b, i) => { const r = this.bandaRitme[i], sc = this.bandaSc[i]; b.tilePositionX = s * r / sc; b.tilePositionY = fl * r / sc; });
+      } else { F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = TSUBASA ? s * 2.2 : (s - PAD) * FK; } // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
     } else if (tipus === 'linies') { F.linies.setVisible(true); F.linies.tilePositionX = ((p.scroll || 0) - PAD) * FK; }
     else { this.gBack.fillStyle(p.color ?? 0x0a0f2c, 1); this.gBack.fillRect(this.ox - PAD, -PAD, this.w + 2 * PAD, this.h + 2 * PAD); }
   }
