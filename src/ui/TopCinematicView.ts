@@ -23,7 +23,7 @@ import { PanelSlot } from './PanelSlot';
 import { Juice } from './Juice';
 import { spriteJugador, spriteBola } from './VectorArt';
 import { so } from './Sfx';
-import { puntaEstic, NUM_ESQUENA, PX, BASE } from './Sprites';
+import { puntaEstic, posicioNumero, PX, BASE } from './Sprites';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
 
@@ -77,10 +77,10 @@ export class TopCinematicView {
     const ox = cd.ox ?? (centrat ? 0.5 : 0.42), oy = o.oy ?? cd.oy ?? (pose === 'cau' ? 1 : 0.93);
     const v = o.vel ?? 0, balanceig = pose.startsWith('patina') ? Math.sin(state.t * (5 + v * 1.4) + x * 0.04) * (1.3 + Math.min(2, v * 0.5)) * Math.min(1, s / 2) : 0; // puja-baixa mentre patina, més marcat com més ràpid
     this.S.sprite(id, clau, undefined, x, yb + balanceig, { ox, oy, s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle ?? (pose.startsWith('patina') && !pose.startsWith('patina_cam') ? (flip ? -1 : 1) * Math.min(7, v * 1.8) : 0) });   // inclina el cos endavant segons la velocitat
-    const n = NUM_ESQUENA[pose];                                   // vistes d'esquena: el número s'afegeix per codi sobre la samarreta
+    const n = posicioNumero(pose, p.cara ?? 0);                    // vistes d'esquena: el número s'afegeix per codi sobre la samarreta (de cada variant de cara)
     if (n && cd.u && p.number != null) {
       const kit = this.kit(p), dx = ((n[0] - 256) / PX) * s * (flip ? -1 : 1), dy = ((n[1] - 0.92 * 512) / PX) * s;
-      this.S.text(id + '_num', String(p.number), x + dx, yb + dy, 10, kit.trim, { z: (o.z ?? yb) + 1, s: Math.max(0.5, s / 3.6), angle: (o.angle ?? 0) + (pose === 'esq_xut0' ? -8 : pose === 'esq_xut1' ? 6 : 0), estil: { fontFamily: FONT_TITOL, fontStyle: 'normal', fontSize: '22px', stroke: kit.trim === '#ffffff' ? '#14121f' : '#f4f1ea', strokeThickness: 3 } });   // dorsal en lletra de manga amb contorn que el separa de la samarreta
+      this.S.text(id + '_num', String(p.number), x + dx, yb + dy, 10, kit.trim, { z: (o.z ?? yb) + 1, s: Math.max(0.5, s / 3.6), angle: (o.angle ?? 0) + (pose === 'esq_xut0' ? -8 : pose === 'esq_xut1' ? 6 : 0), estil: { fontFamily: FONT_TITOL, fontStyle: 'normal', fontSize: '22px', stroke: kit.trim === '#ffffff' ? '#14121f' : '#f4f1ea', strokeThickness: 3, fixedWidth: 64, fixedHeight: 40, align: 'center', padding: { top: 4, bottom: 4 } }   /* quadre fix: la lletra de manga és inclinada i el quadre que calcula Phaser li tallava el cantó dret */ });   // dorsal en lletra de manga amb contorn que el separa de la samarreta
     }
   }
   /**
@@ -537,7 +537,7 @@ export class TopCinematicView {
     this.porteriaFront(CX, gw, gh, gb);
     // ---- on va la pilota i què fa el porter
     const tgPla = OBJ_XUT[base] || [0, -40], alt = typeof d.alcada === 'number' ? d.alcada >= 0.5 : -tgPla[1] / 80 > 0.45, side = this.costatXut(d, tgPla);
-    const ks = (1.08 * gh * PX) / 450, KY = GB - 2;                               // ajupit, el porter fa ~1,1 cops l'alçada de la boca
+    const ks = (1.45 * gh * PX) / 450, KY = GB - 2;                               // ajupit, però gran: ocupa la boca de la porteria (~1,4 cops l'alçada de la boca per l'espai que perden les poses)
     const tipus = this.tipusParada(d, alt), poseK = this.posePorter(tipus, true), poseB = this.posePorter('base', true);
     const xk = salva ? CX + side * GW * 0.12 : erra ? CX - side * GW * 0.1 : CX + side * 6;   // si és gol, el porter va cap a l'altre costat
     const ct = this.contacte(poseK, (1.08 * GH * PX) / 450, salva ? side : -side);
@@ -638,7 +638,7 @@ export class TopCinematicView {
     const erra = d.res === 'goal' || d.res === 'anul', fora = d.res === 'fora', yb = 324, salva = !erra && !fora && !d.pal;
     const tgPla = OBJ_XUT[base] || [0, -40];
     // ---- porter de perfil (mira cap a -x normalitzada, d'on ve la pilota): ajupit i, quan arriba la pilota, treu el braç o la cama
-    const def = d.def, kx = POR.cx, ky = POR.yb - 4, nous = this.tex('porter_ajupit'), ks = nous ? 3.6 : 3.9;
+    const def = d.def, kx = POR.cx, ky = POR.yb - 4, nous = this.tex('porter_ajupit'), ks = nous ? 4.2 : 3.9;
     const alt = typeof d.alcada === 'number' ? d.alcada >= 0.5 : tgPla[1] < -30;
     const tipus = salva ? this.tipusParada(d, alt) : (alt ? 'cama' : 'braç');   // si és gol, s'equivoca d'alçada: la pilota li passa per on no tapa
     const poseK = this.posePorter(tipus, false), poseB = this.posePorter('base', false), xk = salva ? kx - 6 : kx + 14, ct = this.contacte(poseK, ks, -1);

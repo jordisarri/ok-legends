@@ -64,6 +64,19 @@ export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
 }
 /** On es dibuixa el número del jugador a les vistes d'esquena (centre de la samarreta), en píxels del PNG. */
 export const NUM_ESQUENA: Record<string, [number, number]> = { def_esquena: [280, 178], esquena: [265, 162], esq_xut0: [313, 166], esq_xut1: [288, 164] };
+/** Centre de la samarreta (px del PNG de 512) de cada vista d'esquena i de cada variant de cara (`_v2`..`_v4`): la samarreta no és al mateix lloc a tots els dibuixos. */
+const CENTRE_SAMARRETA: Record<string, [number, number]> = {
+  esquena: [259, 153], esquena_v2: [258, 152], esquena_v3: [259, 153], esquena_v4: [259, 152],
+  esq_xut0: [309, 158], esq_xut0_v2: [314, 158], esq_xut0_v3: [308, 156], esq_xut0_v4: [311, 157],
+  esq_xut1: [278, 159], esq_xut1_v2: [279, 153], esq_xut1_v3: [279, 158], esq_xut1_v4: [278, 158],
+  def_esquena: [280, 173], def_esquena_v2: [258, 153], def_esquena_v3: [254, 167], def_esquena_v4: [268, 141],
+};
+/** On es dibuixa el número d'un jugador (amb la cara `cara`) en una vista d'esquena: el centre de la seva samarreta més el desplaçament de la pose base; null si la pose no és d'esquena. */
+export function posicioNumero(pose: string, cara = 0): [number, number] | null {
+  const base = NUM_ESQUENA[pose]; if (!base) return null;
+  const c0 = CENTRE_SAMARRETA[pose], c = CENTRE_SAMARRETA[cara > 0 ? `${pose}_v${cara}` : pose] ?? c0;
+  return c0 && c ? [c[0] + (base[0] - c0[0]), c[1] + (base[1] - c0[1])] : base;
+}
 
 /** Afegeix al carregador de Phaser tots els PNG (es crida a BootScene.preload). */
 export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); }
