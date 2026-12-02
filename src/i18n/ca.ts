@@ -64,6 +64,14 @@ export const T: any = {
   menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
   menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
+  /** Duel per la pilota solta o per una passada rival en vol (menú de l'usuari). */
+  pilota: {
+    titol: 'PILOTA SOLTA', titolPassada: 'PASSADA RIVAL',
+    lluita: 'Lluita la pilota', lluitaSub: 'Cara a cara: control d’estic',
+    arriba: 'Arriba primer', arribaSub: 'Aposta per la velocitat',
+    intercepta: 'Intercepta la passada', interceptaSub: 'Defensa i bloqueig contra el receptor',
+    deixa: 'Deixa-ho', deixaSub: 'Continua patinant',
+  },
   duelMarcat: (n: string) => `${n} et tanca el pas`, headlineDuel: 'DUEL! TRIA LA TEVA JUGADA',
   narrador: 'NARRADOR',
   // frases del narrador (locutor estil Captain Tsubasa)
@@ -84,18 +92,16 @@ export const T: any = {
     } as Record<string, (a: string, d: string) => string>,
   },
   // guió del narrador: una frase per beat, amb la seva imatge (veure ui/Guio.ts)
-  /** Sacada de centre oficial: l'àrbitre col·loca la pilota, xiula i el sacador la toca enrere. */
+  /** Sacada de centre oficial: un sol jugador a la vista, l'àrbitre xiula, un clic i el sacador toca la pilota enrere cap a un company. */
   sacada: {
-    obre: {
-      inici: (eq: string) => `Comença el partit! L'àrbitre col·loca la pilota al cercle central. Treu ${eq}.`,
-      segona: (eq: string) => `Comença la segona part! L'àrbitre col·loca la pilota al centre. Treu ${eq}.`,
-      gol: (eq: string) => `Tornem al centre de la pista. Treu ${eq} després del gol.`,
-      daurat: (eq: string) => `Gol d'or! Mort sobtada! L'àrbitre col·loca la pilota al centre. Treu ${eq}.`,
-    } as Record<string, (eq: string) => string>,
-    xiulet: (motiu: string) => motiu === 'gol' ? `PIIIIT! L'àrbitre xiula i es reprèn el joc!` : `PIIIIT! L'àrbitre xiula i el partit comença!`,
+    xiulet: (motiu: string, eq: string) => ({
+      inici: `PIIIIT! L'àrbitre xiula: comença el partit. Treu ${eq}.`,
+      segona: `PIIIIT! Comença la segona part. Treu ${eq}.`,
+      gol: `PIIIIT! Es reprèn el joc després del gol. Treu ${eq}.`,
+      daurat: `PIIIIT! Gol d'or! Treu ${eq}.`,
+    } as Record<string, string>)[motiu] || `PIIIIT! Treu ${eq}.`,
     enrere: (a: string, m: string) => `${a} toca la pilota enrere cap a ${m}.`,
-    dos: (a: string, m: string) => `${a} i ${m} se la passen al mig de la pista.`,
-    controla: (h: string) => `${h} controla la pilota. Endavant!`,
+    controla: (h: string) => `${h} rep la pilota. Endavant!`,
     xiuletText: 'PIIIIT!',
   },
   guio: {

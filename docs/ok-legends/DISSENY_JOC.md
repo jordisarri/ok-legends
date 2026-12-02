@@ -13,7 +13,7 @@
 
 **Pilars que es dedueixen del codi** (no hi ha cap document de pilars llegit; **(per confirmar)** amb el creative director):
 
-1. **Ritme pausat i llegible** — rellotge que baixa a salts de 10 s (`tick_s`), `vel_global` 0,65, "calma" després de la sacada, pausa automàtica en tenir la bola (`pausa_possessio`), cinemàtiques que només esperen clic al resultat (`Beats.ts`).
+1. **Ritme pausat i llegible** — rellotge que baixa a salts de 10 s (`tick_s`), `vel_global` 0,85, "calma" després de la sacada, pausa automàtica en tenir la bola (`pausa_possessio`), cinemàtiques que només esperen clic al resultat (`Beats.ts`).
 2. **Decisió tàctica pedra-paper-tisora** — cada jugada d'atac té un contrari ideal (taula `COUNTER` a `data/accions.ts`).
 3. **Gestió d'energia (FRZ)** — cada acció costa energia, que a més rebaixa el rendiment (`factorEnergia`).
 4. **Reglament d'hoquei patins fidel** — pista 20x40, regla del patí (gol anul·lat), bully/faceoff (art. 13), targetes blaves/vermelles, lliure directe a partir de la 10a falta, penal, gol d'or.
@@ -49,7 +49,7 @@
 ### 2.4 Sacada inicial i després de gol (`sacada`, `sacadaOficial`)
 - `nouPartit()` fa `sacada(0)` interna; però `MatchScene` (en iniciar i en reiniciar) crida **`sacadaOficial(0, 'inici')`**: comença l'equip de l'usuari.
 - `sacada(equip)`: bola al centre (10,20); `colocaEquip` de tots dos equips en posició de sacada (cadascú a la seva meitat, fondària ≤ 0,42); el sacador és l'**ALA_ESQUERRE** de l'equip (o el primer de pista) col·locat a (10, 20 ± 0,5); li dona la bola (`donaBola`); **tots els jugadors recuperen +100 FRZ** (màx. `maxStamina`); `duelCool = 1,2`; control a l'usuari.
-- `sacadaOficial`: cinemàtica `sacada` de 4 beats (clic per començar · xiulet · passada enrere · clic final). Dues variants: `enrere` (el sacador la toca enrere al company de pista més endarrerit; acaba amb la bola el company, que és col·locat a (8,5, y del sacador ± 3)) o `dos` (se la passen dos jugadors i acaba amb el sacador). La variant és `(gols totals + part) % 2 ? 'dos' : 'enrere'`.
+- `sacadaOficial`: cinemàtica `sacada` de **3 beats amb un sol jugador a la pantalla cada vegada**: (0) el sacador sol, l'àrbitre xiula i **espera un clic**; (1) el sacador toca la pilota enrere i ella surt volant cap a la càmera; (2) la vista canvia al **company de pista més endarrerit**, que la rep i la controla. Ja no hi ha variant «entre dos». En acabar, el company queda a (8,5, y del sacador ± 6 m), a més de 4,5 m del sacador (així no surt a la vista), **encarat cap a la porteria rival**, i és el jugador que controla l'usuari.
 - En acabar: mode PATINATGE, `duelCool = max(…, pickup_cool)`, i **`calma = calma_sacada_s` (3,5 s)** durant els quals ningú (ni companys, ni rivals, ni porters) es mou sol (`movimentIA` retorna); l'usuari sí.
 - Després de gol: treu l'equip que l'ha **encaixat** (`sacadaOficial(1 − equip, 'gol')`). Excepció: si és gol d'or, el partit s'acaba.
 - Si no hi ha company per fer la passada (menys de 2 jugadors de pista), es va directe a PATINATGE.
@@ -73,6 +73,16 @@
 
 ---
 
+### 2.9 Duel per la pilota solta i passades rivals en vol (`comprovaPilotaSolta`, `iniciaDuelPilota`, `resolPilota`)
+- Quan una pilota queda **solta** (rebot, xut fora, pilota rebutjada) l'usuari l'ha d'**anar a buscar movent el seu jugador**: els seus companys no la persegueixen sols, només el rival més proper.
+- Si el jugador de l'usuari (`ctrl`) i un rival són els dos a menys de `pilota_solta_radi` (3 m) de la pilota (i ningú no la porta, `duelCool <= 0`, cap dels dos aturat), el joc s'atura (mode DUEL) i **surten tots dos a la part de dalt** amb el menú d'opcions (`menuPilota`, textos a `T.pilota`):
+  - **Lluita la pilota** — control d'estic: REG efectiva contra REG del rival.
+  - **Arriba primer** — velocitat: PAT contra PAT.
+  - **Intercepta la passada** — només si la pilota és una passada rival en vol (`b.recv` del rival): (ENT + BLQ)/2 contra la PAT del receptor.
+  - **Deixa-ho** — no fa res; el joc continua i no es torna a obrir el duel fins que passi `duel_cooldown`.
+- Resolució (`resolPilota`): cada valor es multiplica per `factorEnergia` i per `1 ± variance`; guanya qui té més (empat per a l'usuari). Qui guanya arriba a la pilota i se la queda (`donaBola`, encarat cap a l'atac); qui perd queda aturat 0,8 s (`stun`, `noPick`). Una intercepció guanyada suma a `stats.robades`. Emet `RECOLLIDA` (guanya l'usuari) o `ROBADA` (guanya el rival).
+- Si no hi ha cap rival a prop de la pilota, no s'obre cap menú: només s'ha de patinar fins a ella i es recull sola (radi 1 m).
+
 ## 3. Modes de joc i màquina d'estats
 
 `state.mode` pren **tres valors** (`types.ts`): `PATINATGE`, `DUEL`, `CINEMATICA`. (El comentari esmenta GOL i LLIURE_DIRECTE com a estats del GDD, però al codi són cinemàtiques/banners i duels especials, no modes.)
@@ -85,6 +95,7 @@
 
 **Fluxos principals**
 - Duel automàtic: PATINATGE → (rival dins `duel_radius` del portador) → DUEL → CINEMATICA → `aplicaResultat` → PATINATGE (`duelCool = duel_cooldown`).
+- Duel per la pilota solta: PATINATGE → (pilota sense portador, el jugador de l'usuari i un rival dins `pilota_solta_radi` de la pilota) → DUEL (`comprovaPilotaSolta`) → resolució immediata `resolPilota` → PATINATGE (`duelCool = duel_cooldown`). Vegeu §2.9.
 - Gol: CINEMATICA(`goal`) → CINEMATICA(`sacada`) → PATINATGE.
 - Bully: CINEMATICA(banner) → CINEMATICA(banner resultat) → PATINATGE.
 - Lliure/penal: CINEMATICA(banner) → DUEL → CINEMATICA → (DUEL fase 2) → CINEMATICA → PATINATGE.
@@ -96,7 +107,7 @@
 | `shot` | 5 | `beat_auto_s`=1,5 · 0,7x=1,05 · `vol_xut_s`=0,9 · `vol_porteria_s`=1,2 · resultat (clic) |
 | `pass` | 4 | 0,9x=1,35 · 0,7x=1,05 · `vol_passada_s`=1,3 · resultat (clic) |
 | `dribble` | 4 | 1,5 · 1,5 · 1,5 · resultat (clic) |
-| `sacada` | 4 | clic (0) · 1,5 · 1,3 · clic final |
+| `sacada` | 3 | clic (0) · 1,3 (`vol_passada_s`) · 1,2 (`beat_auto_s·0,8`) |
 | `goal` / `banner` | sense beats | durada fixa (`dur`: gol 2,6; descans 2,0; gol d'or 2,6; anul 2,6; final 2,2; bully 1,6/1,4; penal/lliure 1,8) |
 
 **Menú d'acció**
@@ -290,7 +301,7 @@ Les signatures hereten la fila de la seva `base` (`sig_arnau`→`regat`, `sig_te
 Lectura de la taula: com més baix (negatiu) el bonus, millor opció per al defensor. La IA, quan "llegeix", tria l'opció amb el bonus més baix.
 
 ### 5.5 Aplicació del resultat (`aplicaResultat`, `resultatXut`)
-Sempre: `duel = null`, `mode = PATINATGE`, `duelCool = duel_cooldown` (2,0). Ordre: targeta → falta → especial → embolicada → regat/passada/xut.
+Sempre: `duel = null`, `mode = PATINATGE`, `duelCool = duel_cooldown` (3,5). Ordre: targeta → falta → especial → embolicada → regat/passada/xut.
 
 **Regat** (`regat`, `ganxo`, `conduir`, signatures de regat)
 - Guanya: l'atacant avança **2,8 m** (`conduir` 1,6 m) cap a la porteria rival, es desplaça 0,9 m lateralment cap a l'altre costat del defensor, rep un impuls endavant (`avancaSol`), el defensor `stun = 1,8`. `duelsGuanyats[att]++`.
@@ -334,8 +345,8 @@ defensa_equip1 *= lerp(0,9 ; 1 ; nivell)                              // a V_def
   `d = fondària + (fondariaBola − 0,5)·0,5 + (0,06 si l'equip té la bola)`; a la sacada `d = min(d, 0,42)`; `d` limitat a [0,10; 0,92]; `x = 2 + lateral·16`; `y = 37 − d·34` (equip 0) o `3 + d·34` (equip 1).
 - Formacions (`FORM`; ordre TANCA, ALA_ESQUERRE, ALA_DRET, PIVOT): `QUADRAT_2_2`, `ROMBE_1_2_1`, `PRESSIO_ALTA`, `CONTRAATAC`. L'usuari pot canviar la seva des del menú de tàctica (només sense bola, `menuTactica`).
 - Cada jugador: si porta la bola → `portadorIA`; si és el receptor d'una passada → va cap a la bola prevista (x1,05); si la bola és solta → persegueix qui és més a prop; si el rival té la bola → el defensor més proper **pressiona** (cap a un punt entre el portador i la pròpia porteria: x → centre 15 %, y → porteria 12 %); la resta, a la posició base. Velocitat de moviment sense bola = `velocitat(p)` x 0,9 (x `vel_usuari_factor` 0,92 per als companys de l'usuari).
-  - El rival només pressiona si és a `< ai_press_radius x (0,6 + 0,4·nivell)` (9 x 0,6 = 5,4 m a nivell 0; 9 m a nivell 1); els companys de l'usuari sempre pressionen (el més proper).
-- **Velocitat** (`velocitat`): `(speed_base + speed_stat·PAT_efectiva/100) x vel_global` (= (4 + 3·PAT/100)·0,65); x `velocitatIA` si és equip 1; x `carry_penalty` (0,92) si porta la bola; x 0,35 si `stun > 0`. Exemple: PAT 74 → 4,08 m/s.
+  - El rival només pressiona si és a `< ai_press_radius x (0,6 + 0,4·nivell)` (6 x 0,6 = 3,6 m a nivell 0; 6 m a nivell 1); els companys de l'usuari sempre pressionen (el més proper). **Pilota solta**: només la persegueix el rival més proper; els companys de l'usuari **no la persegueixen sols** (l'usuari l'ha d'anar a buscar movent el seu jugador).
+- **Velocitat** (`velocitat`): `(speed_base + speed_stat·PAT_efectiva/100) x vel_global` (= (4 + 3·PAT/100)·0,85); x `velocitatIA` si és equip 1; x `carry_penalty` (0,92) si porta la bola; x 0,35 si `stun > 0`. Exemple: PAT 74 → 4,08 m/s.
 - **Moviment físic** (`mouA`): acceleració suau (k = 9/60 per pas), velocitat màxima limitada a `d·4` per frenar en arribar; parat si d ≤ 0,2.
 - Porter: veure 4.5.
 - **Portador de l'IA** (`portadorIA`): camina cap a (10 + 3,5·sin(0,7·t), 6 m davant de la porteria); si un rival és a < 5 m, es desvia ±4 m en x. Cada `ai_act_interval` (3,2 s) i amb `duelCool <= 0` en PATINATGE, si no hi ha rival a < `duel_radius + 0,2`, fa `jugadaLliureIA`.
@@ -372,7 +383,7 @@ defensa_equip1 *= lerp(0,9 ; 1 ; nivell)                              // a V_def
 | Temporitzador | Valor | On s'estableix |
 |---|---|---|
 | `duelCool` després de rebre la bola | ≥ `pickup_cool` (2,0) | `donaBola` |
-| `duelCool` després d'un duel | `duel_cooldown` (2,0) | `aplicaResultat`; bully |
+| `duelCool` després d'un duel | `duel_cooldown` (3,5) | `aplicaResultat`; bully |
 | `duelCool` després de tancar menú | 0,5 | `tancaMenu` |
 | `duelCool` a la sacada | 1,2 (i `pickup_cool` en acabar la cinemàtica) | `sacada`, `sacadaOficial` |
 | `duelCool` després de reiniciar amb porter / de lliure | 1,0 / 1,5 | `reiniciaAmbPorter`, `iniciaEspecial` |
@@ -383,7 +394,8 @@ defensa_equip1 *= lerp(0,9 ; 1 ; nivell)                              // a V_def
 | `hold` del porter | 1,1 / 1,0 | `donaBola`, `reiniciaAmbPorter` |
 | `introT` (menú no clicable) | 0,45 duel; 0,5 lliure; 0,4 fase 2; 0,25 tàctica | `iniciaDuel`… |
 
-- **Duel automàtic** (`comprovaDuel`): el portador (no porter, `stun <= 0`, `duelCool <= 0`) obre un duel amb el rival de pista més proper (sense `stun`) a `< duel_radius` (2,2 m).
+- **Duel automàtic** (`comprovaDuel`): el portador (no porter, `stun <= 0`, `duelCool <= 0`) obre un duel amb el rival de pista més proper (sense `stun`) a `< duel_radius` (1,7 m).
+- **Orientació del portador**: qui recupera la pilota (`donaBola`) o acaba de passar-la (`miraAtac`) queda **encarat cap a la porteria rival** (`hd` = −π/2 l'equip 0, +π/2 el rival), i mentre porta la pilota `mouA` no li canvia l'`hd`: la pilota és sempre davant seu, encara que es mogui enrere o de costat. A la vista de dalt el portador es dibuixa sempre mirant cap a l'atac.
 - **Jugadors amb `stun > 0`** es mouen a 0,35 x i no poden iniciar duels ni ser-ne defensor automàtic.
 
 ---
@@ -400,8 +412,9 @@ Format de cada entrada: `{ value, min, max, step, [desc] }`. `tune.<clau>` llege
 | `speed_base` | 4 | 2–8 | Velocitat base (m/s) | feel |
 | `speed_stat` | 3 | 0–6 | Velocitat afegida per 100 de PAT | curve |
 | `carry_penalty` | 0,92 | 0,6–1 | Multiplicador de velocitat del portador | feel |
-| `duel_radius` | 2,2 | 1–4 | Radi (m) en què un rival obre un duel | feel |
-| `duel_cooldown` | 2,0 | 0–4 | Segons sense duels després d'una jugada | gate |
+| `duel_radius` | 1,7 | 1–4 | Radi (m) en què un rival obre un duel | feel |
+| `pilota_solta_radi` | 3,0 | 1,5–5 | Radi (m) al voltant de la pilota solta en què l'usuari i un rival obren el duel per la pilota | feel |
+| `duel_cooldown` | 3,5 | 0–4 | Segons sense duels després d'una jugada | gate |
 | `variance` | 0,12 | 0–0,3 | Variació ± aplicada a V_atk, V_def i bully | curve |
 | `rebound_margin` | 15 | 0–40 | Marge V_def−V_atk per sota del qual una aturada és rebot | curve |
 | `ball_friction` | 0,35 | 0–1,5 | Fricció de la bola lliure | feel |
@@ -423,10 +436,10 @@ Format de cada entrada: `{ value, min, max, step, [desc] }`. `tune.<clau>` llege
 | `ai_read_max` | 0,35 | 0–1 | Prob. de llegir la contra a nivell 1 | curve |
 | `ai_shot_dist` | 12 | 6–22 | Distància màxima (m) a la porteria perquè la IA xuti (+2 en duel) | feel |
 | `ai_act_interval` | 3,2 | 1–8 | Segons entre accions lliures del portador IA | feel |
-| `ai_press_radius` | 9 | 3–20 | Radi base de pressió del rival | feel |
+| `ai_press_radius` | 6 | 3–20 | Radi base de pressió del rival | feel |
 | `jugadors_pista` | 4 | 1–4 | Jugadors de camp per equip (la resta, banqueta) | gate |
 | `beat_s` | 1,4 | 0,5–4 | Durada de referència del beat per a la barra de progrés quan el beat espera clic (`TopCinematicView.ts`); no la llegeix `Beats.ts` | feel |
-| `vel_global` | 0,65 | 0,2–1,5 | Multiplicador global de velocitat | feel |
+| `vel_global` | 0,85 | 0,2–1,5 | Multiplicador global de velocitat | feel |
 | `calma_sacada_s` | 3,5 | 0–10 | Segons d'immobilitat de la IA després de la sacada | gate |
 | `beat_auto_s` | 1,5 | 0,8–3 | Durada base dels beats automàtics | feel |
 | `vol_xut_s` | 0,9 | 0,4–2 | Durada del vol del xut | feel |

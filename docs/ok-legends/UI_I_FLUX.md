@@ -151,7 +151,7 @@ Controls inferiors en `PATINATGE`:
 Visible només amb cinemàtica (`state.cine`). Ocupa el mateix lloc que el radar/menú.
 
 - Dos quadres (`finestra`): retrat a x 22, y 358, 100 x 260 (vora groga, o blanca quan parla l'àrbitre) i text a x 126, 358, 212 x 260 (vora blanca).
-- Retrat: sprite del narrador (o de l'àrbitre en sacada beat 1 i en faltes) de x = 72, base y 590, escala 3,0/TEX. Boca oberta/tancada alternada a 4 Hz mentre escriu.
+- Retrat: sprite del narrador (o de l'àrbitre en sacada beat 0 i en faltes) de x = 72, base y 590, escala 3,0/TEX. Boca oberta/tancada alternada a 4 Hz mentre escriu.
 - Text: x 138, y 376, Rajdhani 11*1,6 = ~18 px, ample d'embolcall 186, interlineat 6.
 - Efecte màquina d'escriure a `tune.cps` caràcters/s (`data/config.json`: **40**, rang 10-120). So `text` cada 3 lletres.
 - Marcador "toca per continuar" (`T.tocaContinua`, groc, y 598, x 232) parpelleja a 1 Hz quan el text és complet i el beat no és automàtic.

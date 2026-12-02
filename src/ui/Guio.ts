@@ -14,9 +14,9 @@ const respostaPorter = (id: string): string => RESPOSTA_PORTER[ACT[id].base || i
 
 /** Una frase per beat de la jugada `d` (la longitud coincideix amb nombreBeats(d)). */
 export function guio(d: any): string[] {
-  if (d.sacada) { // sacada de centre: col·loca, xiulet, passada enrere (o entre dos), controla
+  if (d.sacada) { // sacada de centre: xiulet (un clic), passada enrere i el company que la rep
     const S = T.sacada, eq = state.teams[d.att.team].name, m = d.target.name;
-    return [(S.obre[d.motiu] || S.obre.inici)(eq), S.xiulet(d.motiu), d.variant === 'dos' ? S.dos(d.att.name, m) : S.enrere(d.att.name, m), S.controla(d.fi.name)];
+    return [S.xiulet(d.motiu, eq), S.enrere(d.att.name, m), S.controla(m)];
   }
   const G = T.guio, falta = (x: string, y: string) => G.falta(x, y) + (d.card ? ' ' + T.cartes[d.card as 'blue' | 'red'] : ''), a = d.att.name, def = d.def ? d.def.name : '', tg = d.target ? d.target.name : '', k = ACT[d.atkAct].kind;
   if (k === 'dribble') return [G.avanca(a), G.troba(def || 'el defensa'), G.fa(a, verbAccio(d.atkAct)), d.foul ? falta(a, def) : d.res === 'embolicada' ? G.embolica(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def)];

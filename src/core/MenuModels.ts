@@ -4,7 +4,7 @@ import { dist as distancia, emet, dist } from './util';
 import { state } from './rt';
 import { POOL_DEF, POOL_PORTER } from './DuelResolver';
 import { jugadorsPista, rivalProper } from './consultes';
-import { iniciaDuel, atacantDecideix, defensorDecideix } from './MatchEngine';
+import { iniciaDuel, atacantDecideix, defensorDecideix, resolPilota } from './MatchEngine';
 import { ACT } from '../data/accions';
 import { FORM_ORDER } from '../data/equips';
 import { T } from '../i18n/ca';
@@ -104,6 +104,19 @@ export function menuPorter(d: Duel) {
   const p = d.def, ids = POOL_PORTER.concat(p.sig.filter((s: string) => ACT[s].cat === 'GOALKEEPER'));
   return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'GOALKEEPER', headline: '',
     items: ids.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'GOALKEEPER', on: () => defensorDecideix(d, id) })) };
+}
+/**
+ * Menú del duel per la pilota solta (rebot, fora) o per una passada rival en vol: lluitar-la cara a cara, arribar-hi primer
+ * o, només contra una passada, interceptar-la. «Deixa-ho» no fa res i el joc continua. El resultat el resol `resolPilota`.
+ */
+export function menuPilota(d: Duel) {
+  const P = T.pilota, items: any[] = [
+    { label: P.lluita, sub: P.lluitaSub, enabled: true, accent: 'DRIBBLE', on: () => resolPilota(d, 'lluita') },
+    { label: P.arriba, sub: P.arribaSub, enabled: true, accent: 'PASS', on: () => resolPilota(d, 'arriba') },
+  ];
+  if (d.pas) items.push({ label: P.intercepta, sub: P.interceptaSub, enabled: true, accent: 'DEFENSE', on: () => resolPilota(d, 'intercepta') });
+  items.push({ label: P.deixa, sub: P.deixaSub, enabled: true, accent: '', on: () => { tancaMenu(); state.duelCool = tune.duel_cooldown; } });
+  return { title: d.pas ? P.titolPassada : P.titol, sub: d.att.name, actor: d.att, accent: 'DEFENSE', headline: '', items };
 }
 export function menuTactica() {
   const tm = state.teams[0];

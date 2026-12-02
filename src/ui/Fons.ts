@@ -59,9 +59,11 @@ export function generaFons(scene: Phaser.Scene): void {
 function terraPla(scene: Phaser.Scene): void {
   const img = fonsPng(scene, 'parquet_pla'); if (!img) return;
   if (scene.textures.exists('fons_terra_pla')) scene.textures.remove('fons_terra_pla');
-  const n = img.width, cv = document.createElement('canvas'); cv.width = cv.height = n * 2;
+  // el PNG té una vora fosca d'1-2 px a l'esquerra i a la dreta: en repetir-lo en mirall es dobla i es veu una línia negra gruixuda a cada costura.
+  // Es retalla un marge de VORA px per cada costat abans d'emmirallar, així les costures queden netes.
+  const VORA = 3, n = img.width - 2 * VORA, cv = document.createElement('canvas'); cv.width = cv.height = n * 2;
   const c = cv.getContext('2d') as CanvasRenderingContext2D;
-  for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { c.save(); c.translate(fx < 0 ? 2 * n : 0, fy < 0 ? 2 * n : 0); c.scale(fx, fy); c.drawImage(img, 0, 0); c.restore(); }
+  for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { c.save(); c.translate(fx < 0 ? 2 * n : 0, fy < 0 ? 2 * n : 0); c.scale(fx, fy); c.drawImage(img, VORA, VORA, n, n, 0, 0, n, n); c.restore(); }
   scene.textures.addCanvas('fons_terra_pla', cv);
   // versió girada 90°: els llistons queden horitzontals (per al terra de franges horitzontals de l'aspecte «Tsubasa»)
   if (scene.textures.exists('fons_terra_h')) scene.textures.remove('fons_terra_h');

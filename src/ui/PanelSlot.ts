@@ -41,11 +41,17 @@ export class PanelSlot {
     if (TSUBASA) { // càmera fixa: sense marge extra. Grades a dalt (0..112), tanca baixa (112..140) i el terra a partir de 140
       this.fonsObj.paret.destroy(); this.fonsObj.tanca.destroy();
       this.fonsObj.paret = scene.add.tileSprite(o - PAD, 0, W + 2 * PAD, 112, 'fons_paret').setOrigin(0).setDepth(-90).setTileScale(1 / FK, (112 / 130) / FK);
-      this.fonsObj.tanca = scene.add.tileSprite(o - PAD, 112, W + 2 * PAD, 28, 'fons_tanca').setOrigin(0).setDepth(-89).setTileScale(1 / FK, (28 / 56) / FK);
+      this.fonsObj.tanca = scene.add.tileSprite(o - PAD, 112, W + 2 * PAD, 30, 'fons_tanca').setOrigin(0).setDepth(-89).setTileScale(1 / FK, (28 / 56) / FK);   // 2 px de més per sota: el terra els tapa i no hi queda cap forat negre
     }
     if (TSUBASA && scene.textures.exists('fons_terra_h')) {
       // terra pla de parquet en franges horitzontals que creixen cap avall (més a prop = més ample) i es desplacen amb la perspectiva
-      let y = 140; for (let i = 0; i < 11; i++) { const base = 5 * Math.pow(1.28, i), h = base + (i === 10 ? PAD : 0), sc = base / 190; const t = scene.add.tileSprite(o - PAD, y, W + 2 * PAD, h, 'fons_terra_h').setOrigin(0).setDepth(-88).setTileScale(sc, sc); if (i % 2) t.setTint(0xe2c39a); this.bandes.push(t); y += base; }
+      // franges fines (+12 % cada una) perquè l'amplada de les fustes creixi de manera contínua; cada frase comença a un píxel enter i es solapa 1 px amb la
+      // següent (la següent la tapa), així no hi ha cap forat negre entre franges. Sense canvis de to entre franges: el parquet és d'una sola peça.
+      let y = 140, base = 3; while (y < TOP_H + PAD) {
+        const y0 = Math.round(y), y1 = Math.round(y + base), darrera = y1 >= TOP_H, sc = base / 190;
+        const t = scene.add.tileSprite(o - PAD, y0, W + 2 * PAD, (darrera ? y1 + PAD : y1) - y0 + 1, 'fons_terra_h').setOrigin(0).setDepth(-88).setTileScale(sc, sc);
+        this.bandes.push(t); if (darrera) break; y += base; base *= 1.12;
+      }
     } else if (scene.textures.exists('fons_terra_pla')) {
       this.terraCv = document.createElement('canvas'); this.terraCv.width = W + 2 * PAD; this.terraCv.height = TOP_H + PAD - TERRA_Y;
       this.terraTex = scene.textures.addCanvas('terra_proj' + idx, this.terraCv) as any;

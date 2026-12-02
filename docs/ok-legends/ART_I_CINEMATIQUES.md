@@ -21,7 +21,7 @@ els assets de `assets/art/manga/` i `docs/ok-legends/PROMPTS_SPRITES.md` (la gui
 | R6 | **Cap text ni opció a menys de 22 px dels marges.** | `[FET]` `MARGE = MARGE_BAIX = 22` (`Estil.ts`); narrador dins de la zona segura. `[PROVISIONAL]` no s'ha comprovat el text de bàner/«GOL» del visor superior contra el marge (per confirmar). |
 | R7 | **Només jugadors essencials** a cada escena. | `[FET]` 1–3 jugadors per cinemàtica; a la vista de joc, només els 2 més propers a la pilota de cada equip + porters. |
 | R8 | **Àrbitre només com a retrat al quadre del narrador**, mai a pista. | `[FET]` `Narrator.arbitreParla()`. El retrat és vectorial `[PROVISIONAL]`. |
-| R9 | **Un sol clic al resultat**, la resta de beats automàtics. | `[FET]` regat, passada, xut. `[PROVISIONAL]` la **sacada** té 2 clics (beat 0 i beat 3), vegeu §4.1. |
+| R9 | **Un sol clic al resultat**, la resta de beats automàtics. | `[FET]` regat, passada, xut. `[FET]` la **sacada** també (1 clic, beat 0), vegeu §4.1. |
 | R10 | **Ritme lent i calmat.** | `[FET]` beats de 1,5 s, vols de 0,9–1,3 s, `vel_global` 0,65 (valors a `data/config.json`). |
 | R11 | **Equip personalitzable**: nom, samarreta, pantalons, mitgetes, porter. | `[FET]` recolor per colors clau (§3). La pantalla és `TitleScene.ts`. |
 | R12 | **Una sola cara per a tothom** excepte l'estrella (Arnau, núm. 2; rival Dante); **porter Adam ros**. | `[PENDENT]` verificar als PNG (només existeix una carpeta `jugador/`: no hi ha PNG propis d'Arnau/Dante/Adam; per confirmar). |
@@ -154,16 +154,15 @@ Selecció d'escena (`cine`): `goal` → gol; `banner` → bàner; altrament `sac
 
 ### 4.1 Sacada de centre `[FET]` (amb la nota de clics)
 
-Apareixen **només sacador i company** (l'àrbitre mai a pista). Cercle central i línia de mig dibuixats per codi. 4 beats:
+Apareix **un sol jugador cada vegada** (l'àrbitre mai a pista). Cercle central i línia de mig dibuixats per codi. 3 beats:
 
 | Beat | Durada | Càmera (roll / zoom / focus) | Què passa |
 |---|---|---|---|
-| 0 col·loca | **clic** | 0° / 1,0 / (150,190) | tot recte; pilota al centre (punta de `idle`) |
-| 1 xiulet | 1,5 s | 0° / 1,0→1,3 / (150,215) | s'apropa; so `xiulet`; **retrat de l'àrbitre** al quadre |
-| 2 passada enrere | 1,3 s | 0→−3° / 1,3→1,2 / → (100–120, 285) | el sacador toca enrere (`copeja`); la pilota va cap a la càmera. Variant `dos`: ida i tornada |
-| 3 controla | **clic** | 0° / 1,4 / (H.x+40, 275) | qui acaba amb la pilota la controla |
+| 0 xiulet | **clic** | 0° / 1,0→1,15 / (150,200) | només el sacador, pilota al centre (punta de `idle`); so `xiulet`; **retrat de l'àrbitre** al quadre |
+| 1 passada enrere | 1,3 s | 0→−3° / 1,15 / (140, 200→250) | el sacador toca enrere (`copeja`); la pilota surt volant cap a la càmera i ell ja no es veu |
+| 2 el company la rep | 1,2 s | 0° / 1,3 / (170, 270) | **canvi de jugador**: el company, sol i mirant cap a l'atac, rep la pilota; en acabar el controla l'usuari |
 
-Sacador (118, 296, s 2,9); company (6, 348, s 4,2) o variant `dos` (28, 344, s 3,9). **Dubte:** té 2 clics (beat 0 i 3) i la regla R9 diu un de sol; `calma_sacada_s = 3,5` també hi intervé (per confirmar el seu ús).
+Sacador (118, 296, s 2,9); company (150, 318, s 3,4). Només hi ha **un clic** (beat 0), tal com demana la regla R9; `calma_sacada_s` (3,5 s) deixa quiets rivals i companys just després de la sacada. Ja no hi ha variant «entre dos».
 
 ### 4.2 Regat (`dribble`) `[FET]`
 
@@ -265,7 +264,7 @@ Es construeixen a `PanelSlot` (capes darrere dels sprites) amb textures de `Fons
 - **Quadre inferior** (`Narrator.ts`): dos panells a y = 358, alçada 260: retrat (100 de ample, vora **groga** pel narrador, **blanca** per l'àrbitre) i text (186 px de ample, Rajdhani 11 → ≈ 18 px, `lineSpacing 6`). Tot dins de `MARGE = 22`. Marca «toca per continuar» (groc, 7) a (232, 598), parpelleja a 2 Hz **només** si el beat espera clic i el text és complet.
 - **Escriptura:** lletra a lletra a `tune.cps`; als beats **automàtics** la frase s'escriu **sencera dins del 70 %** de la durada del beat (el narrador no atura mai la pilota, R4). Clic: completa el text; segon clic passa de beat (només on cal).
 - **Retrats `[PROVISIONAL]`:** vectorials de 32 × 40 (`narrador(boca)`: americana vermella `#c2142f`, micròfon; `arbitre(boca)`: jersei negre amb dues ratlles grogues, gorra, xiulet i línies de so). Dues versions (boca tancada/oberta) alternades a 8 Hz mentre es parla. **Pendent substituir-los per art manga** (PROMPTS §3: `narrador_1/2.png`, `arbitre_1/2.png`).
-- **Àrbitre:** surt al quadre al **beat 1 de la sacada** i al **darrer beat de qualsevol falta**; mai a pista. `[FET]`
+- **Àrbitre:** surt al quadre al **beat 0 de la sacada** i al **darrer beat de qualsevol falta**; mai a pista. `[FET]`
 - **Nota:** el comentari de capçalera de `Narrator.ts` diu «l'acció NO avança sola…» i és antic; el comportament real és el de `Beats.ts`.
 
 ---
@@ -279,7 +278,7 @@ Es construeixen a `PanelSlot` (capes darrere dels sprites) amb textures de `Fons
 | Sprite de patinar fix + balanceig | `[FET]` |
 | Pilota (vector, mida tennis, estirada/aixafada) | `[FET]` el comportament, `[PROVISIONAL]` el vector |
 | Cinemàtiques: regat, passada, xut lateral, gol, bàner | `[FET]` |
-| Sacada | `[FET]` però amb 2 clics (revisar R9) |
+| Sacada | `[FET]` amb un sol clic i un sol jugador a la pantalla |
 | Xut des de darrere | `[PROVISIONAL]` (porteria a la mateixa escena) |
 | Faltes | `[FET]` com a resultat; targetes `[PENDENT]` |
 | Públic animat 4 fotogrames | `[FET]` |

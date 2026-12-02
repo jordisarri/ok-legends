@@ -180,7 +180,7 @@ narrador (`ui/Guio.ts`) i una imatge (`ui/TopCinematicView.ts`).
 |---|---|---|
 | `shot` | `beat_auto_s`, `beat_auto_s·0.7`, `vol_xut_s`, `vol_porteria_s` | beat 4 (resultat) |
 | `pass` | `beat_auto_s·0.9`, `beat_auto_s·0.7`, `vol_passada_s` | beat 3 (resultat) |
-| `sacada` | beat 0 **espera clic** (col·locació), després `beat_auto_s`, `vol_passada_s` | beat 3 (controla) |
+| `sacada` | beat 0 **espera clic** (xiulet), després `vol_passada_s` (passada enrere) i `beat_auto_s·0,8` (el company la rep) | beat 2 (el company la rep) |
 | altres (regat) | `beat_auto_s` × 3 | beat 3 (resultat) |
 
 - `pasCinematica(dt)`: si el beat és automàtic i `bt >= dur`, `passaBeat()`; en passar l'últim s'executa `despres`.
@@ -384,7 +384,7 @@ Detall de regles a `src/data/accions.ts`, `src/core/DuelResolver.ts` i `data/con
 - `project.yaml` sense bloc `engine` (vegeu §7).
 - Noms d'accions a `src/data/accions.ts` en lloc de `src/i18n/ca.ts` (bloqueja afegir idiomes nets).
 - Superfícies i pavellons: només parquet.
-- Narració de la pilota solta durant el patinatge sense cinemàtica pròpia.
+- Narració de la pilota solta durant el patinatge sense cinemàtica pròpia (el duel per la pilota es resol a l'instant, sense cinemàtica; vegeu `DISSENY_JOC.md` §2.9).
 - Sense verificar a mà al joc nou: gol, lliure directe, penal, targetes, descans i pantalla final (heretat de la
   versió anterior d'aquest document; per confirmar si ja s'ha fet).
 - No hi ha ADRs a `docs/architecture/` per a les decisions d'aquest document (només `tr-registry.yaml`).

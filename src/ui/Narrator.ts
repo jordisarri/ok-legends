@@ -40,7 +40,7 @@ export class Narrator {
   }
 
   /** L'àrbitre només surt en un quadre (com el comentarista) quan xiula: l'inici de la sacada o una falta. Mai a la pista. */
-  private arbitreParla(c: any): boolean { return !!c.d && ((c.kind === 'sacada' && c.beat === 1) || (!!c.d.foul && c.beat === c.nBeats - 1)); }
+  private arbitreParla(c: any): boolean { return !!c.d && ((c.kind === 'sacada' && c.beat === 0) || (!!c.d.foul && c.beat === c.nBeats - 1)); }
 
   /** Expressió del locutor segons el moment: eufòric en gol o aturada, tens en lliure directe/penal/últims segons, sorprès en xuts especials, rebots o a la 9a falta. */
   private emocio(c: any): Emocio {

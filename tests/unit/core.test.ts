@@ -6,12 +6,12 @@ import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { recolorEquip, hsv } from '../../src/ui/Recolor';
 import { OPCIONS } from '../../src/core/MatchEngine';
 import { COLORS_PER_DEFECTE, KITS, distanciaColor, kitPropi, kitRival } from '../../src/data/equipament';
-import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
+import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix, comprovaPilotaSolta, resolPilota } from '../../src/core/MatchEngine';
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { rivalTallaPassada } from '../../src/core/consultes';
 import { beatPla, finalAuto } from '../../src/core/Beats';
-import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter, alTriarAtac, triaCompany } from '../../src/core/MenuModels';
+import { botonsMenu, escullBoto, menuActual, menuAtac, menuDefensa, menuPorter, alTriarAtac, triaCompany, menuPilota } from '../../src/core/MenuModels';
 
 const VARIANCE0 = CONFIG.variance.value;
 /** Partit nou amb llavor fixa; restaura la variància perquè cap test en deixi la configuració alterada. */
@@ -227,14 +227,14 @@ describe("pilota en vol: la narració no atura l'escena", () => {
   it('només el beat final de cada jugada espera clic', () => {
     expect([0, 1, 2, 3].map(b => beatPla('pass', b).auto)).toEqual([true, true, true, false]);
     expect([0, 1, 2, 3].map(b => beatPla('dribble', b).auto)).toEqual([true, true, true, false]);
-    expect([0, 1, 2, 3].map(b => beatPla('sacada', b).auto)).toEqual([false, true, true, true]); // la sacada només espera UN clic (per començar)
+    expect([0, 1, 2].map(b => beatPla('sacada', b).auto)).toEqual([false, true, true]); // la sacada només espera UN clic (per començar)
   });
 });
 
 describe('sacada oficial', () => {
   it("l'inici espera un únic clic; la passada i el control van sols i el jugador passa a controlar-lo", () => {
     nou(1); sacadaOficial(0, 'inici');
-    expect(state.mode).toBe('CINEMATICA'); expect(state.cine.kind).toBe('sacada'); expect(state.cine.nBeats).toBe(4);
+    expect(state.mode).toBe('CINEMATICA'); expect(state.cine.kind).toBe('sacada'); expect(state.cine.nBeats).toBe(3);
     const sacador = state.cine.d.att, mate = state.cine.d.target;
     expect(mate).not.toBe(sacador); expect(mate.team).toBe(sacador.team);
     for (let i = 0; i < 600; i++) pasPartit(1 / 60);
@@ -242,6 +242,9 @@ describe('sacada oficial', () => {
     state.cine.complet = true; avancaCinematica();                // l'únic clic
     for (let i = 0; i < 900 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);
     expect(state.mode).toBe('PATINATGE'); expect(state.ball.carrier.team).toBe(sacador.team);
+    expect(state.ball.carrier).toBe(mate); expect(state.ctrl).toBe(mate);                 // la rep el company (no el sacador) i l'usuari el controla
+    expect(Math.hypot(sacador.x - mate.x, sacador.y - mate.y)).toBeGreaterThan(5.5);      // el sacador ja no surt a la vista
+    expect(Math.sin(mate.hd)).toBeLessThan(-0.99);                                         // mira cap a la porteria rival (l'equip 0 ataca cap a y = 0)
   });
   it('després d\'un gol, treu l\'equip que l\'ha encaixat, també amb cinemàtica', () => {
     nou(1); const f = state.teams[0]; golMarcat(0, false); const despres = state.cine.despres; state.cine = null; despres();
@@ -301,5 +304,34 @@ describe('passada guanyada', () => {
     const x = tg.x, y = tg.y;
     aplicaResultat({ kind: 'pass', att, def: null, target: tg, atkAct: 'p_rasa', win: true, foul: false, special: null, res: 'win' } as any);
     expect(state.ball.carrier).toBe(tg); expect(tg.x).toBe(x); expect(tg.y).toBe(y); expect(state.mode).toBe('PATINATGE');
+  });
+});
+
+describe('pilota solta i orientació', () => {
+  it("amb pilota solta i un rival a prop s'obre el duel per la pilota amb les opcions; sense rival a prop no", () => {
+    nou(1); sacadaOficial(0, 'inici'); state.cine = null; state.mode = 'PATINATGE'; state.duelCool = 0;
+    const meu = state.teams[0].players[2], rival = state.teams[1].players[2], b = state.ball;
+    b.carrier = null; b.recv = null; b.vx = b.vy = 0; b.x = 10; b.y = 20; meu.x = 10; meu.y = 21; meu.stun = 0; meu.noPick = 0; state.ctrl = meu;
+    for (const q of state.teams[1].players) { q.x = 2; q.y = 35; q.stun = 0; q.noPick = 0; }
+    rival.x = 14; rival.y = 20;
+    comprovaPilotaSolta(); expect(state.mode).toBe('PATINATGE');                         // el rival és massa lluny
+    rival.x = 11.5; comprovaPilotaSolta();
+    expect(state.mode).toBe('DUEL'); expect(state.duel.att).toBe(meu); expect(state.duel.def).toBe(rival);
+    expect(menuActual().items.map((i: any) => i.label)).toEqual(['Lluita la pilota', 'Arriba primer', 'Deixa-ho']);
+  });
+  it("contra una passada rival en vol apareix l'opció d'interceptar-la, i qui guanya es queda la pilota", () => {
+    nou(1); state.cine = null; state.mode = 'PATINATGE'; state.duelCool = 0;
+    const meu = state.teams[0].players[2], rival = state.teams[1].players[2], rec = state.teams[1].players[3], b = state.ball;
+    b.carrier = null; b.recv = rec; b.x = 10; b.y = 20; meu.x = 10; meu.y = 21; rival.x = 11; rival.y = 20; state.ctrl = meu; meu.noPick = rival.noPick = 0; meu.stun = rival.stun = 0;
+    comprovaPilotaSolta(); expect(state.duel.pas).toBe(true);
+    expect(menuPilota(state.duel).items.map((i: any) => i.label)).toContain('Intercepta la passada');
+    CONFIG.variance.value = 0; meu.stats.ENT = meu.stats.BLQ = 99; resolPilota(state.duel, 'intercepta');
+    expect(state.mode).toBe('PATINATGE'); expect(state.ball.carrier).toBe(meu); expect(state.duelCool).toBeGreaterThan(0);
+  });
+  it("qui recupera la pilota queda encarat cap a la porteria rival i el portador no es gira en moure's enrere", () => {
+    nou(1); const a = state.teams[0].players[2], r = state.teams[1].players[2];
+    a.hd = 0; donaBola(a); expect(Math.sin(a.hd)).toBeLessThan(-0.99);                  // l'equip 0 ataca cap a y = 0
+    r.hd = 0; donaBola(r); expect(Math.sin(r.hd)).toBeGreaterThan(0.99);                 // l'equip 1 ataca cap a y = 40
+    donaBola(a); a.vx = 0; a.vy = 4; pasPartit(1 / 60); expect(Math.sin(a.hd)).toBeLessThan(-0.99);
   });
 });

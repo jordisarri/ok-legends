@@ -45,11 +45,11 @@ export function movimentIA(dt: number) {
       if (b.carrier === p) { portadorIA(p, dt); continue; }
       if (b.recv === p) { mouA(p, b.x + b.vx * 0.3, b.y + b.vy * 0.3, dt, vel * 1.05); continue; }
       let objectiu = posicioBase(p);
-      if (!b.carrier) { // bola solta: la persegueix qui n'és més a prop
+      if (!b.carrier && t === 1) { // bola solta: la persegueix el rival més proper; l'equip de l'usuari no la persegueix sol: l'ha d'anar a buscar l'usuari movent-se
         let prop = null, pd = 1e9;
-        for (const q of fs) { if (t === 0 && q === state.ctrl) continue; const d = Math.hypot(q.x - b.x, q.y - b.y); if (d < pd) { pd = d; prop = q; } }
+        for (const q of fs) { const d = Math.hypot(q.x - b.x, q.y - b.y); if (d < pd) { pd = d; prop = q; } }
         if (prop === p) objectiu = { x: b.x, y: b.y };
-      } else if (b.carrier.team !== t) { // el rival té la bola: el més proper pressiona
+      } else if (b.carrier && b.carrier.team !== t) { // el rival té la bola: el més proper pressiona
         const c = b.carrier;
         let prop = null, pd = 1e9;
         for (const q of fs) { if (t === 0 && q === state.ctrl) continue; const d = dist(q, c); if (d < pd) { pd = d; prop = q; } }
