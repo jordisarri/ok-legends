@@ -79,7 +79,7 @@ export function portadorIA(c: Jugador, dt: number) {
   mouA(c, clamp(tx, 2, 18), ty, dt, velocitat(c));
   c.act += dt;
   const interval = Math.abs(c.y - gy) < 9 ? Math.min(1.8, tune.ai_act_interval) : tune.ai_act_interval;   // a prop de la porteria decideix abans (no es queda plantat)
-  if (c.act > interval && state.mode === 'PATINATGE' && state.duelCool <= 0 && !((state.gracia || 0) > 0)) { // en gràcia el rival no força menús
+  if (c.act > interval && state.mode === 'PATINATGE' && state.duelCool <= 0 && !((state.graciaRival || 0) > 0)) { // en la seva gràcia (més curta) el rival no xuta ni passa
     c.act = 0;
     if (!o || dist(o, c) > tune.duel_radius + 0.2) jugadaLliureIA(c);
   }

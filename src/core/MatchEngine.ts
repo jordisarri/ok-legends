@@ -65,7 +65,8 @@ export function donaBola(p: Jugador) {
   const b = state.ball; b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
   state.menuOferit = false; // possessió nova: es tornarà a oferir el menú
   state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); // després de rebre la bola, 1-2 s de patinatge abans de res més
-  if (p.team === 0 && !p.keeper) donaGracia(tune.gracia_possessio_s); // l'usuari rep o recupera la pilota: uns segons per patinar sol
+  if (p.team === 0 && !p.keeper) donaGracia(tune.gracia_possessio_s);
+  else if (p.team === 1 && !p.keeper) state.graciaRival = Math.max(state.graciaRival || 0, tune.gracia_rival_s); // el rival recupera: avança una mica abans de xutar o passar // l'usuari rep o recupera la pilota: uns segons per patinar sol
   if (p.keeper) p.hold = 1.1; else miraAtac(p); // qui recupera la pilota queda encarat cap a la porteria rival
 }
 /**
@@ -73,7 +74,8 @@ export function donaBola(p: Jugador) {
  * de l'usuari i el portador rival no força jugades. Es pot patinar sol; el botó ACCIÓ continua obrint el menú.
  * Només allarga la gràcia en curs, mai l'escurça. Ex.: `donaGracia(tune.gracia_jugada_s)`.
  */
-export function donaGracia(s: number): void { state.gracia = Math.max(state.gracia || 0, s); }
+export function donaGracia(s: number): void { state.gracia = Math.max(state.gracia || 0, s); state.graciaRival = Math.max(state.graciaRival || 0, Math.min(s, tune.gracia_rival_s)); }
+/** Gràcia del rival (`state.graciaRival`, més curta, `gracia_rival_s`): mentre dura el rival amb pilota avança però no xuta ni passa. */
 /** Orienta el jugador cap a la porteria que ataca el seu equip (l'equip 0 ataca cap a y = 0, el rival cap a y = 40). */
 export function miraAtac(p: Jugador): void { if (!p.keeper) p.hd = p.team === 0 ? -Math.PI / 2 : Math.PI / 2; }
 export function sacada(equip: any) {
@@ -155,7 +157,7 @@ export function pasPartit(dt: number) {
   // ---- PATINATGE: temps real
   s.playT += dt;
   s.scroll += (Math.hypot(s.ball.carrier ? s.ball.carrier.vx : 1, s.ball.carrier ? s.ball.carrier.vy : 1) * 60 + 30) * dt;
-  s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt); s.gracia = Math.max(0, (s.gracia || 0) - dt);
+  s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt); s.gracia = Math.max(0, (s.gracia || 0) - dt); s.graciaRival = Math.max(0, (s.graciaRival || 0) - dt);
   actualitzaControl();
   const c = s.ctrl;
   if (c && s.target) mouA(c, s.target.x, s.target.y, dt, velocitat(c));

@@ -159,3 +159,18 @@ describe('4. aturada del porter: braç o cama', () => {
     expect(vistos.size).toBe(2);                                                            // la fuetada (mitja alçada) pot anar als dos llocs
   });
 });
+
+describe('gràcia del rival', () => {
+  it('quan el rival recupera la pilota té una gràcia més curta que la de l\'usuari (gracia_rival_s)', () => {
+    nou(1); state.mode = 'PATINATGE'; state.gracia = 0; state.graciaRival = 0;
+    donaBola(state.teams[1].players[2]);
+    expect(state.graciaRival).toBeCloseTo(CONFIG.gracia_rival_s.value);
+    expect(CONFIG.gracia_rival_s.value).toBeLessThan(CONFIG.gracia_jugada_s.value);
+  });
+  it('després d\'una jugada la gràcia del rival s\'acaba abans que la de l\'usuari', () => {
+    nou(1); state.mode = 'PATINATGE'; state.gracia = 0; state.graciaRival = 0;
+    tancaMenu();
+    for (let i = 0; i < Math.ceil((CONFIG.gracia_rival_s.value + 0.1) * 60); i++) pasPartit(1 / 60);
+    expect(state.graciaRival || 0).toBe(0); expect(state.gracia).toBeGreaterThan(0);
+  });
+});
