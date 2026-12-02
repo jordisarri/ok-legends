@@ -29,6 +29,7 @@ export class PanelSlot {
   private bandes: Phaser.GameObjects.TileSprite[] = [];
   /** Per franja de terra (aspecte Tsubasa): escala de la textura i ritme de desplaçament respecte a la línia dels peus (1 = el jugador). */
   private bandaSc: number[] = []; private bandaRitme: number[] = [];
+  private gTerra?: Phaser.GameObjects.Graphics;
   private distMoguda = 0; private ultScroll: number | null = null;   // distància recorreguda (el terra sempre baixa cap a l'espectador quan hi ha moviment)
   private terraCv?: HTMLCanvasElement; private terraTex?: any;
   private cr: Cam = { roll: 0, zoom: 1, dx: 0, dy: 0 };
@@ -47,19 +48,9 @@ export class PanelSlot {
       this.fonsObj.paret = scene.add.tileSprite(o - PAD, 0, W + 2 * PAD, 112, 'fons_paret').setOrigin(0).setDepth(-90).setTileScale(1 / FK, (112 / 130) / FK);
       this.fonsObj.tanca = scene.add.tileSprite(o - PAD, 112, W + 2 * PAD, 30, 'fons_tanca').setOrigin(0).setDepth(-89).setTileScale(1 / FK, (28 / 56) / FK);   // 2 px de més per sota: el terra els tapa i no hi queda cap forat negre
     }
-    if (TSUBASA && scene.textures.exists('fons_terra_h')) {
-      // terra pla de parquet en franges horitzontals que creixen cap avall (més a prop = més ample) i es desplacen amb la perspectiva
-      // franges fines (+12 % cada una) perquè l'amplada de les fustes creixi de manera contínua; cada frase comença a un píxel enter i es solapa 1 px amb la
-      // següent (la següent la tapa), així no hi ha cap forat negre entre franges. Sense canvis de to entre franges: el parquet és d'una sola peça.
-      let y = 140, base = 3; while (y < TOP_H + PAD) {
-        const y0 = Math.round(y), y1 = Math.round(y + base), darrera = y1 >= TOP_H, sc = base / 190;
-        const t = scene.add.tileSprite(o - PAD, y0, W + 2 * PAD, (darrera ? y1 + PAD : y1) - y0 + 1, 'fons_terra_h').setOrigin(0).setDepth(-88).setTileScale(sc, sc);
-        this.bandes.push(t); this.bandaSc.push(sc); if (darrera) break; y += base; base *= 1.12;
-      }
-      // ritme de cada franja: proporcional a la seva escala (perspectiva), 1 a la línia dels peus (y ~ 290) i igual que la tanca a la franja
-      // del fons, així el terra no fa cap salt de velocitat en tocar la tanca. Les franges de sota (més a prop) van més de pressa que el jugador.
-      const sc0 = this.bandaSc[0], scRef = (() => { let yy = 140, b = 3; while (yy + b < 290) { yy += b; b *= 1.12; } return b / 190; })();
-      this.bandaRitme = this.bandaSc.map(sc => RITME_TANCA + (1 - RITME_TANCA) * (sc - sc0) / (scRef - sc0));
+    if (TSUBASA) {
+      // parquet dibuixat amb codi (sense textura: no hi ha moiré): vegeu dibuixaParquet()
+      this.gTerra = scene.add.graphics().setDepth(-88);
     } else if (scene.textures.exists('fons_terra_pla')) {
       this.terraCv = document.createElement('canvas'); this.terraCv.width = W + 2 * PAD; this.terraCv.height = TOP_H + PAD - TERRA_Y;
       this.terraTex = scene.textures.addCanvas('terra_proj' + idx, this.terraCv) as any;
@@ -93,6 +84,7 @@ export class PanelSlot {
     for (const o of this.objs.values()) o.setVisible(false);
     for (const k in this.fonsObj) this.fonsObj[k].setVisible(false);
     for (const b of this.bandes) b.setVisible(false);
+    this.gTerra?.clear().setVisible(false);
     this.gBack.clear(); this.gFront.clear();
   }
 
@@ -109,10 +101,9 @@ export class PanelSlot {
       if (F.terra) { F.terra.setVisible(true); { const sc = p.scroll || 0; if (this.ultScroll !== null) { const dd = Math.abs(sc - this.ultScroll); if (dd < 120) this.distMoguda += dd; } this.ultScroll = sc; this.projectaTerra(sc, p.avanc ?? this.distMoguda); } }
       F.paret.setVisible(true); F.tanca.setVisible(true); for (const b of this.bandes) b.setVisible(true);
       const s = p.scroll || 0;
-      if (TSUBASA && this.bandaRitme.length) { // desplaçament en pantalla = tilePosition · tileScale: cada franja avança al seu ritme de perspectiva
-        const fl = p.flux || 0;
+      if (TSUBASA && this.gTerra) {
         F.paret.tilePositionX = (s * RITME_PARET - PAD) * FK; F.tanca.tilePositionX = (s * RITME_TANCA - PAD) * FK;
-        this.bandes.forEach((b, i) => { const r = this.bandaRitme[i], sc = this.bandaSc[i]; b.tilePositionX = s * r / sc; b.tilePositionY = fl * r / sc; });
+        this.dibuixaParquet(s, p.flux || 0);
       } else { F.paret.tilePositionX = (s * 0.2 - PAD) * FK; F.tanca.tilePositionX = (s * 0.6 - PAD) * FK; for (const b of this.bandes) b.tilePositionX = TSUBASA ? s * 2.2 : (s - PAD) * FK; } // el desplaçament en pantalla és proporcional a l'escala de cada franja: paral·laxi de perspectiva
     } else if (tipus === 'linies') { F.linies.setVisible(true); F.linies.tilePositionX = ((p.scroll || 0) - PAD) * FK; }
     else { this.gBack.fillStyle(p.color ?? 0x0a0f2c, 1); this.gBack.fillRect(this.ox - PAD, -PAD, this.w + 2 * PAD, this.h + 2 * PAD); }
@@ -135,6 +126,37 @@ export class PanelSlot {
     }
     const g = c.createLinearGradient(0, 0, 0, 70); g.addColorStop(0, 'rgba(70,35,10,.3)'); g.addColorStop(1, 'rgba(70,35,10,0)'); c.fillStyle = g; c.fillRect(0, 0, Wc, 70);
     this.terraTex?.refresh();
+  }
+
+  /**
+   * Parquet en perspectiva dibuixat amb rectangles (aspecte Tsubasa): files de llistons horitzontals que s'eixamplen cap a la càmera
+   * (cada fila un 13 % més alta), juntes desfasades, tons de mel per llistó i juntes que s'esvaeixen al fons (sense moiré). `s` és el
+   * desplaçament lateral (px a la línia dels peus) i `flux` el vertical; cada fila es mou al seu ritme de perspectiva (1 a la línia dels peus).
+   */
+  private dibuixaParquet(s: number, flux: number): void {
+    const g = this.gTerra as Phaser.GameObjects.Graphics; g.clear().setVisible(true);
+    const Y0 = 140, Q = 1.13, H0 = 3.2, YP = 290, x0 = this.ox - 8, x1 = this.ox + W + 8;
+    const alt = (u: number): number => H0 * Math.pow(Q, u);                               // alçada de la fila u (u real: fila + fase)
+    const yDe = (u: number): number => Y0 + H0 * (Math.pow(Q, u) - 1) / (Q - 1);          // y de la vora de dalt de la fila u
+    const uP = Math.log(1 + (YP - Y0) * (Q - 1) / H0) / Math.log(Q), hP = alt(uP);          // fila de la línia dels peus
+    const fase = flux / hP, fi = Math.floor(fase), ff = fase - fi;                            // el terra flueix en vertical: les files avancen
+    const TONS = [0xe8a95c, 0xdc9a4d, 0xf0b76b, 0xe2a256, 0xd6924a, 0xedb265];
+    g.fillStyle(0xdf9f55, 1); g.fillRect(x0, Y0, x1 - x0, TOP_H - Y0 + 2);
+    for (let j = -1; ; j++) {
+      const u = j + 1 - ff, ya = yDe(Math.max(0, u)), yb = yDe(u + 1); if (ya >= TOP_H) break; if (yb <= Y0) continue;
+      const h = yb - ya, fila = j - fi, k = h / hP, ritme = RITME_TANCA + (1 - RITME_TANCA) * Math.min(1.6, k);
+      const L = 160 * k, desf = hashN(fila * 7.31) * L, off = s * ritme + desf;             // llargada del llistó i desfasament de la fila
+      const ini = Math.floor((x0 - this.ox + off) / L);
+      const juntaA = Math.max(0, Math.min(1, (h - 2.5) / 6));                                // al fons les juntes s'esvaeixen (si no, moiré)
+      for (let n = ini; ; n++) {
+        const xa = this.ox + n * L - off; if (xa > x1) break;
+        g.fillStyle(TONS[Math.floor(hashN(fila * 13.7 + n * 3.1) * TONS.length)], 1); g.fillRect(xa, ya, L + 1, h + 0.6);
+        if (juntaA > 0) { g.fillStyle(0x8a4f22, 0.55 * juntaA); g.fillRect(xa, ya, Math.max(1, k * 1.2), h); }
+      }
+      if (h > 4) { g.fillStyle(0xffffff, 0.10 * juntaA); g.fillRect(x0, ya + 1, x1 - x0, Math.max(1, h * 0.12)); }   // brillantor de la vora
+      g.fillStyle(0x7a4219, 0.35 + 0.25 * juntaA); g.fillRect(x0, ya, x1 - x0, Math.max(0.6, k * 0.9));          // junta entre files
+    }
+    g.fillStyle(0x3a1c08, 0.18); g.fillRect(x0, Y0, x1 - x0, 10);                             // ombra de la tanca sobre el terra
   }
 
   /**

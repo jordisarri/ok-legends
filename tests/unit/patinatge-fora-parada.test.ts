@@ -188,3 +188,20 @@ describe('freqüència de faltes', () => {
     expect(faltes).toBeGreaterThan(0);   // però n'hi ha alguna
   });
 });
+
+describe('porter: aturar o allunyar', () => {
+  it('quan el porter allunya amb un cop d\'estic, la pilota queda lliure lluny de la seva àrea', () => {
+    nou(1); const att = state.teams[0].players[2], kp = state.teams[1].players.find((p: any) => p.keeper);
+    att.x = 10; att.y = 30;
+    const d: any = { kind: 'shot', att, def: kp, atkAct: 'x_ras', defAct: 'k_desvia', res: 'rebound', allunya: true, win: false };
+    resultatXut(d);
+    const gl = kp.y < 20 ? 0 : 40;   // la porteria del porter
+    expect(state.ball.carrier).toBeFalsy();
+    expect(Math.abs(state.ball.y - (kp.y < 20 ? Math.min(kp.y, 3) : Math.max(kp.y, 37)))).toBeGreaterThanOrEqual(CONFIG.allunya_dist_min.value - 0.5);
+    void gl;
+  });
+  it('Aturar i Allunyar costen la mateixa energia', async () => {
+    const { ACT } = await import('../../src/data/accions');
+    expect(ACT.k_bloca.cost).toBe(ACT.k_desvia.cost); expect(ACT.k_desvia.name).toBe('Allunyar');
+  });
+});

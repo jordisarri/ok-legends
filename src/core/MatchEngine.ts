@@ -486,7 +486,10 @@ export function resultatXut(d: Duel) {
   else { // rebot viu: la bola surt solta dins l'àrea de 9 x 5,40 (o cap a la tanca si el porter la desvia)
     const gl = defensaPorteriaY(def.team), endins = def.team === 0 ? -1 : 1;
     b.carrier = null; b.recv = null; b.skate = false; b.lastTeam = def.team;
-    { b.x = 10 + (rng() * 2 - 1) * 3.5; b.y = gl + endins * (1.5 + rng() * 3.5); b.vx = (rng() * 2 - 1) * 2.5; b.vy = endins * (1 + rng() * 2); }
+    if (d.allunya) { // allunyar amb un cop d'estic: la pilota surt cap a un costat, lluny de l'àrea (8-13 m de la porteria), i queda lliure
+      const costat = rng() < 0.5 ? -1 : 1; b.x = 10 + costat * (5 + rng() * 3.5); b.y = gl + endins * (tune.allunya_dist_min + rng() * (tune.allunya_dist_max - tune.allunya_dist_min));
+      b.vx = costat * (1 + rng() * 1.5); b.vy = endins * (2 + rng() * 2);
+    } else { b.x = 10 + (rng() * 2 - 1) * 3.5; b.y = gl + endins * (1.5 + rng() * 3.5); b.vx = (rng() * 2 - 1) * 2.5; b.vy = endins * (1 + rng() * 2); }
     att.noPick = 0.5; def.noPick = 0.5; att.stun = 0;
     emet('REBOT_VIU', { x: b.x, y: b.y });
   }

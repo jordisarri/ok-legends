@@ -138,6 +138,7 @@ export const T: any = {
     saveCama: (p: string) => `${p} l'atura amb la cama!`,
     reboundBrac: (p: string) => `${p} la treu amb el braç. Rebot viu!`,
     reboundCama: (p: string) => `${p} la rebutja amb la cama. Rebot viu!`,
+    allunya: (p: string) => `${p} l'allunya amb un cop d'estic! La pilota surt lluny.`,
     foraViva: () => `Fora! La pilota rebota a la tanca del fons i torna a la pista.`,
   },
 };

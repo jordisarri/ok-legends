@@ -56,7 +56,7 @@ export function avalua(d: Duel) {
     // un xut pot anar fora segons la precisió, la distància i el tipus; llavors rebota a la tanca del fons
     if (rng() < probFora(d)) { d.res = 'fora'; d.tanca = puntRebotTanca(att); }
     else if (rng() < 1 / (1 + Math.exp(-(vatk - vdef + GOL_BIAS) / GOL_ESCALA))) d.res = A.skate ? 'anul' : 'goal'; // gol amb probabilitat (logística sobre la diferència), no per llindar fix; regla del patí: gol anul·lat
-    else if (d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
+    else if (d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_desvia') { d.res = 'rebound'; d.allunya = true; } // allunyar: cop d'estic, la pilota surt lluny de l'àrea
     else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';
     d.bully = d.res === 'save' && rng() < tune.bully_aturada; // la bola queda retinguda a les guardes: bully

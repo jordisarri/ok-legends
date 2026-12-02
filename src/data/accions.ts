@@ -26,8 +26,8 @@ export const ACT: any = {
   d_bloqueig:      { cat: 'DEFENSE', kind: 'def', name: 'Bloquejar', stat: 'BLQ', cost: 60, mult: 1.05, foul: 0.08, verb: 'tanca l’angle amb l’estic a terra', hint: 'BLQ contra PAS/XUT: talla passades i xuts' },
   d_marcatge:      { cat: 'DEFENSE', kind: 'def', name: 'Marcar', stat: 'PAT', cost: 0, mult: 0.95, foul: 0, verb: 'aguanta la posició', hint: 'PAT contra REG: sense risc' },
   // ---- Porter
-  k_bloca:         { cat: 'GOALKEEPER', kind: 'keeper', name: 'Aturar', stat: 'BLC', cost: 0, mult: 1.05, foul: 0, verb: 'atura', hint: 'Atura la bola amb les guardes' },
-  k_desvia:        { cat: 'GOALKEEPER', kind: 'keeper', name: 'Desviar', stat: 'DES', cost: 70, mult: 1.10, foul: 0, verb: 'desvia', hint: 'Allunya el perill, però deixa rebot' },
+  k_bloca:         { cat: 'GOALKEEPER', kind: 'keeper', name: 'Aturar', stat: 'BLC', cost: 30, mult: 1.05, foul: 0, verb: 'atura', hint: 'Atura la pilota amb el guant o la guarda i es queda la pilota (si no és un rebot)' },
+  k_desvia:        { cat: 'GOALKEEPER', kind: 'keeper', name: 'Allunyar', stat: 'DES', cost: 30, mult: 1.15, foul: 0, verb: 'allunya la pilota amb un cop d’estic', hint: 'Cop d’estic: més fàcil d’evitar el gol, però la pilota surt lluny i queda lliure', allunya: true },
   // ---- Tècniques especials: copien una acció base i la milloren (cost 160-200 FRZ)
   sig_arnau:  { base: 'regat', sig: true, cat: 'DRIBBLE', kind: 'dribble', name: 'Aixecada Fantasma', stat: 'REG', cost: 180, mult: 1.45, foul: 0, verb: 'fa l’Aixecada Fantasma', hint: 'Arnau: gairebé imparable', effect: 'AIXECADA_IMPARABLE' },
   sig_teo:   { base: 'x_slap', sig: true, cat: 'SHOOT', kind: 'shot', name: 'Fuetada de Mitja Pista', stat: 'XUT', cost: 200, mult: 1.42, foul: 0, verb: 'fa la Fuetada de Mitja Pista', hint: 'Teo: potència des de lluny', effect: 'XUT_ATURADOR' },
