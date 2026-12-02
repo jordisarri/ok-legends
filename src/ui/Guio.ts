@@ -25,6 +25,9 @@ export function guio(d: any): string[] {
     return [G.mira(a, tg), G.passa(a, verbAccio(d.atkAct)), ok ? G.vaPer(tg) : G.noArriba(tg), ok ? G.recull(tg) : d.foul ? falta(a, def) : G.talla(def)];
   }
   const p = d.def ? d.def.name : 'El porter';
-  const final = d.res === 'fora' ? G.fora() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? (d.bully ? G.saveBully(p) : G.save(p)) : d.pal ? G.pal() : G.rebound(p);
+  // aturada i rebot: amb el braç o amb la cama (d.parada, decidit pel nucli); fora: la pilota rebota a la tanca i segueix viva
+  const save = d.parada === 'braç' ? G.saveBrac(p) : d.parada === 'cama' ? G.saveCama(p) : G.save(p);
+  const rebot = d.parada === 'braç' ? G.reboundBrac(p) : d.parada === 'cama' ? G.reboundCama(p) : G.rebound(p);
+  const final = d.res === 'fora' ? G.foraViva() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? (d.bully ? G.saveBully(p) : save) : d.pal ? G.pal() : rebot;
   return [G.enfila(a), G.fa(a, verbAccio(d.atkAct)), G.bolaVa(), G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final];
 }
