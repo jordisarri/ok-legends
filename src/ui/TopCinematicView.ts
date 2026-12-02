@@ -52,8 +52,8 @@ const STICK = 22;                                       // la punta de l'estic �
  * Mesurat sobre les imatges; les poses antigues (k_*, kf*) són de reserva i el punt és aproximat.
  */
 const CONTACTE: Record<string, [number, number]> = {
-  porter_ajupit: [400, 290], 'porter_braç': [460, 42], porter_cama: [470, 425],
-  porter_cara_ajupit: [480, 255], 'porter_cara_braç': [456, 46], porter_cara_cama: [490, 428],
+  porter_ajupit: [400, 290], 'porter_braç': [460, 42], porter_cama: [470, 425], porter_estic: [360, 458],
+  porter_cara_ajupit: [480, 255], 'porter_cara_braç': [456, 46], porter_cara_cama: [490, 428], porter_cara_estic: [38, 455],
   k_idle: [380, 300], k_atrapa: [400, 70], k_guardes: [450, 420], kf0: [460, 250], kf1: [420, 40],
 };
 /** Fulla de l'estic de les poses noves que puntaEstic() encara no coneix (px del PNG, mirant a la dreta). */
@@ -434,7 +434,8 @@ export class TopCinematicView {
 
   // ---------------------------------------------------------------- porter (sempre ajupit: només treu un braç o una cama)
   /** Pose del porter: ajupit ('base'), braç o cama; `cara` = de front. Poses noves si hi són; si no, les antigues de reserva. */
-  private posePorter(tipus: 'base' | 'braç' | 'cama', cara: boolean): string {
+  private posePorter(tipus: 'base' | 'braç' | 'cama' | 'estic', cara: boolean): string {
+    if (tipus === 'estic') { const e = cara ? 'porter_cara_estic' : 'porter_estic'; if (this.tex(e)) return e; tipus = 'cama'; }   // allunyar: cop d'estic a terra
     const nou = cara ? (tipus === 'base' ? 'porter_cara_ajupit' : tipus === 'braç' ? 'porter_cara_braç' : 'porter_cara_cama') : (tipus === 'base' ? 'porter_ajupit' : tipus === 'braç' ? 'porter_braç' : 'porter_cama');
     if (this.tex(nou)) return nou;
     return cara ? (tipus === 'braç' ? 'kf1' : 'kf0') : (tipus === 'braç' ? 'k_atrapa' : tipus === 'cama' ? 'k_guardes' : 'k_idle');
@@ -444,7 +445,8 @@ export class TopCinematicView {
     const c = CONTACTE[pose] ?? [420, 250]; return { x: ((c[0] - 256) / PX) * s * mira, y: ((c[1] - BASE * 512) / PX) * s };
   }
   /** Braç o cama: la que porta el duel (d.parada); si no, per l'alçada del xut (d.alcada) o la de l'acció. */
-  private tipusParada(d: any, alt: boolean): 'braç' | 'cama' {
+  private tipusParada(d: any, alt: boolean): 'braç' | 'cama' | 'estic' {
+    if (d.allunya) return 'estic';
     if (d.parada === 'braç' || d.parada === 'cama') return d.parada;
     if (typeof d.alcada === 'number') return d.alcada >= 0.5 ? 'braç' : 'cama';
     return alt ? 'braç' : 'cama';

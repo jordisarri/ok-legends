@@ -409,3 +409,6 @@
 - path: assets/art/manga/jugador/patina_cam_00..11.png, assets/art/manga/jugador_v/patina_cam_00..11_v2..v4.png
   source: AutoSprite (turbo custom animation, raw prompt, 12 frames, loop) from a generated front-view skating pose per face; sliced, scaled to 90 % and aligned with one shared offset (feet at 471); shown 1.11x (escalaExtra)
   date: 2026-12-02
+
+- path: assets/art/manga/porter/porter_estic.png, porter_cara_estic.png
+  source: AutoSprite generate_pose (goalkeeper crouched, clearing the ball with a stick swing; side and front) from the "OK porter" character; scratchpad proc_porter.py
