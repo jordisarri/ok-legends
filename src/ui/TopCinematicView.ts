@@ -294,14 +294,16 @@ export class TopCinematicView {
     S.fons('pista', { scroll: 0 });
     // línia de mig i cercle central: es veuen al xiulet i durant la passada; quan el company (lluny del mig del camp) rep la pilota ja no hi són
     if (b <= 1) { g.lineStyle(3, 0xffffff, 0.85); g.strokeEllipse(o + 180, 296, 330, 64); g.lineBetween(o + 180, 138, o + 180, TOP_H + 260); g.fillStyle(0xffffff, 0.9); g.fillCircle(o + 180, 296, 3); }
-    // càmera FIXA durant tota la sacada (sense girs ni zooms)
-    const A = { x: 90, y: 296, s: 2.9 }, M = { x: 245, y: 300, s: 3.1 };   // sacador a l'esquerra, company (altre jugador, altra postura) a la dreta
-    const bola0 = this.punta('idle', A.x, A.y, A.s), bolaM = this.punta('patina_2', M.x, M.y, M.s);
+    // càmera FIXA durant tota la sacada (sense girs ni zooms). La passada és SEMPRE ENRERE (cap a la pròpia porteria, a l'esquerra normalitzada):
+    // el sacador és al centre i mira a l'atac; el company que la rep és més enrere (esquerra) i la pilota li arriba des de la dreta.
+    const A = { x: 190, y: 296, s: 2.9 }, M = { x: 95, y: 300, s: 3.1 };
+    const bola0 = this.punta('idle', A.x, A.y, A.s), bolaP = this.punta('passada', A.x, A.y, A.s, -1), bolaM = this.punta('patina_2', M.x, M.y, M.s);
     this.camN(0, 1.1, 150, 200);
     if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(bola0.x, bola0.y, 2.6); }                       // xiulet: només el sacador
-    else if (b === 1) { const q = { x: lerp(bola0.x, 340, e), y: lerp(bola0.y, bolaM.y, e), s: 2.6 };   // passada enrere: la pilota creua la pantalla cap al company
-      this.spn('att', a, p < 0.35 ? 'passada' : 'idle', A.x, A.y, A.s, 1); this.bn(q.x, q.y, q.s); }
-    else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(-30, bolaM.x, w), y: bolaM.y, s: 2.6 };   // el company la rep patinant (l'altre jugador ja no es veu)
+    else if (b === 1) { // passada enrere: el sacador gira l'estic cap a la seva porteria i la pilota surt cap a l'esquerra
+      const girat = p < 0.4, w = seg(p, 0.15, 1), q = { x: lerp(girat ? bolaP.x : bola0.x, -30, ease(w)), y: lerp(bolaP.y, bolaM.y, ease(w)), s: 2.6 };
+      this.spn('att', a, girat ? 'passada' : 'idle', A.x, A.y, A.s, girat ? -1 : 1); this.bn(p < 0.15 ? bolaP.x : q.x, p < 0.15 ? bolaP.y : q.y, q.s); }
+    else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(340, bolaM.x, w), y: bolaM.y, s: 2.6 };   // el company la rep patinant: la pilota li arriba des de la dreta (continuïtat del moviment cap a l'esquerra)
       this.spn('tg', m, 'patina_2', M.x, M.y, M.s, 1); this.bn(q.x, q.y, q.s); }
   }
 
