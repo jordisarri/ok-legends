@@ -21,6 +21,11 @@ const CABELL = { toMin: 10, toMax: 40, satMin: 0.2, satMax: 0.55, valMin: 0.1, v
 /** Fracció superior de l'alçada de la silueta on es busca el cabell. */
 const CABELL_ZONA = 0.25;
 const PELL = { toMin: 22, toMax: 34, satMin: 0.38, valMin: 0.5, valBase: 0.98 };
+/**
+ * El canvi de pell està desactivat: els PNG estan quantitzats (paleta de 256 colors) i la pell, les seves ombres i la fusta de l'estic
+ * comparteixen tons; recolorar-la per llindars deixava la pell i l'estic plens de taques (píxels canviats i no canviats barrejats).
+ */
+const PELL_ACTIVA = false;
 const SAT_MIN = 0.45;           // els píxels poc saturats (pell, fusta, blanc, negre) no es toquen
 const VAL_MIN = 0.25;
 
@@ -65,7 +70,7 @@ export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
     if (cabell && i < cabellFins && h >= CABELL.toMin && h <= CABELL.toMax && s >= CABELL.satMin && s <= CABELL.satMax && v >= CABELL.valMin && v <= CABELL.valMax) { // cabell de l'equip, amb les seves ombres
       const f = Math.min(1.1, Math.max(0.4, v / CABELL.valBase)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(cabell[k] * f)); continue;
     }
-    if (pell && h >= PELL.toMin && h <= PELL.toMax && s >= PELL.satMin && v >= PELL.valMin) { // pell de l'equip, amb les seves ombres
+    if (pell && PELL_ACTIVA && h >= PELL.toMin && h <= PELL.toMax && s >= PELL.satMin && v >= PELL.valMin) { // pell de l'equip, amb les seves ombres
       const f = v / PELL.valBase; for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(pell[k] * f)); continue;
     }
     if (s < SAT_MIN || v < VAL_MIN) continue;

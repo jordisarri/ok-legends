@@ -214,14 +214,13 @@ function crea(scene: Phaser.Scene, clau: string, f: () => HTMLCanvasElement): st
 /** Clau de la textura segons els colors de l'equipació (cada combinació de colors té les seves textures). */
 const quinKit = (kit: any): string => `${kit.shirt}${kit.shorts}${kit.sock}${kit.trim}${kit.keeper}`.replace(/#/g, '');
 
-/** Colors de cabell i de pell per donar a cada jugador una cara pròpia (a més dels 4 pentinats): com més varietat, millor. */
+/** Colors de cabell per donar a cada jugador una cara pròpia (a més dels 4 pentinats): com més varietat, millor. */
 const CABELLS = ['#17110d', '#3a2414', '#6a4322', '#b98a45', '#8a3a1c', '#2b2b2b', '#5a3a28'];
-const PELLS = ['#f6d0ae', '#e9b98f', '#cf9466', '#a06a43', '#f1c39c', '#7d5233'];
 /** El kit de l'equip amb el cabell i la pell propis del jugador (si l'usuari no ha triat un color de cabell per a tot l'equip). */
 function kitPersonal(p: any, kit: any): any {
   if (p.keeper) return kit;
   const h = Math.abs(((p.id ?? 0) * 2654435761) | 0), propi = p.team === 0 && kit.hair;
-  return { ...kit, hair: propi ? kit.hair : CABELLS[h % CABELLS.length], skin: PELLS[(h >>> 5) % PELLS.length] };
+  return { ...kit, hair: propi ? kit.hair : CABELLS[h % CABELLS.length], skin: undefined };   // pell: la del dibuix (recolorar-la feia taques)
 }
 /** Clau de la textura d'un jugador (camp o porter) en una postura; es dibuixa la primera vegada. */
 export function spriteJugador(scene: Phaser.Scene, p: any, kit: any, pose: string): string {
