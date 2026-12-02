@@ -9,7 +9,7 @@ import { state } from '../core/rt';
 
 /** «fa un xut de pala», «fa una passada a la tanca»... (el verb és a data/accions.ts). */
 export function verbAccio(id: string): string { return ACT[id].verb; }
-const RESPOSTA_PORTER: Record<string, string> = { k_bloca: 'una aturada', k_desvia: 'un cop d’estic per allunyar-la' };
+const RESPOSTA_PORTER: Record<string, string> = { k_bloca: 'un rebuig', k_desvia: 'una desviació', k_gran: 'fer-se gran' };
 const respostaPorter = (id: string): string => RESPOSTA_PORTER[ACT[id].base || id] || ACT[id].name.toLowerCase();
 
 /** Una frase per beat de la jugada `d` (la longitud coincideix amb nombreBeats(d)). */
@@ -26,8 +26,10 @@ export function guio(d: any): string[] {
   }
   const p = d.def ? d.def.name : 'El porter';
   // aturada i rebot: amb el braç o amb la cama (d.parada, decidit pel nucli); fora: la pilota rebota a la tanca i segueix viva
-  const save = d.parada === 'braç' ? G.saveBrac(p) : d.parada === 'cama' ? G.saveCama(p) : G.save(p);
-  const rebot = d.allunya ? G.allunya(p) : d.parada === 'braç' ? G.reboundBrac(p) : d.parada === 'cama' ? G.reboundCama(p) : G.rebound(p);
+  const ref = d.reflexos ? G.reflexos() : '';                                           // a boca de canó: aturada de reflexos
+  const save = ref + (d.parada === 'cos' ? G.saveCos(p) : d.parada === 'estic' ? G.saveEstic(p) : d.parada === 'braç' ? G.saveBrac(p) : d.parada === 'cama' ? G.saveCama(p) : G.save(p));
+  const rebot = ref + (d.desvia === 'darrere' ? G.desviaDarrere(p) : d.desvia === 'banda' ? G.desviaBanda(p)
+    : d.parada === 'estic' ? G.reboundEstic(p) : d.parada === 'braç' ? G.reboundBrac(p) : d.parada === 'cama' ? G.reboundCama(p) : G.rebound(p));
   const final = d.res === 'fora' ? G.foraViva() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? (d.bully ? G.saveBully(p) : save) : d.pal ? G.pal() : rebot;
   return [G.enfila(a), G.fa(a, verbAccio(d.atkAct)), G.bolaVa(), G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final];
 }

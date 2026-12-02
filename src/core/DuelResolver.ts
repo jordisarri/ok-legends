@@ -10,7 +10,8 @@ import { ACT, COUNTER } from '../data/accions';
 // targetes. Port: src/core/DuelResolver.ts.
 
 export const POOL_DEF = ['d_entrada', 'd_bloqueig', 'd_marcatge'];
-export const POOL_PORTER = ['k_bloca', 'k_desvia'];
+/** Accions del porter: Rebutjar (k_bloca), Desviar (k_desvia) i Fer-se gran (k_gran). */
+export const POOL_PORTER = ['k_bloca', 'k_desvia', 'k_gran'];
 /** Valor d'una estadística (o la mitjana si l'acció en combina diverses). */
 /** Probabilitat de gol = 1/(1+e^-((vatk-vdef+BIAS)/ESCALA)): amb ~14 punts de desavantatge encara hi ha ~25 % de gol. */
 const GOL_BIAS = 0, GOL_ESCALA = 9;
@@ -19,7 +20,7 @@ const valorStat = (p: any, s: any): number => (Array.isArray(s) ? s.reduce((a: n
 /**
  * Calcula V_atk i V_def amb variància, i decideix el resultat del duel. Escriu a `d`:
  * vatk, vdef, win, res ('goal'|'anul'|'save'|'rebound'|'fora') per als xuts, foul (bool).
- * Per a l'escena també: `tanca` (punt de rebot si 'fora'), `parada` ('braç'|'cama'|null) i `alcada` (si el porter la
+ * Per a l'escena també: `tanca` (punt de rebot si 'fora'), `parada` ('estic'|'cama'|'braç'|'cos'|null), `desvia` ('banda'|'darrere'), `reflexos` i `alcada` (si el porter la
  * toca), `interceptor` (Jugador que talla la passada a la línia, o null).
  *   V_atk = ((StatAtac + BonusEquip) * MultAcció) * FactorEnergia * BonusTàctic
  *   V_def = ((StatDef + BonusEquip) * MultDef) * FactorEnergia * FactorDistància
@@ -47,6 +48,10 @@ export function avalua(d: Duel) {
     const D = ACT[d.defAct];
     vdef = valorStat(def, D.stat) * D.mult * factorEnergia(def) * fDist * (def.team === 1 ? lerp(0.9, 1, nivellIA()) : 1);
     if (d.special && A.kind === 'dribble') vdef *= 0.85;
+    if ((D.base || d.defAct) === 'k_gran' && A.kind === 'shot') { // fer-se gran: el millor a boca de canó, el pitjor contra un xut llunyà col·locat
+      const dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));
+      if (dg < tune.porter_gran_dist) vdef *= 1 + tune.porter_gran_bonus; else if (dg > 9) vdef *= 1 - tune.porter_gran_penal_lluny;
+    }
   }
   const v = tune.variance; // variància controlada
   vatk *= 1 + (rng() * 2 - 1) * v; vdef *= 1 + (rng() * 2 - 1) * v;
@@ -56,13 +61,20 @@ export function avalua(d: Duel) {
     // un xut pot anar fora segons la precisió, la distància i el tipus; llavors rebota a la tanca del fons
     if (rng() < probFora(d)) { d.res = 'fora'; d.tanca = puntRebotTanca(att); }
     else if (rng() < 1 / (1 + Math.exp(-(vatk - vdef + GOL_BIAS) / GOL_ESCALA))) d.res = A.skate ? 'anul' : 'goal'; // gol amb probabilitat (logística sobre la diferència), no per llindar fix; regla del patí: gol anul·lat
-    else if (d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_desvia') { d.res = 'rebound'; d.allunya = true; } // allunyar: cop d'estic, la pilota surt lluny de l'àrea
-    else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
-    else d.res = 'save';
-    d.bully = d.res === 'save' && rng() < tune.bully_aturada; // la bola queda retinguda a les guardes: bully
+    else { // el porter la para: segons la seva acció
+      const k = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca';
+      if (k === 'k_desvia') { d.res = 'rebound'; d.desvia = rng() < tune.desvia_darrere_prob ? 'darrere' : 'banda'; }   // a la banda o darrere la porteria: segona jugada lluny
+      else if (k === 'k_gran') d.res = 'save';                                                                         // tapa amb el cos i es queda la pilota
+      else d.res = 'rebound';                                                                                           // rebutjar: la pilota surt endavant, viva
+    }
+    d.bully = d.res === 'save' && rng() < tune.bully_aturada;
+    d.reflexos = (d.res === 'save' || d.res === 'rebound') && Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team)) < tune.porter_gran_dist;   // a boca de canó: aturada de reflexos // la bola queda retinguda a les guardes: bully
     d.pal = d.res === 'rebound' && marge < 4 && rng() < 0.7; // la pilota toca el pal
     // el porter ha tocat la pilota (aturada o rebot que no és del pal): amb el braç o amb la cama segons l'alçada del xut
-    if (d.res === 'save' || (d.res === 'rebound' && !d.pal)) { d.alcada = alcadaXut(base); d.parada = d.alcada >= tune.parada_alcada_brac ? 'braç' : 'cama'; }
+    if (d.res === 'save' || (d.res === 'rebound' && !d.pal)) { // superfície: el cos (fer-se gran) o, segons l'alçada, l'estic, la guarda o el guant
+      d.alcada = alcadaXut(base);
+      d.parada = d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_gran' ? 'cos' : d.alcada < tune.parada_alcada_estic ? 'estic' : d.alcada >= tune.parada_alcada_brac ? 'braç' : 'cama';
+    }
     else { d.alcada = null; d.parada = null; }
     d.win = d.res === 'goal' || d.res === 'anul';
   } else {

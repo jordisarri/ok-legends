@@ -134,17 +134,17 @@ describe('3. passada tallada a la línia: interceptor', () => {
   });
 });
 
-describe('4. aturada del porter: braç o cama', () => {
-  const xut = (atkAct: string, llavor: number) => {
+describe('4. aturada del porter: superfície (estic, guarda, guant o cos)', () => {
+  const xut = (atkAct: string, llavor: number, defAct = 'k_bloca') => {
     nou(1); setSeed(llavor);
     const att = state.teams[0].players[2], porter = state.teams[1].players[0];
     att.x = 10; att.y = 10; att.stats.XUT = 1; att.stats.PAS = 99; att.stats.REG = 1;      // xut fluix i precís: el porter la toca
-    const d: any = { kind: 'shot', att, def: porter, atkAct, defAct: 'k_bloca', special: null, phase: 1 };
+    const d: any = { kind: 'shot', att, def: porter, atkAct, defAct, special: null, phase: 1 };
     avalua(d); return d;
   };
-  it('un xut ras es para amb la cama i un de cullera (aixecat) amb el braç', () => {
+  it('un xut ras es para arran de terra (estic o guarda) i un de cullera (aixecat) amb el guant', () => {
     for (let s = 1; s <= 20; s++) {
-      const a = xut('x_ras', s); if (a.res === 'save' || (a.res === 'rebound' && !a.pal)) expect(a.parada).toBe('cama');
+      const a = xut('x_ras', s); if (a.res === 'save' || (a.res === 'rebound' && !a.pal)) expect(['estic', 'cama']).toContain(a.parada);
       const b = xut('x_cullera', s); if (b.res === 'save' || (b.res === 'rebound' && !b.pal)) expect(b.parada).toBe('braç');
     }
   });
@@ -157,6 +157,15 @@ describe('4. aturada del porter: braç o cama', () => {
       else expect(a.parada).toBeNull();
     }
     expect(vistos.size).toBe(2);                                                            // la fuetada (mitja alçada) pot anar als dos llocs
+  });
+  it('fer-se gran para amb el cos i es queda la pilota', () => {
+    for (let s = 1; s <= 20; s++) { const a = xut('x_ras', s, 'k_gran'); if (a.res !== 'goal' && a.res !== 'fora') { expect(a.res).toBe('save'); expect(a.parada).toBe('cos'); } }
+  });
+  it('rebutjar deixa la pilota endavant (rebot) i desviar la treu a la banda o darrere', () => {
+    for (let s = 1; s <= 20; s++) {
+      const a = xut('x_ras', s, 'k_bloca'); if (a.res !== 'goal' && a.res !== 'fora') { expect(a.res).toBe('rebound'); expect(a.desvia).toBeUndefined(); }
+      const b = xut('x_ras', s, 'k_desvia'); if (b.res !== 'goal' && b.res !== 'fora') { expect(b.res).toBe('rebound'); expect(['banda', 'darrere']).toContain(b.desvia); }
+    }
   });
 });
 
@@ -189,19 +198,21 @@ describe('freqüència de faltes', () => {
   });
 });
 
-describe('porter: aturar o allunyar', () => {
-  it('quan el porter allunya amb un cop d\'estic, la pilota queda lliure lluny de la seva àrea', () => {
-    nou(1); const att = state.teams[0].players[2], kp = state.teams[1].players.find((p: any) => p.keeper);
-    att.x = 10; att.y = 30;
-    const d: any = { kind: 'shot', att, def: kp, atkAct: 'x_ras', defAct: 'k_desvia', res: 'rebound', allunya: true, win: false };
-    resultatXut(d);
-    const gl = kp.y < 20 ? 0 : 40;   // la porteria del porter
-    expect(state.ball.carrier).toBeFalsy();
-    expect(Math.abs(state.ball.y - (kp.y < 20 ? Math.min(kp.y, 3) : Math.max(kp.y, 37)))).toBeGreaterThanOrEqual(CONFIG.allunya_dist_min.value - 0.5);
-    void gl;
+describe('porter: desviar', () => {
+  it('una pilota desviada queda lliure, lluny de la boca de gol (banda o darrere la porteria)', () => {
+    for (const costat of ['banda', 'darrere']) {
+      nou(1); const att = state.teams[0].players[2], kp = state.teams[1].players.find((p: any) => p.keeper);
+      att.x = 10; att.y = 30;
+      const d: any = { kind: 'shot', att, def: kp, atkAct: 'x_ras', defAct: 'k_desvia', res: 'rebound', desvia: costat, win: false };
+      resultatXut(d);
+      const b = state.ball; expect(b.carrier).toBeFalsy();
+      if (costat === 'banda') expect(Math.abs(b.x - 10)).toBeGreaterThanOrEqual(7);
+      else expect(Math.abs(b.x - 10) < 3.5 && (b.y < 3 || b.y > 37)).toBe(true);
+    }
   });
-  it('Aturar i Allunyar costen la mateixa energia', async () => {
+  it('les tres accions del porter costen la mateixa energia', async () => {
     const { ACT } = await import('../../src/data/accions');
-    expect(ACT.k_bloca.cost).toBe(ACT.k_desvia.cost); expect(ACT.k_desvia.name).toBe('Allunyar');
+    expect(ACT.k_bloca.cost).toBe(ACT.k_desvia.cost); expect(ACT.k_gran.cost).toBe(ACT.k_bloca.cost);
+    expect([ACT.k_bloca.name, ACT.k_desvia.name, ACT.k_gran.name]).toEqual(['Rebutjar', 'Desviar', 'Fer-se gran']);
   });
 });

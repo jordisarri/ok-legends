@@ -193,25 +193,35 @@
     "k_bloca": {
       "cat": "GOALKEEPER",
       "kind": "keeper",
-      "name": "Aturar",
+      "name": "Rebutjar",
       "stat": "BLC",
       "cost": 30,
-      "mult": 1.05,
+      "mult": 1.12,
       "foul": 0,
-      "verb": "atura",
-      "hint": "Atura la pilota amb el guant o la guarda i es queda la pilota (si no és un rebot)"
+      "verb": "rebutja",
+      "hint": "La que més para: la pilota surt endavant i pot caure a un atacant"
     },
     "k_desvia": {
       "cat": "GOALKEEPER",
       "kind": "keeper",
-      "name": "Allunyar",
+      "name": "Desviar",
       "stat": "DES",
       "cost": 30,
-      "mult": 1.15,
+      "mult": 1.0,
       "foul": 0,
-      "verb": "allunya la pilota amb un cop d’estic",
-      "hint": "Cop d’estic: més fàcil d’evitar el gol, però la pilota surt lluny i queda lliure",
-      "allunya": true
+      "verb": "desvia",
+      "hint": "La treu a la banda o darrere la porteria: segura, però para una mica menys"
+    },
+    "k_gran": {
+      "cat": "GOALKEEPER",
+      "kind": "keeper",
+      "name": "Fer-se gran",
+      "stat": "BLC",
+      "cost": 30,
+      "mult": 0.95,
+      "foul": 0,
+      "verb": "es fa gran",
+      "hint": "Braços oberts i el cos: el millor contra xuts de prop; es queda la pilota"
     },
     "sig_arnau": {
       "base": "regat",
@@ -324,9 +334,9 @@
       "d_marcatge": -5
     },
     "xut_forcat": {
-      "d_entrada": 15,
-      "d_bloqueig": -30,
-      "d_marcatge": -10
+      "k_bloca": 5,
+      "k_desvia": 10,
+      "k_gran": -20
     },
     "p_rasa": {
       "d_entrada": 10,
@@ -349,20 +359,24 @@
       "d_marcatge": 5
     },
     "x_ras": {
-      "k_bloca": 10,
-      "k_desvia": 0
+      "k_bloca": 0,
+      "k_desvia": 10,
+      "k_gran": 15
     },
     "x_slap": {
-      "k_bloca": -15,
-      "k_desvia": 10
+      "k_bloca": -10,
+      "k_desvia": -15,
+      "k_gran": 5
     },
     "x_cullera": {
-      "k_bloca": 15,
-      "k_desvia": -10
+      "k_bloca": 10,
+      "k_desvia": 0,
+      "k_gran": -10
     },
     "x_pati": {
       "k_bloca": -10,
-      "k_desvia": 0
+      "k_desvia": 0,
+      "k_gran": 5
     }
   }
 }

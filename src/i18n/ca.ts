@@ -133,12 +133,17 @@ export const T: any = {
     anul: () => `El patí ha tocat la pilota: gol anul·lat.`,
     desviada: (p: string) => `${p} la desvia cap a la tanca.`,
     fora: () => `El xut surt fora. Rebota a la tanca.`,
-    // aturada segons d.parada ('braç' | 'cama'), per a l'escena / Guio
-    saveBrac: (p: string) => `${p} l'atura amb el braç!`,
-    saveCama: (p: string) => `${p} l'atura amb la cama!`,
-    reboundBrac: (p: string) => `${p} la treu amb el braç. Rebot viu!`,
-    reboundCama: (p: string) => `${p} la rebutja amb la cama. Rebot viu!`,
-    allunya: (p: string) => `${p} l'allunya amb un cop d'estic! La pilota surt lluny.`,
+    // aturada segons la superfície (d.parada: 'estic' | 'cama' | 'braç' | 'cos') i l'acció del porter (Rebutjar, Desviar, Fer-se gran)
+    saveCos: (p: string) => `${p} es fa gran i la tapa amb el cos! Es queda la pilota.`,
+    saveEstic: (p: string) => `${p} l'atura amb l'estic i se la queda.`,
+    saveBrac: (p: string) => `${p} l'atura amb el guant!`,
+    saveCama: (p: string) => `${p} l'atura amb la guarda!`,
+    reboundEstic: (p: string) => `${p} la rebutja amb l'estic! Rebot viu davant la porteria!`,
+    reboundBrac: (p: string) => `${p} la rebutja amb el guant! Rebot viu!`,
+    reboundCama: (p: string) => `${p} la rebutja amb la guarda! Rebot viu!`,
+    desviaBanda: (p: string) => `${p} la desvia a la banda!`,
+    desviaDarrere: (p: string) => `${p} la desvia darrere la porteria!`,
+    reflexos: () => `Reflexos! `,
     foraViva: () => `Fora! La pilota rebota a la tanca del fons i torna a la pista.`,
   },
 };

@@ -401,20 +401,6 @@
     "step": 0.5,
     "desc": "Segons de gràcia després que l'usuari rep o recupera la pilota: sense duel automàtic i sense pressió de la IA (es pot patinar sol)"
   },
-  "allunya_dist_min": {
-    "value": 8,
-    "min": 3,
-    "max": 18,
-    "step": 0.5,
-    "desc": "Distància mínima (m) de la porteria on cau la pilota quan el porter l'allunya amb un cop d'estic"
-  },
-  "allunya_dist_max": {
-    "value": 13,
-    "min": 4,
-    "max": 20,
-    "step": 0.5,
-    "desc": "Distància màxima (m) de la porteria on cau la pilota quan el porter l'allunya amb un cop d'estic"
-  },
   "falta_factor": {
     "value": 0.4,
     "min": 0,
@@ -519,5 +505,40 @@
     "max": 0.5,
     "step": 0.05,
     "desc": "Variació aleatòria (±) de l'alçada de cada xut respecte a la típica del tipus de xut"
+  },
+  "parada_alcada_estic": {
+    "value": 0.12,
+    "min": 0,
+    "max": 0.5,
+    "step": 0.01,
+    "desc": "Alçada del xut (0..1) per sota de la qual el porter la para amb l'estic (entre aquesta i parada_alcada_brac, amb la guarda; per sobre, amb el guant)"
+  },
+  "porter_gran_dist": {
+    "value": 4,
+    "min": 1,
+    "max": 10,
+    "step": 0.5,
+    "desc": "Distància (m) del xutador a la porteria per sota de la qual «Fer-se gran» rep el bonus de proximitat (aturada de reflexos)"
+  },
+  "porter_gran_bonus": {
+    "value": 0.18,
+    "min": 0,
+    "max": 0.6,
+    "step": 0.01,
+    "desc": "Bonus (fracció) de la defensa del porter amb «Fer-se gran» contra un xut de prop"
+  },
+  "porter_gran_penal_lluny": {
+    "value": 0.12,
+    "min": 0,
+    "max": 0.6,
+    "step": 0.01,
+    "desc": "Penalització (fracció) de «Fer-se gran» contra un xut de lluny (més de 9 m): el xut col·locat el supera"
+  },
+  "desvia_darrere_prob": {
+    "value": 0.4,
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "desc": "Probabilitat que el porter desviï la pilota darrere la porteria (si no, cap a la banda)"
   }
 }

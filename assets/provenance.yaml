@@ -412,3 +412,6 @@
 
 - path: assets/art/manga/porter/porter_estic.png, porter_cara_estic.png
   source: AutoSprite generate_pose (goalkeeper crouched, clearing the ball with a stick swing; side and front) from the "OK porter" character; scratchpad proc_porter.py
+
+- path: assets/art/manga/porter/porter_gran.png, porter_cara_gran.png
+  source: AutoSprite generate_pose (goalkeeper kneeling low, arms spread wide to block with the body; side and front) from the "OK porter" character; scratchpad proc_porter.py
