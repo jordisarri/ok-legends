@@ -126,15 +126,19 @@ describe('energia (FRZ)', () => {
   });
 });
 
-describe('narració: una jugada es veu sencera i només el resultat espera clic', () => {
-  it('els beats avancen sols; el resultat espera clic (el primer completa la frase, el segon tanca la jugada)', () => {
+describe('narració: una jugada es veu sencera sense esperar cap clic', () => {
+  it('tots els beats, el del resultat inclòs, avancen sols i la jugada salta sola al patinatge', () => {
     nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1]; state.duelCool = 0;
     iniciaDuel(att, def, false); state.duel.atkAct = 'regat'; state.duel.kind = 'dribble'; atacantDecideix(state.duel);
     expect(state.mode).toBe('CINEMATICA'); expect(state.cine.beat).toBe(0);
-    for (let i = 0; i < 600; i++) pasPartit(1 / 60);          // sense cap clic arriba al resultat...
-    expect(state.cine.beat).toBe(state.cine.nBeats - 1);        // ...i s'hi queda esperant
-    avancaCinematica(); expect(state.cine.forcaText).toBe(true); expect(state.cine.beat).toBe(state.cine.nBeats - 1);
-    state.cine.complet = true; avancaCinematica(); expect(state.cine).toBeNull();
+    for (let i = 0; i < 900 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);   // sense cap clic
+    expect(state.mode).toBe('PATINATGE'); expect(state.cine).toBeNull();
+  });
+  it('un clic al beat del resultat el salta', () => {
+    nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1]; state.duelCool = 0;
+    iniciaDuel(att, def, false); state.duel.atkAct = 'regat'; state.duel.kind = 'dribble'; atacantDecideix(state.duel);
+    for (let i = 0; i < 600 && state.cine && state.cine.beat < state.cine.nBeats - 1; i++) pasPartit(1 / 60);
+    expect(state.cine.beat).toBe(state.cine.nBeats - 1); avancaCinematica(); expect(state.mode).toBe('PATINATGE');
   });
 });
 
@@ -206,7 +210,7 @@ describe('bully (faceoff)', () => {
 });
 
 describe("pilota en vol: la narració no atura l'escena", () => {
-  it("un xut avança sol (enfila, arma, vola) i ignora els clics; el resultat espera clic, tret que la pilota quedi viva", () => {
+  it("un xut avança sol (enfila, arma, vola) i ignora els clics mentre la pilota vola; el resultat va sol", () => {
     nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
     iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
     expect(state.cine.kind).toBe('shot'); expect(state.cine.nBeats).toBe(5); state.cine.d.res = 'save';
@@ -215,18 +219,18 @@ describe("pilota en vol: la narració no atura l'escena", () => {
       state.cine.complet = true; avancaCinematica(); expect(state.cine.beat).toBe(b);      // un clic no fa res
       for (let t = 0; t < beatPla('shot', b).dur + 0.05; t += 1 / 60) pasPartit(1 / 60);
     }
-    expect(state.cine.beat).toBe(4); expect(beatPla('shot', 4).auto).toBe(false);
-    for (let i = 0; i < 600; i++) pasPartit(1 / 60);
-    expect(state.cine.beat).toBe(4);                                                        // el resultat espera clic
+    expect(state.cine.beat).toBe(4); expect(beatPla('shot', 4, finalAuto(state.cine)).auto).toBe(true);
+    for (let i = 0; i < 600 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);
+    expect(state.mode).not.toBe('CINEMATICA');                                              // el resultat no espera cap clic
   });
   it('si la pilota queda viva (rebot o fora) el resultat avança sol i el joc continua', () => {
     nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
     iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
     state.cine.d.res = 'rebound'; expect(finalAuto(state.cine)).toBe(true); expect(beatPla('shot', 4, true).auto).toBe(true);
   });
-  it('només el beat final de cada jugada espera clic', () => {
-    expect([0, 1, 2, 3].map(b => beatPla('pass', b).auto)).toEqual([true, true, true, false]);
-    expect([0, 1, 2, 3].map(b => beatPla('dribble', b).auto)).toEqual([true, true, true, false]);
+  it('cap beat de les jugades espera clic (el resultat tampoc)', () => {
+    expect([0, 1, 2, 3].map(b => beatPla('pass', b, true).auto)).toEqual([true, true, true, true]);
+    expect([0, 1, 2, 3].map(b => beatPla('dribble', b, true).auto)).toEqual([true, true, true, true]);
     expect([0, 1, 2].map(b => beatPla('sacada', b).auto)).toEqual([false, true, true]); // la sacada només espera UN clic (per començar)
   });
 });

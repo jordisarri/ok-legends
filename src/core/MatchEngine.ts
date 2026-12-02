@@ -408,7 +408,7 @@ export function pasCinematica(dt: number) {
  */
 export function avancaCinematica() {
   const c = state.cine; if (!c || !c.d) return;
-  if (beatPla(c.kind, c.beat, finalAuto(c), c.d).auto) return; // pilota en vol / resultat automàtic: l'escena no s'atura ni s'accelera amb un clic
+  if (beatPla(c.kind, c.beat, finalAuto(c), c.d).auto) { if (c.beat >= c.nBeats - 1) passaBeat(c); return; } // pilota en vol: ni s'atura ni s'accelera; el beat del resultat, que va sol, sí que es pot saltar amb un clic
   if (!c.complet) { c.forcaText = true; return; }
   passaBeat(c);
 }

@@ -24,8 +24,8 @@ function durades(kind: string, d?: any): number[] {
   return [b, b, b];                                                                         // regat: avança · es troba · jugada | resultat (clic)
 }
 
-/** Cert si el resultat de la jugada deixa la pilota viva (rebot o fora): llavors el resultat no espera clic i el joc continua sol. */
-export function finalAuto(c: any): boolean { return !!c && c.kind === 'shot' && !!c.d && (c.d.res === 'rebound' || c.d.res === 'fora'); }
+/** Cert per a totes les jugades resoltes (regat, passada, xut...): el beat del resultat dura `beat_auto_s` × 1,4 i salta sol al jugador patinant, sense esperar cap clic (un clic el pot saltar). */
+export function finalAuto(c: any): boolean { return !!c && !!c.d && c.kind !== 'sacada'; }
 
 export function beatPla(kind: string, beat: number, autoFinal = false, duel?: any): BeatPla {
   const llista = durades(kind, duel), dur = llista[beat];
