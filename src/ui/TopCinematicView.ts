@@ -64,8 +64,8 @@ export class TopCinematicView {
     const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { u?: number; ox?: number; oy?: number };
     const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
     const ox = cd.ox ?? (centrat ? 0.5 : 0.42), oy = o.oy ?? cd.oy ?? (pose === 'cau' ? 1 : 0.93);
-    const v = o.vel ?? 0, balanceig = pose === 'patina_2' ? Math.sin(state.t * (5 + v * 1.4) + x * 0.04) * (1.3 + Math.min(2, v * 0.5)) * Math.min(1, s / 2) : 0; // puja-baixa mentre patina, més marcat com més ràpid
-    this.S.sprite(id, clau, undefined, x, yb + balanceig, { ox, oy, s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle ?? (pose === 'patina_2' ? (flip ? -1 : 1) * Math.min(7, v * 1.8) : 0) });   // inclina el cos endavant segons la velocitat
+    const v = o.vel ?? 0, balanceig = pose.startsWith('patina') ? Math.sin(state.t * (5 + v * 1.4) + x * 0.04) * (1.3 + Math.min(2, v * 0.5)) * Math.min(1, s / 2) : 0; // puja-baixa mentre patina, més marcat com més ràpid
+    this.S.sprite(id, clau, undefined, x, yb + balanceig, { ox, oy, s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle ?? (pose.startsWith('patina') ? (flip ? -1 : 1) * Math.min(7, v * 1.8) : 0) });   // inclina el cos endavant segons la velocitat
     const n = NUM_ESQUENA[pose];                                   // vistes d'esquena: el número s'afegeix per codi sobre la samarreta
     if (n && cd.u && p.number != null) {
       const kit = this.kit(p), dx = ((n[0] - 256) / PX) * s * (flip ? -1 : 1), dy = ((n[1] - 0.92 * 512) / PX) * s;
@@ -84,7 +84,12 @@ export class TopCinematicView {
   private angVol(x0: number, y0: number, x1: number, y1: number): number { return Math.atan2(y1 - y0, this.N(x1) - this.N(x0)) * 180 / Math.PI; }
   private bola(x: number, y: number, s = 2, z = 900): void { this.S.sprite('bola', spriteBola(this.scene), undefined, x, y, { ox: 0.5, oy: 1, s: s * BOLA_K, z }); }
   /** Pose de patinar: UNA de sola (lliscant), sense cicle de fotogrames, perquè el jugador no canviï d'sprite tota l'estona; el moviment el dona el desplaçament i un petit balanceig (vegeu sp()). */
-  private cadencia(_vel?: number): string { return 'patina_2'; }
+  private cadencia(p?: any, vel = 0): string {
+    if (p == null || typeof p === 'number') return ['patina_1', 'patina_2', 'patina_3', 'patina_2'][Math.floor(state.t * 4.5) % 4];   // cinemàtiques: cicle sense jugador concret
+    const cicle = ['patina_1', 'patina_2', 'patina_3', 'patina_2'], fase = (p.id * 1.7 + (p.team ? 2 : 0)) % 4;      // cada jugador comença en un fotograma diferent: no es veuen dos clons sincronitzats
+    const i = Math.floor(state.t * (3.5 + Math.min(3, vel * 0.6)) + fase) % 4;
+    return cicle[p.team ? 3 - i : i];                                                                                  // l'equip rival fa el cicle al revés
+  }
   /** Per jugador: patina (true) o és quiet; amb histèresi perquè no parpellegi entre «quiet» i «patinant» al voltant d'una velocitat. */
   private patina = new Map<number, boolean>();
 
@@ -119,7 +124,7 @@ export class TopCinematicView {
       const x = X(p.y); if (x < -50 || x > W + 50) continue;
       const vel = Math.hypot(p.vx, p.vy), dreta = p === b.carrier && !p.keeper ? p.team === 0 : p.vy < -0.35 ? true : p.vy > 0.35 ? false : p.team === 0;   // el portador sempre mira cap a la porteria rival
       const abans = this.patina.get(p.id) ?? false, patina = abans ? vel > 0.3 : vel > 1.0; this.patina.set(p.id, patina);
-      const pose = p.keeper ? 'k_idle' : p.stun > 0 ? 'cau' : (patina ? this.cadencia() : 'idle');
+      const pose = p.keeper ? 'k_idle' : p.stun > 0 ? 'cau' : (patina ? this.cadencia(p, vel) : (p.team === b.lastTeam || p === b.carrier ? 'idle' : 'defensa'));   // quiet: l'equip amb la pilota 'idle', l'altre en posició de defensa
       this.sp('j' + p.id, p, pose, Math.round(x), YB(p.x), 0, p.keeper ? p.team === 1 : !dreta, { vel });
     }
     if (c && !c.keeper) { const vc = Math.hypot(c.vx, c.vy); if (vc > 2) S.ratlles(vc * S_M * 1.2, c.vy > 0.35 ? -1 : c.vy < -0.35 ? 1 : (c.team === 0 ? 1 : -1), state.t); }   // ratlles de velocitat quan patina de veritat
@@ -130,8 +135,8 @@ export class TopCinematicView {
   /** Línia de mig i cercle central en perspectiva, de marge a marge de la pista, quan són a la vista. */
   private liniaMig(X: (ym: number) => number): void {
     const x = X(20); if (x < -120 || x > W + 120) return;
-    const g = this.S.gBack, o = this.S.ox, y0 = YB(0), y1 = YB(20), yc = (y0 + y1) / 2;
-    g.lineStyle(3, 0xffffff, 0.8); g.lineBetween(o + x, y0, o + x, y1); g.strokeEllipse(o + x, yc, 3 * S_M * 2, (y1 - y0) * 0.3 * 2);
+    const g = this.S.gBack, o = this.S.ox, yc = YB(10);   // de la tanca (y 140) fins al marge de sota de la pantalla
+    g.lineStyle(3, 0xffffff, 0.8); g.lineBetween(o + x, 138, o + x, TOP_H + 260); g.strokeEllipse(o + x, yc, 6 * S_M, 30);
   }
   /** Porteries quan són a la vista (de front: marc blanc amb xarxa). */
   private porteries(X: (ym: number) => number): void {
@@ -223,17 +228,15 @@ export class TopCinematicView {
     // cercle central i línia de mig en perspectiva
     g.lineStyle(3, 0xffffff, 0.85); g.strokeEllipse(o + 180, 296, 330, 64); g.lineBetween(o + 180, 138, o + 180, TOP_H + 260);   // la línia de mig va de la tanca fins al marge de sota
     g.fillStyle(0xffffff, 0.9); g.fillCircle(o + 180, 296, 3);
-    const A = { x: 118, y: 296, s: 2.9 }, M = { x: 150, y: 318, s: 3.4 };                          // sacador al centre · company que rep, més a prop de la càmera
+    // càmera FIXA durant tota la sacada (sense girs ni zooms): el sacador, la pilota que se'n va i el company que la rep surten al mateix lloc
+    const A = { x: 130, y: 296, s: 2.9 }, M = { x: 130, y: 296, s: 2.9 };
     const bola0 = this.punta('idle', A.x, A.y, A.s), bolaM = this.punta('idle', M.x, M.y, M.s);
-    if (b === 0) { // xiulet: només el sacador, amb la pilota al davant de l'estic
-      this.camN(0, lerp(1.0, 1.15, e), 150, 200); this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(bola0.x, bola0.y, 2.6);
-    } else if (b === 1) { // passada enrere: copeja i la pilota vola cap a la càmera, per sota i fora del quadre
-      const w = e, q = { x: lerp(bola0.x, bola0.x - 120, w), y: lerp(bola0.y, 400, w), s: lerp(2.6, 4.2, w) };
-      this.camN(lerp(0, -3, e), 1.15, 140, lerp(200, 250, e)); this.spn('att', a, p < 0.35 ? 'copeja' : 'idle', A.x, A.y, A.s, 1); this.bn(q.x, q.y, q.s);
-    } else { // el company la rep i la controla, mirant cap a l'atac
-      const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(bolaM.x - 90, bolaM.x, w), y: lerp(bolaM.y + 40, bolaM.y, w), s: lerp(4.2, 3.4, w) };
-      this.camN(0, 1.3, M.x + 20, 270); this.spn('tg', m, 'idle', M.x, M.y, M.s, 1); this.bn(q.x, q.y, q.s);
-    }
+    this.camN(0, 1.1, 150, 200);
+    if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(bola0.x, bola0.y, 2.6); }                       // xiulet: només el sacador
+    else if (b === 1) { const q = { x: lerp(bola0.x, bola0.x - 120, e), y: lerp(bola0.y, 400, e), s: lerp(2.6, 4.2, e) };   // passada enrere: la pilota se'n va cap a la càmera
+      this.spn('att', a, p < 0.35 ? 'copeja' : 'idle', A.x, A.y, A.s, 1); this.bn(q.x, q.y, q.s); }
+    else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(bolaM.x - 90, bolaM.x, w), y: lerp(bolaM.y + 90, bolaM.y, w), s: lerp(4.2, 2.6, w) };   // un altre jugador rep la pilota (mateix quadre)
+      this.spn('tg', m, 'idle', M.x, M.y, M.s, 1); this.bn(q.x, q.y, q.s); }
   }
 
   // ---------------------------------------------------------------- regat

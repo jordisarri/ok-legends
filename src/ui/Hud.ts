@@ -6,11 +6,12 @@ import { state } from '../core/rt';
 import { TSUBASA } from '../look';
 import { equipPowerPlay } from '../core/MatchEngine';
 import { T } from '../i18n/ca';
+import { proximaFalta } from './BottomRadarView';
 
 export class Hud {
   readonly cam: Phaser.Cameras.Scene2D.Camera;
   private score: Phaser.GameObjects.Text; private clock: Phaser.GameObjects.Text; private part: Phaser.GameObjects.Text;
-  private n0: Phaser.GameObjects.Text; private n1: Phaser.GameObjects.Text; private pp: Phaser.GameObjects.Text; private frz: Phaser.GameObjects.Text;
+  private n0: Phaser.GameObjects.Text; private n1: Phaser.GameObjects.Text; private pp: Phaser.GameObjects.Text; private f0: Phaser.GameObjects.Text; private f1: Phaser.GameObjects.Text; private frz: Phaser.GameObjects.Text;
   private g: Phaser.GameObjects.Graphics;
   private punch = 0; private ultim = '';
 
@@ -20,7 +21,8 @@ export class Hud {
     const f = (x: number, y: number, mida: number, col: string, ox: number): Phaser.GameObjects.Text => scene.add.text(x, y, '', estilText(mida, col, { strokeThickness: 3 })).setOrigin(ox, 0).setDepth(910);
     this.n0 = f(MARGE, 1, 8, COL.blanc, 0); this.score = f(W / 2, 0, 11, COL.blanc, 0.5); this.n1 = f(W - MARGE, 1, 8, COL.blau, 1);
     this.part = f(MARGE, 18, 7, COL.groc, 0); this.clock = f(W / 2, 17, 9, COL.blanc, 0.5); this.frz = f(W - MARGE, 18, 7, COL.blau, 1);
-    this.pp = f(W / 2 + 60, 18, 7, COL.roig, 0.5);
+    this.pp = f(W / 2, 27, 7, COL.roig, 0.5);
+    this.f0 = f(W / 2 - 62, 18, 7, COL.gris, 0.5); this.f1 = f(W / 2 + 62, 18, 7, COL.gris, 0.5);   // faltes per equip (fora del quadre del jugador)
   }
   cop(): void { this.punch = 1; }
   actualitza(dt: number): void {
@@ -33,6 +35,7 @@ export class Hud {
     this.part.setText(state.golden ? T.golden : (state.half === 1 ? T.half1 : T.half2));
     this.n0.setText(state.teams[0].name.toUpperCase().slice(0, 14)); this.n1.setText(state.teams[1].name.toUpperCase().slice(0, 13));
     const c = state.ctrl; this.frz.setText(c ? `FRZ ${Math.round(c.stamina)}` : '').setColor(c && c.stamina < 100 ? COL.roig : COL.blau);
+    const [t0, t1] = state.teams; this.f0.setText(`${T.fouls.toLowerCase()} ${t0.fouls}/${proximaFalta(t0.fouls)}`); this.f1.setText(`${T.fouls.toLowerCase()} ${t1.fouls}/${proximaFalta(t1.fouls)}`);
     this.pp.setText(equipPowerPlay() >= 0 && Math.floor(state.t * 4) % 2 ? T.powerPlay : '');
     this.g.clear(); this.g.fillStyle(TSUBASA ? 0x000000 : 0x070a1c, 1); this.g.fillRect(0, 0, W, BAIX_Y - BARRA_Y); this.g.fillStyle(0xffffff, 0.18); this.g.fillRect(0, 0, W, 1);
   }

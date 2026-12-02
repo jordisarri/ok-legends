@@ -74,7 +74,6 @@ export class MatchScene extends Phaser.Scene {
       if (s.mode === 'CINEMATICA') { avancaCinematica(); continue; }
       if (s.mode !== 'PATINATGE') continue;
       if (dinsBoto(BOTONS.act, p.x, p.y)) { this.bottom.premBoto('act'); obreMenuAccio(); }
-      else if (dinsBoto(BOTONS.pau, p.x, p.y)) { this.bottom.premBoto('pau'); this.mostraCapa('pause'); return; }
       else if (dinsRadar(p.x, p.y) && s.ctrl) {
         const m = metresDeRadar(p.x, p.y);
         s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) };

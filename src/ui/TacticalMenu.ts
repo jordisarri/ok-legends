@@ -82,7 +82,7 @@ export class TacticalMenu {
       const clau = `${sel}${en}`; // els colors i el contorn només es refresquen quan canvia la fila (cada canvi repinta el text)
       if (f && (f as any)._k !== clau) {
         (f as any)._k = clau; f.setColor(sel ? '#0a0f24' : (en ? '#ffffff' : '#6f77a0')).setStroke(sel ? '#ffffff' : '#0a0f24', sel ? 1 : 3);
-        c?.setColor(sel ? '#0a0f24' : (en ? '#ffe14a' : '#a0485a'));
+        c?.setColor(sel ? '#0a0f24' : (en ? '#ffe14a' : '#a0485a')).setStroke(sel ? '#ffffff' : '#0a0f24', sel ? 0 : 3);   // sobre la barra seleccionada, sense contorn fosc (feia una taca negra)
       }
     });
     this.cap.forEach((t, i) => t.setPosition(X0 + 14, Y0 + [12, 38][i] + desl));

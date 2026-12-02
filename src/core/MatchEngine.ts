@@ -12,7 +12,7 @@ import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, no
 import { beatPla, finalAuto } from './Beats';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
-import { EQUIP, COLORS_PER_DEFECTE, kitPropi, kitRival } from '../data/equipament';
+import { EQUIP, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE, kitPropi, kitRival, kitRivalTriat } from '../data/equipament';
 import { obreMenuAccio, empenyMenu, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota } from './MenuModels';
 
 // Màquina d'estats del partit: PATINATGE (temps real al radar), DUEL (temps congelat, menú JRPG)
@@ -24,7 +24,8 @@ import { obreMenuAccio, empenyMenu, menuAtac, menuXuts, menuEspecial, menuDefens
 // Port: src/core/MatchEngine.ts.
 
 /** Nom de l'equip i colors de l'equipació (samarreta, pantalons, mitgetes) triats al títol. */
-export const OPCIONS = { name: T.nomPerDefecte, colors: { ...COLORS_PER_DEFECTE } };
+/** Opcions de la portada: nom i colors de l'equip propi i de l'equip rival (`rival.editat` = l'usuari hi ha tocat; si no, el rival s'adapta sol perquè no es confonguin). */
+export const OPCIONS = { name: T.nomPerDefecte, colors: { ...COLORS_PER_DEFECTE }, rival: { name: '', colors: { ...COLORS_RIVAL_DEFECTE }, editat: false } };
 
 /** Cua d'esdeveniments cap a la capa visual (tremolor, partícules, sons...). */
 
@@ -46,7 +47,8 @@ export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
   const kit0 = kitPropi(OPCIONS.colors);
   const t0 = creaEquip(0, TEAMS.alpicat, kit0, (OPCIONS.name || '').trim() || T.nomPerDefecte);
-  const t1 = creaEquip(1, TEAMS.olimpic, kitRival(kit0.shirt, kit0.keeper), TEAMS.olimpic.name);
+  const kit1 = OPCIONS.rival.editat ? kitRivalTriat(OPCIONS.rival.colors) : { ...kitRival(kit0.shirt, kit0.keeper), hair: OPCIONS.rival.colors.hair };
+  const t1 = creaEquip(1, TEAMS.olimpic, kit1, (OPCIONS.rival.name || '').trim() || TEAMS.olimpic.name);
   resetState({
     t: 0, mode: 'PATINATGE', half: 1, clock: tune.minuts_part * 60, tickT: 0, golden: false, goldenT: 0, playT: 0,
     score: [0, 0], teams: [t0, t1], players: [...t0.players, ...t1.players],
@@ -163,17 +165,12 @@ export function pasPartit(dt: number) {
   if (k && k.keeper) { k.hold -= dt; if (k.hold <= 0) porterRepartix(k); }
   if (s.mode === 'PATINATGE') comprovaDuel();
   if (s.mode === 'PATINATGE') comprovaPilotaSolta();
-  // quan l'equip de l'usuari té la bola, el joc s'atura una vegada per oferir el menú (hi ha alguna cosa a fer)
-  if (s.mode === 'PATINATGE' && tune.pausa_possessio && s.ball.carrier && s.ball.carrier.team === 0 && !s.ball.carrier.keeper && !s.menuOferit && s.duelCool <= 0) { s.menuOferit = true; obreMenuAccio(); }
+  // el menú d'acció surt sol quan hi ha un rival a prop (comprovaDuel); sense rivals només s'obre amb el botó ACCIÓ
   temporitzadorsTargetes(dt);
   if (s.mode !== 'PATINATGE') return;
-  // rellotge pausat: cada `tick_s` segons reals baixa 10 segons de partit (29:50 -> 29:40 -> ...)
-  s.tickT = (s.tickT || 0) + dt;
-  while (s.tickT >= tune.tick_s) {
-    s.tickT -= tune.tick_s;
-    if (s.golden) { s.goldenT += 10; if (s.goldenT >= tune.golden_cap) { acabaPartit(); break; } }
-    else { s.clock = Math.max(0, s.clock - 10); if (s.clock <= 0) { acabaPart(); break; } }
-  }
+  // rellotge continu: baixa segon a segon mentre es patina (queda aturat durant duels, cinemàtiques i menús)
+  if (s.golden) { s.goldenT += dt; if (s.goldenT >= tune.golden_cap) acabaPartit(); }
+  else { s.clock = Math.max(0, s.clock - dt); if (s.clock <= 0) acabaPart(); }
 }
 /** Un rival dins del radi d'enfrontament del portador obre el duel. */
 export function comprovaDuel() {

@@ -65,10 +65,10 @@ describe('duel (fórmules del GDD)', () => {
 });
 
 describe('faltes', () => {
-  it("a la 10a falta d'equip fora de l'àrea hi ha lliure directe", () => {
-    nou(1); const def = state.teams[0].players[1]; def.x = 10; def.y = 20; state.teams[0].fouls = 9;
+  it("a la 3a falta d'equip fora de l'àrea hi ha lliure directe", () => {
+    nou(1); const def = state.teams[0].players[1]; def.x = 10; def.y = 20; state.teams[0].fouls = 2;
     const d: any = { def, att: state.teams[1].players[1], defAct: 'd_entrada' };
-    decideixFalta(d); expect(state.teams[0].fouls).toBe(10); expect(d.after).toBe('free');
+    decideixFalta(d); expect(state.teams[0].fouls).toBe(3); expect(d.after).toBe('free');
   });
   it('una falta dins de la pròpia àrea és penal', () => {
     nou(1); const def = state.teams[0].players[1]; def.x = 10; def.y = 35; state.teams[0].fouls = 0;
@@ -78,10 +78,10 @@ describe('faltes', () => {
 });
 
 describe('ritme pausat (Captain Tsubasa III)', () => {
-  it('el rellotge baixa de 10 en 10 segons, un tic cada tick_s', () => {
-    nou(1); const abans = state.clock; state.duelCool = 99;
-    for (let i = 0; i < Math.ceil(CONFIG.tick_s.value * 60 * 2) + 2; i++) { if (state.mode === 'PATINATGE') pasPartit(1 / 60); }
-    expect(abans - state.clock).toBe(20);
+  it('el rellotge baixa de segon en segon (continu) i cada part dura 3 minuts', () => {
+    nou(1); expect(state.clock).toBe(180); const abans = state.clock; state.duelCool = 99;
+    for (let i = 0; i < 60 * 5; i++) { if (state.mode === 'PATINATGE') pasPartit(1 / 60); }
+    expect(abans - state.clock).toBeCloseTo(5, 1);
   });
   it("la FRZ baixa en patinar i es recupera quan el jugador s'atura", () => {
     nou(1); state.duelCool = 99; const c = state.ctrl; state.target = { x: c.x, y: c.y - 8 };

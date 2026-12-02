@@ -16,8 +16,7 @@ export const ptRadar = (x: number, y: number) => ({ x: RADAR.x + (40 - y) * RADA
 export const metresDeRadar = (px: number, py: number) => ({ x: (py - RADAR.y) / RADAR.k, y: 40 - (px - RADAR.x) / RADAR.k });
 export const dinsRadar = (px: number, py: number) => px >= RADAR.x - 4 && px <= RADAR.x + RADAR.w + 4 && py >= RADAR.y - 4 && py <= RADAR.y + RADAR.h + 4;
 export const BOTONS = {
-  act: { id: 'act', x: 166, y: 546, w: 354 - 166, h: 56 },
-  pau: { id: 'pau', x: 166, y: 606, w: 354 - 166, h: 28 },
+  act: { id: 'act', x: 166, y: 546, w: 354 - 166, h: 88 },
 };
 export const BOTO_ENRERE = { id: 'enrere', x: 354 - 78, y: 604, w: 78, h: 30 };
 export const dinsBoto = (b: { x: number; y: number; w: number; h: number }, x: number, y: number) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
@@ -117,12 +116,10 @@ export class BottomRadarView {
     const cc = state.ctrl, tm0 = state.teams[0], tm1 = state.teams[1];
     finestra(g, 6, 546, 156, 88, cc ? hexN(tm0.kit.shirt) : 0xffffff);
     if (cc) {
-      this.t('cNom', MARGE + 10, 562, cc.name.toUpperCase().slice(0, 11), 9, COL.groc); this.t('cEn', MARGE + 10, 581, T.energy.toUpperCase(), 7, COL.blau);
+      this.t('cNom', MARGE + 10, 562, `${cc.number} - ${cc.name.toUpperCase()}`.slice(0, 14), 9, COL.groc); this.t('cEn', MARGE + 10, 581, T.energy.toUpperCase(), 7, COL.blau);
       barra(g, MARGE + 10, 591, 120, 9, cc.stamina / cc.maxStamina);
-      const f0 = tm0.fouls, f1 = tm1.fouls; this.t('fal', MARGE + 10, 608, `${T.fouls.toLowerCase()} ${f0}/${proximaFalta(f0)} · ${f1}/${proximaFalta(f1)}`, 7, COL.gris);
     }
     const teva = state.ball.carrier === cc && cc && rivalProper(cc) && dist(rivalProper(cc), cc) < 5, rival = c && c.team === 1 && cc && dist(c, cc) < 5;
     this.boto(BOTONS.act, 0xff5470, !!(teva || rival)); this.t('act', BOTONS.act.x + BOTONS.act.w / 2, BOTONS.act.y + 28, T.action, 11, COL.blanc, 0.5);
-    this.boto(BOTONS.pau, 0x8890c0, false); this.t('pau', BOTONS.pau.x + BOTONS.pau.w / 2, BOTONS.pau.y + 13, T.pause, 7, COL.gris, 0.5);
   }
 }

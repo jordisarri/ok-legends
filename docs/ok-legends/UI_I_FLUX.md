@@ -357,3 +357,12 @@ Buits:
 - Quin és el nivell d'accessibilitat objectiu del projecte i quin n'és el document de referència?
 - Les accions (`ACT`) i els noms de jugadors es localitzaran amb el mateix sistema que `T`?
 - Els tests (Playwright) poden simular tocs? El hook només exposa teclat.
+
+## Canvis de desembre 2026 (portada, rellotge i menús)
+- **Portada:** dues pestanyes, «El teu equip» i «Equip rival»; cadascuna amb nom i colors de samarreta, pantalons, mitgetes, porter i cabell (`OPCIONS` a `MatchEngine.ts`). Si no es toca el rival, s'adapta sol perquè no es confongui amb l'equip propi.
+- **Rellotge:** continu, segon a segon, i només corre mentre es patina. Cada part dura **3 minuts** (`minuts_part`).
+- **Faltes:** es compten per equip i es mostren al marcador (`faltes n/3`), fora del quadre del jugador. A la 3a falta d'equip (i cada 3 més) hi ha lliure directe (`free_hit_from`, `free_hit_every`).
+- **Menú d'acció:** surt sol quan hi ha un rival a menys de `duel_radius` (3,2 m); sense rivals a prop només s'obre amb el botó ACCIÓ. El botó de pausa s'ha tret.
+- **Quadre del jugador:** «dorsal - nom».
+- **Sacada:** càmera fixa; el sacador, la pilota que se'n va i el company que la rep surten al mateix quadre.
+- **Patinar:** cicle de 3 poses (`patina_1..3`) amb una fase diferent per jugador i per equip; quiet, l'equip amb pilota fa `idle` i l'altre `defensa`.
