@@ -51,10 +51,9 @@ const STICK = 22;                                       // la punta de l'estic �
  * Punt de contacte de cada pose de porter (el guant o la guarda que toca la pilota), en píxels del PNG de 512 amb el porter mirant a la dreta.
  * Mesurat sobre les imatges; les poses antigues (k_*, kf*) són de reserva i el punt és aproximat.
  */
-const CONTACTE: Record<string, [number, number]> = {
-  porter_ajupit: [400, 290], 'porter_braç': [460, 42], porter_cama: [470, 425], porter_estic: [360, 458], porter_gran: [300, 222],
-  porter_cara_ajupit: [480, 255], 'porter_cara_braç': [456, 46], porter_cara_cama: [490, 428], porter_cara_estic: [38, 455], porter_cara_gran: [256, 222],
-  k_idle: [380, 300], k_atrapa: [400, 70], k_guardes: [450, 420], kf0: [460, 250], kf1: [420, 40],
+const CONTACTE: Record<string, [number, number]> = {   // on toca la pilota a cada pose del porter (píxels del PNG de 512)
+  porter_ajupit: [272, 337], 'porter_braç': [438, 51], porter_cama: [150, 425], porter_estic: [375, 408], porter_gran: [282, 179],
+  porter_cara_ajupit: [252, 326], 'porter_cara_braç': [444, 18], porter_cara_cama: [380, 410], porter_cara_estic: [240, 462], porter_cara_gran: [253, 155],
 };
 /** Fulla de l'estic de les poses noves que puntaEstic() encara no coneix (px del PNG, mirant a la dreta). */
 const FULLA: Record<string, [number, number]> = { intercepta: [500, 440], xut_front_carrega: [300, 476], xut_front_copeja: [286, 458] };

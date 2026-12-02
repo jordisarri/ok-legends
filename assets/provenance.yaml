@@ -415,3 +415,6 @@
 
 - path: assets/art/manga/porter/porter_gran.png, porter_cara_gran.png
   source: AutoSprite generate_pose (goalkeeper kneeling low, arms spread wide to block with the body; side and front) from the "OK porter" character; scratchpad proc_porter.py
+
+- path: assets/art/manga/porter/porter_{ajupit,braç,cama,estic,gran}.png, porter_cara_{ajupit,braç,cama,estic,gran}.png
+  source: AutoSprite generate_pose (v2, roller hockey goalie stance with leg pads upright/vertical, leg save with the pad on its edge along the floor), "OK porter" character; scratchpad proc_porter.py, sizes normalized around the feet
