@@ -387,3 +387,6 @@
 
 - path: assets/art/manga/jugador/esquena.png, celebra.png, cau.png, idle.png
   source: Nano Banana (Gemini), v2 dynamic poses; prepare_sprites.py
+
+- path: assets/art/manga/jugador/patinac_00..11.png, assets/art/manga/jugador_v/patinac_00..11_v2..v4.png
+  source: AutoSprite (turbo custom animation, 12 frames, loop) from driblat and driblat_v2..v4; sliced and aligned (feet at 471)

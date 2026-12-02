@@ -116,7 +116,8 @@ export function actualitzaControl() {
   let millor = null, bd = 1e9;
   for (const p of meus) { const d = Math.hypot(p.x - ref.x, p.y - ref.y); if (d < bd) { bd = d; millor = p; } }
   const c = state.ctrl;
-  if (!c || c.out || c.bench || c.team !== 0 || (millor !== c && Math.hypot(c.x - ref.x, c.y - ref.y) - bd > 2.0)) {
+  // mentre l'usuari té el dit posat (joystick) no se li canvia el jugador: si no, el que movia s'atura i un altre corre cap al dit
+  if (!c || c.out || c.bench || c.team !== 0 || (!state.dit && millor !== c && Math.hypot(c.x - ref.x, c.y - ref.y) - bd > 2.0)) {
     state.ctrl = millor; state.target = null; if (millor) emet('CONTROL', { p: millor });
   }
 }

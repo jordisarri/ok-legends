@@ -77,18 +77,33 @@ export class TopCinematicView {
    * És la mateixa textura; només canvia l'escala i el gir, així no cal cap sprite per fotograma.
    */
   private bolaAnime(x: number, y: number, s: number, ang = 0, estira = 0, aixafa = 0, z = 900): void {
-    s *= BOLA_K; void ang; void estira; void aixafa;   // la pilota no es deforma mai: sempre rodona i sense gir
-    this.S.sprite('bola', spriteBola(this.scene), undefined, x, y - 4.5 * s, { ox: 0.5, oy: 0.5, s, z });
+    s *= BOLA_K;   // la pilota no es deforma mai: sempre rodona i sense gir
+    const g = this.S.gFront, o = this.S.ox, cy = y - 4.5 * s, r0 = 4.5 * s;
+    if (aixafa > 0) { // impacte del cop d'estic: esclat de ratlles i anell al punt del cop
+      const fase = (state.t * 40) % 1;
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + fase * 0.3, r1 = r0 * 1.8, r2 = r0 * (4.2 + (i % 3) * 1.4) * aixafa; g.lineStyle(i % 2 ? 2 : 3, i % 3 ? 0xffffff : 0xffe14a, 0.95); g.lineBetween(o + x + Math.cos(a) * r1, cy + Math.sin(a) * r1, o + x + Math.cos(a) * r2, cy + Math.sin(a) * r2); }
+      g.lineStyle(3, 0xffffff, 0.9); g.strokeCircle(o + x, cy, r0 * 2.6 * aixafa); g.fillStyle(0xffffff, 0.55); g.fillCircle(o + x, cy, r0 * 2);
+    }
+    if (estira > 0) { // velocitat: estela i ratlles darrere la pilota, en sentit contrari al vol
+      const a = ang * Math.PI / 180, cx = Math.cos(a), sy = Math.sin(a), L = r0 * 16 * Math.min(1.2, estira), nx = -sy, ny = cx;
+      for (let k = 0; k < 5; k++) { const f = k / 5; g.fillStyle(0xffffff, 0.32 * (1 - f)); g.fillCircle(o + x - cx * L * f * 0.7, cy - sy * L * f * 0.7, r0 * (1 - f * 0.6)); }
+      for (const [d, w, al] of [[0, 2.5, 0.85], [r0 * 1.3, 1.5, 0.6], [-r0 * 1.3, 1.5, 0.6]] as [number, number, number][]) { g.lineStyle(w, 0xffffff, al); g.lineBetween(o + x - cx * r0 * 1.5 + nx * d, cy - sy * r0 * 1.5 + ny * d, o + x - cx * L + nx * d, cy - sy * L + ny * d); }
+    }
+    this.S.sprite('bola', spriteBola(this.scene), undefined, x, cy, { ox: 0.5, oy: 0.5, s, z });
   }
   /** Angle (graus) a la pantalla del moviment (x0, y0) → (x1, y1) en X normalitzada. */
   private angVol(x0: number, y0: number, x1: number, y1: number): number { return Math.atan2(y1 - y0, this.N(x1) - this.N(x0)) * 180 / Math.PI; }
   private bola(x: number, y: number, s = 2, z = 900): void { this.S.sprite('bola', spriteBola(this.scene), undefined, x, y, { ox: 0.5, oy: 1, s: s * BOLA_K, z }); }
   /** Pose de patinar: UNA de sola (lliscant), sense cicle de fotogrames, perquè el jugador no canviï d'sprite tota l'estona; el moviment el dona el desplaçament i un petit balanceig (vegeu sp()). */
+  /**
+   * Fotograma del cicle de patinar amb estic (12 fotogrames fets amb AutoSprite a partir d'una sola pose, així el cos no canvia de dibuix):
+   * `patinac_00`..`patinac_11`. Cada jugador comença en una fase diferent i el ritme puja amb la velocitat.
+   */
   private cadencia(p?: any, vel = 0): string {
-    if (p == null || typeof p === 'number') return ['patina_1', 'patina_2', 'patina_3', 'patina_2'][Math.floor(state.t * 4.5) % 4];   // cinemàtiques: cicle sense jugador concret
-    const cicle = ['patina_1', 'patina_2', 'patina_3', 'patina_2'], fase = (p.id * 1.7 + (p.team ? 2 : 0)) % 4;      // cada jugador comença en un fotograma diferent: no es veuen dos clons sincronitzats
-    const i = Math.floor(state.t * (3.5 + Math.min(3, vel * 0.6)) + fase) % 4;
-    return cicle[p.team ? 3 - i : i];                                                                                  // l'equip rival fa el cicle al revés
+    const N = 12;
+    if (p == null || typeof p === 'number') return `patinac_${String(Math.floor(state.t * 10) % N).padStart(2, '0')}`;   // cinemàtiques
+    const fase = (p.id * 3.7 + (p.team ? 5 : 0)) % N, fps = 7 + Math.min(7, vel * 1.6);
+    return `patinac_${String(Math.floor(state.t * fps + fase) % N).padStart(2, '0')}`;
   }
   /** Per jugador: patina (true) o és quiet; amb histèresi perquè no parpellegi entre «quiet» i «patinant» al voltant d'una velocitat. */
   private patina = new Map<number, boolean>();
@@ -441,7 +456,7 @@ export class TopCinematicView {
         this.camN(lerp(-6, -13, e), lerp(1.3, 1.95, e), nx0 + 40, lerp(240, 270, e));
         { const t = this.punta(pCar, nx0, yb, 4.0); this.spn('att', att, pCar, nx0, yb, 4.0, 1); this.bn(t.x, t.y, 3.4); }
       } else { // xuta: la pilota surt a tota velocitat de l'escena (cap a +x, on és l'atac) i un tall diagonal ens porta a la porteria
-        const k = seg(p, 0.16, 0.85), kk = k * k, tc = this.punta(pCop, nx0, yb, 4.0), xBola = lerp(tc.x, nx0 + 700, kk), yBola = lerp(tc.y, tc.y - 55 + (base === 'x_cullera' ? -40 : 0), k);
+        const k = seg(p, 0.16, 0.85), kk = 1 - Math.pow(1 - k, 2.6) /* surt disparada de l'estic i després es frena */, tc = this.punta(pCop, nx0, yb, 4.0), xBola = lerp(tc.x, nx0 + 700, kk), yBola = lerp(tc.y, tc.y - 55 + (base === 'x_cullera' ? -40 : 0), k);
         this.camN(lerp(-13, 7, seg(p, 0.1, 0.9)), lerp(1.95, 1.2, ease(seg(p, 0.05, 0.8))), lerp(nx0 + 40, nx0 + 230, ease(seg(p, 0.12, 0.85))), lerp(270, 235, e));
         this.spn('att', att, pCop, nx0, yb, 4.0, 1);
         if (p < 0.16) this.bolaAnime(this.N(tc.x), tc.y, 3.4, 0, 0, 1); // aixafada al cop
@@ -460,7 +475,7 @@ export class TopCinematicView {
       if (!def) return;
       if (fora) { this.spn('por', def, 'k_idle', kx, ky, ks, -1, { fixa: true }); return; }
       const x = lerp(kx, kxT, ease(seg(u, 0.05, 0.75)));
-      this.spn('por', def, u > 0.35 ? (alt ? 'k_atrapa' : Math.abs(kxT - kx) > 45 ? 'k_dive' : 'k_guardes') : 'k_idle', x, ky, ks, -1, { fixa: true });
+      this.spn('por', def, u > 0.35 ? (alt ? 'k_atrapa' : 'k_guardes') : 'k_idle', x, ky, ks, -1, { fixa: true });
     };
     if (b === 3) { // la pilota hi entra volant per l'esquerra normalitzada i arriba al porter
       const pb = lerp(-40, tgx, p * p * 0.35 + p * 0.65), yBola = lerp(tgy - 70, tgy, p) - (base === 'x_cullera' ? 30 * Math.sin(p * Math.PI) : 0);
@@ -508,11 +523,15 @@ export class TopCinematicView {
 
   /** Sons per beat; l'efecte visual només hi és als xuts especials i als gols. */
   private sons(c: any, b: number): void {
-    const f = c.fx || (c.fx = {}), d = c.d, J = this.juice, k = 'b' + b; if (f[k]) return; f[k] = 1;
+    const f = c.fx || (c.fx = {}), d = c.d, J = this.juice, k = 'b' + b, nou = !f[k]; f[k] = 1;
     if (c.kind === 'sacada') { if (b === 1) so('xoc'); else if (b === 2) so('ding'); return; }
     const shot = c.kind === 'shot', clau = shot ? 2 : (c.kind === 'dribble' ? 2 : 1);
-    if (b === clau) { so('xoc'); if (this.especial(d)) { J.tremola(3); J.flaixa(0xffffff, 0.3); } }
-    else if (b > 0) so('whoosh');
+    const tc = c.kind === 'pass' ? beatPla(c.kind, b).dur * 0.7 : shot ? beatPla(c.kind, b).dur * 0.16 : 0;   // quan l'estic toca la pilota dins del beat
+    if (b === clau && !f.cop && c.bt >= tc) { f.cop = 1; // el cop d'estic: so sec, aturada de fotogrames, sacsejada i flaix (més fort als xuts potents i especials)
+      const fort = shot && this.especial(d); so('cop'); J.congela(fort ? 0.12 : shot ? 0.08 : 0.05); J.tremola(fort ? 6 : shot ? 4 : 2); J.flaixa(0xffffff, fort ? 0.4 : 0.18); J.vibra(fort ? 45 : 25);
+    }
+    if (!nou) return;
+    if (b !== clau && b > 0) so('whoosh');
     if (b === (shot ? 4 : 3)) {
       if (d.foul) so('xiulet'); else if (d.res === 'goal') so('estrelles'); else if (d.res === 'anul') so('buzzer');
       else if (d.pal) so('fusta'); else if (d.res === 'save' || d.res === 'rebound') so('parada'); else if (d.win) so('ding'); else so('baix');

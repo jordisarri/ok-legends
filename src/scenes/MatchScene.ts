@@ -17,7 +17,8 @@ import { Narrator } from '../ui/Narrator';
 import { Hud } from '../ui/Hud';
 import { Juice } from '../ui/Juice';
 import { so, silenci } from '../ui/Sfx';
-import { enganxaPunter, taps, ptr, down, hit, pressed, clics } from '../input';
+import { enganxaPunter, taps, ptr, down, hit, pressed, clics, joy } from '../input';
+import { Joystick } from '../ui/Joystick';
 import { escena } from '../escena';
 
 export const STEP = 1 / 60;
@@ -29,6 +30,9 @@ export class MatchScene extends Phaser.Scene {
   private ovl: '' | 'pause' | 'halftime' | 'results' = '';
   private ovG!: Phaser.GameObjects.Graphics; private ovT: Phaser.GameObjects.Text[] = [];
   private ovT0 = 0;
+  private joystick!: Joystick;
+  /** Cert si el dit actual ha començat sobre un botó (llavors no és joystick). */
+  private joyBoto = false;
   constructor() { super('match'); }
 
   create(): void {
@@ -43,6 +47,7 @@ export class MatchScene extends Phaser.Scene {
     this.ovG = this.add.graphics().setDepth(1000);
     for (let i = 0; i < 9; i++) this.ovT.push(this.add.text(FX0 + W / 2, 0, '', estilText(8)).setOrigin(0.5).setDepth(1010));
     this.ovG.setPosition(FX0, 0);
+    this.joystick = new Joystick(this);
     enganxaPunter(this);
   }
 
@@ -73,22 +78,27 @@ export class MatchScene extends Phaser.Scene {
       if (s.mode === 'DUEL') { if (s.eligeixCompany) this.trobaCompany(p); else this.menu.toc(p.x, p.y); continue; }
       if (s.mode === 'CINEMATICA') { avancaCinematica(); continue; }
       if (s.mode !== 'PATINATGE') continue;
+      this.joyBoto = dinsBoto(BOTONS.act, p.x, p.y);
       if (dinsBoto(BOTONS.act, p.x, p.y)) { this.bottom.premBoto('act'); obreMenuAccio(); }
-      else if (dinsRadar(p.x, p.y) && s.ctrl) {
-        const m = metresDeRadar(p.x, p.y);
-        s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) };
-        this.juice.anell(p.x, p.y, 0x35c4ff, 14, 2); this.juice.esclat(p.x, p.y, 4, { col: 0x35c4ff, vmin: 20, vmax: 60, vida: 0.3, g: 0 });
-      }
     }
     // un clic net (no un arrossegament) a la part de dalt obre el menú d'accions; arrossegar és per moure el jugador pel mapa
     const nets = clics.splice(0);
     if (s.mode === 'PATINATGE' && nets.some(q => q.y < BARRA_Y)) { obreMenuAccio(); return; }
+    const tocRadar = s.mode === 'PATINATGE' ? nets.find(q => dinsRadar(q.x, q.y)) : undefined;
+    if (tocRadar && s.ctrl) { // un toc net al mapa: el jugador hi va
+      const m = metresDeRadar(tocRadar.x, tocRadar.y); s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) };
+      this.juice.anell(tocRadar.x, tocRadar.y, 0x35c4ff, 14, 2); this.juice.esclat(tocRadar.x, tocRadar.y, 4, { col: 0x35c4ff, vmin: 20, vmax: 60, vida: 0.3, g: 0 });
+    }
+    s.dit = s.mode === 'PATINATGE' && joy.actiu && !this.joyBoto;
     if (s.mode === 'PATINATGE') {
-      if (ptr.down && dinsRadar(ptr.x, ptr.y) && s.ctrl && !dinsBoto(BOTONS.act, ptr.x, ptr.y)) { const m = metresDeRadar(ptr.x, ptr.y); s.target = { x: clampN(m.x, 1, 19), y: clampN(m.y, 1.2, 38.8) }; }
+      // joystick virtual: llisca el dit (fora dels botons) i el jugador patina en aquella direcció; la direcció és la del mapa i de l'acció
+      // (dreta de la pantalla = cap a la porteria rival, avall = cap a la càmera)
+      const jdx = joy.x - joy.x0, jdy = joy.y - joy.y0, jd = Math.hypot(jdx, jdy);
+      if (joy.actiu && !this.joyBoto && jd > 8 && s.ctrl) { const k = 4 / jd; s.target = { x: clampN(s.ctrl.x + jdy * k, 1, 19), y: clampN(s.ctrl.y - jdx * k, 1.2, 38.8) }; }
       if (pressed('KeyP') || pressed('Escape')) { this.mostraCapa('pause'); return; }
       if (pressed('Space') || pressed('Enter')) { this.bottom.premBoto('act'); obreMenuAccio(); }
       const dx = (down.has('ArrowRight') ? 1 : 0) - (down.has('ArrowLeft') ? 1 : 0), dy = (down.has('ArrowDown') ? 1 : 0) - (down.has('ArrowUp') ? 1 : 0);
-      if ((dx || dy) && s.ctrl) s.target = { x: clampN(s.ctrl.x + dx * 4, 1, 19), y: clampN(s.ctrl.y + dy * 4, 1.2, 38.8) };
+      if ((dx || dy) && s.ctrl) s.target = { x: clampN(s.ctrl.x + dy * 4, 1, 19), y: clampN(s.ctrl.y - dx * 4, 1.2, 38.8) };   // mateixa orientació que el mapa: dreta = cap a la porteria rival
     } else if (s.mode === 'CINEMATICA') {
       if (pressed('Space') || pressed('Enter')) avancaCinematica();
     } else if (s.mode === 'DUEL' && s.eligeixCompany) {
@@ -147,6 +157,7 @@ export class MatchScene extends Phaser.Scene {
     this.menu.dibuixa(dt);
     this.narr.dibuixa(cine);
     this.cameras.main.setScroll(this.juice.off.x - W / 2, this.juice.off.y - H / 2);
+    this.joystick.dibuixa(state.mode === 'PATINATGE' && !this.ovl && joy.actiu && !this.joyBoto && Math.hypot(joy.x - joy.x0, joy.y - joy.y0) > 8 ? joy : null);
     this.dibuixaCapa();
   }
 }

@@ -52,6 +52,7 @@ const SONS: Record<string, () => void> = {
   clic: () => nota(660, 0.06, 'square', 0.14), enrere: () => nota(300, 0.08, 'square', 0.14), no: () => nota(110, 0.16, 'sawtooth', 0.16),
   alerta: () => { nota(440, 0.12, 'square', 0.2); nota(880, 0.2, 'square', 0.2, 0.1); soroll(0.3, 300, 3000, 0.25); },
   whoosh: () => soroll(0.26, 300, 3200, 0.22), xoc: () => { soroll(0.2, 1800, 200, 0.5); nota(120, 0.2, 'sine', 0.5, 0, 40); },
+  cop: () => { soroll(0.045, 5200, 1800, 0.6); nota(1450, 0.03, 'square', 0.22, 0, 700); nota(210, 0.09, 'triangle', 0.4, 0, 90); soroll(0.22, 2600, 600, 0.18, 0.03); },   // cop sec de la fusta contra la pilota + aire
   fusta: () => { nota(190, 0.1, 'square', 0.22, 0, 100); soroll(0.08, 900, 300, 0.3); },
   xiulet: () => xiuletReal(0.95),                                                            // sacada: un xiulet llarg i ple
   xiulet_falta: () => xiuletReal(0.6, 0, 1.03),                                             // falta: més sec i una mica més agut

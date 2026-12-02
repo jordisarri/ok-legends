@@ -40,6 +40,8 @@ const PUNTA: Record<string, [number, number]> = {
   xut_reves_carrega: [445, 462], xut_reves_copeja: [400, 440], xut_giro_carrega: [400, 455], xut_giro_copeja: [469, 115],
   xut_lliscant_carrega: [430, 455], xut_lliscant_copeja: [487, 52], esq_xut0: [380, 440], esq_xut1: [443, 36],
 };
+// el cicle de patinar porta la pilota a la pala, al mateix lloc a tots els fotogrames (perquè no tremoli)
+for (let i = 0; i < 12; i++) PUNTA[`patinac_${String(i).padStart(2, '0')}`] = [494, 446];
 /** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
 export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
   const n = nomPng(pose), t = n ? PUNTA[n] : undefined;

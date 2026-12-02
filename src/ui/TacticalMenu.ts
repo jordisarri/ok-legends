@@ -15,7 +15,7 @@ import { ajustaSprite } from './Sprites';
 /** Disposició dins la zona segura (MARGE a cada costat, a 22 px del baix): panell del jugador a l'esquerra i llista d'opcions a la dreta. */
 /** Distància dels quadres a les vores de la pantalla (el text segueix a MARGE) i allargament cap avall. */
 const EXT = 6, EXT_B = 16;
-const FILA = 32, XL = MARGE, WL = 110, X0 = XL + WL + 4, Y0 = BAIX_Y, WF = 360 - MARGE - X0, HF = 230, YF = 54;
+const FILA = 36, XL = MARGE, WL = 110, X0 = XL + WL + 4, Y0 = BAIX_Y, WF = 360 - MARGE - X0, HF = 230, YF = 50;
 
 export class TacticalMenu {
   private g: Phaser.GameObjects.Graphics;
@@ -72,17 +72,17 @@ export class TacticalMenu {
     const items = botonsMenu(m), g = this.g, col = COLOR_CAT[m.accent || ''], desl = Math.round((1 - Math.min(1, this.t / 0.18)) * 90);
     g.clear(); g.setPosition(0, desl);
     finestra(g, EXT, Y0, WL + XL - EXT, HF + EXT_B, col); finestra(g, X0, Y0, WF + MARGE - EXT, HF + EXT_B, col); // els quadres arriben a EXT px de les vores; el text queda dins la zona segura
-    // fila seleccionada: barra de color en diagonal (paral·lelogram)
-    const ys = Y0 + YF + this.sel * FILA, a = Math.floor(this.t * 6) % 2 ? 1 : 0.85;
-    g.fillStyle(col, a); g.fillPoints([{ x: X0 + 8, y: ys }, { x: X0 + WF - 6, y: ys }, { x: X0 + WF - 14, y: ys + FILA - 3 }, { x: X0 + 8, y: ys + FILA - 3 }] as any, true);
-    g.fillStyle(0x0a0f24, 1); g.fillTriangle(X0 + 13, ys + 8, X0 + 13, ys + FILA - 11, X0 + 22, ys + (FILA - 3) / 2);
+    // fila seleccionada a l'estil Tsubasa: cursor ▶ blanc que batega davant del text (groc) i una línia fina a sota, sense barra de color
+    const ys = Y0 + YF + this.sel * FILA, bat = Math.sin(this.t * 9) * 2;
+    g.fillStyle(0xffffff, 1); g.fillTriangle(X0 + 10 + bat, ys + 8, X0 + 10 + bat, ys + FILA - 11, X0 + 20 + bat, ys + (FILA - 3) / 2);
+    g.lineStyle(2, col, 0.9); g.lineBetween(X0 + 26, ys + FILA - 4, X0 + WF - 12, ys + FILA - 4);
     items.forEach((it: any, i: number) => {
       const f = this.fila[i], c = this.cost[i], sel = i === this.sel, en = it.enabled !== false;
       f?.setPosition(X0 + 28, Y0 + YF + i * FILA + 7 + desl); c?.setPosition(X0 + WF - 14, Y0 + YF + i * FILA + 8 + desl);
       const clau = `${sel}${en}`; // els colors i el contorn només es refresquen quan canvia la fila (cada canvi repinta el text)
       if (f && (f as any)._k !== clau) {
-        (f as any)._k = clau; f.setColor(sel ? '#0a0f24' : (en ? '#ffffff' : '#6f77a0')).setStroke(sel ? '#ffffff' : '#0a0f24', sel ? 1 : 3);
-        c?.setColor(sel ? '#0a0f24' : (en ? '#ffe14a' : '#a0485a')).setStroke(sel ? '#ffffff' : '#0a0f24', sel ? 0 : 3);   // sobre la barra seleccionada, sense contorn fosc (feia una taca negra)
+        (f as any)._k = clau; f.setColor(sel ? '#ffe14a' : (en ? '#ffffff' : '#6f77a0')).setStroke('#0a0f24', 3);
+        c?.setColor(sel ? '#ffffff' : (en ? '#ffe14a' : '#a0485a')).setStroke('#0a0f24', 3);
       }
     });
     this.cap.forEach((t, i) => t.setPosition(X0 + 14, Y0 + [12, 38][i] + desl));
