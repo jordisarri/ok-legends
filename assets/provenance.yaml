@@ -399,3 +399,13 @@
 
 - path: assets/art/manga/jugador/def_esquena.png + jugador_v/def_esquena_v2..v4.png
   source: AutoSprite generate_pose (defender seen from behind, looking at the attacker) from driblat and driblat_v2..v4; prepare_sprites.py
+
+- path: assets/art/manga/porter/{porter_ajupit,porter_braç,porter_cama,porter_cara_ajupit,porter_cara_braç,porter_cara_cama}.png
+  source: AutoSprite generate_pose (pro) from porter_base.png uploaded as character "OK porter" (crouched keeper saves, side view facing right and front view); prepare_sprites.py with only large neutral-white holes removed (white leg pads kept)
+  date: 2026-12-02
+- path: assets/art/manga/jugador/{xut_front_carrega,xut_front_copeja,intercepta}.png + jugador_v/*_v2..v4
+  source: AutoSprite generate_pose (pro) from driblat and driblat_v2..v4 characters (front-view shot wind-up/impact, side-view interception dive); prepare_sprites.py; xut_front_* saved at 90 % (shown 1.11x) and intercepta shown 1.4x (escalaExtra)
+  date: 2026-12-02
+- path: assets/art/manga/jugador/patina_cam_00..11.png, assets/art/manga/jugador_v/patina_cam_00..11_v2..v4.png
+  source: AutoSprite (turbo custom animation, raw prompt, 12 frames, loop) from a generated front-view skating pose per face; sliced, scaled to 90 % and aligned with one shared offset (feet at 471); shown 1.11x (escalaExtra)
+  date: 2026-12-02

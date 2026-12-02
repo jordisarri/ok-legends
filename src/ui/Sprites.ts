@@ -43,11 +43,17 @@ const PUNTA: Record<string, [number, number]> = {
 // el cicle de patinar porta la pilota a la pala, al mateix lloc a tots els fotogrames (perquè no tremoli)
 PUNTA.passada = [470, 455]; PUNTA.regat = [500, 445]; PUNTA.entrada = [505, 452];
 for (let i = 0; i < 12; i++) PUNTA[`patinac_${String(i).padStart(2, '0')}`] = [494, 446];
+// poses de cara a la càmera: a l'armar, la pilota és a terra davant dels patins; al cop i al patinar de cara, a la pala (que es mou a cada fotograma)
+PUNTA.xut_front_carrega = [280, 468]; PUNTA.xut_front_copeja = [295, 464]; PUNTA.intercepta = [498, 450];
+[[291, 461], [376, 462], [317, 459], [256, 459], [247, 461], [285, 463], [377, 459], [382, 462], [305, 465], [257, 462], [269, 461], [291, 461]]
+  .forEach((t, i) => { PUNTA[`patina_cam_${String(i).padStart(2, '0')}`] = t as [number, number]; });
 /**
  * Poses que el PNG no pot dibuixar a la mida de les altres sense sortir del quadre (p. ex. la passada, molt allargada): el joc les
  * mostra més grans perquè el jugador faci la mateixa alçada que a la resta de poses.
  */
-const ESCALA_EXTRA: Record<string, number> = { passada: 1.3, xut_pala_copeja: 1.3, regat: 1.15, entrada: 1.4 };
+const ESCALA_EXTRA: Record<string, number> = { passada: 1.3, xut_pala_copeja: 1.3, regat: 1.15, entrada: 1.4, intercepta: 1.4, xut_front_carrega: 1.11, xut_front_copeja: 1.11 };
+// el cicle de patinar de cara està desat al 90 % perquè el balanceig no surti del quadre
+for (let i = 0; i < 12; i++) ESCALA_EXTRA[`patina_cam_${String(i).padStart(2, '0')}`] = 1.11;
 export const escalaExtra = (nom: string): number => ESCALA_EXTRA[nom.replace(/_v\d+$/, '')] ?? 1;
 /** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
 export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
