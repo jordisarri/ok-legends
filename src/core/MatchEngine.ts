@@ -8,7 +8,7 @@ export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, 
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
-import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats } from './DuelResolver';
+import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, puntRebotTanca } from './DuelResolver';
 import { beatPla, finalAuto } from './Beats';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
@@ -65,8 +65,15 @@ export function donaBola(p: Jugador) {
   const b = state.ball; b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
   state.menuOferit = false; // possessió nova: es tornarà a oferir el menú
   state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); // després de rebre la bola, 1-2 s de patinatge abans de res més
+  if (p.team === 0 && !p.keeper) donaGracia(tune.gracia_possessio_s); // l'usuari rep o recupera la pilota: uns segons per patinar sol
   if (p.keeper) p.hold = 1.1; else miraAtac(p); // qui recupera la pilota queda encarat cap a la porteria rival
 }
+/**
+ * Temps de gràcia (`state.gracia`, segons): mentre dura no s'obre cap duel automàtic, la IA no pressiona el portador
+ * de l'usuari i el portador rival no força jugades. Es pot patinar sol; el botó ACCIÓ continua obrint el menú.
+ * Només allarga la gràcia en curs, mai l'escurça. Ex.: `donaGracia(tune.gracia_jugada_s)`.
+ */
+export function donaGracia(s: number): void { state.gracia = Math.max(state.gracia || 0, s); }
 /** Orienta el jugador cap a la porteria que ataca el seu equip (l'equip 0 ataca cap a y = 0, el rival cap a y = 40). */
 export function miraAtac(p: Jugador): void { if (!p.keeper) p.hd = p.team === 0 ? -Math.PI / 2 : Math.PI / 2; }
 export function sacada(equip: any) {
@@ -148,7 +155,7 @@ export function pasPartit(dt: number) {
   // ---- PATINATGE: temps real
   s.playT += dt;
   s.scroll += (Math.hypot(s.ball.carrier ? s.ball.carrier.vx : 1, s.ball.carrier ? s.ball.carrier.vy : 1) * 60 + 30) * dt;
-  s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt);
+  s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt); s.gracia = Math.max(0, (s.gracia || 0) - dt);
   actualitzaControl();
   const c = s.ctrl;
   if (c && s.target) mouA(c, s.target.x, s.target.y, dt, velocitat(c));
@@ -173,13 +180,24 @@ export function pasPartit(dt: number) {
   if (s.golden) { s.goldenT += dt; if (s.goldenT >= tune.golden_cap) acabaPartit(); }
   else { s.clock = Math.max(0, s.clock - dt * tune.minuts_part * 60 / tune.durada_part_s); if (s.clock <= 0) acabaPart(); }
 }
-/** Un rival dins del radi d'enfrontament del portador obre el duel. */
+/**
+ * Duel automàtic: s'obre només quan un rival atrapa el portador DE CARA (li talla el pas): dins de `duel_radius` i dins
+ * del con de mig angle `duel_angle_frontal` cap on patina el portador (o cap a on mira, si va a poc a poc). Un rival al
+ * costat o al darrere no l'atura. No s'obre durant `duelCool` ni durant el temps de gràcia (`state.gracia`).
+ */
 export function comprovaDuel() {
   const c = state.ball.carrier;
-  if (!c || c.keeper || state.duelCool > 0 || c.stun > 0) return;
+  if (!c || c.keeper || state.duelCool > 0 || (state.gracia || 0) > 0 || c.stun > 0) return;
+  const v = Math.hypot(c.vx, c.vy), fx = v > 0.5 ? c.vx / v : Math.cos(c.hd), fy = v > 0.5 ? c.vy / v : Math.sin(c.hd);
+  const cosMin = Math.cos(tune.duel_angle_frontal * Math.PI / 180);
   let o = null, od = 1e9;
-  for (const p of jugadorsPista(1 - c.team)) { if (p.stun > 0) continue; const d = dist(p, c); if (d < od) { od = d; o = p; } }
-  if (o && od < tune.duel_radius) iniciaDuel(c, o, false);
+  for (const p of jugadorsPista(1 - c.team)) {
+    if (p.stun > 0) continue;
+    const d = dist(p, c); if (d >= tune.duel_radius || d >= od) continue;
+    if (d > 0.01 && ((p.x - c.x) * fx + (p.y - c.y) * fy) / d < cosMin) continue; // fora del con de davant: no talla el pas
+    od = d; o = p;
+  }
+  if (o) iniciaDuel(c, o, false);
 }
 /**
  * Pilota solta (rebot, fora) o passada del rival en vol: quan el jugador que controla l'usuari i un rival són a menys de
@@ -218,12 +236,12 @@ export function resolPilota(d: Duel, id: string): void {
   else if (id === 'arriba') { va = sua(a, 'PAT'); vr = sua(r, 'PAT'); }
   else { va = sua(a, 'REG'); vr = sua(r, 'REG'); }
   const guanya = va >= vr, w: Jugador = guanya ? a : (recv && id === 'intercepta' ? recv : r), l: Jugador = guanya ? r : a;
-  state.duel = null; state.menu = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
+  state.duel = null; state.menu = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown; donaGracia(tune.gracia_jugada_s);
   w.x = clamp(b.x, 1, 19); w.y = clamp(b.y, 1.2, 38.8); // qui guanya arriba a la pilota; qui perd es queda uns instants a terra
   l.stun = 0.8; l.noPick = 0.8;
   donaBola(w);
   if (guanya && d.pas) state.stats.robades[a.team]++;
-  emet(guanya ? 'RECOLLIDA' : 'ROBADA', { p: w, robada: true });
+  emet(guanya ? 'RECOLLIDA' : 'ROBADA', { p: w, robada: true, intercepta: id === 'intercepta' && !!d.pas, interceptor: id === 'intercepta' && d.pas ? w : null });
   actualitzaControl();
 }
 export function porterRepartix(k: Jugador) {
@@ -300,7 +318,7 @@ export function iniciaBully(x: number, y: number): void {
   state.stats.bullies = (state.stats.bullies || 0) + 1;
   iniciaBanner({ clau: 'bully', dur: 1.6, color: '#ffe14a', jugs: [a, r], despres: () => {
     const va = efectiva(a, 'REG') * (1 + (rng() * 2 - 1) * tune.variance), vr = efectiva(r, 'REG') * (1 + (rng() * 2 - 1) * tune.variance);
-    const guanya = va >= vr ? a : r; donaBola(guanya); state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
+    const guanya = va >= vr ? a : r; donaBola(guanya); state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown; donaGracia(tune.gracia_jugada_s);
     iniciaBanner({ clau: guanya.team === 0 ? 'bullyGuanyat' : 'bullyPerdut', dur: 1.4, color: guanya.team === 0 ? '#7dffa8' : '#ff8a8a', jugs: [a, r], guanya });
   } });
 }
@@ -420,6 +438,7 @@ function avancaSol(p: Jugador): void {
 }
 export function aplicaResultat(d: Duel) {
   state.duel = null; state.cine = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
+  donaGracia(tune.gracia_jugada_s); // després de cada jugada: uns segons de patinatge sense duels automàtics ni pressió
   const A = ACT[d.atkAct], att = d.att, def = d.def;
   if (d.card) expulsa(def, d.card);
   if (d.foul) {
@@ -442,7 +461,7 @@ export function aplicaResultat(d: Duel) {
       if (d.win) { att.y = clamp(att.y + avant(att.team) * 4.2, 1.5, 38.5); avancaSol(att); if (def) def.stun = 1.6; }
       else if (def) { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
     } else if (d.win || !def) { donaBola(d.target); miraAtac(att); emet('PASSADA', { from: att, to: d.target, bank: !!A.bank, skate: !!A.skate }); } // la passada arriba: la pilota és al receptor (on l'ha vist la cinemàtica)
-    else { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
+    else { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def, intercepta: !!d.interceptor, interceptor: d.interceptor || null }); }
   } else resultatXut(d);
 }
 export function resultatXut(d: Duel) {
@@ -451,12 +470,12 @@ export function resultatXut(d: Duel) {
   if (d.res === 'goal' || d.res === 'anul') {
     b.carrier = null; b.x = 10; b.y = atacPorteriaY(att.team) + (att.team === 0 ? -0.4 : 0.4); b.vx = b.vy = 0;
     b.skate = ACT[d.atkAct].skate; golMarcat(att.team, d.res === 'anul');
-  } else if (d.res === 'fora') { // surt fora: rebota a la tanca del fons i torna a la pista com a pilota solta
-    const gl = atacPorteriaY(att.team), cap = att.team === 0 ? -1 : 1;
+  } else if (d.res === 'fora') { // surt fora: rebota a la tanca del fons i torna viva a la pista (sense sacada ni aturada)
+    const t = d.tanca || puntRebotTanca(att); d.tanca = t;
     b.carrier = null; b.recv = null; b.skate = false; b.lastTeam = att.team;
-    b.x = clamp(10 + (rng() < 0.5 ? -1 : 1) * (3 + rng() * 5), 1.5, 18.5); b.y = gl + cap * 0.6; b.vx = (rng() * 2 - 1) * 3; b.vy = cap * (7 + rng() * 3);
-    att.noPick = 0.4; def.noPick = 0.4; att.stun = 0;
-    emet('FORA', { x: b.x, y: b.y });
+    b.x = t.x; b.y = t.y; b.vx = t.vx; b.vy = t.vy;
+    att.noPick = 0.4; if (def) def.noPick = 0.4; att.stun = 0;
+    emet('FORA', { x: t.x, y: t.y, vx: t.vx, vy: t.vy, equip: att.team, p: att });
   } else if (d.res === 'save') {
     emet('ATURADA', { p: def });
     if (d.bully) { const gl = defensaPorteriaY(def.team), endins = def.team === 0 ? -1 : 1; iniciaBully(b.x < 10 ? 5.5 : 14.5, gl + endins * 1.5); } // retinguda a les guardes: bully a la cantonada de l'àrea

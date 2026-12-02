@@ -53,7 +53,8 @@ export function movimentIA(dt: number) {
         const c = b.carrier;
         let prop = null, pd = 1e9;
         for (const q of fs) { if (t === 0 && q === state.ctrl) continue; const d = dist(q, c); if (d < pd) { pd = d; prop = q; } }
-        if (prop === p && (t === 0 || pd < tune.ai_press_radius * (0.6 + 0.4 * nivellIA()))) {
+        const gracia = t === 1 && (state.gracia || 0) > 0; // temps de gràcia de l'usuari: el rival no el pressiona encara
+        if (prop === p && !gracia && (t === 0 || pd < tune.ai_press_radius * (0.6 + 0.4 * nivellIA()))) {
           const gy = defensaPorteriaY(t);
           objectiu = { x: c.x + (10 - c.x) * 0.15, y: c.y + (gy - c.y) * 0.12 };
         }
@@ -78,7 +79,7 @@ export function portadorIA(c: Jugador, dt: number) {
   mouA(c, clamp(tx, 2, 18), ty, dt, velocitat(c));
   c.act += dt;
   const interval = Math.abs(c.y - gy) < 9 ? Math.min(1.8, tune.ai_act_interval) : tune.ai_act_interval;   // a prop de la porteria decideix abans (no es queda plantat)
-  if (c.act > interval && state.mode === 'PATINATGE' && state.duelCool <= 0) {
+  if (c.act > interval && state.mode === 'PATINATGE' && state.duelCool <= 0 && !((state.gracia || 0) > 0)) { // en gràcia el rival no força menús
     c.act = 0;
     if (!o || dist(o, c) > tune.duel_radius + 0.2) jugadaLliureIA(c);
   }

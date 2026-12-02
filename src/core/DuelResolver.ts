@@ -18,7 +18,9 @@ const valorStat = (p: any, s: any): number => (Array.isArray(s) ? s.reduce((a: n
 
 /**
  * Calcula V_atk i V_def amb variància, i decideix el resultat del duel. Escriu a `d`:
- * vatk, vdef, win, res ('goal'|'anul'|'save'|'rebound') per als xuts, foul (bool).
+ * vatk, vdef, win, res ('goal'|'anul'|'save'|'rebound'|'fora') per als xuts, foul (bool).
+ * Per a l'escena també: `tanca` (punt de rebot si 'fora'), `parada` ('braç'|'cama'|null) i `alcada` (si el porter la
+ * toca), `interceptor` (Jugador que talla la passada a la línia, o null).
  *   V_atk = ((StatAtac + BonusEquip) * MultAcció) * FactorEnergia * BonusTàctic
  *   V_def = ((StatDef + BonusEquip) * MultDef) * FactorEnergia * FactorDistància
  */
@@ -50,16 +52,18 @@ export function avalua(d: Duel) {
   vatk *= 1 + (rng() * 2 - 1) * v; vdef *= 1 + (rng() * 2 - 1) * v;
   d.vatk = vatk; d.vdef = vdef;
   if (A.kind === 'shot') {
-    const marge = vdef - vatk, dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));
+    const marge = vdef - vatk;
     // un xut pot anar fora segons la precisió, la distància i el tipus; llavors rebota a la tanca del fons
-    const pFora = clamp(0.05 + Math.max(0, dg - 8) * 0.012 - (efectiva(att, 'PAS') - 60) * 0.002 + (base === 'x_slap' ? 0.06 : 0) + (base === 'xut_forcat' ? 0.08 : 0) - (d.special ? 0.04 : 0), 0, 0.4);
-    if (rng() < pFora) d.res = 'fora';
+    if (rng() < probFora(d)) { d.res = 'fora'; d.tanca = puntRebotTanca(att); }
     else if (rng() < 1 / (1 + Math.exp(-(vatk - vdef + GOL_BIAS) / GOL_ESCALA))) d.res = A.skate ? 'anul' : 'goal'; // gol amb probabilitat (logística sobre la diferència), no per llindar fix; regla del patí: gol anul·lat
     else if (d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
     else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';
     d.bully = d.res === 'save' && rng() < tune.bully_aturada; // la bola queda retinguda a les guardes: bully
     d.pal = d.res === 'rebound' && marge < 4 && rng() < 0.7; // la pilota toca el pal
+    // el porter ha tocat la pilota (aturada o rebot que no és del pal): amb el braç o amb la cama segons l'alçada del xut
+    if (d.res === 'save' || (d.res === 'rebound' && !d.pal)) { d.alcada = alcadaXut(base); d.parada = d.alcada >= tune.parada_alcada_brac ? 'braç' : 'cama'; }
+    else { d.alcada = null; d.parada = null; }
     d.win = d.res === 'goal' || d.res === 'anul';
   } else {
     d.win = !def || !d.defAct || vatk > vdef;
@@ -69,7 +73,41 @@ export function avalua(d: Duel) {
       const D = ACT[d.defAct];
       if (D.foul > 0 && rng() < D.foul * (d.win ? 1.4 : 0.6)) d.foul = true;
     }
+    // passada tallada a la línia pel rival que hi era a sobre: l'escena el mostra amb la pose d'interceptar
+    d.interceptor = A.kind === 'pass' && d.intercepta && def && !d.win && !d.foul && d.res !== 'embolicada' ? def : null;
   }
+}
+
+/**
+ * Probabilitat que un xut surti fora (data-driven: claus `fora_*` de data/config.json). Creix amb la distància per
+ * sobre de `fora_dist_lliure`, baixa amb la precisió (PAS) i puja amb la fuetada i el xut forçat.
+ *   pFora = clamp(fora_base + max(0, dg − fora_dist_lliure)·fora_per_metre − (PAS − 60)·fora_per_precisio
+ *                 + [slap] fora_bonus_slap + [forçat] fora_bonus_forcat − [especial] fora_bonus_especial, 0, fora_max)
+ * Ex.: `probFora({ att, atkAct: 'x_ras', ... })` a 9 m amb PAS 68 → 0,05 + 0,012 − 0,016 = 0,046.
+ */
+export function probFora(d: Duel): number {
+  const A = ACT[d.atkAct], base = A.base || d.atkAct, att = d.att;
+  const dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));
+  return clamp(tune.fora_base + Math.max(0, dg - tune.fora_dist_lliure) * tune.fora_per_metre - (efectiva(att, 'PAS') - 60) * tune.fora_per_precisio
+    + (base === 'x_slap' ? tune.fora_bonus_slap : 0) + (base === 'xut_forcat' ? tune.fora_bonus_forcat : 0) - (d.special ? tune.fora_bonus_especial : 0), 0, tune.fora_max);
+}
+/**
+ * Punt de la tanca del fons on rebota un xut fora i velocitat amb què la pilota torna a la pista.
+ * x: al costat de la porteria (2-7 m del centre, mai a la xarxa); y: a 0,3 m de la tanca de darrere la porteria que
+ * s'ataca; vy cap a la pista (`fora_vel_rebot` + fins a 2 m/s), vx petita. Determinista amb rng().
+ * Ex.: equip 0 (ataca cap a y = 0) → `{ x: 4.6, y: 0.3, vx: 0.8, vy: 5.9 }`.
+ */
+export function puntRebotTanca(att: Jugador): { x: number; y: number; vx: number; vy: number } {
+  const cap = att.team === 0 ? -1 : 1, tancaY = cap < 0 ? 0.3 : 39.7;
+  const x = clamp(10 + (rng() < 0.5 ? -1 : 1) * (2 + rng() * 5), 1.5, 18.5);
+  return { x, y: tancaY, vx: (rng() * 2 - 1) * 1.5, vy: -cap * (tune.fora_vel_rebot + rng() * 2) };
+}
+/** Alçada típica de cada xut (0 = arran de terra, 1 = escaire): decideix si el porter para amb la cama o amb el braç. */
+const ALCADA_XUT: Record<string, number> = { x_ras: 0.15, x_pati: 0.1, xut_forcat: 0.4, x_slap: 0.5, x_cullera: 0.85 };
+/** Alçada d'un xut concret: la típica del tipus ± `parada_alcada_variacio` (rng), limitada a 0..1. */
+export function alcadaXut(base: string): number {
+  const v = tune.parada_alcada_variacio;
+  return clamp((ALCADA_XUT[base] ?? 0.4) + (rng() * 2 - 1) * v, 0, 1);
 }
 
 /** Clau del text del resultat (la capa visual la tradueix amb textos.ca.js). */

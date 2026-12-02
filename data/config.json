@@ -393,5 +393,103 @@
     "min": 1.5,
     "max": 5,
     "step": 0.1
+  },
+  "gracia_possessio_s": {
+    "value": 3,
+    "min": 0,
+    "max": 8,
+    "step": 0.5,
+    "desc": "Segons de gràcia després que l'usuari rep o recupera la pilota: sense duel automàtic i sense pressió de la IA (es pot patinar sol)"
+  },
+  "gracia_jugada_s": {
+    "value": 3.5,
+    "min": 0,
+    "max": 8,
+    "step": 0.5,
+    "desc": "Segons de gràcia després de cada jugada resolta (o de tancar el menú): sense duel automàtic, sense pressió ni jugades de la IA"
+  },
+  "duel_angle_frontal": {
+    "value": 55,
+    "min": 20,
+    "max": 180,
+    "step": 5,
+    "desc": "Mig angle (graus) del con de davant del portador: el duel automàtic només s'obre si el rival és dins duel_radius I dins aquest con (cap on patina, o cap a l'atac si està quiet). 180 = qualsevol direcció (comportament antic)"
+  },
+  "fora_base": {
+    "value": 0.11,
+    "min": 0,
+    "max": 0.3,
+    "step": 0.01,
+    "desc": "Probabilitat base que un xut vagi fora (rebota a la tanca del fons i torna viu). Amb els valors per defecte ~15-25 % dels xuts no marcats van fora"
+  },
+  "fora_per_metre": {
+    "value": 0.012,
+    "min": 0,
+    "max": 0.05,
+    "step": 0.001,
+    "desc": "Probabilitat de fora afegida per metre de distància a porteria per sobre de fora_dist_lliure"
+  },
+  "fora_dist_lliure": {
+    "value": 8,
+    "min": 0,
+    "max": 20,
+    "step": 0.5,
+    "desc": "Metres a porteria fins als quals la distància no afegeix probabilitat de fora"
+  },
+  "fora_per_precisio": {
+    "value": 0.002,
+    "min": 0,
+    "max": 0.01,
+    "step": 0.0005,
+    "desc": "Probabilitat de fora que es resta per cada punt de PAS per sobre de 60 (i se suma per sota)"
+  },
+  "fora_bonus_slap": {
+    "value": 0.06,
+    "min": 0,
+    "max": 0.3,
+    "step": 0.01,
+    "desc": "Probabilitat de fora afegida a la fuetada (x_slap i signatures basades en ella)"
+  },
+  "fora_bonus_forcat": {
+    "value": 0.08,
+    "min": 0,
+    "max": 0.3,
+    "step": 0.01,
+    "desc": "Probabilitat de fora afegida al xut forçat (amb defensor a sobre)"
+  },
+  "fora_bonus_especial": {
+    "value": 0.04,
+    "min": 0,
+    "max": 0.2,
+    "step": 0.01,
+    "desc": "Probabilitat de fora que es resta en lliures directes i penals"
+  },
+  "fora_max": {
+    "value": 0.4,
+    "min": 0,
+    "max": 0.8,
+    "step": 0.01,
+    "desc": "Límit superior de la probabilitat de fora"
+  },
+  "fora_vel_rebot": {
+    "value": 4.5,
+    "min": 1,
+    "max": 12,
+    "step": 0.5,
+    "desc": "Velocitat mínima (m/s) amb què la pilota surt de la tanca del fons cap a la pista després d'un xut fora (s'hi suma fins a 2 m/s d'atzar)"
+  },
+  "parada_alcada_brac": {
+    "value": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "desc": "Alçada del xut (0 = arran de terra, 1 = escaire) a partir de la qual el porter el para amb el braç; per sota, amb la cama"
+  },
+  "parada_alcada_variacio": {
+    "value": 0.2,
+    "min": 0,
+    "max": 0.5,
+    "step": 0.05,
+    "desc": "Variació aleatòria (±) de l'alçada de cada xut respecte a la típica del tipus de xut"
   }
 }

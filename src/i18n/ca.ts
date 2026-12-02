@@ -133,5 +133,11 @@ export const T: any = {
     anul: () => `El patí ha tocat la pilota: gol anul·lat.`,
     desviada: (p: string) => `${p} la desvia cap a la tanca.`,
     fora: () => `El xut surt fora. Rebota a la tanca.`,
+    // aturada segons d.parada ('braç' | 'cama'), per a l'escena / Guio
+    saveBrac: (p: string) => `${p} l'atura amb el braç!`,
+    saveCama: (p: string) => `${p} l'atura amb la cama!`,
+    reboundBrac: (p: string) => `${p} la treu amb el braç. Rebot viu!`,
+    reboundCama: (p: string) => `${p} la rebutja amb la cama. Rebot viu!`,
+    foraViva: () => `Fora! La pilota rebota a la tanca del fons i torna a la pista.`,
   },
 };

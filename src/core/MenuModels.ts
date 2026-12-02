@@ -17,7 +17,8 @@ export const COLOR_CAT = { DRIBBLE: '#35c4ff', PASS: '#7dff9a', SHOOT: '#ff6b3d'
 export const empenyMenu = (m: MenuModel) => { state.menu.stack.push(m); emet('MENU_OBRE'); };
 export const tornaEnrere = () => { if (state.menu && state.menu.stack.length > 1) { state.menu.stack.pop(); emet('MENU_ENRERE'); } };
 export const menuActual = () => (state.menu && state.menu.stack.length ? state.menu.stack[state.menu.stack.length - 1] : null);
-export function tancaMenu() { state.menu = null; state.duel = null; state.mode = 'PATINATGE'; state.duelCool = 0.5; }
+/** Tanca el menú i torna al patinatge amb temps de gràcia (`gracia_jugada_s`): qui tria Avançar vol patinar sense que se li torni a obrir. */
+export function tancaMenu() { state.menu = null; state.duel = null; state.mode = 'PATINATGE'; state.duelCool = 0.5; state.gracia = Math.max(state.gracia || 0, tune.gracia_jugada_s); }
 
 /** Botons del menú actual (afegeix «Enrere» si hi ha submenú). */
 export function botonsMenu(m: MenuModel) {
