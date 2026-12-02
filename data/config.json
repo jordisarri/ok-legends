@@ -37,9 +37,9 @@
     "step": 0.1
   },
   "duel_cooldown": {
-    "value": 3.5,
+    "value": 7,
     "min": 0,
-    "max": 4,
+    "max": 12,
     "step": 0.1
   },
   "variance": {
@@ -229,7 +229,7 @@
     "step": 1
   },
   "tick_s": {
-    "value": 1,
+    "value": 3,
     "min": 0.2,
     "max": 3,
     "step": 0.1
@@ -259,7 +259,7 @@
     "step": 1
   },
   "cps": {
-    "value": 40,
+    "value": 120,
     "min": 10,
     "max": 120,
     "step": 5

@@ -95,11 +95,11 @@ export const T: any = {
   /** Sacada de centre oficial: un sol jugador a la vista, l'àrbitre xiula, un clic i el sacador toca la pilota enrere cap a un company. */
   sacada: {
     xiulet: (motiu: string, eq: string) => ({
-      inici: `PIIIIT! L'àrbitre xiula: comença el partit. Treu ${eq}.`,
-      segona: `PIIIIT! Comença la segona part. Treu ${eq}.`,
-      gol: `PIIIIT! Es reprèn el joc després del gol. Treu ${eq}.`,
-      daurat: `PIIIIT! Gol d'or! Treu ${eq}.`,
-    } as Record<string, string>)[motiu] || `PIIIIT! Treu ${eq}.`,
+      inici: `L'àrbitre xiula: comença el partit. Treu ${eq}.`,
+      segona: `Comença la segona part. Treu ${eq}.`,
+      gol: `Es reprèn el joc després del gol. Treu ${eq}.`,
+      daurat: `Gol d'or! Treu ${eq}.`,
+    } as Record<string, string>)[motiu] || `Treu ${eq}.`,
     enrere: (a: string, m: string) => `${a} toca la pilota enrere cap a ${m}.`,
     controla: (h: string) => `${h} rep la pilota. Endavant!`,
     xiuletText: 'PIIIIT!',

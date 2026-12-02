@@ -12,6 +12,8 @@ import { ACT, COUNTER } from '../data/accions';
 export const POOL_DEF = ['d_entrada', 'd_bloqueig', 'd_marcatge'];
 export const POOL_PORTER = ['k_bloca', 'k_desvia'];
 /** Valor d'una estadística (o la mitjana si l'acció en combina diverses). */
+/** Probabilitat de gol = 1/(1+e^-((vatk-vdef+BIAS)/ESCALA)): amb ~14 punts de desavantatge encara hi ha ~25 % de gol. */
+const GOL_BIAS = 0, GOL_ESCALA = 9;
 const valorStat = (p: any, s: any): number => (Array.isArray(s) ? s.reduce((a: number, k: string) => a + efectiva(p, k), 0) / s.length : efectiva(p, s));
 
 /**
@@ -52,7 +54,7 @@ export function avalua(d: Duel) {
     // un xut pot anar fora segons la precisió, la distància i el tipus; llavors rebota a la tanca del fons
     const pFora = clamp(0.05 + Math.max(0, dg - 8) * 0.012 - (efectiva(att, 'PAS') - 60) * 0.002 + (base === 'x_slap' ? 0.06 : 0) + (base === 'xut_forcat' ? 0.08 : 0) - (d.special ? 0.04 : 0), 0, 0.4);
     if (rng() < pFora) d.res = 'fora';
-    else if (vatk > vdef) d.res = A.skate ? 'anul' : 'goal'; // regla del patí: gol anul·lat
+    else if (rng() < 1 / (1 + Math.exp(-(vatk - vdef + GOL_BIAS) / GOL_ESCALA))) d.res = A.skate ? 'anul' : 'goal'; // gol amb probabilitat (logística sobre la diferència), no per llindar fix; regla del patí: gol anul·lat
     else if (d.defAct && (ACT[d.defAct].base || d.defAct) === 'k_desvia') d.res = 'rebound'; // desviar amb les guardes: deixa rebot viu
     else if (marge < tune.rebound_margin || (d.defAct === 'k_bloca' && base === 'x_slap')) d.res = 'rebound'; // REBOT_VIU
     else d.res = 'save';

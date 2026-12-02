@@ -26,11 +26,18 @@ export function generaFons(scene: Phaser.Scene): void {
     for (let i = 0; i < 4; i++) { const x = i * 90; c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(x + 6, 40, 78, 44); c.fillStyle = pav.retols[i % pav.retols.length]; c.globalAlpha = 0.5; c.fillRect(x + 6, 40, 78, 4); c.globalAlpha = 1; }
     c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(0, 108, 360, 22);
   });
+  // tanca: panells de publicitat allargats i tots iguals (3 per períod de 360), fons gris i un rectangle pastel amb una ratlla més fosca
   crea(scene, 'fons_tanca', 360, 56, c => {
-    c.fillStyle = degradat(c, 0, 56, sup.tanca.fusta, '#4a2a12'); c.fillRect(0, 0, 360, 56);
-    c.fillStyle = sup.tanca.vora; c.fillRect(0, 0, 360, 5); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(0, 5, 360, 1);
-    for (let x = 0; x < 360; x += 90) { c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x, 6, 1.5, 40); c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(x + 6, 14, 70, 3); }
-    c.fillStyle = sup.tanca.placa; c.fillRect(0, 46, 360, 10);
+    const cols = sup.tanca.panells, pw = 120;
+    c.fillStyle = '#9aa0a8'; c.fillRect(0, 0, 360, 56);
+    for (let i = 0; i < 3; i++) {
+      const x = i * pw, col = cols[i % cols.length];
+      c.fillStyle = col; c.fillRect(x + 6, 14, pw - 12, 24);                  // rectangle pastel
+      c.fillStyle = 'rgba(40,50,70,.3)'; c.fillRect(x + 14, 24, pw - 28, 4);   // ratlla més fosca
+      c.fillStyle = 'rgba(60,66,76,.45)'; c.fillRect(x, 0, 1.5, 56);          // unió entre panells
+    }
+    c.fillStyle = 'rgba(255,255,255,.4)'; c.fillRect(0, 0, 360, 3);           // vora superior clara
+    c.fillStyle = 'rgba(40,46,56,.35)'; c.fillRect(0, 48, 360, 8);            // sòcol
   });
   // terra de parquet: llistons amb alternança suau i brillantor
   crea(scene, 'fons_terra', 360, 190, c => {
@@ -50,7 +57,6 @@ export function generaFons(scene: Phaser.Scene): void {
   // públic animat: 4 fotogrames del pavelló (la grada canvia, la resta és igual) que PanelSlot alterna cada mig segon
   for (let k = 0; k < FRAMES_PUBLIC; k++) fonDePng(scene, 'fons_paret' + k, 'pavello_' + k, 260, 130, [0, 0, 1600, 800]);
   if (scene.textures.exists('fons_paret0')) fonDePng(scene, 'fons_paret', 'pavello_0', 260, 130, [0, 0, 1600, 800]);
-  fonDePng(scene, 'fons_tanca', 'tanca', 360, 56, [0, 205, 1024, 160], 'hue-rotate(185deg) saturate(1.1) brightness(0.9)');   // valla blava: s'ha de distingir del parquet
   fonDePng(scene, 'fons_terra', 'parquet', 360, 190, [0, 540, 1024, 484]);
   terraPla(scene);
 }

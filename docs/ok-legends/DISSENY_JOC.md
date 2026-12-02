@@ -414,7 +414,7 @@ Format de cada entrada: `{ value, min, max, step, [desc] }`. `tune.<clau>` llege
 | `carry_penalty` | 0,92 | 0,6–1 | Multiplicador de velocitat del portador | feel |
 | `duel_radius` | 1,7 | 1–4 | Radi (m) en què un rival obre un duel | feel |
 | `pilota_solta_radi` | 3,0 | 1,5–5 | Radi (m) al voltant de la pilota solta en què l'usuari i un rival obren el duel per la pilota | feel |
-| `duel_cooldown` | 3,5 | 0–4 | Segons sense duels després d'una jugada | gate |
+| `duel_cooldown` | 7 | 0–12 | Segons sense duels després d'una jugada | gate |
 | `variance` | 0,12 | 0–0,3 | Variació ± aplicada a V_atk, V_def i bully | curve |
 | `rebound_margin` | 15 | 0–40 | Marge V_def−V_atk per sota del qual una aturada és rebot | curve |
 | `ball_friction` | 0,35 | 0–1,5 | Fricció de la bola lliure | feel |

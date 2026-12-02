@@ -28,7 +28,8 @@ const dins = (b: any, p: { x: number; y: number }) => p.x >= b.x && p.x <= b.x +
 export class TitleScene extends Phaser.Scene {
   private g!: Phaser.GameObjects.Graphics;
   private t = 0;
-  private tit!: Phaser.GameObjects.Text;
+  private tit?: Phaser.GameObjects.Text;
+  private logo?: Phaser.GameObjects.Image;
   private fons!: Phaser.GameObjects.TileSprite;
   private jug: Phaser.GameObjects.Sprite[] = [];
   private input_!: HTMLInputElement;
@@ -49,8 +50,9 @@ export class TitleScene extends Phaser.Scene {
     this.ajustaJugadors(a, b);
     this.add.rectangle(0, 330, W, H - 330, 0x070a24).setOrigin(0).setDepth(-1).setVisible(false);
     this.g = this.add.graphics();
-    this.tit = this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);
-    this.add.text(W / 2, 112, T.subtitle.toUpperCase(), estilText(8, COL.blanc)).setOrigin(0.5);
+    // logo del joc (substitueix el títol i el subtítol en text)
+    if (this.textures.exists('png_fons_logo')) { const l = this.add.image(W / 2, 96, 'png_fons_logo'); l.setScale(250 / l.width); this.logo = l; }
+    else this.tit = this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);
     this.add.text(W / 2, 344, T.teamName.toUpperCase(), estilText(8, COL.blau)).setOrigin(0.5);
     PARTS.forEach((k, f) => this.add.text(W / 2, FILA_Y[f] - 9, T.kitPart[k], estilText(8, COL.blau)).setOrigin(0.5));
     this.add.text(W / 2, BTN_INI.y + BTN_INI.h / 2, T.start, estilText(8, COL.blanc)).setOrigin(0.5);

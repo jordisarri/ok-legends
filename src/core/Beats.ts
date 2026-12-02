@@ -1,4 +1,5 @@
 import { tune } from './rt';
+import { ACT } from '../data/accions';
 
 /**
  * Pla d'un beat d'una jugada: si el beat avança SOL i quant dura, o si espera el clic del jugador.
@@ -13,9 +14,11 @@ import { tune } from './rt';
 export interface BeatPla { auto: boolean; dur: number }
 
 /** Durada de cada beat que avança sol, en segons (data-driven: `beat_auto_s`, `vol_*_s` a data/config.json). L'últim beat (el resultat) no hi és: espera clic, tret de `finalAuto`. */
-function durades(kind: string): number[] {
+/** Velocitat de la pilota segons el xut: la durada del vol es multiplica per aquest factor (xut potent = molt ràpid, cullera = lent i aixecat). */
+const FACTOR_VOL: Record<string, number> = { x_slap: 0.6, xut_forcat: 0.8, x_ras: 1.0, x_pati: 0.9, x_cullera: 1.3 };
+function durades(kind: string, d?: any): number[] {
   const b = tune.beat_auto_s;
-  if (kind === 'shot') return [b, b * 0.7, tune.vol_xut_s, tune.vol_porteria_s];         // enfila · arma · surt de l'escena · vola cap al porter | resultat (clic)
+  if (kind === 'shot') { const A = d && d.atkAct && ACT[d.atkAct], f = (A && FACTOR_VOL[A.base || d.atkAct]) || 1; return [b, b * 0.7, tune.vol_xut_s * f, tune.vol_porteria_s * f]; }         // enfila · arma · surt de l'escena · vola cap al porter | resultat (clic)
   if (kind === 'pass') return [b * 0.9, b * 0.7, tune.vol_passada_s];                      // busca · passa · vola | resultat (clic)
   if (kind === 'sacada') return [0, tune.vol_passada_s, b * 0.8];                          // xiulet (UN CLIC: el jugador comença quan vol) · passada enrere (la pilota vola) · el company la rep (sol: el control passa directament al jugador)
   return [b, b, b];                                                                         // regat: avança · es troba · jugada | resultat (clic)
@@ -24,8 +27,8 @@ function durades(kind: string): number[] {
 /** Cert si el resultat de la jugada deixa la pilota viva (rebot o fora): llavors el resultat no espera clic i el joc continua sol. */
 export function finalAuto(c: any): boolean { return !!c && c.kind === 'shot' && !!c.d && (c.d.res === 'rebound' || c.d.res === 'fora'); }
 
-export function beatPla(kind: string, beat: number, autoFinal = false): BeatPla {
-  const llista = durades(kind), d = llista[beat];
-  if (d) return { auto: true, dur: d };
+export function beatPla(kind: string, beat: number, autoFinal = false, duel?: any): BeatPla {
+  const llista = durades(kind, duel), dur = llista[beat];
+  if (dur) return { auto: true, dur };
   return autoFinal && beat === llista.length ? { auto: true, dur: tune.beat_auto_s * 1.4 } : { auto: false, dur: 0 };
 }

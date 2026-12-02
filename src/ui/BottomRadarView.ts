@@ -64,7 +64,7 @@ export class BottomRadarView {
     const sup = SUPERFICIES[PISTA_ACTUAL.superficie], { x, y, w, h, k } = RADAR;
     // pista en horitzontal: tanca, parquet i marques oficials (mig, cercle, àrees 9 x 5,40, punts 5,40 / 7,40)
     g.fillStyle(0x000000, 0.4); g.fillRoundedRect(x - 3, y - 1, w + 6, h + 8, 18);
-    g.fillStyle(hexN(sup.tanca.fusta), 1); g.fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 3 * k + 4);   // cantonades arrodonides de 3 m (World Skate, art. 1)
+    g.fillStyle(hexN(sup.tanca.color), 1); g.fillRoundedRect(x - 4, y - 4, w + 8, h + 8, 3 * k + 4);   // cantonades arrodonides de 3 m (World Skate, art. 1)
     g.fillStyle(hexN(sup.terra.a), 1); g.fillRoundedRect(x, y, w, h, 3 * k);
     g.fillStyle(hexN(sup.terra.b), 0.55); for (let i = 3; i < 37; i += 2) g.fillRect(x + i * k, y + 6, k, h - 12);
     // marques oficials d'hoquei patins (World Skate, art. 2 «Rink markings»): mig, cercle central de 3 m radi + punt, àrea de penal de 9 x 5,40 m

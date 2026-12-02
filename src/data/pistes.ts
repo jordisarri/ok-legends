@@ -8,7 +8,7 @@ export interface Superficie {
   /** Dues tonalitats alternades del terra i el color de les juntes. */
   terra: { a: string; b: string; junta: string };
   /** Tanca de fusta: color, vora superior i placa inferior. */
-  tanca: { fusta: string; vora: string; placa: string };
+  tanca: { fusta: string; vora: string; placa: string; color: string; panells: string[] };
   /** Línies de pista (centre, àrees). */
   linia: string;
 }
@@ -25,7 +25,7 @@ export const SUPERFICIES: Record<string, Superficie> = {
   parquet: {
     id: 'parquet', nom: 'Parquet',
     terra: { a: '#e0a862', b: '#d29a55', junta: '#8a5a2a' },
-    tanca: { fusta: '#7d4a22', vora: '#f0e2b8', placa: '#2a1608' },
+    tanca: { fusta: '#7d4a22', vora: '#f0e2b8', placa: '#2a1608', color: '#9aa0a8', panells: ['#a9c4e0', '#bfe0cf', '#f1d3d6', '#f3e6b8'] },
     linia: '#ffffff',
   },
   // Obertes per a més endavant (rajola, plàstic): només cal definir-les i triar-les.

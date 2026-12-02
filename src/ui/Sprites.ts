@@ -50,16 +50,16 @@ export const NUM_ESQUENA: Record<string, [number, number]> = { esquena: [260, 15
 export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); }
 export const teImatges = (): boolean => Object.keys(IMATGES).length > 0;
 
-type Kit = { shirt: string; shorts: string; sock: string; keeper: string };
+type Kit = { shirt: string; shorts: string; sock: string; keeper: string; hair?: string; skin?: string };
 /** Textura d'un PNG recolorada amb l'equipació `kit` (es crea la primera vegada i es guarda). */
 export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit): string {
-  const clau = `png_${nom}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}`.replace(/#/g, '');
+  const clau = `png_${nom}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.hair || ''}${kit.skin || ''}`.replace(/#/g, '');
   if (scene.textures.exists(clau)) return clau;
   const font = scene.textures.get('png_' + nom).getSourceImage() as HTMLImageElement;
   const cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
   const c = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
   c.drawImage(font, 0, 0);
-  const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper }); c.putImageData(dades, 0, 0);
+  const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper, hair: kit.hair, skin: kit.skin }); c.putImageData(dades, 0, 0);
   const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
   (tex as any).customData = { u: cv.width / QUADRE, ox: 0.5, oy: BASE };
   return clau;

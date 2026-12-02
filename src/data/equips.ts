@@ -16,7 +16,7 @@ export const TEAMS = {
     players: [
       { name: 'Adam', number: 1, role: 'PORTER', personality: 'Fred i calculador', stats: { PAT: 50, REG: 50, PAS: 55, XUT: 55, BLQ: 65, ENT: 60, BLC: 78, DES: 74 }, stick: 'fibra', skates: 'tova88', maxStamina: 500, sig: ['sig_adam'] },
       { name: 'Teo',   number: 4, role: 'TANCA', personality: 'Contundent', stats: { PAT: 62, REG: 60, PAS: 66, XUT: 76, BLQ: 72, ENT: 74, BLC: 0, DES: 0 }, stick: 'carboni', skates: 'dura95', maxStamina: 500, sig: ['sig_teo'] },
-      { name: 'Arnau', number: 2, role: 'ALA_ESQUERRE', personality: 'L\'estrella', stats: { PAT: 76, REG: 78, PAS: 66, XUT: 62, BLQ: 55, ENT: 55, BLC: 0, DES: 0 }, stick: 'freixe', skates: 'tova88', maxStamina: 500, sig: ['sig_arnau'] },
+      { name: 'Arnau', number: 2, role: 'ALA_ESQUERRE', personality: 'L\'estrella', stats: { PAT: 76, REG: 78, PAS: 66, XUT: 80, BLQ: 55, ENT: 55, BLC: 0, DES: 0 }, stick: 'freixe', skates: 'tova88', maxStamina: 500, sig: ['sig_arnau'] },
       { name: 'Pol',   number: 10, role: 'ALA_DRET', personality: 'Tècnic', stats: { PAT: 70, REG: 72, PAS: 76, XUT: 60, BLQ: 58, ENT: 56, BLC: 0, DES: 0 }, stick: 'fibra', skates: 'mixta92', maxStamina: 500, sig: [] },
       { name: 'Kenneth', number: 9, role: 'PIVOT', personality: 'Fred i calculador', stats: { PAT: 60, REG: 68, PAS: 70, XUT: 70, BLQ: 60, ENT: 78, BLC: 0, DES: 0 }, stick: 'carboni', skates: 'mixta92', maxStamina: 500, sig: ['sig_kenneth'] },
     ],

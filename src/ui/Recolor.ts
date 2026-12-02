@@ -4,8 +4,8 @@
 // les ombres (cel shading a 2 tons: el to d'ombra és el mateix color una mica més fosc). Veure docs/ok-legends/PROMPTS_SPRITES.md §2.
 // És una funció pura sobre els píxels (sense Phaser), així es pot provar sense navegador.
 
-/** Colors triats (`#rrggbb`) per a cada peça. `keeper` és la samarreta del porter. */
-export interface ColorsEquip { shirt: string; shorts: string; sock: string; keeper?: string }
+/** Colors triats (`#rrggbb`) per a cada peça. `keeper` és la samarreta del porter; `hair` i `skin` (opcionals) canvien el cabell i la pell de tot l'equip. */
+export interface ColorsEquip { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string; skin?: string }
 
 /** Peça i finestra de to (graus, 0-360) del seu color clau. */
 const CLAUS: { peca: keyof ColorsEquip; to: number; fin: number }[] = [
@@ -16,10 +16,20 @@ const CLAUS: { peca: keyof ColorsEquip; to: number; fin: number }[] = [
 ];
 /** Els guants dels PNG són blau marí (to ~205-225°, saturació ~0,6, valor 0,2-0,45): sempre es mostren NEGRES, tot i el color de l'equipació. */
 const GUANT_TO_MIN = 200, GUANT_TO_MAX = 235, GUANT_SAT_MIN = 0.35, GUANT_VAL_MIN = 0.12, GUANT_VAL_MAX = 0.65, GUANT_FOSCOR = 0.4;
+/** Cabell: marró molt fosc dels PNG (to 10-40°, saturació 0,2-0,55, valor 0,10-0,42; el contorn, de valor < 0,10, no es toca). Pell: to 22-34° (la fusta de l'estic és de ~38°). */
+const CABELL = { toMin: 10, toMax: 40, satMin: 0.2, satMax: 0.55, valMin: 0.1, valMax: 0.42, valBase: 0.2 };
+/** Fracció superior de l'alçada de la silueta on es busca el cabell. */
+const CABELL_ZONA = 0.25;
+const PELL = { toMin: 22, toMax: 34, satMin: 0.38, valMin: 0.5, valBase: 0.98 };
 const SAT_MIN = 0.45;           // els píxels poc saturats (pell, fusta, blanc, negre) no es toquen
 const VAL_MIN = 0.25;
 
-const rgb = (h: string): [number, number, number] => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+/** Terra de valor: un color d'equipació gairebé negre es puja fins a ~#282828 perquè es continuï llegint l'ombrejat i les cames. */
+const TERRA_FOSC = 40;
+const rgb = (h: string): [number, number, number] => {
+  const c: [number, number, number] = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  return Math.max(...c) < 60 ? (c.map(x => Math.round(TERRA_FOSC + x * (255 - TERRA_FOSC) / 255)) as [number, number, number]) : c;
+};
 
 /** To (0-360), saturació i valor (0-1) d'un color RGB 0-255. */
 export function hsv(r: number, g: number, b: number): [number, number, number] {
@@ -38,11 +48,25 @@ export function hsv(r: number, g: number, b: number): [number, number, number] {
  */
 export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
   const dest = CLAUS.map(c => ({ to: c.to, fin: c.fin, rgb: colors[c.peca] ? rgb(colors[c.peca] as string) : null }));
+  const cabell = colors.hair ? rgb(colors.hair) : null, pell = colors.skin ? rgb(colors.skin) : null;
+  // el cabell té el mateix color que les ombres de genolleres i patins: només es recolora al quart superior de la silueta (el cap)
+  let cabellFins = -1;
+  if (cabell) {
+    const ample = Math.round(Math.sqrt(px.length / 4)); let dalt = -1, baix = -1;
+    for (let i = 3; i < px.length; i += 4) if (px[i] > 0) { const fila = Math.floor(i / 4 / ample); if (dalt < 0) dalt = fila; baix = fila; }
+    if (dalt >= 0) cabellFins = (dalt + (baix - dalt) * CABELL_ZONA) * ample * 4;
+  }
   for (let i = 0; i < px.length; i += 4) {
     if (px[i + 3] === 0) continue;
     const [h, s, v] = hsv(px[i], px[i + 1], px[i + 2]);
     if (h >= GUANT_TO_MIN && h <= GUANT_TO_MAX && s >= GUANT_SAT_MIN && v >= GUANT_VAL_MIN && v <= GUANT_VAL_MAX) { // guants blau marí del PNG → negres, conservant les ombres
       const g = Math.round(v * 255 * GUANT_FOSCOR); px[i] = px[i + 1] = px[i + 2] = g; continue;
+    }
+    if (cabell && i < cabellFins && h >= CABELL.toMin && h <= CABELL.toMax && s >= CABELL.satMin && s <= CABELL.satMax && v >= CABELL.valMin && v <= CABELL.valMax) { // cabell de l'equip, amb les seves ombres
+      const f = Math.min(1.1, Math.max(0.4, v / CABELL.valBase)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(cabell[k] * f)); continue;
+    }
+    if (pell && h >= PELL.toMin && h <= PELL.toMax && s >= PELL.satMin && v >= PELL.valMin) { // pell de l'equip, amb les seves ombres
+      const f = v / PELL.valBase; for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(pell[k] * f)); continue;
     }
     if (s < SAT_MIN || v < VAL_MIN) continue;
     for (const c of dest) {

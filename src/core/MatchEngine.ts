@@ -378,7 +378,7 @@ export function llancaJugada(d: Duel) {
 export function pasCinematica(dt: number) {
   const c = state.cine; if (!c) { state.mode = 'PATINATGE'; return; }
   if (c.d) { // una jugada: els beats quiets esperen un clic; els de pilota en vol avancen sols (core/Beats.ts)
-    c.bt += dt; const pl = beatPla(c.kind, c.beat, finalAuto(c));
+    c.bt += dt; const pl = beatPla(c.kind, c.beat, finalAuto(c), c.d);
     if (pl.auto && c.bt >= pl.dur) passaBeat(c);
     return;
   }
@@ -390,7 +390,7 @@ export function pasCinematica(dt: number) {
  */
 export function avancaCinematica() {
   const c = state.cine; if (!c || !c.d) return;
-  if (beatPla(c.kind, c.beat, finalAuto(c)).auto) return; // pilota en vol / resultat automàtic: l'escena no s'atura ni s'accelera amb un clic
+  if (beatPla(c.kind, c.beat, finalAuto(c), c.d).auto) return; // pilota en vol / resultat automàtic: l'escena no s'atura ni s'accelera amb un clic
   if (!c.complet) { c.forcaText = true; return; }
   passaBeat(c);
 }

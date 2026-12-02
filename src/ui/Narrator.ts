@@ -63,7 +63,7 @@ export class Narrator {
     if (TSUBASA) { finestra(g, 6, 550, 70, 84); finestra(g, 82, 550, 272, 84); this.spr.setPosition(41, 629).setScale(2.0 / TEX); this.tx.setX(96); this.tx.setWordWrapWidth(238); this.med.setWordWrapWidth(238);  }
     else { finestra(g, 6, BAIX_Y, 112, 246, arb ? 0xffffff : 0xffe14a); finestra(g, 122, BAIX_Y, 232, 246, 0xffffff); }   // quadres a 6 px de les vores; el text, a MARGE
     const s = this.frase(c), temps = c.d ? c.bt : c.t;
-    const pl = c.d ? beatPla(c.kind, c.beat, finalAuto(c)) : null, auto = !!pl && pl.auto;
+    const pl = c.d ? beatPla(c.kind, c.beat, finalAuto(c), c.d) : null, auto = !!pl && pl.auto;
     // pilota en vol: el beat avança sol, així que la frase s'escriu sencera dins del 70% de la seva durada
     const n = Math.min(s.length, auto ? Math.ceil(s.length * seg(temps, 0, pl!.dur * 0.7)) : (c.d && c.forcaText ? s.length : Math.floor(temps * tune.cps))), complet = n >= s.length;
     if (c.d) c.complet = complet; // el nucli sap si el clic ha de completar el text o passar de frase

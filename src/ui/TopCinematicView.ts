@@ -14,7 +14,7 @@
 // Els efectes (línies de velocitat, flaix) només hi són als xuts especials i als gols.
 import * as Phaser from 'phaser';
 import { TSUBASA } from '../look';
-import { W, TOP_H, COL, seg, rebot, suau } from './Estil';
+import { W, TOP_H, COL, FONT_TITOL, seg, rebot, suau } from './Estil';
 import { state, tune } from '../core/rt';
 import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
@@ -41,6 +41,10 @@ const POR = { x0: 60, x1: 270, top: 140, yb: 316, cx: 165 };
 const DEP: [number, number] = [48, -30];
 /** Mida de la pilota respecte a l'escala que reben les escenes: una pilota de tennis, ~7 % de l'alçada d'un jugador (abans 14 %). */
 const BOLA_K = 0.42;
+/** Proporcions reals: porteria 170 cm d'ample x 105 cm d'alt x 110 cm de fons; jugador i porter ~175 cm. El porter és, doncs, 1,67 cops l'alçada de la boca de la porteria. */
+export const PORTERIA_CM = { ample: 170, alt: 105, fons: 110, jugador: 175 };
+/** Escala del porter (frontal) per px d'ample de la boca: boca del PNG = 456 x 259 px; el cos fa ~50,4 · s px; porter = jugador/alt · alçada de la boca. */
+const PORTER_K = (PORTERIA_CM.jugador / PORTERIA_CM.alt) * 259 / 50.4;
 const STICK = 22;                                       // la punta de l'estic és a ~22·escala píxels del cos
 const ease = (t: number): number => t * t * (3 - 2 * t);
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
@@ -65,7 +69,7 @@ export class TopCinematicView {
     const n = NUM_ESQUENA[pose];                                   // vistes d'esquena: el número s'afegeix per codi sobre la samarreta
     if (n && cd.u && p.number != null) {
       const kit = this.kit(p), dx = ((n[0] - 256) / PX) * s * (flip ? -1 : 1), dy = ((n[1] - 0.92 * 512) / PX) * s;
-      this.S.text(id + '_num', String(p.number), x + dx, yb + dy, 10, kit.trim, { z: (o.z ?? yb) + 1, s: Math.max(0.5, s / 3.2), angle: o.angle });
+      this.S.text(id + '_num', String(p.number), x + dx, yb + dy, 10, kit.trim, { z: (o.z ?? yb) + 1, s: Math.max(0.5, s / 3.6), angle: (o.angle ?? 0) + (pose === 'esq_xut0' ? -8 : pose === 'esq_xut1' ? 6 : 0), estil: { fontFamily: FONT_TITOL, fontStyle: 'normal', fontSize: '22px', stroke: kit.trim === '#ffffff' ? '#14121f' : '#f4f1ea', strokeThickness: 3 } });   // dorsal en lletra de manga amb contorn que el separa de la samarreta
     }
   }
   /**
@@ -100,13 +104,18 @@ export class TopCinematicView {
     const focus = c ? c.y : b.y;
     const X = (ym: number) => FOCUS_X + (focus - ym) * S_M;
     S.fons('pista', { scroll: -(focus * S_M) });
-    this.porteries(X);
+    this.porteries(X); this.liniaMig(X);
     // com a Captain Tsubasa: no es veu tothom, només 1 o 2 jugadors de cada equip (els més propers a la bola) i els porters a prop
     // com a Captain Tsubasa: patines sol; només surten rivals o companys quan hi has d'interactuar (a menys de 5,5 m)
     const visibles = new Set<any>();
-    if (c) for (const p of state.players) if (!p.keeper && !p.out && !p.bench && (p === c || Math.hypot(p.x - c.x, p.y - c.y) < 4.5)) visibles.add(p);
+    if (c) { // com a màxim 2 jugadors de camp: el portador i l'altre més proper (a menys de 4,5 m); el porter, només si és a menys de 7 m del portador
+      visibles.add(c); let millor: any = null, md = 4.5;
+      for (const p of state.players) if (!p.keeper && !p.out && !p.bench && p !== c) { const dd = Math.hypot(p.x - c.x, p.y - c.y); if (dd < md) { md = dd; millor = p; } }
+      if (millor) visibles.add(millor);
+      for (const p of state.players) if (p.keeper && !p.out && !p.bench && Math.hypot(p.x - c.x, p.y - c.y) < 7) visibles.add(p);
+    }
     for (const p of state.players) {
-      if (p.out || p.bench || (!p.keeper && !visibles.has(p))) continue;
+      if (p.out || p.bench || !visibles.has(p)) continue;
       const x = X(p.y); if (x < -50 || x > W + 50) continue;
       const vel = Math.hypot(p.vx, p.vy), dreta = p === b.carrier && !p.keeper ? p.team === 0 : p.vy < -0.35 ? true : p.vy > 0.35 ? false : p.team === 0;   // el portador sempre mira cap a la porteria rival
       const abans = this.patina.get(p.id) ?? false, patina = abans ? vel > 0.3 : vel > 1.0; this.patina.set(p.id, patina);
@@ -117,6 +126,12 @@ export class TopCinematicView {
     const px = X(b.y), by = YB(b.x);
     if (b.carrier) { const k = b.carrier, dir = k.keeper ? 0 : (k.team === 0 ? 1 : -1); this.bola(Math.round(px) + dir * 44, by - 3, 2); }
     else this.bola(Math.round(px), by - 3, 2);
+  }
+  /** Línia de mig i cercle central en perspectiva, de marge a marge de la pista, quan són a la vista. */
+  private liniaMig(X: (ym: number) => number): void {
+    const x = X(20); if (x < -120 || x > W + 120) return;
+    const g = this.S.gBack, o = this.S.ox, y0 = YB(0), y1 = YB(20), yc = (y0 + y1) / 2;
+    g.lineStyle(3, 0xffffff, 0.8); g.lineBetween(o + x, y0, o + x, y1); g.strokeEllipse(o + x, yc, 3 * S_M * 2, (y1 - y0) * 0.3 * 2);
   }
   /** Porteries quan són a la vista (de front: marc blanc amb xarxa). */
   private porteries(X: (ym: number) => number): void {
@@ -184,7 +199,7 @@ export class TopCinematicView {
     if (c.kind === 'goal') return this.cineGol(c);
     if (c.kind === 'banner') return this.cineBanner(c);
     this.dir = c.d.att.team === 0 ? 1 : -1;
-    const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b, finalAuto(c)), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
+    const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b, finalAuto(c), c.d), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
     this.sons(c, b);
     if (c.kind === 'sacada') this.cineSacada(c, b, p); else if (c.kind === 'dribble') this.cineRegat(c, b, p); else if (c.kind === 'pass') this.cinePassada(c, b, p); else this.cineXut(c, b, p);
   }
@@ -206,7 +221,7 @@ export class TopCinematicView {
     const d = c.d, S = this.S, a = d.att, m = d.target, e = ease(p), g = S.gBack, o = S.ox;
     S.fons('pista', { scroll: 0 });
     // cercle central i línia de mig en perspectiva
-    g.lineStyle(3, 0xffffff, 0.85); g.strokeEllipse(o + 180, 296, 330, 64); g.lineBetween(o + 180, 214, o + 180, 392);
+    g.lineStyle(3, 0xffffff, 0.85); g.strokeEllipse(o + 180, 296, 330, 64); g.lineBetween(o + 180, 138, o + 180, TOP_H + 260);   // la línia de mig va de la tanca fins al marge de sota
     g.fillStyle(0xffffff, 0.9); g.fillCircle(o + 180, 296, 3);
     const A = { x: 118, y: 296, s: 2.9 }, M = { x: 150, y: 318, s: 3.4 };                          // sacador al centre · company que rep, més a prop de la càmera
     const bola0 = this.punta('idle', A.x, A.y, A.s), bolaM = this.punta('idle', M.x, M.y, M.s);
@@ -344,7 +359,7 @@ export class TopCinematicView {
     const X0 = o - PAD, WW = W + 2 * PAD, H0 = 184;
     g.fillGradientStyle(0x2a3a70, 0x2a3a70, 0x141a38, 0x141a38, 1); g.fillRect(X0, -PAD, WW, PAD + 150);
     for (let i = -2; i < 6; i++) { g.fillStyle(0xffffff, 0.06); g.fillRect(o + i * 90 + 6, 70, 78, 44); g.fillStyle(0x7fd1ff, 0.35); g.fillRect(o + i * 90 + 6, 70, 78, 4); }
-    g.fillStyle(0x6a3d1c, 1); g.fillRect(X0, 150, WW, H0 - 150); g.fillStyle(0xd8b078, 1); g.fillRect(X0, 150, WW, 4);
+    g.fillStyle(0xa9c4e0, 1); g.fillRect(X0, 150, WW, H0 - 150); g.fillStyle(0xe8f0f8, 1); g.fillRect(X0, 150, WW, 4);
     g.fillGradientStyle(0xe6b274, 0xe6b274, 0xb67a40, 0xb67a40, 1); g.fillRect(X0, H0, WW, 420);
     g.lineStyle(2, 0x8a5628, 0.3); for (let i = -16; i <= 16; i++) g.lineBetween(o + 180 + i * 7, H0, o + 180 + i * 78, 560);
     const ph = (t * 0.55 * (b === 0 ? 1 : 0)) % 1;
@@ -367,19 +382,20 @@ export class TopCinematicView {
     const tgPla = OBJ_XUT[base] || [0, -40], salva = !erra && !fora && !d.pal, fr = Math.min(0.9, Math.max(0.1, -tgPla[1] / 80));
     const tx = fora ? CX + (tgPla[0] >= 0 ? 1 : -1) * 108 : CX + (salva ? Math.max(-GW * 0.2, Math.min(GW * 0.2, tgPla[0] * 1.3)) : tgPla[0] * 1.3), ty = fora ? GB - GH * 0.5 : GB - fr * GH;
     // ---- porter, de cara
-    const ks = (gh * 1.3) / 48, defA = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca';
+    const ks = (gw * PORTER_K) / 456, defA = d.defAct ? (ACT[d.defAct].base || d.defAct) : 'k_bloca';
     const porter = (u: number): void => {
       if (!def) return;
       const ue = ease(u), shuffle = b <= 1 ? Math.sin(t * 3) * 5 : 0;
       if (fora) { this.sp('por', def, 'kf0', CX + shuffle, gb - 2, ks, false, { fixa: true }); return; }
       // no es llança: es desplaça uns passos i aixeca els braços; si para, és just on arriba la pilota; si és gol, hi arriba tard
-      const x = lerp(CX, salva ? tx : CX + (tx - CX) * 0.35, ue);
-      this.sp('por', def, u > 0.45 && fr > 0.45 ? 'kf1' : 'kf0', x + shuffle, gb - 2, ks, false, { fixa: true });
+      const meta = salva ? tx : CX + (tx - CX) * 0.85, x = lerp(CX, meta, ease(seg(u, 0.05, 0.75)));   // es llança cap on va la pilota (si és gol hi arriba tard)
+      const lluny = Math.abs(meta - CX) > 25, inclina = lluny ? Math.sign(tx - CX) * 32 * ease(seg(u, 0.05, 0.75)) : 0;
+      this.sp('por', def, u > 0.2 && (fr > 0.45 || lluny) ? 'kf1' : 'kf0', x + shuffle, gb - 2, ks, false, { fixa: true, angle: inclina });
     };
     // ---- xutador, d'esquena en primer pla (el seu estic és dins la textura)
     const sx = 100, syb = 340 + (b === 0 ? Math.sin(t * 9) * 2 : 0), ss = 2.8;
     const forwards = b >= 2 && (b > 2 || p > 0.12);
-    this.sp('att', att, forwards ? 'esq_xut1' : 'esq_xut0', sx, syb, ss, false, { z: 800, fixa: true });
+    this.sp('att', att, forwards ? 'esquena' : 'esq_xut0', sx, syb, ss, false, { z: 800, fixa: true });
     // ---- pilota: del seu estic al lloc de la porteria, en un sol vol continu (b2 + b3)
     const t0 = puntaEstic('esq_xut0', 1), S0 = { x: sx + t0.x * ss, y: syb + t0.y * ss }, camina = (u: number) => ({ x: lerp(S0.x, tx, u), y: lerp(S0.y, ty, u) - 12 * Math.sin(Math.PI * u), s: lerp(2.8, 1.0, u) });
     if (b <= 1) { this.bola(S0.x, S0.y, 2.8, 900); porter(0); }
@@ -435,14 +451,14 @@ export class TopCinematicView {
     }
     // ---- escena de la porteria i el porter (un sol tall): la pilota hi entra des del costat per on ha sortit
     this.pista(0); this.porteriaObliqua();
-    const def = d.def, kx = POR.cx, ky = POR.yb - 4, ks = 3.7, alt = tgy < ky - 80;                           // pilota alta: es treu la mà; baixa: la cama
+    const def = d.def, kx = POR.cx, ky = POR.yb - 4, ks = 3.9, alt = tgy < ky - 80;                           // pilota alta: es treu la mà; baixa: la cama
     // El porter d'hoquei no es llança: es desplaça uns passos i treu una mà o un peu. Si para, la mà/peu coincideix amb la pilota; si és gol, hi arriba tard.
-    const kxT = salva ? tgx + 12 : kx + (tgx - kx) * 0.35;
+    const kxT = salva ? tgx + 12 : kx + (tgx - kx) * 0.85;   // es mou cap on va la pilota; si és gol arriba tard (no hi arriba del tot)
     const porter = (u: number): void => {
       if (!def) return;
       if (fora) { this.spn('por', def, 'k_idle', kx, ky, ks, -1, { fixa: true }); return; }
-      const x = lerp(kx, kxT, ease(seg(u, 0.1, 0.7)));
-      this.spn('por', def, u > 0.5 ? (alt ? 'k_atrapa' : 'k_guardes') : 'k_idle', x, ky, ks, -1, { fixa: true });
+      const x = lerp(kx, kxT, ease(seg(u, 0.05, 0.75)));
+      this.spn('por', def, u > 0.35 ? (alt ? 'k_atrapa' : Math.abs(kxT - kx) > 45 ? 'k_dive' : 'k_guardes') : 'k_idle', x, ky, ks, -1, { fixa: true });
     };
     if (b === 3) { // la pilota hi entra volant per l'esquerra normalitzada i arriba al porter
       const pb = lerp(-40, tgx, p * p * 0.35 + p * 0.65), yBola = lerp(tgy - 70, tgy, p) - (base === 'x_cullera' ? 30 * Math.sin(p * Math.PI) : 0);

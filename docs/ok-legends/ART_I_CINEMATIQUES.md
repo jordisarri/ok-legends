@@ -299,3 +299,13 @@ Es construeixen a `PanelSlot` (capes darrere dels sprites) amb textures de `Fons
 8. Punteig del terra projectat: quin criteri d'«acceptat» (la càmera a l'alçada dels ulls a `y = 76` és definitiva)?
 9. Ús real de `Juice.congela()` i `fotogramaImpacte()`.
 10. Comprovar el marge de 22 px de la capçalera «GOL» i els títols de bàner al visor superior.
+
+## Revisió de coherència gràfica (desembre 2026)
+- **Sense colzeres:** els jugadors d'hoquei patins no en porten; s'han tret de **les 13 poses de jugador** (generades amb AutoSprite a partir dels PNG existents, mateixa pose i traç; després `prepare_sprites.py` i alineades amb l'original). Els genolls i els guants es mantenen.
+- **Sense pilota als sprites:** s'ha esborrat la pilota de `porter_atrapa` i `porter_guardes`; la pilota només es dibuixa per codi (amb vora clara perquè es llegeixi sobre peces negres).
+- **Cares per equip:** `Recolor.ts` canvia cabell i pell de l'equip rival (`CARES.rival` a `equipament.ts`). El cabell només es recolora al quart superior de la silueta (el seu color és el mateix que les ombres de genolleres i patins).
+- **Negres amb lectura:** un color d'equipació gairebé negre es puja fins a ~#282828 (`TERRA_FOSC`) perquè es continuï veient l'ombrejat de pantalons i mitgetes.
+- **Tanca:** `tanca_blava.png` ja està feta (sense el filtre del canvas, que no funciona a tots els navegadors); el radar fa servir `tanca.color` de `data/pistes.ts`.
+- **Proporcions reals:** porteria 170 cm d'ample × 105 cm d'alt × 110 cm de fons; jugador i porter ~175 cm. El porter és 1,67 cops l'alçada de la boca de la porteria (`PORTERIA_CM` i `PORTER_K` a `TopCinematicView.ts`).
+- **Xut des de darrere:** el seguiment del xut fa servir la vista `esquena` (mira cap a la porteria, no cap a la càmera); el dorsal es dibuixa en lletra de manga amb contorn.
+- **Vista de partit:** com a màxim 2 jugadors de camp + el porter només si és a menys de 7 m del portador; la línia de mig i el cercle central es dibuixen de marge a marge de la pista.

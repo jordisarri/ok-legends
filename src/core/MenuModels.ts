@@ -131,10 +131,7 @@ export function obreMenuAccio() {
   if (b.carrier && b.carrier.team === 0 && !b.carrier.keeper) {
     const o = rivalProper(b.carrier);
     iniciaDuel(b.carrier, o && dist(o, b.carrier) < tune.duel_radius * 1.5 ? o : null, true);
-  } else {
-    state.mode = 'DUEL'; state.duel = { kind: 'tactics' }; state.menu = { stack: [menuTactica()] }; state.introT = 0.25;
-    emet('MENU_OBRE');
-  }
+  }   // sense la possessió no s'obre cap menú (el menú de tàctica s'ha tret)
 }
 
 /** L'usuari ha tocat un company al mapa: es llança la passada cap a ell. */

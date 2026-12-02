@@ -301,6 +301,17 @@ describe("recolorat de l'equipació dels sprites (colors clau)", () => {
     for (let k = 0; k < 3; k++) { const o = k * 4; expect(d[o]).toBe(d[o + 1]); expect(d[o + 1]).toBe(d[o + 2]); expect(d[o]).toBeLessThan(70); }
     expect(d[0]).toBeGreaterThan(d[4]);                                                // conserva les ombres: la llum és més clara que l'ombra
   });
+  it("amb hair i skin el cabell i la pell canvien (conservant ombres) i la fusta de l'estic, el contorn i els guants no es toquen", () => {
+    const d = px([40, 33, 27], [251, 173, 101], [149, 116, 85], [240, 192, 112], [13, 8, 7]);   // cabell · pell · ombra de pell · fusta de l'estic · contorn
+    recolorEquip(d, { ...colors, hair: '#d9a441', skin: '#f7c9a0' });
+    expect(d[0]).toBeGreaterThan(d[2]); expect(d[0]).toBeGreaterThan(100);                      // cabell ros (vermell > blau i prou clar)
+    expect(Math.abs(d[4] - 0xf7) + Math.abs(d[5] - 0xc9) + Math.abs(d[6] - 0xa0)).toBeLessThan(6);   // pell base → el color triat (±1 per arrodoniment)
+    expect(d[8]).toBeLessThan(0xf7); expect(d[9]).toBeLessThan(0xc9);                           // ombra de pell: més fosca
+    expect([d[12], d[13], d[14]]).toEqual([240, 192, 112]);                                     // la fusta de l'estic queda igual
+    expect([d[16], d[17], d[18]]).toEqual([13, 8, 7]);                                          // el contorn queda igual
+    const sense = px([40, 33, 27], [251, 173, 101]); recolorEquip(sense, colors);
+    expect([sense[0], sense[1], sense[2], sense[4], sense[5], sense[6]]).toEqual([40, 33, 27, 251, 173, 101]);   // sense hair/skin res no canvia
+  });
   it('detecta bé el to', () => { expect(Math.round(hsv(255, 0, 255)[0])).toBe(300); expect(Math.round(hsv(0, 255, 255)[0])).toBe(180); expect(Math.round(hsv(255, 255, 0)[0])).toBe(60); });
 });
 

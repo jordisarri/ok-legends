@@ -201,7 +201,8 @@ function narrador(boca: boolean, emo: Emocio = 'neutre'): HTMLCanvasElement {
   return cv;
 }
 function bola(): HTMLCanvasElement { // la bola d'hoquei és SEMPRE negra
-  const { cv, c } = llenç(9, 9); c.beginPath(); c.arc(4.5, 4.5, 4, 0, Math.PI * 2); c.fillStyle = '#0c0c12'; c.fill(); c.lineWidth = 0.8; c.strokeStyle = '#000'; c.stroke();
+  const { cv, c } = llenç(9, 9); c.beginPath(); c.arc(4.5, 4.5, 4, 0, Math.PI * 2); c.fillStyle = '#0c0c12'; c.fill(); c.lineWidth = 0.8; c.strokeStyle = '#f4f1ea'; c.stroke();   // vora clara perquè no es perdi contra genolleres i patins negres
+ 
   c.beginPath(); c.arc(3.4, 3.2, 1.2, Math.PI, Math.PI * 1.7); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 0.7; c.stroke(); return cv;
 }
 

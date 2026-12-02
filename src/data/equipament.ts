@@ -2,10 +2,16 @@
 
 // Equipacions i equipament tècnic (estics i patins). Correspon a data/equipment.json del GDD.
 
+/**
+ * Cara de cada equip: tots els jugadors d'un equip comparteixen el color de cabell i de pell, i entre equips canvien (els PNG tenen una sola cara
+ * i `recolorEquip` canvia el cabell i la pell). L'equip de l'usuari conserva l'aspecte original dels PNG (sense `hair` ni `skin`).
+ */
+export const CARES = { rival: { hair: '#d9a441', skin: '#f7c9a0' } };
+
 export const KITS = {
   home: { shirt: '#d7263d', shorts: '#15151c', trim: '#ffffff', sock: '#15151c', keeper: '#f2c200', name: 'titular' },
   away: { shirt: '#f4f1ea', shorts: '#15151c', trim: '#15151c', sock: '#15151c', keeper: '#f2c200', name: 'suplent' },
-  rival: { shirt: '#2d6cdf', shorts: '#f4f1ea', trim: '#0d2a66', sock: '#2d6cdf', keeper: '#24b070', name: 'rival' },
+  rival: { shirt: '#2d6cdf', shorts: '#f4f1ea', trim: '#0d2a66', sock: '#2d6cdf', keeper: '#24b070', name: 'rival', ...CARES.rival },
 };
 
 /** Colors triables a la pantalla del títol per a la samarreta, els pantalons i les mitgetes (el primer de cada part és el de l'HC Alpicat titular). */
@@ -33,7 +39,7 @@ export function kitRival(shirtUsuari: string, porterUsuari: string = KITS.home.k
   const opcions = ['#f4f1ea', '#ff7a2a', '#24b070', '#2d6cdf', '#15151c'];
   const millor = opcions.reduce((m, c) => (distanciaColor(c, shirtUsuari) > distanciaColor(m, shirtUsuari) ? c : m));
   const clar = esClar(millor);
-  return { shirt: millor, shorts: clar ? '#15151c' : '#f4f1ea', trim: clar ? '#15151c' : '#ffffff', sock: millor, keeper: porter, name: 'rival' };
+  return { shirt: millor, shorts: clar ? '#15151c' : '#f4f1ea', trim: clar ? '#15151c' : '#ffffff', sock: millor, keeper: porter, name: 'rival', ...CARES.rival };
 }
 
 export const EQUIP = {
