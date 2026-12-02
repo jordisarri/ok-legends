@@ -177,7 +177,7 @@ export class TopCinematicView {
       // un segon rival a prop (si n'hi ha) també surt d'esquena, a l'altra banda
       const altre = jugadorsPista(d.def.team).filter((q: any) => q !== d.def && !q.keeper).sort((a: any, b: any) => dist(a, d.att) - dist(b, d.att))[0];
       const grans: [any, number][] = [[d.def, 262]]; if (altre && dist(altre, d.att) < 7) grans.push([altre, 58]);
-      grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) > this.N(ax), { z: 800 + i, fixa: true }); });
+      grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) < this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
     } else { // xut: només el xutador, en contrapicat (sense porteria: surt de l'escena)
       this.camN(-7, 1.3, 150, 215 + Math.sin(t * 2) * 2);
       this.spn('att', d.att, 'idle', 120, 326, 3.8, 1); { const t = this.punta('idle', 120, 326, 3.8); this.bn(t.x, t.y, 3); }

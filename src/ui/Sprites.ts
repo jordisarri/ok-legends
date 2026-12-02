@@ -57,7 +57,7 @@ export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
   return { x: ((t[0] - 256) / PX) * cara * k, y: ((t[1] - BASE * 512) / PX) * k };
 }
 /** On es dibuixa el número del jugador a les vistes d'esquena (centre de la samarreta), en píxels del PNG. */
-export const NUM_ESQUENA: Record<string, [number, number]> = { esquena: [265, 162], esq_xut0: [313, 166], esq_xut1: [288, 164] };
+export const NUM_ESQUENA: Record<string, [number, number]> = { def_esquena: [280, 178], esquena: [265, 162], esq_xut0: [313, 166], esq_xut1: [288, 164] };
 
 /** Afegeix al carregador de Phaser tots els PNG (es crida a BootScene.preload). */
 export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); }

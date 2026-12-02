@@ -396,3 +396,6 @@
 
 - path: assets/art/manga/jugador/{xut_pala_carrega,xut_pala_copeja,regat,entrada}.png + jugador_v/*_v2..v4
   source: AutoSprite generate_pose (exaggerated anime poses) from driblat and driblat_v2..v4; prepare_sprites.py; copeja/regat/entrada shown larger (escalaExtra)
+
+- path: assets/art/manga/jugador/def_esquena.png + jugador_v/def_esquena_v2..v4.png
+  source: AutoSprite generate_pose (defender seen from behind, looking at the attacker) from driblat and driblat_v2..v4; prepare_sprites.py
