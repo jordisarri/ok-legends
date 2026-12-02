@@ -14,6 +14,8 @@ const CLAUS: { peca: keyof ColorsEquip; to: number; fin: number }[] = [
   { peca: 'sock', to: 60, fin: 22 },     // groc #FFFF00
   { peca: 'keeper', to: 120, fin: 22 },  // verd #00FF00
 ];
+/** Els guants dels PNG són blau marí (to ~205-225°, saturació ~0,6, valor 0,2-0,45): sempre es mostren NEGRES, tot i el color de l'equipació. */
+const GUANT_TO_MIN = 200, GUANT_TO_MAX = 235, GUANT_SAT_MIN = 0.35, GUANT_VAL_MIN = 0.12, GUANT_VAL_MAX = 0.65, GUANT_FOSCOR = 0.4;
 const SAT_MIN = 0.45;           // els píxels poc saturats (pell, fusta, blanc, negre) no es toquen
 const VAL_MIN = 0.25;
 
@@ -39,6 +41,9 @@ export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
   for (let i = 0; i < px.length; i += 4) {
     if (px[i + 3] === 0) continue;
     const [h, s, v] = hsv(px[i], px[i + 1], px[i + 2]);
+    if (h >= GUANT_TO_MIN && h <= GUANT_TO_MAX && s >= GUANT_SAT_MIN && v >= GUANT_VAL_MIN && v <= GUANT_VAL_MAX) { // guants blau marí del PNG → negres, conservant les ombres
+      const g = Math.round(v * 255 * GUANT_FOSCOR); px[i] = px[i + 1] = px[i + 2] = g; continue;
+    }
     if (s < SAT_MIN || v < VAL_MIN) continue;
     for (const c of dest) {
       if (!c.rgb) continue;

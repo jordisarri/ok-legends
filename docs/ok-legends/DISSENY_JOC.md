@@ -13,7 +13,7 @@
 
 **Pilars que es dedueixen del codi** (no hi ha cap document de pilars llegit; **(per confirmar)** amb el creative director):
 
-1. **Ritme pausat i llegible** — rellotge que baixa a salts de 10 s (`tick_s`), `vel_global` 0,85, "calma" després de la sacada, pausa automàtica en tenir la bola (`pausa_possessio`), cinemàtiques que només esperen clic al resultat (`Beats.ts`).
+1. **Ritme pausat i llegible** — rellotge que baixa a salts de 10 s (`tick_s`), `vel_global` 0,45, "calma" després de la sacada, pausa automàtica en tenir la bola (`pausa_possessio`), cinemàtiques que només esperen clic al resultat (`Beats.ts`).
 2. **Decisió tàctica pedra-paper-tisora** — cada jugada d'atac té un contrari ideal (taula `COUNTER` a `data/accions.ts`).
 3. **Gestió d'energia (FRZ)** — cada acció costa energia, que a més rebaixa el rendiment (`factorEnergia`).
 4. **Reglament d'hoquei patins fidel** — pista 20x40, regla del patí (gol anul·lat), bully/faceoff (art. 13), targetes blaves/vermelles, lliure directe a partir de la 10a falta, penal, gol d'or.
@@ -346,7 +346,7 @@ defensa_equip1 *= lerp(0,9 ; 1 ; nivell)                              // a V_def
 - Formacions (`FORM`; ordre TANCA, ALA_ESQUERRE, ALA_DRET, PIVOT): `QUADRAT_2_2`, `ROMBE_1_2_1`, `PRESSIO_ALTA`, `CONTRAATAC`. L'usuari pot canviar la seva des del menú de tàctica (només sense bola, `menuTactica`).
 - Cada jugador: si porta la bola → `portadorIA`; si és el receptor d'una passada → va cap a la bola prevista (x1,05); si la bola és solta → persegueix qui és més a prop; si el rival té la bola → el defensor més proper **pressiona** (cap a un punt entre el portador i la pròpia porteria: x → centre 15 %, y → porteria 12 %); la resta, a la posició base. Velocitat de moviment sense bola = `velocitat(p)` x 0,9 (x `vel_usuari_factor` 0,92 per als companys de l'usuari).
   - El rival només pressiona si és a `< ai_press_radius x (0,6 + 0,4·nivell)` (6 x 0,6 = 3,6 m a nivell 0; 6 m a nivell 1); els companys de l'usuari sempre pressionen (el més proper). **Pilota solta**: només la persegueix el rival més proper; els companys de l'usuari **no la persegueixen sols** (l'usuari l'ha d'anar a buscar movent el seu jugador).
-- **Velocitat** (`velocitat`): `(speed_base + speed_stat·PAT_efectiva/100) x vel_global` (= (4 + 3·PAT/100)·0,85); x `velocitatIA` si és equip 1; x `carry_penalty` (0,92) si porta la bola; x 0,35 si `stun > 0`. Exemple: PAT 74 → 4,08 m/s.
+- **Velocitat** (`velocitat`): `(speed_base + speed_stat·PAT_efectiva/100) x vel_global` (= (4 + 3·PAT/100)·0,45); x `velocitatIA` si és equip 1; x `carry_penalty` (0,92) si porta la bola; x 0,35 si `stun > 0`. Exemple: PAT 74 → 2,8 m/s (uns 14 s per creuar la pista sense pilota).
 - **Moviment físic** (`mouA`): acceleració suau (k = 9/60 per pas), velocitat màxima limitada a `d·4` per frenar en arribar; parat si d ≤ 0,2.
 - Porter: veure 4.5.
 - **Portador de l'IA** (`portadorIA`): camina cap a (10 + 3,5·sin(0,7·t), 6 m davant de la porteria); si un rival és a < 5 m, es desvia ±4 m en x. Cada `ai_act_interval` (3,2 s) i amb `duelCool <= 0` en PATINATGE, si no hi ha rival a < `duel_radius + 0,2`, fa `jugadaLliureIA`.
@@ -439,7 +439,7 @@ Format de cada entrada: `{ value, min, max, step, [desc] }`. `tune.<clau>` llege
 | `ai_press_radius` | 6 | 3–20 | Radi base de pressió del rival | feel |
 | `jugadors_pista` | 4 | 1–4 | Jugadors de camp per equip (la resta, banqueta) | gate |
 | `beat_s` | 1,4 | 0,5–4 | Durada de referència del beat per a la barra de progrés quan el beat espera clic (`TopCinematicView.ts`); no la llegeix `Beats.ts` | feel |
-| `vel_global` | 0,85 | 0,2–1,5 | Multiplicador global de velocitat | feel |
+| `vel_global` | 0,45 | 0,2–1,5 | Multiplicador global de velocitat | feel |
 | `calma_sacada_s` | 3,5 | 0–10 | Segons d'immobilitat de la IA després de la sacada | gate |
 | `beat_auto_s` | 1,5 | 0,8–3 | Durada base dels beats automàtics | feel |
 | `vol_xut_s` | 0,9 | 0,4–2 | Durada del vol del xut | feel |

@@ -295,6 +295,12 @@ describe("recolorat de l'equipació dels sprites (colors clau)", () => {
     expect([d[16], d[17], d[18]]).toEqual([0x24, 0xb0, 0x70]);                        // verd pur → samarreta del porter
     for (const k of [5, 6, 7, 8]) { const o = k * 4; expect([d[o], d[o + 1], d[o + 2]]).toEqual([[240, 200, 160], [200, 146, 74], [20, 18, 31], [255, 255, 255]][k - 5]); }
   });
+  it("els guants blau marí del PNG es tornen negres (neutres i foscos), sigui quin sigui el color de l'equipació", () => {
+    const d = px([30, 50, 100], [20, 36, 70], [60, 90, 150]);                          // blau marí: ombra, base i llum del guant
+    recolorEquip(d, colors);
+    for (let k = 0; k < 3; k++) { const o = k * 4; expect(d[o]).toBe(d[o + 1]); expect(d[o + 1]).toBe(d[o + 2]); expect(d[o]).toBeLessThan(70); }
+    expect(d[0]).toBeGreaterThan(d[4]);                                                // conserva les ombres: la llum és més clara que l'ombra
+  });
   it('detecta bé el to', () => { expect(Math.round(hsv(255, 0, 255)[0])).toBe(300); expect(Math.round(hsv(0, 255, 255)[0])).toBe(180); expect(Math.round(hsv(255, 255, 0)[0])).toBe(60); });
 });
 

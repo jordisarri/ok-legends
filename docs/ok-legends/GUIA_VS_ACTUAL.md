@@ -26,7 +26,7 @@ Decisió de l'usuari: **no s'implementen targetes blaves ni vermelles** (⛔). V
 | Guia | Estat | Actual |
 |---|---|---|
 | Estats MOVEMENT / TACTICAL_MENU / CINEMATIC | ✅ | PATINATGE / DUEL / CINEMATICA |
-| Creuar la pista en 4–5 s | 🟡 | Més àgil (`vel_global` 0,85); per mesurar |
+| Creuar la pista en 4–5 s | 🟡 | Molt pausat a propòsit (`vel_global` 0,45: ~15 s amb pilota d’una porteria a l’altra); per mesurar |
 | Cost d'energia patinant | ✅ | `frz_patinar` per segon |
 | Gràcia d'intercepció 1,2 s amb flaix als patins | 🟡 | `duel_cooldown` i `pickup_cool` = 2,0 s; sense flaix |
 | Pausa tàctica pel botó o quan un defensa entra al radi | ✅ | `duel_radius` 1,7 m; temps congelat; a més, duel per la pilota solta (`pilota_solta_radi` 3 m) |
