@@ -393,3 +393,6 @@
 
 - path: assets/art/manga/jugador/passada.png, assets/art/manga/jugador_v/passada_v2..v4.png
   source: AutoSprite generate_pose (sweeping flat pass) from driblat and driblat_v2..v4; prepare_sprites.py; shown at 1.3x (escalaExtra)
+
+- path: assets/art/manga/jugador/{xut_pala_carrega,xut_pala_copeja,regat,entrada}.png + jugador_v/*_v2..v4
+  source: AutoSprite generate_pose (exaggerated anime poses) from driblat and driblat_v2..v4; prepare_sprites.py; copeja/regat/entrada shown larger (escalaExtra)

@@ -36,18 +36,18 @@ export function nomPng(pose: string, cara = 0): string | null {
  */
 const PUNTA: Record<string, [number, number]> = {
   idle: [475, 447], patina_1: [470, 462], patina_2: [470, 462], patina_3: [497, 440], driblat: [495, 440], defensa: [446, 430],
-  xut_pala_carrega: [492, 458], xut_pala_copeja: [500, 440], xut_ras_carrega: [420, 455], xut_ras_copeja: [505, 425],
+  xut_pala_carrega: [480, 466], xut_pala_copeja: [500, 445], xut_ras_carrega: [420, 455], xut_ras_copeja: [505, 425],
   xut_reves_carrega: [445, 462], xut_reves_copeja: [400, 440], xut_giro_carrega: [400, 455], xut_giro_copeja: [469, 115],
   xut_lliscant_carrega: [430, 455], xut_lliscant_copeja: [487, 52], esq_xut0: [380, 440], esq_xut1: [443, 36],
 };
 // el cicle de patinar porta la pilota a la pala, al mateix lloc a tots els fotogrames (perquè no tremoli)
-PUNTA.passada = [470, 455];
+PUNTA.passada = [470, 455]; PUNTA.regat = [500, 445]; PUNTA.entrada = [505, 452];
 for (let i = 0; i < 12; i++) PUNTA[`patinac_${String(i).padStart(2, '0')}`] = [494, 446];
 /**
  * Poses que el PNG no pot dibuixar a la mida de les altres sense sortir del quadre (p. ex. la passada, molt allargada): el joc les
  * mostra més grans perquè el jugador faci la mateixa alçada que a la resta de poses.
  */
-const ESCALA_EXTRA: Record<string, number> = { passada: 1.3 };
+const ESCALA_EXTRA: Record<string, number> = { passada: 1.3, xut_pala_copeja: 1.3, regat: 1.15, entrada: 1.4 };
 export const escalaExtra = (nom: string): number => ESCALA_EXTRA[nom.replace(/_v\d+$/, '')] ?? 1;
 /** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
 export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {

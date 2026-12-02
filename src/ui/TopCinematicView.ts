@@ -16,6 +16,7 @@ import * as Phaser from 'phaser';
 import { TSUBASA } from '../look';
 import { W, TOP_H, COL, FONT_TITOL, seg, rebot, suau } from './Estil';
 import { state, tune } from '../core/rt';
+import { jugadorsPista, dist } from '../core/MatchEngine';
 import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
 import { PanelSlot } from './PanelSlot';
@@ -169,10 +170,14 @@ export class TopCinematicView {
   private duel(): void {
     const d = state.duel, S = this.S; this.dir = d.att.team === 0 ? 1 : -1; this.pista(tune.scroll_decisio);   // mentre decideixes, la pista segueix passant (parquet ràpid, tanca i públic més lents): s'està patinant
     const t = state.t;
-    if (d.def && !d.def.keeper) { // atacant al fons i defensa d'esquena en primer pla (sobre l'espatlla), càmera inclinada
-      this.camN(-5, 1.12, 190, 190);
-      this.spn('att', d.att, 'idle', 118, 262, 2.4, 1); { const t = this.punta('idle', 118, 262, 2.4); this.bn(t.x, t.y, 2.4); }
-      this.sp('def', d.def, 'esquena', this.N(250), 352, 3.6, false, { z: 800 });
+    if (d.def && !d.def.keeper) { // encontre: l'atacant al mig i els defensors d'esquena a la càmera, a baix, grans i tallats (com a Tsubasa); n'hi caben un o dos
+      this.camN(0, 1, 180, TOP_H / 2);
+      const ax = 140, ay = 268 + Math.sin(t * 3) * 1.5;
+      this.spn('att', d.att, 'idle', ax, ay, 0, 1); { const q = this.punta('idle', ax, ay, 0); this.bn(q.x, q.y, 2.6); }
+      // un segon rival a prop (si n'hi ha) també surt d'esquena, a l'altra banda
+      const altre = jugadorsPista(d.def.team).filter((q: any) => q !== d.def && !q.keeper).sort((a: any, b: any) => dist(a, d.att) - dist(b, d.att))[0];
+      const grans: [any, number][] = [[d.def, 262]]; if (altre && dist(altre, d.att) < 7) grans.push([altre, 58]);
+      grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) > this.N(ax), { z: 800 + i, fixa: true }); });
     } else { // xut: només el xutador, en contrapicat (sense porteria: surt de l'escena)
       this.camN(-7, 1.3, 150, 215 + Math.sin(t * 2) * 2);
       this.spn('att', d.att, 'idle', 120, 326, 3.8, 1); { const t = this.punta('idle', 120, 326, 3.8); this.bn(t.x, t.y, 3); }
@@ -265,11 +270,13 @@ export class TopCinematicView {
     } else if (b === 1) { // el defensa li surt a l'encontre: creix cap a la càmera
       this.camN(lerp(-5, 5, e), lerp(1.15, 1.4, e), lerp(150, 205, e), lerp(190, 200, e));
       { const pa = p < 0.8 ? this.cadencia(4) : 'idle', x = lerp(150, 165, e), t = this.punta(pa, x, yb, 3.2); this.spn('att', att, pa, x, yb, 3.2); this.bn(t.x, t.y, 2.6); }
-      if (def) this.spn('def', def, p < 0.85 ? this.cadencia(4) : 'defensa', lerp(300, 236, e), lerp(272, 320, e), lerp(1.7, 3.3, e), -1);
+      if (def) this.spn('def', def, p < 0.85 ? this.cadencia(4) : 'defensa', lerp(320, 250, e), lerp(272, 320, e), lerp(1.7, 3.3, e), -1);   // van l'un cap a l'altre
     } else if (b === 2) { // la jugada: primer pla extrem dels peus i la pilota (el cap queda fora del quadre)
       this.camN(-10, 2.0, 215, 292);
-      this.spn('att', att, p > 0.3 ? 'driblat' : 'idle', 168, yb, 3.8); this.bn(236 + Math.sin(p * 11) * 9, yb - 6, 3.4);
-      if (def) this.spn('def', def, 'defensa', 262, yb, 3.8, -1);
+      // el xoc: l'atacant s'hi llança amb el regat i el defensa fa l'entrada (poses exagerades); esclat al punt de contacte
+      this.spn('att', att, p > 0.12 ? 'regat' : 'driblat', 172, yb, 3.8);
+      if (def) this.spn('def', def, p > 0.08 ? 'entrada' : 'defensa', 262, yb, 3.8, -1);
+      if (p < 0.22) this.bolaAnime(this.N(224), yb - 2, 3.4, 0, 0, 1 - p / 0.22); else this.bn(224 + Math.sin(p * 11) * 9, yb - 6, 3.4);
     } else if (d.foul) { // falta
       this.camN(-6, 1.35, 215, 262);
       this.spn('att', att, 'cau', 175, yb, 3.5); if (def) this.spn('def', def, 'defensa', 262, yb, 3.7, -1); this.bn(220, yb - 4, 2.8);
@@ -284,7 +291,7 @@ export class TopCinematicView {
       const k = seg(p, 0.3, 1), dx = lerp(250, 150, ease(k));
       this.camN(lerp(-3, -9, e), 1.3, lerp(225, 185, e), 240);
       this.spn('att', att, p > 0.2 ? 'cau' : 'driblat', 175, yb, 3.4);
-      { const pd = p > 0.3 ? this.cadencia(4) : 'defensa', t = this.punta(pd, dx, yb + 6, 3.6, -1); this.spn('def', def, pd, dx, yb + 6, 3.6, -1); this.bn(t.x, t.y, 2.8); }
+      { const pd = p > 0.3 ? this.cadencia(4) : 'entrada', t = this.punta(pd, dx, yb + 6, 3.6, -1); this.spn('def', def, pd, dx, yb + 6, 3.6, -1); this.bn(t.x, t.y, 2.8); }
     }
   }
 
