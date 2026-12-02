@@ -71,7 +71,7 @@ export function avalua(d: Duel) {
     if (def && d.defAct && A.kind === 'dribble' && !d.special && Math.abs(vatk - vdef) / Math.max(vatk, vdef, 1) < tune.bully_embolic) { d.res = 'embolicada'; d.win = false; }
     if (def && d.defAct && !d.special && !d.intercepta && d.res !== 'embolicada') {
       const D = ACT[d.defAct];
-      if (D.foul > 0 && rng() < D.foul * (d.win ? 1.4 : 0.6)) d.foul = true;
+      if (D.foul > 0 && rng() < D.foul * tune.falta_factor * (d.win ? 1.4 : 0.6)) d.foul = true;   // falta_factor: freqüència global de faltes
     }
     // passada tallada a la línia pel rival que hi era a sobre: l'escena el mostra amb la pose d'interceptar
     d.interceptor = A.kind === 'pass' && d.intercepta && def && !d.win && !d.foul && d.res !== 'embolicada' ? def : null;

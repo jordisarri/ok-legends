@@ -401,6 +401,13 @@
     "step": 0.5,
     "desc": "Segons de gràcia després que l'usuari rep o recupera la pilota: sense duel automàtic i sense pressió de la IA (es pot patinar sol)"
   },
+  "falta_factor": {
+    "value": 0.4,
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "desc": "Multiplicador global de la probabilitat de falta de les accions defensives (1 = valors de data/accions.ts). 0,4: una entrada que guanya fa falta ~17 % de les vegades en lloc de ~42 %"
+  },
   "gracia_rival_s": {
     "value": 1.5,
     "min": 0,

@@ -174,3 +174,17 @@ describe('gràcia del rival', () => {
     expect(state.graciaRival || 0).toBe(0); expect(state.gracia).toBeGreaterThan(0);
   });
 });
+
+describe('freqüència de faltes', () => {
+  it('una entrada fa falta poques vegades (menys d\'un 25 % dels regats)', () => {
+    let faltes = 0; const N = 400;
+    for (let i = 0; i < N; i++) {
+      nou(1); setSeed(100 + i); const att = state.teams[0].players[2], def = state.teams[1].players[1];   // nouPartit torna a fixar la llavor: es canvia després
+      def.x = att.x; def.y = att.y - 1.5;
+      const d: any = { kind: 'dribble', att, def, atkAct: 'regat', defAct: 'd_entrada' };
+      avalua(d); if (d.foul) faltes++;
+    }
+    expect(faltes / N).toBeLessThan(0.25);
+    expect(faltes).toBeGreaterThan(0);   // però n'hi ha alguna
+  });
+});

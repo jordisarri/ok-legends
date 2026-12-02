@@ -162,14 +162,13 @@ export class TopCinematicView {
     this.ofY = (this.focoX - 10) * (84 / 20) * 0.5;
     const YV = (xm: number) => YB(xm) - this.ofY;
     S.fons('pista', { scroll: -(focus * S_M), flux: this.ofY });
-    this.porteries(X); this.liniaMig(X);
+    this.liniaMig(X);   // la porteria (i el porter) no es veuen mai en joc: només a les escenes de xut
     // com a Captain Tsubasa: patines sol; només surten rivals o companys quan hi has d'interactuar
     const visibles = new Set<any>();
-    if (c) { // com a màxim 2 jugadors de camp: el portador i l'altre més proper (a menys de 4,5 m); el porter, només si és a menys de 7 m del portador
+    if (c) { // com a màxim 2 jugadors de camp: el portador i l'altre més proper (a menys de 4,5 m); el porter mai (la porteria només surt als xuts)
       visibles.add(c); let millor: any = null, md = 4.5;
       for (const p of state.players) if (!p.keeper && !p.out && !p.bench && p !== c) { const dd = Math.hypot(p.x - c.x, p.y - c.y); if (dd < md) { md = dd; millor = p; } }
       if (millor) visibles.add(millor);
-      for (const p of state.players) if (p.keeper && !p.out && !p.bench && Math.hypot(p.x - c.x, p.y - c.y) < 7) visibles.add(p);
     }
     let bolaPortador: { x: number; y: number } | null = null;
     for (const p of state.players) {
