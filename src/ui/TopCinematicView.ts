@@ -52,7 +52,7 @@ const STICK = 22;                                       // la punta de l'estic �
  * Mesurat sobre les imatges; les poses antigues (k_*, kf*) són de reserva i el punt és aproximat.
  */
 const CONTACTE: Record<string, [number, number]> = {   // on toca la pilota a cada pose del porter (píxels del PNG de 512)
-  porter_ajupit: [272, 337], 'porter_braç': [438, 51], porter_cama: [150, 425], porter_estic: [375, 408], porter_gran: [282, 179],
+  porter_ajupit: [245, 335], 'porter_braç': [427, 70], porter_cama: [150, 425], porter_estic: [492, 430], porter_gran: [262, 179],
   porter_cara_ajupit: [252, 326], 'porter_cara_braç': [444, 18], porter_cara_cama: [380, 410], porter_cara_estic: [240, 462], porter_cara_gran: [253, 155],
 };
 /** Fulla de l'estic de les poses noves que puntaEstic() encara no coneix (px del PNG, mirant a la dreta). */
