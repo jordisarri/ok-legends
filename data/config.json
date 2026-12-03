@@ -469,6 +469,13 @@
     "step": 0.01,
     "desc": "Quant recula la tira del bully per segon pel rival (més alt = cal prémer més de pressa)"
   },
+  "regat_porter_gol": {
+    "value": 0.7,
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "desc": "Probabilitat de gol del xut automàtic que surt després d'haver driblat el porter (cara a cara)"
+  },
   "pilota_solta_radi": {
     "value": 3,
     "min": 1.5,

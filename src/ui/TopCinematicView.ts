@@ -92,6 +92,7 @@ export class TopCinematicView {
   /** Dibuixa un jugador a la vista (x i terra en píxels de la pantalla). */
   private sp(id: string, p: any, pose: string, x: number, yb: number, s: number, flip = false, o: any = {}): void {
     if (!o.fixa) s = ESC_Y(yb);                                    // proporció uniforme amb l'entorn (o.fixa: porters a la porteria i vistes especials)
+    if (p.keeper && !/^(porter|k_|kf)/.test(pose) && this.tex('porter_ajupit')) pose = 'porter_ajupit';   // el porter surt sempre com a porter (ajupit), mai amb les poses de camp
     const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { u?: number; ox?: number; oy?: number };
     const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
     const ox = cd.ox ?? (centrat ? 0.5 : 0.42), oy = o.oy ?? cd.oy ?? (pose === 'cau' ? 1 : 0.93);

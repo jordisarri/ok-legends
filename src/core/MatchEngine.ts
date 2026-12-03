@@ -8,7 +8,7 @@ export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, 
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
-import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, puntRebotTanca } from './DuelResolver';
+import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, alcadaXut, puntRebotTanca } from './DuelResolver';
 import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
@@ -428,8 +428,8 @@ export function defensorDecideix(d: Duel, did: string) {
   llancaJugada(d);
 }
 /** Resol el duel i obre la cinemàtica (la capa visual dibuixa la seqüència). */
-export function llancaJugada(d: Duel) {
-  avalua(d);
+export function llancaJugada(d: Duel, ajusta?: (d: Duel) => void) {
+  avalua(d); if (ajusta) ajusta(d);
   if (d.foul) decideixFalta(d);
   d.clauRes = clauResultat(d);
   d.plans = plansJugada(d);   // xut, passada i regat es compten amb plans curts (data/plans.json); amb l'interruptor a 0 (plans_xut, plans_passada, plans_regat), amb els beats antics
@@ -578,9 +578,24 @@ export function iniciaEspecial(tipus: string, equip: number) {
     else { planificaAtacIA(d); atacantDecideix(d); }
   } });
 }
+/**
+ * Regat guanyat al porter (cara a cara): l'atacant el deixa enrere i xuta sol. Entra amb probabilitat `regat_porter_gol` (70 %); si no, el porter
+ * encara hi arriba (aturada) o el xut surt fora, segons el que hagi tret el càlcul normal del xut.
+ */
+function xutAutoPorter(d: Duel): void {
+  const att = d.att;
+  d.kind = 'shot'; d.atkAct = 'x_ras'; d.special = null; d.phase = 2; d.foul = false; d.def = porterDe(1 - att.team); d.defAct = 'k_bloca'; d.win = false;
+  att.y = clamp(att.y + avant(att.team) * 2, 1.5, 38.5);
+  llancaJugada(d, (q: Duel) => {
+    if (rng() < tune.regat_porter_gol) { q.res = 'goal'; q.win = true; q.pal = false; q.bully = false; q.parada = null; q.alcada = null; q.reflexos = false; }
+    else if (q.res === 'goal') { q.res = 'save'; q.win = false; q.bully = false; q.alcada = alcadaXut('x_ras'); q.parada = 'cama'; q.reflexos = true; }
+    q.clauRes = clauResultat(q);
+  });
+}
 export function aplicaEspecial(d: Duel) {
   const A = ACT[d.atkAct], att = d.att, def = d.def;
   if (A.kind === 'dribble') { // primer torn del lliure directe: arrencar i driblar el porter
+    if (d.win && d.special === 'cara') { xutAutoPorter(d); return; }   // cara a cara: regat guanyat → xut automàtic
     if (d.win) {
       d.phase = 2; d.atkAct = null; d.defAct = null; d.foul = false;
       state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.4;

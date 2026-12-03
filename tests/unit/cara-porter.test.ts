@@ -1,7 +1,7 @@
 // Cara a cara amb el porter: en arribar-hi (o travessar la porteria) s'obre el menú Xutar · Driblar · Passar · Aixeca i pica.
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
-import { nouPartit, donaBola, comprovaDuel, porterDe } from '../../src/core/MatchEngine';
+import { nouPartit, donaBola, comprovaDuel, porterDe, aplicaEspecial } from '../../src/core/MatchEngine';
 import { menuActual, botonsMenu } from '../../src/core/MenuModels';
 import { plansXut } from '../../src/core/Plans';
 import { ACT } from '../../src/data/accions';
@@ -30,5 +30,18 @@ describe('cara a cara amb el porter', () => {
     const { c } = davantPorter(10); const d: any = { att: c, def: porterDe(1), atkAct: 'x_aixeca', res: 'save', kind: 'shot' };
     const p = plansXut(d).map(q => q.pla); expect(p).toContain('aixeca'); expect(p).not.toContain('cos');
     expect(ACT.d_marcatge.cost).toBe(0);
+  });
+  it("regat guanyat al porter: surt un xut automàtic que és gol amb la probabilitat configurada", () => {
+    const prob = (p: number): number => {
+      let gols = 0; const N = 200;
+      for (let i = 0; i < N; i++) {
+        const { c, pt } = davantPorter(2.5); pt.x = 10; pt.y = 0.8; CONFIG.regat_porter_gol.value = p; setSeed(i + 11);
+        const d: any = { kind: 'dribble', att: c, def: pt, atkAct: 'regat', defAct: 'k_bloca', special: 'cara', phase: 1, win: true };
+        aplicaEspecial(d); if (state.cine.d.kind !== 'shot') throw new Error('no és un xut'); if (state.cine.d.res === 'goal') gols++;
+      }
+      return gols / N;
+    };
+    expect(prob(1)).toBe(1); expect(prob(0)).toBeLessThan(0.5);
+    const m = prob(0.7); expect(m).toBeGreaterThan(0.55); expect(m).toBeLessThan(0.85);
   });
 });
