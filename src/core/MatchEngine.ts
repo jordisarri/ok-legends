@@ -210,6 +210,9 @@ export function comprovaDuel() {
     const pt = porterDe(1), gl = atacPorteriaY(0), passada = c.y <= gl + 0.3;
     if (pt && !pt.out && (Math.hypot(c.x - pt.x, c.y - pt.y) < tune.cara_porter_radi || (passada && Math.abs(c.x - 10) < 4))) { iniciaCaraAPorter(c, pt); return; }
   }
+  if (c.team === 0 && c === state.ctrl && tune.zona_xut_auto_radi > 0 && Math.hypot(c.x - 10, c.y - atacPorteriaY(0)) < tune.zona_xut_auto_radi) { // a prop de la porteria rival el menú d'acció surt sol, encara que no hi hagi cap rival a la vora
+    const o = rivalProper(c); iniciaDuel(c, o && dist(o, c) < tune.duel_radius * 1.5 ? o : null, true); return;
+  }
   let o = null, od = 1e9;
   for (const p of jugadorsPista(1 - c.team)) {
     if (p.stun > 0) continue;

@@ -26,6 +26,10 @@ describe('cara a cara amb el porter', () => {
     const { pt } = davantPorter(-0.5); pt.x = 10; pt.y = 0.8; comprovaDuel(); expect(state.mode).toBe('DUEL');
     davantPorter(12); comprovaDuel(); expect(state.mode).toBe('PATINATGE');
   });
+  it("a prop de la porteria rival el menú d'acció surt sol, encara que el porter no sigui a prop", () => {
+    const { pt } = davantPorter(7); pt.x = 10; pt.y = 0.8; pt.out = true; comprovaDuel(); expect(state.mode).toBe('DUEL');
+    davantPorter(11); comprovaDuel(); expect(state.mode).toBe("PATINATGE");
+  });
   it("Aixeca i pica té el pla propi (aixeca en lloc de cos) i Marcar no té cost d'energia", () => {
     const { c } = davantPorter(10); const d: any = { att: c, def: porterDe(1), atkAct: 'x_aixeca', res: 'save', kind: 'shot' };
     const p = plansXut(d).map(q => q.pla); expect(p).toContain('aixeca'); expect(p).not.toContain('cos');

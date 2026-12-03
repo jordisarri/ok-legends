@@ -648,5 +648,12 @@
     "max": 8,
     "step": 0.5,
     "desc": "Metres al porter rival a partir dels quals el portador de l'usuari obre el menú cara a cara (xutar, driblar, passar, aixeca i pica)"
+  },
+  "zona_xut_auto_radi": {
+    "value": 6.0,
+    "min": 3,
+    "max": 12,
+    "step": 0.5,
+    "desc": "Metres al centre de la porteria rival a partir dels quals el portador de l'usuari obre sol el menú d'acció (xutar, passar...), encara que no hi hagi rival ni porter a prop. 0 = desactivat"
   }
 }
