@@ -9,6 +9,22 @@ from scipy import ndimage as ndi
 sys.path.insert(0, os.path.dirname(__file__))
 from cabs import hsv, BASE, COS, ARREL
 
+# L'art original d'aquestes poses té TRES guants (la mà de dalt sobra): s'esborra el de més amunt
+TRES_MANS = ('anim_xut_front_00', 'anim_xut_front_01')
+
+RESTES = {'anim_xut_front_01': [(203, 233, 116, 156), (218, 247, 150, 193)]}
+
+def treu_mans_sobrer(pose):
+    f = os.path.join(COS, f'sc_{pose}.png'); sc = np.array(Image.open(f).convert('RGBA'))
+    H, S, V = hsv(sc[..., :3]); g = (sc[..., 3] > 128) & (H > 195) & (H < 240) & (S > 0.3)
+    lab, n = ndi.label(ndi.binary_closing(g, iterations=3)); mides = ndi.sum(g, lab, range(1, n + 1))
+    grans = [i + 1 for i, m in enumerate(mides) if m > 120]
+    if len(grans) < 3: return
+    dalt = min(grans, key=lambda i: ndi.center_of_mass(lab == i)[0])
+    sc[ndi.binary_dilation(lab == dalt, iterations=4), 3] = 0
+    for x0, x1, y0, y1 in RESTES.get(pose, []): sc[y0:y1, x0:x1, 3] = 0   # restes del braç i del guant de dalt
+    Image.fromarray(sc).save(f); print('mà de dalt esborrada:', pose)
+
 def main():
     caps = json.load(open(os.path.join(ARREL, 'data', 'caps.json')))['poses']
     poses = sys.argv[1:] or sorted(caps)
@@ -27,4 +43,6 @@ def main():
         sc[rec] = o[rec]
         Image.fromarray(sc).save(os.path.join(COS, f'sc_{pose}.png')); print(pose, int(rec.sum()))
 
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    main()
+    for q in TRES_MANS: treu_mans_sobrer(q)
