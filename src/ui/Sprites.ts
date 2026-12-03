@@ -137,11 +137,13 @@ export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (
 export const teImatges = (): boolean => Object.keys(IMATGES).length > 0;
 
 type Kit = { shirt: string; shorts: string; sock: string; keeper: string; hair?: string; skin?: string; casc?: string; guardes?: string; guants?: string };
+/** Cap posat per codi sobre cossos sense cap: desactivat perquè desquadrava el cap i el cos; ara es fan servir els sprites originals, amb el cap (cabell i barba) dins del dibuix. */
+const CAP_PER_CODI = false;
 /** Textura d'un PNG recolorada amb l'equipació `kit` (es crea la primera vegada i es guarda). */
 export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte?: { aspecte: Aspecte; clau: string }, porterLook?: { pell?: string; cabell?: string }): string {
   if (aspecte && teCapesPng(nom) && scene.textures.exists(`cares_${nom}_base`)) return texturaAmbCapes(scene, nom, kit, aspecte);   // cap calb del cos + capes PNG de cabell i barba
   const dc = (caps.poses as Record<string, unknown>)[nom], sc = `png_sc_${nom}`;
-  const ambCap = !!dc && !!aspecte && scene.textures.exists(sc);   // cos sense cap (igual per a tothom) + el cap vectorial del jugador (ui/CapsVector.ts)
+  const ambCap = CAP_PER_CODI && !!dc && !!aspecte && scene.textures.exists(sc);   // cos sense cap (igual per a tothom) + el cap vectorial del jugador (ui/CapsVector.ts)
   const pellHex = aspecte?.aspecte.pell && aspecte.aspecte.pell !== PELL_BASE ? aspecte.aspecte.pell : undefined;   // pell triada (no la base): es tenyeix tot el cos
   const clau = `png_${nom}_${ambCap ? aspecte!.clau : 'x'}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.hair || ''}${kit.skin || ''}${porterLook ? (kit.casc || '') + (kit.guardes || '') + (kit.guants || '') : ''}_${pellHex || ''}${porterLook?.pell || ''}${porterLook?.cabell || ''}`.replace(/#/g, '');
   if (scene.textures.exists(clau)) return clau;
