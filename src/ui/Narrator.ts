@@ -69,7 +69,9 @@ export class Narrator {
     if (c.d) c.complet = complet; // el nucli sap si el clic ha de completar el text o passar de frase
     this.med.setText(s); this.tx.setText(s.slice(0, n)).setY(TSUBASA ? Math.max(556, 616 - this.med.height) : Math.max(BAIX_Y + 14, 596 - this.med.height));   // la frase queda a la part de baix del quadre
     const parla = !complet && Math.floor(state.t * 8) % 2 === 0;
-    this.spr.setTexture(arb ? spriteArbitre(this.scene, parla || complet) : spriteNarrador(this.scene, parla, this.emocio(c)));
+    const clauPng = arb ? 'parla_arbitre' : 'parla_comentarista';
+    if (this.scene.textures.exists(clauPng)) { this.spr.setTexture(clauPng, parla || (arb && complet) ? 1 + Math.floor(state.t * 8) % 7 : 0); this.spr.setScale((TSUBASA ? 70 : 108) / 128); if (!TSUBASA) this.spr.setPosition(62, 624); }   // retrat manga amb animació de parlar
+    else this.spr.setTexture(arb ? spriteArbitre(this.scene, parla || complet) : spriteNarrador(this.scene, parla, this.emocio(c)));
     this.marca.setVisible(false);
     if (n > this.ultimLletres && n % 3 === 0) so('text');
     this.ultimLletres = temps < 0.1 ? 0 : n;
