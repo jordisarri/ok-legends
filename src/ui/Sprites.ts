@@ -158,7 +158,7 @@ export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte
 }
 /** Pose de referència amb capes PNG per a cada vista del cap (caps.json) i la zona de la seva base que és el cap: el·lipse [centre x, centre y, radi x, radi y] o rectangle [x, y, w, h]. */
 const CAP_REF: Record<string, { pose: string; el?: number[]; rect?: number[] }> = {
-  tq: { pose: 'idle', el: [292, 89, 40, 48] }, front: { pose: 'patina_cam_00', el: [257, 103, 40, 47] }, esq: { pose: 'esquena', rect: [250, 0, 100, 104] },
+  tq: { pose: 'idle', el: [292, 89, 40, 48] }, front: { pose: 'patina_cam_00', el: [257, 101, 40, 49] }, esq: { pose: 'esquena', rect: [250, 0, 100, 104] },
 };
 /**
  * Cap de les poses sense art de cap propi: s'agafa el cap en PNG de la pose de referència de la seva vista (tres quarts → `idle`, de cara → `patina_cam_00`,
