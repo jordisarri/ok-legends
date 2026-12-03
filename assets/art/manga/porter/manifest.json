@@ -11,19 +11,19 @@
   },
   "porter_idle": {
     "bbox": [
-      86,
+      43,
       0,
-      425,
-      491
+      469,
+      490
     ],
     "ancora": "peus",
     "escala": 0.5
   },
   "porter_guardes": {
     "bbox": [
-      15,
-      55,
-      497,
+      34,
+      5,
+      478,
       471
     ],
     "ancora": "peus",
@@ -31,40 +31,140 @@
   },
   "porter_dive": {
     "bbox": [
-      0,
-      194,
-      512,
-      471
+      4,
+      135,
+      508,
+      377
     ],
-    "ancora": "peus",
+    "ancora": "centre",
     "escala": 0.5
   },
   "porter_atrapa": {
     "bbox": [
-      77,
+      62,
       0,
-      435,
-      489
+      450,
+      490
     ],
     "ancora": "peus",
     "escala": 0.5
   },
   "porter_cara": {
     "bbox": [
-      8,
+      10,
       0,
-      504,
-      487
+      501,
+      494
     ],
     "ancora": "peus",
     "escala": 0.5
   },
   "porter_cara_amunt": {
     "bbox": [
-      47,
+      62,
       0,
+      450,
+      496
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_ajupit": {
+    "bbox": [
+      80,
+      107,
+      432,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_braç": {
+    "bbox": [
+      48,
+      32,
       464,
-      498
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_cama": {
+    "bbox": [
+      8,
+      160,
+      504,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_cara_ajupit": {
+    "bbox": [
+      25,
+      34,
+      486,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_cara_braç": {
+    "bbox": [
+      29,
+      0,
+      482,
+      487
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_cara_cama": {
+    "bbox": [
+      42,
+      122,
+      470,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_cara_estic": {
+    "bbox": [
+      34,
+      73,
+      477,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_cara_gran": {
+    "bbox": [
+      31,
+      37,
+      480,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_estic": {
+    "bbox": [
+      5,
+      100,
+      507,
+      471
+    ],
+    "ancora": "peus",
+    "escala": 0.5
+  },
+  "porter_gran": {
+    "bbox": [
+      33,
+      44,
+      478,
+      471
     ],
     "ancora": "peus",
     "escala": 0.5

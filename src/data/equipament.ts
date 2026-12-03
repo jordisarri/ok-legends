@@ -21,8 +21,8 @@ export const PALETA_EQUIP = ['#d7263d', '#2d6cdf', '#f4f1ea', '#15151c', '#f2c20
 export const PALETA_CABELL = ['#2a1a14', '#6b3f1d', '#d9a441', '#c2412d', '#d9d9d9', '#4d7cff'];
 export const CABELL_NATURAL = PALETA_CABELL[0];
 /** Equipament del porter: el casc i les guardes dels PNG són blancs (primer color = el de l'art, no es tenyeix) i els guants blau marí. */
-export const PORTER_BLANC = '#f4f1ea', GUANTS_ORIGINAL = '#1c2a5c';
-export const PALETA_GUANTS = [GUANTS_ORIGINAL, '#d7263d', '#2d6cdf', '#f4f1ea', '#15151c', '#f2c200', '#24b070', '#ff7a2a'];
+export const PORTER_BLANC = '#f4f1ea', GUANTS_ORIGINAL = '#ff6a00';
+export const PALETA_GUANTS = [GUANTS_ORIGINAL, '#d7263d', '#2d6cdf', '#f4f1ea', '#15151c', '#f2c200', '#24b070', '#1c2a5c'];
 /** Colors de l'equipament del porter (casc, guardes de les cames i guants). */
 export const EQUIP_PORTER = { casc: PORTER_BLANC, guardes: PORTER_BLANC, guants: GUANTS_ORIGINAL };
 export const COLORS_PER_DEFECTE = { shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, keeper: KITS.home.keeper, hair: CABELL_NATURAL, ...EQUIP_PORTER };

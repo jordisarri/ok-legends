@@ -156,7 +156,7 @@ export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte
   if (porterLook) { // equipament del porter triat a l'editor d'equips: casc i guardes (blancs a l'art) i guants (blau marí)
     if (kit.casc) tintaMascara(scene, c, `pell_${nom}_casc`, kit.casc, 0.96);
     if (kit.guardes) tintaMascara(scene, c, `pell_${nom}_guardes`, kit.guardes, 0.96);
-    if (kit.guants) tintaMascara(scene, c, `pell_${nom}_guants`, kit.guants, 0.22);
+    if (kit.guants) tintaMascara(scene, c, `pell_${nom}_guants`, kit.guants, 0.96);
   }
   if (ambCap && !posaCapPng(scene, c, nom, aspecte!.aspecte, kit)) posaCap(c, nom, { ...aspecte!.aspecte, samarreta: kit.shirt });   // el cap es dibuixa DESPRÉS del recolorat: el color dels cabells és el de cares.json
   const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
