@@ -326,8 +326,10 @@ export class TopCinematicView {
     this.camN(0, 1.1, 150, 200);
     if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(bola0.x, bola0.y, 2.6); }                       // xiulet: només el sacador
     else if (b === 1) { // passada enrere: el sacador gira l'estic cap a la seva porteria i la pilota surt cap a l'esquerra
-      const girat = p < 0.4, w = seg(p, 0.15, 1), q = { x: lerp(girat ? bolaP.x : bola0.x, -30, ease(w)), y: lerp(bolaP.y, bolaM.y, ease(w)), s: 2.6 };
-      this.spn('att', a, girat ? 'passada' : 'idle', A.x, A.y, A.s, girat ? -1 : 1); this.bn(p < 0.15 ? bolaP.x : q.x, p < 0.15 ? bolaP.y : q.y, q.s); }
+      // el sacador es queda congelat amb la postura de passada fins al final del pla (com als animes), sense tornar a la postura de preparat
+      const w = seg(p, 0.15, 1), q = { x: lerp(bolaP.x, -30, ease(w)), y: lerp(bolaP.y, bolaM.y, ease(w)), s: 2.6 };
+      this.spn('att', a, 'passada', A.x, A.y, A.s, -1);
+      if (w > 0) this.bolaAnime(q.x, q.y, q.s, 180, 0.9); else this.bn(bolaP.x, bolaP.y, q.s); }
     else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(340, bolaM.x, w), y: bolaM.y, s: 2.6 };   // el company la rep patinant: la pilota li arriba des de la dreta (continuïtat del moviment cap a l'esquerra)
       this.spn('tg', m, 'patina_2', M.x, M.y, M.s, 1); this.bn(q.x, q.y, q.s); }
   }
