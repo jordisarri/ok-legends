@@ -32,10 +32,10 @@ export class TitleScene extends Phaser.Scene {
     const a = state.teams[0].players[2], b = state.teams[1].players[1];
     this.jug = [
       this.add.sprite(110, 322, spriteJugador(this, a, state.teams[0].kit, 'idle')),
-      this.add.sprite(255, 322, spriteJugador(this, b, state.teams[1].kit, 'defensa')).setFlipX(true),
+      this.add.sprite(255, 322, spriteJugador(this, b, state.teams[1].kit, 'idle')).setFlipX(true),   // 'idle' té el cap en PNG (la 'defensa' el dibuixava en vector)
     ];
     this.jug.forEach(j => j.setDepth(5));                                                    // els jugadors per davant del logo
-    ajustaSprite(this, this.jug[0], spriteJugador(this, a, state.teams[0].kit, 'idle'), 3.4, TEX); ajustaSprite(this, this.jug[1], spriteJugador(this, b, state.teams[1].kit, 'defensa'), 3.4, TEX);
+    ajustaSprite(this, this.jug[0], spriteJugador(this, a, state.teams[0].kit, 'idle'), 3.4, TEX); ajustaSprite(this, this.jug[1], spriteJugador(this, b, state.teams[1].kit, 'idle'), 3.4, TEX);
     this.g = this.add.graphics();
     if (this.textures.exists('png_fons_logo')) { const l = this.add.image(W / 2, 96, 'png_fons_logo'); l.setScale(250 / l.width).setDepth(1); }   // el logo va darrere els jugadors
     else this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);

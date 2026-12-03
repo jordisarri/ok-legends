@@ -21,3 +21,9 @@ export function aspecteJugador(p: Qui): { aspecte: Aspecte; clau: string } {
   const t = { cabell: l.cabell ?? b.cabell, barba: l.barba ?? b.barba, color: l.color ?? b.color }, pell = l.pell ?? 0;
   return { aspecte: { cabell: dades.cabells[t.cabell], barba: dades.barbes[t.barba], color: dades.colors[t.color], pell: dades.pells[pell] } as Aspecte, clau: `${t.cabell}-${t.barba}-${t.color}-${pell}` };
 }
+
+/** Aspecte editable d'un porter: només la pell de la cara i el color dels cabells que surten del casc (els índexs de l'editor; sense triar, queda l'art original). */
+export function aspectePorter(p: Qui): { pell?: string; cabell?: string } {
+  const l = p.look ?? {};
+  return { pell: l.pell !== undefined ? dades.pells[l.pell] : undefined, cabell: l.color !== undefined ? dades.colors[l.color] : undefined };
+}

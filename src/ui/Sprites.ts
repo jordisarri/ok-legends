@@ -97,23 +97,60 @@ export function posicioNumero(pose: string, cara = 0): [number, number] | null {
   return c0 && c ? [c[0] + (base[0] - c0[0]), c[1] + (base[1] - c0[1])] : base;
 }
 
+// màscares de pell (assets/art/pell/<nom>.png, generades per tools/sprites/mascares_pell.py): marquen la pell dels braços, les cames i el coll (no l'estic)
+const FITXERS_PELL = import.meta.glob('../../assets/art/pell/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const URLS_PELL: Record<string, string> = {};
+for (const [cami, url] of Object.entries(FITXERS_PELL)) URLS_PELL['pell_' + (cami.split('/').pop() as string).replace('.png', '')] = url;
+/** Pell original dels cossos PNG (el color per defecte: no es tenyeix). */
+export const PELL_BASE = '#f8b068';
+const hexRgb = (h: string): [number, number, number] => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+/**
+ * Tenyeix amb `hex` la pell d'un cos: els píxels marcats a la màscara `clauMasc` agafen el color triat conservant l'ombrejat (valor relatiu a `vBase`);
+ * la pell no marcada (i l'estic, la samarreta...) no es toca. També es tenyeix un píxel de vora (a 1 px de la màscara) si encara és de color de pell, perquè no quedi un halo taronja.
+ * Torna fals si la màscara no existeix (llavors no es fa res).
+ */
+export function tintaMascara(scene: Phaser.Scene, c: CanvasRenderingContext2D, clauMasc: string, hex: string, vBase = 0.97): boolean {
+  if (!scene.textures.exists(clauMasc)) return false;
+  const font = scene.textures.get(clauMasc).getSourceImage() as HTMLImageElement, w = font.width, h = font.height;
+  const mc = document.createElement('canvas'); mc.width = w; mc.height = h; const mx = mc.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D; mx.drawImage(font, 0, 0);
+  const m = mx.getImageData(0, 0, w, h).data, im = c.getImageData(0, 0, w, h), px = im.data, [r0, g0, b0] = hexRgb(hex);
+  const on = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < w && y < h && m[(y * w + x) * 4] > 127;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4; if (px[i + 3] === 0) continue;
+    const dins = on(x, y), vora = !dins && (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1));
+    if (!dins && !vora) continue;
+    const r = px[i], g = px[i + 1], b = px[i + 2], mxv = Math.max(r, g, b), mnv = Math.min(r, g, b), d = mxv - mnv;
+    if (vora) { // la vora només si encara és color pell (to taronja i saturat); si no, és contorn: no es toca
+      const to = d === 0 ? 0 : mxv === r ? (((g - b) / d) % 6 + 6) % 6 * 60 : mxv === g ? ((b - r) / d + 2) * 60 : ((r - g) / d + 4) * 60;
+      if (to < 8 || to > 52 || d / Math.max(mxv, 1) < 0.2) continue;
+    }
+    const f = Math.min(1.12, (mxv / 255) / vBase);
+    px[i] = Math.min(255, r0 * f); px[i + 1] = Math.min(255, g0 * f); px[i + 2] = Math.min(255, b0 * f);
+  }
+  c.putImageData(im, 0, 0); return true;
+}
+
 /** Afegeix al carregador de Phaser tots els PNG (es crida a BootScene.preload). */
-export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); for (const [k, url] of Object.entries(URLS_CAPES)) loader.image(k, url); }
+export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); for (const [k, url] of Object.entries(URLS_CAPES)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_PELL)) loader.image(k, url); }
 export const teImatges = (): boolean => Object.keys(IMATGES).length > 0;
 
 type Kit = { shirt: string; shorts: string; sock: string; keeper: string; hair?: string; skin?: string };
 /** Textura d'un PNG recolorada amb l'equipació `kit` (es crea la primera vegada i es guarda). */
-export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte?: { aspecte: Aspecte; clau: string }): string {
+export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte?: { aspecte: Aspecte; clau: string }, porterLook?: { pell?: string; cabell?: string }): string {
   if (aspecte && teCapesPng(nom) && scene.textures.exists(`cares_${nom}_base`)) return texturaAmbCapes(scene, nom, kit, aspecte);   // cap calb del cos + capes PNG de cabell i barba
   const dc = (caps.poses as Record<string, unknown>)[nom], sc = `png_sc_${nom}`;
   const ambCap = !!dc && !!aspecte && scene.textures.exists(sc);   // cos sense cap (igual per a tothom) + el cap vectorial del jugador (ui/CapsVector.ts)
-  const clau = `png_${nom}_${ambCap ? aspecte!.clau : 'x'}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.hair || ''}${kit.skin || ''}`.replace(/#/g, '');
+  const pellHex = aspecte?.aspecte.pell && aspecte.aspecte.pell !== PELL_BASE ? aspecte.aspecte.pell : undefined;   // pell triada (no la base): es tenyeix tot el cos
+  const clau = `png_${nom}_${ambCap ? aspecte!.clau : 'x'}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.hair || ''}${kit.skin || ''}_${pellHex || ''}${porterLook?.pell || ''}${porterLook?.cabell || ''}`.replace(/#/g, '');
   if (scene.textures.exists(clau)) return clau;
   const font = scene.textures.get(ambCap ? sc : 'png_' + nom).getSourceImage() as HTMLImageElement;
   const cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
   const c = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
   c.drawImage(font, 0, 0);
   const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper, hair: ambCap ? undefined : kit.hair, skin: kit.skin }); c.putImageData(dades, 0, 0);
+  if (pellHex) tintaMascara(scene, c, ambCap ? `pell_sc_${nom}` : `pell_${nom}`, pellHex);   // braços, cames i coll amb el color de pell triat (el cap vectorial ja el porta)
+  if (porterLook?.pell) tintaMascara(scene, c, `pell_${nom}`, porterLook.pell, 0.88);          // porter: la cara
+  if (porterLook?.cabell) tintaMascara(scene, c, `pell_${nom}_cab`, porterLook.cabell, 0.94);   // porter: els cabells que surten del casc
   if (ambCap) posaCap(c, nom, { ...aspecte!.aspecte, samarreta: kit.shirt });   // el cap es dibuixa DESPRÉS del recolorat: el color dels cabells és el de cares.json
   const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
   (tex as any).customData = { u: cv.width / QUADRE / escalaExtra(nom), ox: 0.5, oy: BASE };
@@ -130,7 +167,7 @@ function texturaAmbCapes(scene: Phaser.Scene, nom: string, kit: Kit, aspecte: { 
   const cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
   const c = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D; c.drawImage(font, 0, 0);
   const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper }); c.putImageData(dades, 0, 0);
-  if (a.pell) tintaPell(c, caixaCap(nom), a.pell);
+  if (a.pell && a.pell !== PELL_BASE && !tintaMascara(scene, c, `pell_cares_${nom}_base`, a.pell)) tintaPell(c, caixaCap(nom), a.pell);   // cap, braços, cames i coll (si no hi ha màscara, només el cap)
   const capa = (fitxer: string | undefined, color: string): void => { const k = fitxer ? `cares_${nom}_${fitxer}` : ''; if (k && scene.textures.exists(k)) c.drawImage(tintaCapa(scene.textures.get(k).getSourceImage() as HTMLImageElement, color), 0, 0); };
   capa(a.barba.png ? `barba_${a.barba.png}` : undefined, a.color); capa(a.cabell.png ? `cabell_${a.cabell.png}` : undefined, a.color);
   const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;

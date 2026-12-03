@@ -1,5 +1,5 @@
 // Editor de jugadors d'un equip: nom, dorsal (0-99, únic dins l'equip), cabells, barba, color de cabell i color de pell. Tot s'autodesa.
-// El porter només té nom i dorsal. L'expressió de la cara és la mateixa per a tothom. Tot el text ve de src/i18n/ca.ts.
+// El porter té nom, dorsal, color de cabell (els que surten del casc) i color de pell (la cara); no té pentinat ni barba. L'expressió de la cara és la mateixa per a tothom. Tot el text ve de src/i18n/ca.ts.
 import * as Phaser from 'phaser';
 import { W, H, COL, estilText, posaCamera } from '../ui/Estil';
 import { T } from '../i18n/ca';
@@ -67,7 +67,9 @@ export class JugadorsScene extends Phaser.Scene {
     for (let n = 0; n <= LIMITS.dorsalMax; n++) { v += d; if (v < LIMITS.dorsalMin || v > LIMITS.dorsalMax) return; if (dorsalRepetit(OPCIONS, this.eq, v, this.sel) < 0) { this.canvia(() => { this.cfg().dorsal = v; }); return; } }
   }
   private indexs(): { cabell: number; barba: number; color: number; pell: number } {
-    const p = state.teams[this.eq].players[this.sel], a = aspecteJugador(p).clau.split('-').map(Number); return { cabell: a[0], barba: a[1], color: a[2], pell: a[3] };
+    const p = state.teams[this.eq].players[this.sel];
+    if (this.porter()) { const l = (p as any).look ?? {}; return { cabell: 0, barba: 0, color: l.color ?? -1, pell: l.pell ?? -1 }; }   // porter: sense tria, queda l'art original (res marcat)
+    const a = aspecteJugador(p).clau.split('-').map(Number); return { cabell: a[0], barba: a[1], color: a[2], pell: a[3] };
   }
   update(): void {
     if (this.input_.value !== this.ultim) { this.ultim = this.input_.value; const v = this.ultim.trim(); if (v) { this.cfg().nom = v.slice(0, LIMITS.nomJugador); } else delete this.cfg().nom; this.desa(); }
@@ -81,10 +83,10 @@ export class JugadorsScene extends Phaser.Scene {
       if (!this.porter() && dins(FLETXA_D, p)) { this.vista = (this.vista + 1) % VISTES.length; this.refresca(); so('clic'); continue; }
       if (dins(DORSAL.m10, p)) this.movDorsal(-10); else if (dins(DORSAL.m1, p)) this.movDorsal(-1); else if (dins(DORSAL.p1, p)) this.movDorsal(1); else if (dins(DORSAL.p10, p)) this.movDorsal(10);
       else if (dins(BTN_REST, p)) { if (this.confirma > 0) { this.confirma = 0; delete equipDe(OPCIONS, this.eq).jugadors[this.sel]; this.desa(); this.carregaJugador(); so('clic'); } else this.confirma = 3; }
-      else if (!this.porter()) {
-        const n = cares.cabells.length, m = cares.barbes.length;
-        if (dins(SEL.cabell[0], p)) this.canvia(() => { this.cfg().cabell = (ix.cabell + n - 1) % n; }); else if (dins(SEL.cabell[1], p)) this.canvia(() => { this.cfg().cabell = (ix.cabell + 1) % n; });
-        else if (dins(SEL.barba[0], p)) this.canvia(() => { this.cfg().barba = (ix.barba + m - 1) % m; }); else if (dins(SEL.barba[1], p)) this.canvia(() => { this.cfg().barba = (ix.barba + 1) % m; });
+      else {
+        const n = cares.cabells.length, m = cares.barbes.length, pj = !this.porter();   // el porter no té pentinat ni barba
+        if (pj && dins(SEL.cabell[0], p)) this.canvia(() => { this.cfg().cabell = (ix.cabell + n - 1) % n; }); else if (pj && dins(SEL.cabell[1], p)) this.canvia(() => { this.cfg().cabell = (ix.cabell + 1) % n; });
+        else if (pj && dins(SEL.barba[0], p)) this.canvia(() => { this.cfg().barba = (ix.barba + m - 1) % m; }); else if (pj && dins(SEL.barba[1], p)) this.canvia(() => { this.cfg().barba = (ix.barba + 1) % m; });
         else { const i = mc.findIndex(r => dins(r, p)); if (i >= 0) this.canvia(() => { this.cfg().color = i; }); const k = mp.findIndex(r => dins(r, p)); if (k >= 0) this.canvia(() => { this.cfg().pell = k; }); }
       }
     }
@@ -98,12 +100,13 @@ export class JugadorsScene extends Phaser.Scene {
     [FLETXA_E, FLETXA_D].forEach((_r, i) => void i);
     Object.values(DORSAL).forEach(r => boto(g, r, 0x7fd1ff));
     this.txt.dorsal.setText(String(dorsalDe(OPCIONS, this.eq, this.sel)));
-    for (const k of ['cabL', 'barL', 'colL', 'pelL', 'cab', 'bar']) this.txt[k].setVisible(!por);
+    for (const k of ['cabL', 'barL', 'cab', 'bar']) this.txt[k].setVisible(!por);
+    for (const k of ['colL', 'pelL']) this.txt[k].setVisible(true);
     if (!por) {
       [...SEL.cabell, ...SEL.barba].forEach(r => boto(g, r, 0x7fd1ff));
       this.txt.cab.setText(cares.cabells[q.cabell].nom); this.txt.bar.setText(cares.barbes[q.barba].nom);
-      mostres(g, mc, colors, colors[q.color]); mostres(g, mp, pells, pells[q.pell]);
     }
+    mostres(g, mc, colors, colors[q.color]); mostres(g, mp, pells, pells[q.pell]);   // color de cabell i de pell: també per al porter
     boto(g, BTN_REST, 0x5a6090); this.txt.rest.setText(this.confirma > 0 ? T.segur : T.jugRestablir).setColor(this.confirma > 0 ? COL.roig : COL.gris);
     posaInput(this.game.canvas, this.input_, INPUT);
   }

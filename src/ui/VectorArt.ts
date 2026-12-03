@@ -6,7 +6,7 @@
 // SEMPRE negra. Els mitjons de l'Alpicat són negres (data/equipament.ts).
 import * as Phaser from 'phaser';
 import { nomPng, texturaEquip } from './Sprites';
-import { aspecteJugador } from './Cares';
+import { aspecteJugador, aspectePorter } from './Cares';
 
 /** Factor de resolució de les textures respecte a la mida lògica (les mides de sprite es divideixen per això). */
 export const TEX = 4;
@@ -225,7 +225,7 @@ function kitPersonal(p: any, kit: any): any {
 }
 /** Clau de la textura d'un jugador (camp o porter) en una postura; es dibuixa la primera vegada. */
 export function spriteJugador(scene: Phaser.Scene, p: any, kit: any, pose: string): string {
-  const png = nomPng(pose); if (png && scene.textures.exists('png_' + png)) return texturaEquip(scene, png, kitPersonal(p, kit), p.keeper ? undefined : aspecteJugador(p));   // el cos és el mateix per a tothom; només canvia el cap // art final; els vectors són de reserva
+  const png = nomPng(pose); if (png && scene.textures.exists('png_' + png)) return texturaEquip(scene, png, kitPersonal(p, kit), p.keeper ? undefined : aspecteJugador(p), p.keeper ? aspectePorter(p) : undefined);   // el cos és el mateix per a tothom; només canvia el cap // art final; els vectors són de reserva
   const base = `v${p.id}${quinKit(kit)}_${pose}`;
   if (pose === 'esquena') return crea(scene, base + p.number, () => esquena(paleta(kit, p), p.role, p.number, 1));
   if (pose.startsWith('esq_xut')) return crea(scene, base + p.number, () => esquena(paleta(kit, p), p.role, p.number, 0.2, pose === 'esq_xut1' ? 2 : 1)); // xutador d'esquena
