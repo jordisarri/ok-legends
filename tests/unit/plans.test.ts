@@ -14,7 +14,7 @@ describe('plans del xut', () => {
   it('un xut normal comença per la cara, passa pel cel i el porter i acaba al resultat', () => {
     const p = plansXut(xut('x_ras')).map(q => q.pla);
     expect(p[0]).toBe('cara'); expect(p[p.length - 1]).toBe('resultat');
-    expect(p).toEqual(['cara', 'cos', 'insert_bota', 'cel', 'porter_cara', 'porter', 'resultat']);
+    expect(p).toEqual(['cara', 'cos', 'porter_cara', 'insert_bota', 'cel', 'porter', 'xarxa', 'resultat']);
   });
   it('un xut especial dura més que un de normal i el cos hi dura més', () => {
     setSeed(1); nouPartit(); const n = plansXut(xut('x_ras')), e = plansXut(xut('x_slap'));
@@ -34,7 +34,7 @@ describe('plans del xut', () => {
     setSeed(1); nouPartit(); const d = xut('x_ras', 'goal'); d.plans = plansXut(d);
     const frases = guio(d);
     expect(frases).toHaveLength(d.plans.length); expect(nombreBeats(d)).toBe(d.plans.length);
-    expect(frases[0]).toContain('Arnau'); expect(frases[2]).toBe(''); expect(frases[4]).toContain('Adam');   // porter_cara: «Adam es prepara…»
+    expect(frases[0]).toContain('Arnau'); expect(frases[3]).toBe(''); expect(frases[2]).toContain('Adam');   // porter_cara: «Adam es prepara…»
     expect(frases[frases.length - 1]).toContain('GOOOL');
     expect(state.teams).toBeDefined();
   });
@@ -54,7 +54,7 @@ describe('plans de la passada i del regat', () => {
     expect(plansRegat(regat(esp)).map(q => q.pla)).toEqual(['avanca', 'troba', 'estrelles', 'jugada', 'resultat']);
   });
   it("plansJugada tria el guió pel tipus de jugada i torna null si l'interruptor és a 0", () => {
-    expect(plansJugada(xut('x_ras'))!.length).toBe(7); expect(plansJugada(passada())!.length).toBe(6);
+    expect(plansJugada(xut('x_ras'))!.length).toBe(8); expect(plansJugada(passada())!.length).toBe(6);
     const v = CONFIG.plans_passada.value; CONFIG.plans_passada.value = 0;
     try { expect(plansJugada(passada())).toBeNull(); } finally { CONFIG.plans_passada.value = v; }
   });
@@ -89,7 +89,7 @@ describe("plans del defensor, del xut especial i de l'àrbitre", () => {
   it('un xut especial amb un rival de camp a prop té el pla no_arriba (i el porter no el fa sortir mai com a defensor)', () => {
     const d = jugadaReal('x_slap', 'k_bloca'); d.def = state.players.find((p: any) => p.team === 1 && p.keeper)!; d.att.x = 10; d.att.y = 12; Object.assign(state.players.find((p: any) => p.team === 1 && !p.keeper)!, { x: 12, y: 12 });
     const p = plansXut(d).map(q => q.pla);
-    expect(p).toEqual(['cara', 'cos', 'no_arriba', 'insert_bota', 'cel', 'porter_cara', 'porter', 'resultat']);
+    expect(p).toEqual(['cara', 'cos', 'no_arriba', 'porter_cara', 'insert_bota', 'cel', 'porter', 'resultat']);
     expect(d.noArriba).toBeTruthy(); expect(d.noArriba.keeper).toBeFalsy();
     expect(plansXut(jugadaReal('x_ras', 'k_bloca')).map(q => q.pla)).not.toContain('no_arriba');
   });

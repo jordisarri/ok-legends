@@ -184,20 +184,17 @@ export function pasPartit(dt: number) {
   else { s.clock = Math.max(0, s.clock - dt * tune.minuts_part * 60 / tune.durada_part_s); if (s.clock <= 0) acabaPart(); }
 }
 /**
- * Duel automàtic: s'obre només quan un rival atrapa el portador DE CARA (li talla el pas): dins de `duel_radius` i dins
- * del con de mig angle `duel_angle_frontal` cap on patina el portador (o cap a on mira, si va a poc a poc). Un rival al
- * costat o al darrere no l'atura. No s'obre durant `duelCool` ni durant el temps de gràcia (`state.gracia`).
+ * Duel automàtic: s'obre en el moment que un rival és a prop del portador (dins de `duel_radius`), vingui d'on vingui (davant, costat o darrere),
+ * perquè el joc s'aturi i surti el menú d'acció, tant si el portador és de l'usuari (menú d'atac) com del rival (menú de defensa). No s'obre
+ * durant `duelCool` ni durant el temps de gràcia (`state.gracia`).
  */
 export function comprovaDuel() {
   const c = state.ball.carrier;
   if (!c || c.keeper || state.duelCool > 0 || (state.gracia || 0) > 0 || c.stun > 0) return;
-  const v = Math.hypot(c.vx, c.vy), fx = v > 0.5 ? c.vx / v : Math.cos(c.hd), fy = v > 0.5 ? c.vy / v : Math.sin(c.hd);
-  const cosMin = Math.cos(tune.duel_angle_frontal * Math.PI / 180);
   let o = null, od = 1e9;
   for (const p of jugadorsPista(1 - c.team)) {
     if (p.stun > 0) continue;
     const d = dist(p, c); if (d >= tune.duel_radius || d >= od) continue;
-    if (d > 0.01 && ((p.x - c.x) * fx + (p.y - c.y) * fy) / d < cosMin) continue; // fora del con de davant: no talla el pas
     od = d; o = p;
   }
   if (o) iniciaDuel(c, o, false);
@@ -374,9 +371,8 @@ export function atacantDecideix(d: Duel) {
   if (A.kind === 'shot') d.def = porterDe(1 - att.team);
   else if (A.kind === 'pass' && d.target) { // la passada es pot tallar mentre viatja per la pista (com a Tsubasa)
     const tallador = rivalTallaPassada(att, d.target, tune.intercepta_radi);
-    const o = rivalProper(att);
     d.intercepta = !!tallador;
-    d.def = tallador || (o && dist(o, att) < 4 ? o : null);
+    d.def = tallador;   // la passada només es pot tallar si hi ha un rival al mig de la trajectòria; si no, és sempre correcta
   }
   else if (!d.def && d.target) { const o = rivalProper(att); d.def = o && dist(o, att) < 4 ? o : null; }
   if (att.team === 1) { // l'usuari defensa: veu què prepara el rival (tira de torns del GDD)
@@ -410,6 +406,7 @@ export function pasCinematica(dt: number) {
   if (c.d) { // una jugada: els beats quiets esperen un clic; els de pilota en vol avancen sols (core/Beats.ts)
     c.bt += dt; const pl = beatPla(c.kind, c.beat, finalAuto(c), c.d);
     if (pl.auto && c.bt >= pl.dur) passaBeat(c);
+    else if (c.kind === 'sacada' && c.beat === 0 && c.d.att.team === 1 && c.bt >= tune.sacada_ia_s) passaBeat(c);   // la sacada de la IA és automàtica; la de l'usuari espera el seu toc
     return;
   }
   c.t += dt; if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }

@@ -11,7 +11,7 @@ import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
 import { BARRA_Y } from '../ui/Estil';
 import { TSUBASA } from '../look';
-import { BottomRadarView, BOTONS, BOTO_ENRERE, dinsBoto, dinsRadar, metresDeRadar, ptRadar } from '../ui/BottomRadarView';
+import { BottomRadarView, BOTO_ENRERE, dinsBoto, dinsRadar, metresDeRadar, ptRadar } from '../ui/BottomRadarView';
 import { TacticalMenu } from '../ui/TacticalMenu';
 import { Narrator } from '../ui/Narrator';
 import { Hud } from '../ui/Hud';
@@ -32,7 +32,6 @@ export class MatchScene extends Phaser.Scene {
   private ovT0 = 0;
   private joystick!: Joystick;
   /** Cert si el dit actual ha començat sobre un botó (llavors no és joystick). */
-  private joyBoto = false;
   constructor() { super('match'); }
 
   create(): void {
@@ -78,21 +77,20 @@ export class MatchScene extends Phaser.Scene {
       if (s.mode === 'DUEL') { if (s.eligeixCompany) this.trobaCompany(p); else this.menu.toc(p.x, p.y); continue; }
       if (s.mode === 'CINEMATICA') { avancaCinematica(); continue; }
       if (s.mode !== 'PATINATGE') continue;
-      this.joyBoto = dinsBoto(BOTONS.act, p.x, p.y);
-      if (dinsBoto(BOTONS.act, p.x, p.y)) { if (accioPossible()) { this.bottom.premBoto('act'); obreMenuAccio(); } else so('no'); }
+      void p;   // en patinar, els tocs nets (clics) són l'acció; no hi ha botó
     }
     // un clic net (no un arrossegament) a la part de dalt obre el menú d'accions; arrossegar és per moure el jugador pel mapa
     const nets = clics.splice(0);
     // un toc net (a qualsevol lloc, també al mapa) és ACCIÓ: obre el menú si hi ha acció possible; no mou ningú
-    if (s.mode === 'PATINATGE' && nets.some(q => !dinsBoto(BOTONS.act, q.x, q.y))) { if (accioPossible()) { obreMenuAccio(); return; } so('no'); }
-    s.dit = s.mode === 'PATINATGE' && joy.actiu && !this.joyBoto;
+    if (s.mode === 'PATINATGE' && nets.length > 0) { if (accioPossible()) { obreMenuAccio(); return; } so('no'); }
+    s.dit = s.mode === 'PATINATGE' && joy.actiu;
     if (s.mode === 'PATINATGE') {
       // joystick virtual: llisca el dit (fora dels botons) i el jugador patina en aquella direcció; la direcció és la del mapa i de l'acció
       // (dreta de la pantalla = cap a la porteria rival, avall = cap a la càmera)
       const jdx = joy.x - joy.x0, jdy = joy.y - joy.y0, jd = Math.hypot(jdx, jdy);
-      if (joy.actiu && !this.joyBoto && jd > 8 && s.ctrl) { const k = 4 / jd; s.target = { x: clampN(s.ctrl.x + jdy * k, 1, 19), y: clampN(s.ctrl.y - jdx * k, 1.2, 38.8) }; }
+      if (joy.actiu && jd > 8 && s.ctrl) { const k = 4 / jd; s.target = { x: clampN(s.ctrl.x + jdy * k, 1, 19), y: clampN(s.ctrl.y - jdx * k, 1.2, 38.8) }; }
       if (pressed('KeyP') || pressed('Escape')) { this.mostraCapa('pause'); return; }
-      if ((pressed('Space') || pressed('Enter')) && accioPossible()) { this.bottom.premBoto('act'); obreMenuAccio(); }
+      if ((pressed('Space') || pressed('Enter')) && accioPossible()) obreMenuAccio();
       const dx = (down.has('ArrowRight') ? 1 : 0) - (down.has('ArrowLeft') ? 1 : 0), dy = (down.has('ArrowDown') ? 1 : 0) - (down.has('ArrowUp') ? 1 : 0);
       if ((dx || dy) && s.ctrl) s.target = { x: clampN(s.ctrl.x + dy * 4, 1, 19), y: clampN(s.ctrl.y - dx * 4, 1.2, 38.8) };   // mateixa orientació que el mapa: dreta = cap a la porteria rival
     } else if (s.mode === 'CINEMATICA') {
@@ -153,7 +151,7 @@ export class MatchScene extends Phaser.Scene {
     this.menu.dibuixa(dt);
     this.narr.dibuixa(cine);
     this.cameras.main.setScroll(this.juice.off.x - W / 2, this.juice.off.y - H / 2);
-    this.joystick.dibuixa(state.mode === 'PATINATGE' && !this.ovl && joy.actiu && !this.joyBoto && Math.hypot(joy.x - joy.x0, joy.y - joy.y0) > 8 ? joy : null);
+    this.joystick.dibuixa(state.mode === 'PATINATGE' && !this.ovl && joy.actiu && Math.hypot(joy.x - joy.x0, joy.y - joy.y0) > 8 ? joy : null);
     this.dibuixaCapa();
   }
 }

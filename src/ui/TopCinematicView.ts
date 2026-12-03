@@ -42,7 +42,15 @@ const OBJ_XUT: Record<string, [number, number]> = { x_ras: [-52, -8], x_cullera:
 const POR = { x0: 60, x1: 270, top: 140, yb: 316, cx: 165 };
 const DEP: [number, number] = [48, -30];
 /** Mida de la pilota respecte a l'escala que reben les escenes: una pilota de tennis, ~7 % de l'alçada d'un jugador (abans 14 %). */
-const BOLA_K = 0.42;
+const BOLA_K = 0.55;
+/** Mida mínima (unitats de `bolaAnime`) de la pilota quan va volant: sempre es veu bé, també de lluny. */
+const BOLA_VOL_MIN = 3.8;
+/** Il·lustracions del gol (assets/art/manga/xarxa): PNG, centre (`bx`,`by`) i radi `br` de la pilota (fraccions de l'ample), inclinació de l'eix de gir i on es vol la pilota a pantalla (`cx`, fracció de l'ample). */
+const XARXA_IMG = {
+  front: { key: 'xarxa_front', bx: 0.498, by: 0.501, br: 0.156, tilt: 0.35, cx: 0.5 },
+  front2: { key: 'xarxa_front2', bx: 0.501, by: 0.502, br: 0.154, tilt: 0.3, cx: 0.5 },
+  lat: { key: 'xarxa_lat', bx: 0.287, by: 0.514, br: 0.136, tilt: -0.2, cx: 0.36 },
+} as const;
 /** Proporcions reals: porteria 170 cm d'ample x 105 cm d'alt x 110 cm de fons; jugador i porter ~175 cm. El porter és, doncs, 1,67 cops l'alçada de la boca de la porteria. */
 export const PORTERIA_CM = { ample: 170, alt: 105, fons: 110, jugador: 175 };
 /** Escala del porter (frontal) per px d'ample de la boca: boca del PNG = 456 x 259 px; el cos fa ~50,4 · s px; porter = jugador/alt · alçada de la boca. */
@@ -100,17 +108,13 @@ export class TopCinematicView {
    * És la mateixa textura; només canvia l'escala i el gir, així no cal cap sprite per fotograma.
    */
   private bolaAnime(x: number, y: number, s: number, ang = 0, estira = 0, aixafa = 0, z = 900): void {
+    if (estira > 0) s = Math.max(s, BOLA_VOL_MIN);   // en vol: mai minúscula i sense cua ni estela (només la pilota)
     s *= BOLA_K;   // la pilota no es deforma mai: sempre rodona i sense gir
     const g = this.S.gFront, o = this.S.ox, cy = y - 4.5 * s, r0 = 4.5 * s;
     if (aixafa > 0) { // impacte del cop d'estic: esclat de ratlles i anell al punt del cop
       const fase = (state.t * 40) % 1;
       for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + fase * 0.3, r1 = r0 * 1.8, r2 = r0 * (4.2 + (i % 3) * 1.4) * aixafa; g.lineStyle(i % 2 ? 2 : 3, i % 3 ? 0xffffff : 0xffe14a, 0.95); g.lineBetween(o + x + Math.cos(a) * r1, cy + Math.sin(a) * r1, o + x + Math.cos(a) * r2, cy + Math.sin(a) * r2); }
       g.lineStyle(3, 0xffffff, 0.9); g.strokeCircle(o + x, cy, r0 * 2.6 * aixafa); g.fillStyle(0xffffff, 0.55); g.fillCircle(o + x, cy, r0 * 2);
-    }
-    if (estira > 0) { // velocitat: estela i ratlles darrere la pilota, en sentit contrari al vol
-      const a = ang * Math.PI / 180, cx = Math.cos(a), sy = Math.sin(a), L = r0 * 16 * Math.min(1.2, estira), nx = -sy, ny = cx;
-      for (let k = 0; k < 5; k++) { const f = k / 5; g.fillStyle(0xffffff, 0.32 * (1 - f)); g.fillCircle(o + x - cx * L * f * 0.7, cy - sy * L * f * 0.7, r0 * (1 - f * 0.6)); }
-      for (const [d, w, al] of [[0, 2.5, 0.85], [r0 * 1.3, 1.5, 0.6], [-r0 * 1.3, 1.5, 0.6]] as [number, number, number][]) { g.lineStyle(w, 0xffffff, al); g.lineBetween(o + x - cx * r0 * 1.5 + nx * d, cy - sy * r0 * 1.5 + ny * d, o + x - cx * L + nx * d, cy - sy * L + ny * d); }
     }
     this.S.sprite('bola', spriteBola(this.scene), undefined, x, cy, { ox: 0.5, oy: 0.5, s, z });
   }
@@ -247,6 +251,8 @@ export class TopCinematicView {
       const altre = jugadorsPista(d.def.team).filter((q: any) => q !== d.def && !q.keeper).sort((a: any, b: any) => dist(a, d.att) - dist(b, d.att))[0];
       const grans: [any, number][] = [[d.def, 262]]; if (altre && dist(altre, d.att) < 7) grans.push([altre, 58]);
       grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) < this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
+    } else if (d.kind === 'shot' && d.def && d.def.keeper && d.att.team === 1) { // el rival xuta i l'usuari decideix com para: primer pla de la cara del porter (el menú porta el seu nom), no del xutador
+      this.bandaCara(d.def, 0.85 + 0.05 * Math.sin(t * 2), PAL.caraPorter, this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]);
     } else { // xut: només el xutador, en contrapicat (sense porteria: surt de l'escena)
       this.camN(-7, 1.3, 150, 215 + Math.sin(t * 2) * 2);
       this.spn('att', d.att, 'idle', 120, 326, 3.8, 1); { const t = this.punta('idle', 120, 326, 3.8); this.bn(t.x, t.y, 3); }
@@ -671,10 +677,12 @@ export class TopCinematicView {
     if (pl.pla === 'arbitre') return this.plaArbitre(c, p);     // falta: l'àrbitre xiula
     if (c.kind === 'pilota') return this.plaPilota(c, pl, p);   // duel per la pilota solta o per una passada rival en vol
     if (pl.pla === 'camp') return this.plaCamp(c, p);           // passada: vista de dalt amb la graderia inclinada
+    if (c.kind === 'shot' && pl.pla === 'resultat' && c.d.res === 'goal') return this.plaXarxa(c, 1 + p);   // gol: la pilota continua rodant a la xarxa estirada
     if (c.kind === 'shot') {
       if (pl.pla === 'cara') this.plaCara(c, p);
       else if (pl.pla === 'no_arriba') this.plaNoArriba(c, p);
       else if (pl.pla === 'porter_cara') this.plaPorterCara(c, p);
+      else if (pl.pla === 'xarxa') this.plaXarxa(c, p);
       else if (pl.pla === 'cos') this.plaCos(c, p);
       else if (pl.pla === 'insert_bota') this.plaInsert(c, p);
       else if (pl.pla === 'cel') this.plaCel(c, p);
@@ -738,6 +746,34 @@ export class TopCinematicView {
   private plaCara(c: any, p: number): void { this.bandaCara(c.d.att, p, PAL.caraXutador, this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9); }
   /** Pla de la cara del porter, abans que es llanci (franja blava): primer pla de cara, ajupit i tens. */
   private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, PAL.caraPorter, this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]); }
+  /**
+   * Pla del gol: primer pla de la xarxa i la pilota negra (illustracions manga `xarxa_front`, `xarxa_front2` i `xarxa_lat`); a cada gol en surt una de les tres a l'atzar. La pilota gira
+   * (taques i reflexos que rodolen sobre l'esfera) i la imatge vibra amb l'impacte i s'apropa a poc a poc. `p` > 1 (el pla del resultat) manté la imatge i el gir.
+   */
+  private plaXarxa(c: any, p: number): void {
+    const S = this.S, g = S.gFront, o = S.ox, t = state.t, d = c.d, v: keyof typeof XARXA_IMG = d.xarxaVar in XARXA_IMG ? d.xarxaVar : 'front';
+    const I = XARXA_IMG[v], key = `png_${I.key}`; if (!this.scene.textures.exists(key)) return;
+    const fr = this.scene.textures.get(key).getSourceImage() as HTMLImageElement, iw = fr.width, ih = fr.height;
+    const flip = d.att.team === 1, bx = flip ? 1 - I.bx : I.bx, fx = flip ? 1 - I.cx : I.cx;   // l'equip rival ataca cap a l'esquerra: la il·lustració s'emmiralla perquè la pilota entri per on toca
+    const q = Math.min(1, p), impacte = 1 - seg(q, 0, 0.35), sc = Math.max(W / iw, TOP_H / ih) * (1 + 0.1 * ease(q));
+    const tremol = (impacte * 7 + 0.8) * Math.sin(t * 55), tx = fx * W + tremol, ty = TOP_H / 2 + tremol * 0.6;   // on volem que quedi el centre de la pilota
+    const left = Math.min(0, Math.max(W - iw * sc, tx - bx * iw * sc)), top = Math.min(0, Math.max(TOP_H - ih * sc, ty - I.by * ih * sc));
+    S.sprite('xarxa', key, undefined, flip ? left + iw * sc : left, top, { ox: 0, oy: 0, s: sc * PX, flip, z: 50 });   // per sota de gFront (profunditat 100), on es dibuixa el gir de la pilota
+    // la pilota gira: taques fosques i reflexos clars que es mouen per l'esfera amb escorç (eix lleugerament inclinat)
+    const cx = o + left + bx * iw * sc, cy = top + I.by * ih * sc, R = I.br * iw * sc * 0.93, w = 3 + 4 * (1 - seg(q, 0, 1)), tilt = flip ? -I.tilt : I.tilt, ca = Math.cos(tilt), sa = Math.sin(tilt);
+    const punt = (lat: number, th: number): { x: number; y: number; z: number } => {
+      const x0 = Math.cos(lat) * Math.sin(th), y0 = Math.sin(lat), z = Math.cos(lat) * Math.cos(th);
+      return { x: cx + R * (x0 * ca - y0 * sa), y: cy + R * (x0 * sa + y0 * ca), z };
+    };
+    for (let i = 0; i < 7; i++) {   // reflexos mats (imperfeccions de la goma)
+      const P = punt(((i * 0.9) % 1.6) - 0.8, t * w + i * 1.9); if (P.z <= 0.2) continue;
+      g.fillStyle(0xa4abc4, 0.62 * P.z); g.fillEllipse(P.x, P.y, R * 0.34 * P.z, R * 0.26);
+    }
+    for (let i = 0; i < 2; i++) {   // brillantors que passen per davant
+      const P = punt(-0.45 + i * 0.5, t * w * 1.35 + i * 3.1); if (P.z <= 0.15) continue;
+      g.fillStyle(0xffffff, 0.85 * P.z); g.fillEllipse(P.x, P.y, R * 0.42 * P.z, R * 0.15);
+    }
+  }
   /** Pla del defensor de camp que intenta tallar un xut especial i no hi arriba: es llança sobre línies de velocitat mentre la pilota passa i acaba a terra. */
   private plaNoArriba(c: any, p: number): void {
     const q = c.d.noArriba, e = ease(p), cau = p > 0.55;

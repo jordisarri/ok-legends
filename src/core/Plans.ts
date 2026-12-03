@@ -4,11 +4,11 @@
 import dades from '../../data/plans.json';
 import { ACT } from '../data/accions';
 import type { Duel, Jugador } from './types';
-import { state, tune } from './rt';
+import { rng, state, tune } from './rt';
 
 /** Tipus de pla que sap dibuixar el visor superior. */
 export type TipusPla =
-  | 'cara' | 'cos' | 'no_arriba' | 'insert_bota' | 'cel' | 'porter_cara' | 'porter'   // xut
+  | 'cara' | 'cos' | 'no_arriba' | 'insert_bota' | 'cel' | 'porter_cara' | 'porter' | 'xarxa'   // xut (xarxa: només si és gol, la pilota entra a la xarxa en primer pla)
   | 'busca' | 'passa' | 'cel_passada' | 'camp' | 'vol'                // passada (camp = vista de dalt amb la graderia inclinada)
   | 'pilota_busca' | 'pilota_disputa'                                // pilota solta o passada rival en vol
   | 'avanca' | 'troba' | 'estrelles' | 'jugada'                     // regat
@@ -37,7 +37,7 @@ function rivalDeCampProper(p: Jugador): Jugador | null {
 function teDefensor(d: Duel): boolean { return !!d.def && !d.def.keeper && String(d.defAct || '').startsWith('d_'); }
 /** Treu de la llista els plans condicionals que aquesta jugada no necessita. */
 function filtra(llista: Pla[], d: Duel): Pla[] {
-  return llista.filter(q => q.pla === 'defensor' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : true);
+  return llista.filter(q => q.pla === 'defensor' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : q.pla === 'xarxa' ? d.res === 'goal' : true);
 }
 
 /**
@@ -47,6 +47,7 @@ function filtra(llista: Pla[], d: Duel): Pla[] {
 export function plansXut(d: Duel): Pla[] {
   const esp = xutEspecial(d);
   d.noArriba = esp ? rivalDeCampProper(d.att) : null;
+  if (d.res === 'goal') d.xarxaVar = (['front', 'front2', 'lat'] as const)[Math.floor(rng() * 3)];   // el pla de la xarxa del gol: una de les dues il·lustracions, a l'atzar (amb la llavor del joc)
   return escala(filtra((esp ? dades.xut.especial : dades.xut.normal) as Pla[], d));
 }
 /** Plans d'una passada: busca el company, passa, (el defensor que respon,) el cel, el vol (on el defensor pot tallar) i el resultat. */

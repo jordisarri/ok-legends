@@ -35,17 +35,17 @@ describe('1. patinar uns segons sense haver de fer cap acció', () => {
     for (let i = 0; i < 60; i++) pasPartit(1 / 60);
     expect(state.gracia).toBeLessThan(g0); expect(state.gracia).toBeCloseTo(g0 - 1, 1);
   });
-  it("un rival al costat o al darrere no obre el duel automàtic; un que talla el pas de cara, sí", () => {
+  it("un rival a prop obre el duel automàtic vingui d'on vingui (davant, costat o darrere); un de lluny, no", () => {
     const { r } = escenari(); state.gracia = 0; state.duelCool = 0;
-    r.x = 12; r.y = 20; comprovaDuel(); expect(state.mode).toBe('PATINATGE');              // lateral, a 2 m
-    r.x = 10; r.y = 22; comprovaDuel(); expect(state.mode).toBe('PATINATGE');              // al darrere
-    r.x = 10.6; r.y = 18.2; comprovaDuel(); expect(state.mode).toBe('DUEL');               // al davant (l'equip 0 ataca cap a y = 0)
+    r.x = 16; r.y = 20; comprovaDuel(); expect(state.mode).toBe('PATINATGE');              // a 6 m: massa lluny
+    for (const [x, y] of [[12, 20], [10, 22], [10.6, 18.2]]) {                              // lateral, darrere i davant
+      state.mode = 'PATINATGE'; state.duel = null; state.menu = null; state.duelCool = 0; r.x = x; r.y = y; comprovaDuel(); expect(state.mode).toBe('DUEL');
+    }
   });
-  it('el davant és cap on patina el portador, no només cap a la porteria', () => {
+  it("quan el portador és el rival i un jugador de l'usuari li toca, s'obre el duel (menú de defensa) sense esperar que miri cap a ell", () => {
     const { c, r } = escenari(); state.gracia = 0; state.duelCool = 0;
-    c.vx = 2.5; c.vy = 0;                                                                   // patina cap a x+
-    r.x = 10; r.y = 18.2; comprovaDuel(); expect(state.mode).toBe('PATINATGE');            // el rival queda al costat del recorregut
-    r.x = 12; r.y = 20; comprovaDuel(); expect(state.mode).toBe('DUEL');                   // li talla el pas
+    donaBola(r); state.gracia = 0; state.duelCool = 0; r.stun = c.stun = 0; r.x = 10; r.y = 20; c.x = 10; c.y = 21.5; r.vx = r.vy = 0; comprovaDuel();
+    expect(state.mode).toBe('DUEL'); expect(state.duel.att).toBe(r);
   });
   it('després de cada jugada hi ha temps de gràcia (sense duels automàtics)', () => {
     const { c } = escenari(); state.gracia = 0;

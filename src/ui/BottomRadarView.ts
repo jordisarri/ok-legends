@@ -16,9 +16,6 @@ export const RADAR = { x: MARGE + 4, y: BAIX_Y + 2, w: 308, h: 154, k: 7.7 };
 export const ptRadar = (x: number, y: number) => ({ x: RADAR.x + (40 - y) * RADAR.k, y: RADAR.y + x * RADAR.k });
 export const metresDeRadar = (px: number, py: number) => ({ x: (py - RADAR.y) / RADAR.k, y: 40 - (px - RADAR.x) / RADAR.k });
 export const dinsRadar = (px: number, py: number) => px >= RADAR.x - 4 && px <= RADAR.x + RADAR.w + 4 && py >= RADAR.y - 4 && py <= RADAR.y + RADAR.h + 4;
-export const BOTONS = {
-  act: { id: 'act', x: 166, y: 546, w: 354 - 166, h: 88 },
-};
 export const BOTO_ENRERE = { id: 'enrere', x: 354 - 78, y: 604, w: 78, h: 30 };
 export const dinsBoto = (b: { x: number; y: number; w: number; h: number }, x: number, y: number) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
 export const proximaFalta = (f: number): number => (f < tune.free_hit_from ? tune.free_hit_from : tune.free_hit_from + Math.ceil((f - tune.free_hit_from + 1) / tune.free_hit_every) * tune.free_hit_every);
@@ -83,13 +80,20 @@ export class BottomRadarView {
       const q = ptRadar(c.x, c.y), o = rivalProper(c), prop = o ? dist(o, c) : 99, pe = prop < tune.duel_radius * 2.4;
       g.lineStyle(1.5, pe ? (Math.floor(state.t * 8) % 2 ? 0xff5050 : 0xffd23f) : 0xffffff, pe ? 1 : 0.35); g.strokeCircle(q.x, q.y, tune.duel_radius * k);
     }
-    if (state.target && state.ctrl) { const q = ptRadar(state.target.x, state.target.y), r = 5 + (Math.floor(state.t * 6) % 2) * 2; g.lineStyle(2, 0x35c4ff, 1); g.strokeCircle(q.x, q.y, r); g.lineBetween(q.x - r - 3, q.y, q.x + r + 3, q.y); g.lineBetween(q.x, q.y - r - 3, q.x, q.y + r + 3); }
+    if (state.target && state.ctrl) { // punta de fletxa que indica la direcció cap a on patina el jugador (al voltant de la fitxa)
+      const q0 = ptRadar(state.ctrl.x, state.ctrl.y), q1 = ptRadar(state.target.x, state.target.y), dx = q1.x - q0.x, dy = q1.y - q0.y, d = Math.hypot(dx, dy);
+      if (d > 1) {
+        const ux = dx / d, uy = dy / d, nx = -uy, ny = ux, pul = (Math.floor(state.t * 6) % 2) * 2, bx = q0.x + ux * (17 + pul), by = q0.y + uy * (17 + pul);
+        g.fillStyle(0x35c4ff, 1); g.lineStyle(1.5, 0xffffff, 1);
+        g.fillTriangle(bx + ux * 9, by + uy * 9, bx - ux * 3 + nx * 7, by - uy * 3 + ny * 7, bx - ux * 3 - nx * 7, by - uy * 3 - ny * 7);
+      }
+    }
     if (!b.carrier && b.recv) { const a = ptRadar(b.x, b.y), z = ptRadar(b.recv.x, b.recv.y); g.lineStyle(2, 0x5ee08a, 0.9); g.lineBetween(a.x, a.y, z.x, z.y); }
     // jugadors: fitxes rodones del color de l'equip (el porter, més clar); el que controles té un anell blau i una fletxa
     for (const p of state.players) {
       if (p.out || p.bench) { this.nums.get(p.id)?.setVisible(false); continue; }
       const q = ptRadar(p.x, p.y), kit = state.teams[p.team].kit, ctl = p === state.ctrl && state.mode === 'PATINATGE';
-      if (ctl) { g.lineStyle(2.5, 0x35c4ff, 1); g.strokeCircle(q.x, q.y, 12 + (Math.floor(state.t * 6) % 2)); g.fillStyle(0x35c4ff, 1); g.fillTriangle(q.x, q.y - 15, q.x - 5, q.y - 22, q.x + 5, q.y - 22); }
+      if (ctl) { g.lineStyle(2.5, 0x35c4ff, 1); g.strokeCircle(q.x, q.y, 12 + (Math.floor(state.t * 6) % 2)); }
       g.fillStyle(0x000000, 0.4); g.fillCircle(q.x + 1, q.y + 2, 8.5);
       const colFitxa = p.keeper ? kit.keeper : kit.shirt;
       g.fillStyle(hexN(colFitxa), 1); g.fillCircle(q.x, q.y, 8.5); g.lineStyle(2, 0xffffff, 1); g.strokeCircle(q.x, q.y, 8.5); this.numero(p, q.x, q.y, colFitxa);
@@ -113,15 +117,12 @@ export class BottomRadarView {
     }
     if (state.mode !== 'PATINATGE') { this.amagaTextos(false); return; }   // els números de les fitxes es veuen sempre; només s'amaguen els textos dels controls
 
-    // controls: jugador (només el nom i l'energia), botó d'acció gran i pausa
+    // controls: jugador (nom i energia, a tot l'ample); l'acció és un toc a qualsevol lloc, sense botó
     const cc = state.ctrl, tm0 = state.teams[0], tm1 = state.teams[1];
-    finestra(g, 6, 546, 156, 88, cc ? hexN(tm0.kit.shirt) : 0xffffff);
+    finestra(g, 6, 546, 348, 88, cc ? hexN(tm0.kit.shirt) : 0xffffff);
     if (cc) {
-      this.t('cNom', MARGE + 10, 562, `${cc.number} - ${cc.name.toUpperCase()}`.slice(0, 14), 9, COL.groc); this.t('cEn', MARGE + 10, 581, T.energy.toUpperCase(), 7, COL.blau);
-      barra(g, MARGE + 10, 591, 120, 9, cc.stamina / cc.maxStamina);
+      this.t('cNom', MARGE + 10, 566, `${cc.number} - ${cc.name.toUpperCase()}`.slice(0, 24), 12, COL.groc); this.t('cEn', MARGE + 10, 592, T.energy.toUpperCase(), 8, COL.blau);
+      barra(g, MARGE + 10, 604, 320, 12, cc.stamina / cc.maxStamina);
     }
-    const teva = state.ball.carrier === cc && cc && rivalProper(cc) && dist(rivalProper(cc), cc) < 5, rival = c && c.team === 1 && cc && dist(c, cc) < 5;
-    const pot = accioPossible(); void rival;   // ACCIÓ només s'activa quan hi ha acció possible (tens la pilota); si no, apagat
-    this.boto(BOTONS.act, pot ? 0xff5470 : 0x3a3f5c, !!(pot && teva)); this.t('act', BOTONS.act.x + BOTONS.act.w / 2, BOTONS.act.y + 28, T.action, 11, pot ? COL.blanc : '#5c6285', 0.5);
   }
 }

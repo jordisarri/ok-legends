@@ -102,7 +102,7 @@ export function planificaAtacIA(d: Duel) {
     act = d.special ? (dg < 6.5 ? 'x_ras' : pick(['x_cullera', 'x_slap'])) : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
     const sg = signatura('SHOOT'); if (sg && rng() < tune.ai_prob_signatura) act = sg;
   }
-  if (!act && !d.forcat && dg <= tune.ai_shot_dist + 2 && state.playT > tune.ai_ramp_start * 0.5) {
+  if (!act && !d.forcat && !marcat && dg <= tune.ai_shot_dist + 2 && state.playT > tune.ai_ramp_start * 0.5) {
     act = marcat ? 'xut_forcat' : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
     const sg = signatura('SHOOT'); if (sg && rng() < tune.ai_prob_signatura) act = sg;
   }

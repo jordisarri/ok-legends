@@ -294,3 +294,13 @@ Cada punt: captura a `production/qa/evidence/` com demana `CLAUDE.md` (UI i Visu
 - No hi ha àudio analitzat (les captions són automàtiques i no serveixen): **els sons de cop, xiulet i música no s'han estudiat**.
 - No s'han vist fora de joc, córners, sacades de banda, canvis ni pròrroga.
 - La traducció del japonès és aproximada; els noms dels colps són els del joc.
+
+### 5.5.2 Revisió després de provar-ho al mòbil (2026-12-03)
+- Qualsevol rival a prop del portador (sense con frontal) obre el duel, també quan el portador és el rival i l'usuari el toca; la IA no xuta si està marcada.
+- Una passada sense rival al segment és sempre correcta; `intercepta_radi` 1,6.
+- Pilota més gran (`BOLA_K` 0,55, mínim en vol) i sense cua; minimapa amb punta de fletxa de direcció (ja no hi ha la diana).
+- Sense botó d'acció ni rètol: un toc/clic a qualsevol lloc obre el menú; la barra de baix només mostra nom i energia a tot l'ample.
+- Seqüència del xut: cara → cos (carrega) → cara del porter → cop → vol → estirada del porter → (gol) pla `xarxa` (només gol): una de les dues il·lustracions manga (`assets/art/manga/xarxa/xarxa_front.png` o `xarxa_lat.png`, escollida a l'atzar a cada gol amb la llavor del joc) amb la pilota negra tibant la xarxa; la imatge vibra a l'impacte i la pilota gira (taques i reflexos vectorials); durant el resultat es manté | (parada) animació del rebuig.
+- Pla `xarxa` (només gols): pilota gran que entra a la xarxa, que es deforma i vibra; sense porter.
+- Menú del porter quan xuta el rival: primer pla de la cara del porter.
+- Sacada: la de la IA és automàtica (`sacada_ia_s`); la de l'usuari espera el seu toc.
