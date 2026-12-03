@@ -17,6 +17,7 @@ export interface BeatPla { auto: boolean; dur: number }
 /** Velocitat de la pilota segons el xut: la durada del vol es multiplica per aquest factor (xut potent = molt ràpid, cullera = lent i aixecat). */
 const FACTOR_VOL: Record<string, number> = { x_slap: 0.6, xut_forcat: 0.8, x_ras: 1.0, x_pati: 0.9, x_cullera: 1.3 };
 function durades(kind: string, d?: any): number[] {
+  if (d && d.plans) return d.plans.map((p: { dur: number }) => p.dur);   // jugada per plans (data/plans.json): cada pla duu la seva durada, tots avancen sols
   const b = tune.beat_auto_s;
   if (kind === 'shot') { const A = d && d.atkAct && ACT[d.atkAct], f = (A && FACTOR_VOL[A.base || d.atkAct]) || 1; return [b, b * 0.7, tune.vol_xut_s * f, tune.vol_porteria_s * f]; }         // enfila · arma · surt de l'escena · vola cap al porter | resultat (clic)
   if (kind === 'pass') return [b * 0.9, b * 0.7, tune.vol_passada_s];                      // busca · passa · vola | resultat (clic)

@@ -24,7 +24,7 @@ function juga(n: number): void {
       const m = menuActual();
       if (m) { const it = botonsMenu(m); const k = it.findIndex((x: any) => x.enabled !== false); escullBoto(it[k < 0 ? 0 : k], k < 0 ? 0 : k); }
       else state.mode = 'PATINATGE';
-    } else if (state.mode === 'CINEMATICA' && state.cine && state.cine.d && !beatPla(state.cine.kind, state.cine.beat).auto) { state.cine.complet = true; avancaCinematica(); } // cada clic passa un beat quiet
+    } else if (state.mode === 'CINEMATICA' && state.cine && state.cine.d && !beatPla(state.cine.kind, state.cine.beat, finalAuto(state.cine), state.cine.d).auto) { state.cine.complet = true; avancaCinematica(); } // cada clic passa un beat quiet
     else if (state.mode === 'CINEMATICA' && state.cine && state.cine.d) pasPartit(1 / 60); // pilota en vol: avança sol
     else pasPartit(1 / 60);
     state.fxq = [];
@@ -210,18 +210,28 @@ describe('bully (faceoff)', () => {
 });
 
 describe("pilota en vol: la narració no atura l'escena", () => {
-  it("un xut avança sol (enfila, arma, vola) i ignora els clics mentre la pilota vola; el resultat va sol", () => {
+  it("un xut avança sol pla a pla i ignora els clics mentre la pilota vola; el resultat va sol", () => {
     nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
     iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
-    expect(state.cine.kind).toBe('shot'); expect(state.cine.nBeats).toBe(5); state.cine.d.res = 'save';
-    for (const b of [0, 1, 2, 3]) {
-      expect(state.cine.beat).toBe(b); expect(beatPla('shot', b).auto).toBe(true);
+    const plans = state.cine.d.plans;
+    expect(state.cine.kind).toBe('shot'); expect(state.cine.nBeats).toBe(plans.length); expect(plans.length).toBeGreaterThan(5); state.cine.d.res = 'save';
+    for (let b = 0; b < plans.length - 1; b++) {
+      const pl = beatPla('shot', b, finalAuto(state.cine), state.cine.d);
+      expect(state.cine.beat).toBe(b); expect(pl.auto).toBe(true); expect(pl.dur).toBeCloseTo(plans[b].dur, 5);
       state.cine.complet = true; avancaCinematica(); expect(state.cine.beat).toBe(b);      // un clic no fa res
-      for (let t = 0; t < beatPla('shot', b).dur + 0.05; t += 1 / 60) pasPartit(1 / 60);
+      for (let t = 0; t < pl.dur + 0.05; t += 1 / 60) pasPartit(1 / 60);
     }
-    expect(state.cine.beat).toBe(4); expect(beatPla('shot', 4, finalAuto(state.cine)).auto).toBe(true);
-    for (let i = 0; i < 600 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);
+    expect(state.cine.beat).toBe(plans.length - 1); expect(plans[plans.length - 1].pla).toBe('resultat');
+    for (let i = 0; i < 900 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);
     expect(state.mode).not.toBe('CINEMATICA');                                              // el resultat no espera cap clic
+  });
+  it('amb plans_xut a 0, el xut torna als 5 beats antics', () => {
+    const v = CONFIG.plans_xut.value; CONFIG.plans_xut.value = 0;
+    try {
+      nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
+      iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
+      expect(state.cine.d.plans).toBeFalsy(); expect(state.cine.nBeats).toBe(5);
+    } finally { CONFIG.plans_xut.value = v; }
   });
   it('si la pilota queda viva (rebot o fora) el resultat avança sol i el joc continua', () => {
     nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;

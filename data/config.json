@@ -222,6 +222,30 @@
     "max": 2.5,
     "step": 0.1
   },
+  "plans_xut": {
+    "value": 1,
+    "min": 0,
+    "max": 1,
+    "step": 1
+  },
+  "plans_passada": {
+    "value": 1,
+    "min": 0,
+    "max": 1,
+    "step": 1
+  },
+  "plans_regat": {
+    "value": 1,
+    "min": 0,
+    "max": 1,
+    "step": 1
+  },
+  "plans_ritme": {
+    "value": 1,
+    "min": 0.5,
+    "max": 2,
+    "step": 0.1
+  },
   "minuts_part": {
     "value": 20,
     "min": 1,

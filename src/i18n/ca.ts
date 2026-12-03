@@ -122,6 +122,7 @@ export const T: any = {
     noArriba: (t: string) => `${t} no hi arriba.`,
     talla: (d: string) => `${d} talla la passada.`,
     enfila: (a: string) => `${a} s'enfila cap a porteria.`,
+    crit: (a: string) => `${a}: Vinga!!`,
     bolaVa: () => `La pilota va cap a porteria...`,
     porterResp: (p: string, acc: string) => `${p} respon amb ${acc}.`,
     gol: (a: string) => `GOOOL! ${a} marca!`,

@@ -10,6 +10,7 @@ import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
 import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, puntRebotTanca } from './DuelResolver';
 import { beatPla, finalAuto } from './Beats';
+import { plansJugada } from './Plans';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
 import { EQUIP, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE, kitPropi, kitRival, kitRivalTriat } from '../data/equipament';
@@ -388,6 +389,7 @@ export function llancaJugada(d: Duel) {
   avalua(d);
   if (d.foul) decideixFalta(d);
   d.clauRes = clauResultat(d);
+  d.plans = plansJugada(d);   // xut, passada i regat es compten amb plans curts (data/plans.json); amb l'interruptor a 0 (plans_xut, plans_passada, plans_regat), amb els beats antics
   state.mode = 'CINEMATICA'; state.menu = null;
   state.cine = { kind: ACT[d.atkAct].kind, t: 0, d, beat: 0, bt: 0, nBeats: nombreBeats(d), complet: false, forcaText: false, despres: () => aplicaResultat(d) };
   if (ACT[d.atkAct].kind === 'shot') state.stats.xuts[d.att.team]++;

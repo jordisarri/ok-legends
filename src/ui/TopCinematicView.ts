@@ -14,7 +14,8 @@
 // Els efectes (línies de velocitat, flaix) només hi són als xuts especials i als gols.
 import * as Phaser from 'phaser';
 import { TSUBASA } from '../look';
-import { W, TOP_H, COL, FONT_TITOL, seg, rebot, suau } from './Estil';
+import { W, TOP_H, COL, FONT_TITOL, seg, rebot, suau, hashN } from './Estil';
+import type { Pla } from '../core/Plans';
 import { state, tune } from '../core/rt';
 import { jugadorsPista, dist } from '../core/MatchEngine';
 import { ACT } from '../data/accions';
@@ -282,6 +283,7 @@ export class TopCinematicView {
     if (c.kind === 'banner') return this.cineBanner(c);
     this.dir = c.d.att.team === 0 ? 1 : -1;
     const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b, finalAuto(c), c.d), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
+    if (c.d.plans) return this.cinePlans(c, b, p);   // jugada per plans (estil Captain Tsubasa 4)
     this.sons(c, b);
     if (c.kind === 'sacada') this.cineSacada(c, b, p); else if (c.kind === 'dribble') this.cineRegat(c, b, p); else if (c.kind === 'pass') this.cinePassada(c, b, p); else this.cineXut(c, b, p);
   }
@@ -358,7 +360,7 @@ export class TopCinematicView {
   /** Carril de la passada en perspectiva forçada: el qui passa és gran i a prop de la càmera, el receptor petit i al fons. */
   private carril(u: number): { x: number; y: number; s: number } { return { x: lerp(40, 292, u), y: lerp(336, 276, u), s: lerp(3.9, 2.0, u) }; }
 
-  private cinePassada(c: any, b: number, p: number): void {
+  private cinePassada(c: any, b: number, p: number, ini = 0): void {
     const d = c.d, att = d.att, tg = d.target, A = ACT[d.atkAct], S = this.S, e = ease(p);
     const ok = !d.foul && (d.win || !d.def), def = ok ? null : (d.interceptor || d.def), P0 = this.carril(0), P1 = this.carril(0.97), WI = 0.34; // WI: on la talla el defensa
     // la pilota va arran de terra pel carril; només l'aixecada fa arc; a la tanca rebota
@@ -391,7 +393,7 @@ export class TopCinematicView {
       if (tg) this.spn('tg', tg, 'idle', P1.x, P1.y, P1.s, 1);
       if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
     } else if (b === 2) { // la pilota viatja (la càmera la segueix): avança sola
-      const w = ok ? e : e * WI, q = bola(w);
+      const w = ok ? lerp(ini, 1, e) : lerp(ini, WI, e), q = bola(w);   // `ini`: part del carril que la pilota ja ha fet quan comença el pla (el pla del cel hi ha passat abans)
       this.camN(lerp(-9, 4, e), lerp(1.5, 1.1, e), lerp(P0.x + 70, 235, e), lerp(275, 262, e));
       this.spn('att', att, this.anim('passa', 1, 'passada'), P0.x, P0.y, P0.s, 1);   // es queda al final de l'animació (sense tornar a 'idle')
       if (tg) this.spn('tg', tg, this.cadencia(3), P1.x, P1.y, P1.s, 1);
@@ -641,8 +643,123 @@ export class TopCinematicView {
     }
   }
 
-  private cineXut(c: any, b: number, p: number): void {
-    const persp = this.perspectivaXut(c);
+  // ---------------------------------------------------------------- xut per plans (estil Captain Tsubasa 4)
+  /**
+   * Un xut és una llista de plans curts (core/Plans.ts, data/plans.json) que avancen sols: cara en primer pla → cos sobre línies de velocitat →
+   * inserció de la bota → pilota al cel → porter → resultat. Els dos darrers reaprofiten l'escena de la porteria (`cineXut` amb els beats 3 i 4).
+   * Referència: docs/ok-legends/REFERENCIA_TSUBASA4.md.
+   */
+  private cinePlans(c: any, b: number, p: number): void {
+    const pl = c.d.plans[b] as Pla; this.sonsPlans(c, b, pl);
+    if (c.kind === 'shot') {
+      if (pl.pla === 'cara') this.plaCara(c, p);
+      else if (pl.pla === 'cos') this.plaCos(c, p);
+      else if (pl.pla === 'insert_bota') this.plaInsert(c, p);
+      else if (pl.pla === 'cel') this.plaCel(c, p);
+      else this.cineXut(c, pl.pla === 'porter' ? 3 : 4, p, 'lateral');
+    } else if (c.kind === 'pass') { // busca → passa → cel (la pilota ja vola) → vol (el defensor pot tallar) → resultat; reaprofiten els beats 0-3 de la passada
+      if (pl.pla === 'cel_passada') this.plaCel(c, p, 'passada');
+      else this.cinePassada(c, pl.pla === 'busca' ? 0 : pl.pla === 'passa' ? 1 : pl.pla === 'vol' ? 2 : 3, p, pl.pla === 'vol' ? 0.15 : 0);
+    } else { // regat: avança → es troba → (estrelles) → jugada → resultat; reaprofiten els beats 0-3 del regat
+      if (pl.pla === 'estrelles') this.plaEstrelles(c, p);
+      else this.cineRegat(c, pl.pla === 'avanca' ? 0 : pl.pla === 'troba' ? 1 : pl.pla === 'jugada' ? 2 : 3, p);
+    }
+  }
+  /** Sons i efectes d'impacte d'un pla (una sola vegada per pla): el cop surt a la inserció de la bota, al cel de la passada o a la jugada del regat; el resultat té el seu so. */
+  private sonsPlans(c: any, b: number, pl: Pla): void {
+    const f = c.fx || (c.fx = {}), d = c.d, J = this.juice, k = 'b' + b; if (f[k]) return; f[k] = 1;
+    const xut = c.kind === 'shot', fort = xut && this.especial(d);
+    if (pl.pla === 'insert_bota' || pl.pla === 'cel_passada' || pl.pla === 'jugada') { so('cop'); if (J) { J.congela(fort ? 0.12 : xut ? 0.08 : 0.05); J.tremola(fort ? 6 : xut ? 4 : 2); J.flaixa(0xffffff, fort ? 0.4 : xut ? 0.18 : 0.1); J.vibra(fort ? 45 : xut ? 25 : 15); } }
+    else if (pl.pla === 'resultat') {
+      if (d.foul) so('xiulet');
+      else if (!xut) so(d.win ? 'ding' : 'baix');
+      else if (d.res === 'goal') so('estrelles'); else if (d.res === 'anul') so('buzzer');
+      else if (d.pal) so('fusta'); else if (d.res === 'save' || d.res === 'rebound') so('parada'); else if (d.res !== 'fora') so('baix');   // 'fora': el so de fusta el fa l'escena quan la pilota xoca contra la tanca
+    } else if (pl.pla !== 'porter') so('whoosh');
+  }
+  /** Fons de línies verticals verdes que corren (el cos va «a tota velocitat»); `v` px/s. */
+  private liniesVerticals(v: number): void {
+    const g = this.S.gBack, o = this.S.ox, T = W + 60;
+    g.fillStyle(0x07300f, 1); g.fillRect(o - 20, -20, W + 40, TOP_H + 40);
+    for (let i = 0; i < 46; i++) {
+      const w = 2 + Math.floor(hashN(i * 1.7) * 6), x = ((((hashN(i * 3.3) * T - state.t * v * (0.6 + hashN(i * 5.1) * 0.9)) % T) + T) % T) - 30;
+      g.fillStyle(i % 3 ? 0x2fd24a : 0x8dff9f, 0.35 + 0.5 * hashN(i * 9.7)); g.fillRect(o + x, -20, w, TOP_H + 40);
+    }
+  }
+  /** Pla de la cara: franja panoràmica amb barres negres i ratlles vermelles de velocitat; el xutador es veu de cara, molt ampliat, amb el seu nom a sota. */
+  private plaCara(c: any, p: number): void {
+    const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, att = c.d.att, e = ease(p), Y0 = 64, Y1 = 252, CY = (Y0 + Y1) / 2, t = state.t;
+    S.fons('color', { color: 0x000000 });
+    g.fillStyle(0xc4141c, 1); g.fillRect(o, Y0, W, Y1 - Y0);
+    for (let i = 0; i < 26; i++) {   // ratlles horitzontals que passen a tota velocitat
+      const l = 60 + hashN(i * 4.1) * 160, v = 500 + hashN(i * 6.7) * 700, T = W + 200, x = ((((hashN(i * 1.3) * T - t * v) % T) + T) % T) - 100;
+      g.fillStyle(i % 2 ? 0xff7a3a : 0xffd0a0, 0.55 + 0.4 * hashN(i * 8.1)); g.fillRect(o + x, Y0 + hashN(i * 2.3) * (Y1 - Y0), l, 1 + (i % 3));
+    }
+    const s = lerp(9, 11.5, e), HX = 1.7, HY = -38.9, tremol = Math.sin(t * 70) * 1.4;   // el cap és ~(1,7 ; -38,9) unitats sobre els peus de la pose de cara
+    this.sp('cara', att, this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 180 - HX * s + tremol, CY - HY * s, s, false, { fixa: true, z: 50 });
+    gF.fillStyle(0x000000, 1); gF.fillRect(o - 300, -300, W + 600, 300 + Y0); gF.fillRect(o - 300, Y1, W + 600, TOP_H + 300 - Y1);
+    S.text('nom', String(att.name).toUpperCase(), W / 2, Y1 + 16, 9, COL.blanc, { z: 4000 });
+  }
+  /** Pla del cos: el xutador sobre línies de velocitat verdes, armant el xut (la primera part de l'animació); la pilota espera on la colpejarà. */
+  private plaCos(c: any, p: number): void {
+    const d = c.d, att = d.att, esp = this.especial(d), davant = this.perspectivaXut(c) === 'davant' && this.tex('anim_xut_front_00'), tg = ease(seg(p, 0, 1));
+    this.liniesVerticals(esp ? 900 : 520);
+    if (davant) {
+      const s = lerp(3.3, 3.8, tg), q = puntaEstic('anim_xut_front_04', 1);
+      this.sp('att', att, this.anim('xut_front', p * 0.45, 'xut_front_carrega'), 180, 336, s, false, { fixa: true });
+      this.bola(180 + q.x * s, 336 + q.y * s, s * 0.9);
+    } else {
+      const s = lerp(3.6, 4.2, tg), q = puntaEstic(this.tex('anim_xut_lat_04') ? 'anim_xut_lat_04' : 'xut_pala_copeja', 1);
+      this.spn('att', att, this.anim('xut_lat', p * 0.45, 'xut_pala_carrega'), 150, 326, s, 1, { fixa: true });
+      this.bn(150 + q.x * s, 326 + q.y * s, 3.2);
+    }
+    if (esp) this.liniesConc(180, 200, 110, 0.22 * ease(p));
+  }
+  /** Pla d'inserció: un quadre petit sobre fons fosc amb la bota (la pala) colpejant la pilota, ampliada, i un esclat al contacte. */
+  private plaInsert(c: any, p: number): void {
+    const S = this.S, gF = S.gFront, g = S.gBack, o = S.ox, d = c.d, att = d.att, FX = 70, FY = 78, FW = 220, FH = 150, CX = FX + FW / 2, CY = FY + FH / 2;
+    const davant = this.perspectivaXut(c) === 'davant' && this.tex('anim_xut_front_04'), nom = davant ? 'anim_xut_front_04' : this.tex('anim_xut_lat_04') ? 'anim_xut_lat_04' : 'xut_pala_copeja';
+    const cara = davant || this.dir === 1 ? 1 : -1, s = lerp(6.5, 7.6, ease(p)), q = puntaEstic(nom, cara);
+    S.fons('color', { color: 0x0a0f2c });
+    g.fillStyle(0x0d4a1a, 1); g.fillRect(o + FX, FY, FW, FH);
+    for (let i = 0; i < 14; i++) { g.fillStyle(0x4be06a, 0.55); g.fillRect(o + FX + hashN(i * 2.9) * FW, FY, 2 + (i % 3), FH); }
+    this.sp('ins', att, nom, CX - q.x * s, CY - q.y * s, s, !davant && this.dir === -1, { fixa: true, z: 50 });
+    this.bolaAnime(CX, CY + 4.5 * 4.2 * BOLA_K, 4.2, 0, 0, 1 - seg(p, 0, 0.4));
+    gF.fillStyle(0x0a0f2c, 1);   // tapa tot el que queda fora del quadre
+    gF.fillRect(o - 300, -300, W + 600, 300 + FY); gF.fillRect(o - 300, FY + FH, W + 600, TOP_H + 300 - FY - FH);
+    gF.fillRect(o - 300, FY, 300 + FX, FH); gF.fillRect(o + FX + FW, FY, W + 300 - FX - FW, FH);
+    gF.lineStyle(3, 0xffffff, 1); gF.strokeRect(o + FX, FY, FW, FH);
+  }
+  /** Pla del cel: cel blau amb núvols que passen i la pilota, que puja en diagonal i creix cap a la càmera. */
+  private plaCel(c: any, p: number, modo: 'xut' | 'passada' = 'xut'): void {
+    const S = this.S, g = S.gBack, o = S.ox, e = ease(p), t = state.t, T = W + 200;
+    g.fillGradientStyle(0x2f7bf0, 0x2f7bf0, 0x8fd0ff, 0x8fd0ff, 1); g.fillRect(o - 20, -20, W + 40, TOP_H + 40);
+    for (let i = 0; i < 9; i++) {   // núvols en tres capes: els de més a prop passen més de pressa
+      const lluny = i % 3, x = ((((hashN(i * 3.7) * T - t * (25 + lluny * 35) * this.dir) % T) + T) % T) - 100, y = 40 + hashN(i * 5.9) * (TOP_H - 120), r = 18 + lluny * 10;
+      g.fillStyle(0xffffff, 0.92); g.fillEllipse(o + x, y, r * 3.2, r * 1.1); g.fillEllipse(o + x - r * 0.7, y - r * 0.35, r * 1.8, r); g.fillEllipse(o + x + r * 0.8, y - r * 0.2, r * 2, r * 0.9);
+    }
+    if (modo === 'passada') { // la passada va arran de cel d'una banda a l'altra, sense créixer gaire
+      this.bolaAnime(this.N(lerp(20, 330, e)), 200 - 30 * Math.sin(Math.PI * e), lerp(1.6, 2.6, e), this.dir === 1 ? -4 : -176, 0.8); return;
+    }
+    const nx = lerp(40, 300, e), y = lerp(290, 110, e) - 36 * Math.sin(Math.PI * e);
+    this.bolaAnime(this.N(nx), y, lerp(1.1, 6.5, e * e), this.dir === 1 ? -35 : -145, 0.9);
+  }
+
+  /** Pla del regat especial: el jugador gran i quiet sobre un fons negre ple d'estrelles que espurnegen (com la Passió Estampida de Tsubasa 4). */
+  private plaEstrelles(c: any, p: number): void {
+    const S = this.S, g = S.gBack, o = S.ox, att = c.d.att, e = ease(p), t = state.t, tintes = [0xff7a9a, 0x7fd1ff, 0xffe14a, 0xffffff];
+    S.fons('color', { color: 0x050818 });
+    for (let i = 0; i < 46; i++) {   // estrelles de quatre puntes que creixen i s'apaguen a ritmes diferents
+      const x = hashN(i * 3.1) * W, y = hashN(i * 7.3) * TOP_H, k = Math.max(0, Math.sin(t * (3 + hashN(i * 1.9) * 5) + i)), r = (3 + hashN(i * 5.5) * 9) * k;
+      g.lineStyle(2, tintes[i % 4], 0.5 + 0.5 * k); g.lineBetween(o + x - r, y, o + x + r, y); g.lineBetween(o + x, y - r, o + x, y + r);
+    }
+    const s = lerp(4.0, 4.6, e), q = puntaEstic('regat', 1);
+    this.spn('att', att, 'regat', 170, 330, s, 1, { fixa: true });
+    this.bn(170 + q.x * s, 330 + q.y * s, 3.2);
+  }
+
+  private cineXut(c: any, b: number, p: number, forca?: 'lateral'): void {
+    const persp = forca ?? this.perspectivaXut(c);
     if (persp !== 'lateral') return this.cineXutFront(c, b, p, persp === 'davant');
     const d = c.d, att = d.att, A = ACT[d.atkAct], base = A.base || d.atkAct, S = this.S, esp = this.especial(d), e = ease(p);
     const erra = d.res === 'goal' || d.res === 'anul', fora = d.res === 'fora', yb = 324, salva = !erra && !fora && !d.pal;

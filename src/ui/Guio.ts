@@ -19,6 +19,11 @@ export function guio(d: any): string[] {
     return [S.xiulet(d.motiu, eq), S.enrere(d.att.name, m), S.controla(m)];
   }
   const G = T.guio, falta = (x: string, y: string) => G.falta(x, y) + (d.card ? ' ' + T.cartes[d.card as 'blue' | 'red'] : ''), a = d.att.name, def = d.def ? d.def.name : '', tg = d.target ? d.target.name : '', k = ACT[d.atkAct].kind;
+  if (d.plans && k !== 'shot') { // regat i passada per plans: una frase (o cap) per pla
+    const ok = !d.foul && (d.win || !d.def), fin = k === 'pass' ? (ok ? G.recull(tg) : d.foul ? falta(a, def) : G.talla(def)) : (d.foul ? falta(a, def) : d.res === 'embolicada' ? G.embolica(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def));
+    const frases: Record<string, string> = { mira: G.mira(a, tg), passa: G.passa(a, verbAccio(d.atkAct)), vaPer: ok ? G.vaPer(tg) : G.noArriba(tg), avanca: G.avanca(a), troba: G.troba(def || 'el defensa'), fa: G.fa(a, verbAccio(d.atkAct)), final: fin };
+    return d.plans.map((q: { narra: string }) => frases[q.narra] ?? '');
+  }
   if (k === 'dribble') return [G.avanca(a), G.troba(def || 'el defensa'), G.fa(a, verbAccio(d.atkAct)), d.foul ? falta(a, def) : d.res === 'embolicada' ? G.embolica(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def)];
   if (k === 'pass') {
     const ok = !d.foul && (d.win || !d.def);
@@ -31,5 +36,9 @@ export function guio(d: any): string[] {
   const rebot = ref + (d.desvia === 'darrere' ? G.desviaDarrere(p) : d.desvia === 'banda' ? G.desviaBanda(p)
     : d.parada === 'estic' ? G.reboundEstic(p) : d.parada === 'braç' ? G.reboundBrac(p) : d.parada === 'cama' ? G.reboundCama(p) : G.rebound(p));
   const final = d.res === 'fora' ? G.foraViva() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? (d.bully ? G.saveBully(p) : save) : d.pal ? G.pal() : rebot;
+  if (d.plans) { // xut per plans: una frase (o cap) per pla, segons la clau de data/plans.json
+    const frases: Record<string, string> = { crit: G.crit(a), fa: G.fa(a, verbAccio(d.atkAct)), bolaVa: G.bolaVa(), porterResp: G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final };
+    return d.plans.map((q: { narra: string }) => frases[q.narra] ?? '');
+  }
   return [G.enfila(a), G.fa(a, verbAccio(d.atkAct)), G.bolaVa(), G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final];
 }
