@@ -145,11 +145,11 @@ export class PanelSlot {
     for (let j = -1; ; j++) {
       const u = j + 1 - ff, ya = yDe(Math.max(0, u)), yb = yDe(u + 1); if (ya >= TOP_H) break; if (yb <= Y0) continue;
       const h = yb - ya, fila = j - fi, k = h / hP, ritme = RITME_TANCA + (1 - RITME_TANCA) * Math.min(1.6, k);
-      const L = 160 * k, desf = hashN(fila * 7.31) * L, off = s * ritme + desf;             // llargada del llistó i desfasament de la fila
-      const ini = Math.floor((x0 - this.ox + off) / L);
+      const L = 160 * k, desf = hashN(fila * 7.31) * L, pivot = W / 2, off = s * ritme + desf;   // llargada del llistó i desfasament de la fila; els llistons creixen des del centre (no des de la vora: sinó llisquen de costat en avançar cap a la càmera)
+      const ini = Math.floor((x0 - this.ox - pivot + off) / L);
       const juntaA = Math.max(0, Math.min(1, (h - 2.5) / 6));                                // al fons les juntes s'esvaeixen (si no, moiré)
       for (let n = ini; ; n++) {
-        const xa = this.ox + n * L - off; if (xa > x1) break;
+        const xa = this.ox + pivot + n * L - off; if (xa > x1) break;
         g.fillStyle(TONS[Math.floor(hashN(fila * 13.7 + n * 3.1) * TONS.length)], 1); g.fillRect(xa, ya, L + 1, h + 0.6);
         if (juntaA > 0) { g.fillStyle(0x8a4f22, 0.55 * juntaA); g.fillRect(xa, ya, Math.max(1, k * 1.2), h); }
       }

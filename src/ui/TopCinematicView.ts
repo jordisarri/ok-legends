@@ -29,6 +29,7 @@ import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
 
 const S_M = 26;                                        // píxels per metre a la vista lateral
+const ZOOM_PAT = 1.25;                                  // patinant sol, el jugador i la pilota es veuen més grans (primer pla)
 const FOCUS_X = 180;                                   // la bola/portador queda al centre
 const YB = (xm: number) => 236 + (xm / 20) * 84;       // línia de terra segons la profunditat (amplada de la pista)
 /**
@@ -91,7 +92,7 @@ export class TopCinematicView {
   private kit(p: any): any { return p.kit || state.teams[p.team].kit; }
   /** Dibuixa un jugador a la vista (x i terra en píxels de la pantalla). */
   private sp(id: string, p: any, pose: string, x: number, yb: number, s: number, flip = false, o: any = {}): void {
-    if (!o.fixa) s = ESC_Y(yb);                                    // proporció uniforme amb l'entorn (o.fixa: porters a la porteria i vistes especials)
+    if (!o.fixa) s = ESC_Y(yb) * (o.zoom ?? 1);                                    // proporció uniforme amb l'entorn (o.fixa: porters a la porteria i vistes especials)
     if (p.keeper && !/^(porter|k_|kf)/.test(pose) && this.tex('porter_ajupit')) pose = 'porter_ajupit';   // el porter surt sempre com a porter (ajupit), mai amb les poses de camp
     const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { u?: number; ox?: number; oy?: number };
     const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
@@ -204,19 +205,19 @@ export class TopCinematicView {
       const pose = p.keeper ? (this.tex('porter_ajupit') ? 'porter_ajupit' : 'k_idle') : p.stun > 0 ? 'cau'
         : patina ? this.cicle(cam ? 'patina_cam' : 'patinac', p, vel) : (p.team === b.lastTeam || p === b.carrier ? 'idle' : 'defensa');   // quiet: l'equip amb la pilota 'idle', l'altre en posició de defensa
       const yb = YV(p.x), flip = p.keeper ? p.team === 1 : !dreta;
-      this.sp('j' + p.id, p, pose, Math.round(x), yb, 0, flip, { vel });
+      this.sp('j' + p.id, p, pose, Math.round(x), yb, 0, flip, { vel, zoom: ZOOM_PAT });
       if (p === b.carrier) { // la pilota, a la fulla de l'estic de la pose (de cara a la càmera: davant dels patins)
-        const s = ESC_Y(yb), t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaEstic(pose, flip ? -1 : 1);
+        const s = ESC_Y(yb) * ZOOM_PAT, t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaEstic(pose, flip ? -1 : 1);
         bolaPortador = p.keeper ? { x: Math.round(x), y: yb - 3 } : { x: Math.round(x) + t.x * s, y: yb + t.y * s };
       }
     }
     if (c && !c.keeper) { // ratlles de velocitat proporcionals a la velocitat real (també en diagonal), quan va ràpid
       const vc = Math.hypot(c.vx, c.vy), sg = c.vy < -0.2 ? 1 : c.vy > 0.2 ? -1 : (c.team === 0 ? 1 : -1), v = vc * S_M * 1.2;
       this.dRatlles += sg * v * dt;
-      if (vc > 2) S.ratlles(v, 1, this.dRatlles / v);
+      if (vc > 2.4) S.ratlles(v, 1, this.dRatlles / v);
     }
-    if (bolaPortador) this.bola(bolaPortador.x, bolaPortador.y, 2);
-    else this.bola(Math.round(X(b.y)), YV(b.x) - 3, 2);
+    if (bolaPortador) this.bola(bolaPortador.x, bolaPortador.y, 2 * ZOOM_PAT);
+    else this.bola(Math.round(X(b.y)), YV(b.x) - 3, 2 * ZOOM_PAT);
   }
   /** Línia de mig i cercle central en perspectiva, de marge a marge de la pista, quan són a la vista. */
   private liniaMig(X: (ym: number) => number): void {
