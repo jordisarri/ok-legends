@@ -8,7 +8,7 @@ import { rng, state, tune } from './rt';
 
 /** Tipus de pla que sap dibuixar el visor superior. */
 export type TipusPla =
-  | 'cara' | 'cos' | 'no_arriba' | 'insert_bota' | 'cel' | 'porter_cara' | 'porter' | 'xarxa'   // xut (xarxa: només si és gol, la pilota entra a la xarxa en primer pla)
+  | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'insert_bota' | 'cel' | 'porter_cara' | 'porter' | 'xarxa'   // xut (xarxa: només si és gol, la pilota entra a la xarxa en primer pla)
   | 'busca' | 'passa' | 'cel_passada' | 'camp' | 'vol'                // passada (camp = vista de dalt amb la graderia inclinada)
   | 'pilota_busca' | 'pilota_disputa'                                // pilota solta o passada rival en vol
   | 'avanca' | 'troba' | 'estrelles' | 'jugada'                     // regat
@@ -48,7 +48,9 @@ export function plansXut(d: Duel): Pla[] {
   const esp = xutEspecial(d);
   d.noArriba = esp ? rivalDeCampProper(d.att) : null;
   if (d.res === 'goal') d.xarxaVar = (['front', 'front2', 'lat'] as const)[Math.floor(rng() * 3)];   // el pla de la xarxa del gol: una de les dues il·lustracions, a l'atzar (amb la llavor del joc)
-  return escala(filtra((esp ? dades.xut.especial : dades.xut.normal) as Pla[], d));
+  const llista = filtra((esp ? dades.xut.especial : dades.xut.normal) as Pla[], d);
+  if (d.atkAct === 'x_aixeca') return escala(llista.map(q => q.pla === 'cos' ? { ...q, pla: 'aixeca' as const, dur: q.dur + 0.9 } : q));   // «aixeca i pica»: el pla del cos és la seva pròpia animació
+  return escala(llista);
 }
 /** Plans d'una passada: busca el company, passa, (el defensor que respon,) el cel, el vol (on el defensor pot tallar) i el resultat. */
 export function plansPassada(d: Duel): Pla[] { return escala(filtra(dades.passada as Pla[], d)); }

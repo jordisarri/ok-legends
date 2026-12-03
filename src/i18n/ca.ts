@@ -63,7 +63,7 @@ export const T: any = {
   cap: 'Cap', suspes: 'Suspès', fora: 'Fora',
   /** Nom de l'opció d'una tècnica especial al menú (el nom propi surt només quan s'executa). */
   especial: { SHOOT: 'Xut especial', DRIBBLE: 'Regat especial', PASS: 'Passada especial', GOALKEEPER: 'Parada especial', DEFENSE: 'Defensa especial' },
-  menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuXutarSub: 'Ras, de pala o de cullera',
+  menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuDriblar: 'Driblar >', menuPassarPorteria: 'Passar', menuTitolCara: 'Cara a cara amb el porter', energiaGratis: 'sense cost', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
   menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
   /** Duel per la pilota solta o per una passada rival en vol (menú de l'usuari). */

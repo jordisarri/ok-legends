@@ -37,7 +37,7 @@ const YB = (xm: number) => 236 + (xm / 20) * 84;       // línia de terra segons
  * es fa amb el zoom de la càmera, no canviant la mida del jugador. A y = 190 (peus al peu de la tanca) fa 2,0; a y = 322, 3,4.
  */
 const ESC_Y = (yb: number): number => (TSUBASA ? 0.0092 : 0.01056) * yb;   // a l'aspecte Tsubasa el jugador és de mida mitjana (~45 % de l'escenari)
-const OBJ_XUT: Record<string, [number, number]> = { x_ras: [-52, -8], x_cullera: [52, -70], x_slap: [0, -40], xut_forcat: [0, -20], x_pati: [0, -12] };
+const OBJ_XUT: Record<string, [number, number]> = { x_ras: [-52, -8], x_cullera: [52, -70], x_aixeca: [30, -75], x_slap: [0, -40], xut_forcat: [0, -20], x_pati: [0, -12] };
 /** Porteria en projecció oblíqua (vista de tres quarts): boca davanter x0..x1, travesser `top`, terra `yb`, fons desplaçat `DEP`. */
 const POR = { x0: 60, x1: 270, top: 140, yb: 316, cx: 165 };
 const DEP: [number, number] = [48, -30];
@@ -97,9 +97,9 @@ export class TopCinematicView {
     const ox = cd.ox ?? (centrat ? 0.5 : 0.42), oy = o.oy ?? cd.oy ?? (pose === 'cau' ? 1 : 0.93);
     const v = o.vel ?? 0, balanceig = pose.startsWith('patina') ? Math.sin(state.t * (5 + v * 1.4) + x * 0.04) * (1.3 + Math.min(2, v * 0.5)) * Math.min(1, s / 2) : 0; // puja-baixa mentre patina, més marcat com més ràpid
     this.S.sprite(id, clau, undefined, x, yb + balanceig, { ox, oy, s, flip, z: o.z ?? yb, alpha: o.alpha, angle: o.angle ?? (pose.startsWith('patina') && !pose.startsWith('patina_cam') ? (flip ? -1 : 1) * Math.min(7, v * 1.8) : 0) });   // inclina el cos endavant segons la velocitat
-    const n = posicioNumero(pose, p.cara ?? 0);                    // vistes d'esquena: el número s'afegeix per codi sobre la samarreta (de cada variant de cara)
+    const n = posicioNumero(pose, 0);                    // vistes d'esquena: el número s'afegeix per codi sobre la samarreta (de cada variant de cara)
     if (n && cd.u && p.number != null) {
-      const kit = this.kit(p), dx = ((n[0] - 256) / PX) * s * (flip ? -1 : 1), dy = ((n[1] - 0.92 * 512) / PX) * s;
+      const kit = this.kit(p), tx = (this.scene.textures.get(clau).getSourceImage() as HTMLImageElement), k = s / cd.u, dx = (n[0] - ox * tx.width) * k * (flip ? -1 : 1), dy = (n[1] - oy * tx.height) * k + balanceig;   // el punt del PNG respecte a l'origen REAL del sprite (origen, escala de la textura i balanceig)
       this.S.text(id + '_num', String(p.number), x + dx, yb + dy, 10, kit.trim, { z: (o.z ?? yb) + 1, s: Math.max(0.5, s / 3.6), angle: (o.angle ?? 0) + (pose === 'esq_xut0' ? -8 : pose === 'esq_xut1' ? 6 : 0), estil: { fontFamily: FONT_TITOL, fontStyle: 'normal', fontSize: '22px', stroke: kit.trim === '#ffffff' ? '#14121f' : '#f4f1ea', strokeThickness: 3, fixedWidth: 64, fixedHeight: 40, align: 'center', padding: { top: 4, bottom: 4 } }   /* quadre fix: la lletra de manga és inclinada i el quadre que calcula Phaser li tallava el cantó dret */ });   // dorsal en lletra de manga amb contorn que el separa de la samarreta
     }
   }
@@ -190,11 +190,7 @@ export class TopCinematicView {
     this.liniaMig(X);   // la porteria (i el porter) no es veuen mai en joc: només a les escenes de xut
     // com a Captain Tsubasa: patines sol; només surten rivals o companys quan hi has d'interactuar
     const visibles = new Set<any>();
-    if (c) { // com a màxim 2 jugadors de camp: el portador i l'altre més proper (a menys de 4,5 m); el porter mai (la porteria només surt als xuts)
-      visibles.add(c); let millor: any = null, md = 4.5;
-      for (const p of state.players) if (!p.keeper && !p.out && !p.bench && p !== c) { const dd = Math.hypot(p.x - c.x, p.y - c.y); if (dd < md) { md = dd; millor = p; } }
-      if (millor) visibles.add(millor);
-    }
+    if (c) visibles.add(c);   // només el portador (o qui té la pilota més a prop): ni companys ni rivals surten a la vista si no hi ha un menú d'acció amb ells; el porter mai
     let bolaPortador: { x: number; y: number } | null = null;
     for (const p of state.players) {
       if (p.out || p.bench || !visibles.has(p)) continue;
@@ -247,9 +243,7 @@ export class TopCinematicView {
       this.camN(0, 1, 180, TOP_H / 2);
       const ax = 140, ay = 268 + Math.sin(t * 3) * 1.5;
       this.spn('att', d.att, 'idle', ax, ay, 0, 1); { const q = this.punta('idle', ax, ay, 0); this.bn(q.x, q.y, 2.6); }
-      // un segon rival a prop (si n'hi ha) també surt d'esquena, a l'altra banda
-      const altre = jugadorsPista(d.def.team).filter((q: any) => q !== d.def && !q.keeper).sort((a: any, b: any) => dist(a, d.att) - dist(b, d.att))[0];
-      const grans: [any, number][] = [[d.def, 262]]; if (altre && dist(altre, d.att) < 7) grans.push([altre, 58]);
+      const grans: [any, number][] = [[d.def, 262]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
       grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) < this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
     } else if (d.kind === 'shot' && d.def && d.def.keeper && d.att.team === 1) { // el rival xuta i l'usuari decideix com para: primer pla de la cara del porter (el menú porta el seu nom), no del xutador
       this.bandaCara(d.def, 0.85 + 0.05 * Math.sin(t * 2), PAL.caraPorter, this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]);
@@ -684,6 +678,7 @@ export class TopCinematicView {
       else if (pl.pla === 'porter_cara') this.plaPorterCara(c, p);
       else if (pl.pla === 'xarxa') this.plaXarxa(c, p);
       else if (pl.pla === 'cos') this.plaCos(c, p);
+      else if (pl.pla === 'aixeca') this.plaAixeca(c, p);
       else if (pl.pla === 'insert_bota') this.plaInsert(c, p);
       else if (pl.pla === 'cel') this.plaCel(c, p);
       else this.cineXut(c, pl.pla === 'porter' ? 3 : 4, p, 'lateral');
@@ -880,6 +875,22 @@ export class TopCinematicView {
       this.bn(150 + q.x * s, 326 + q.y * s, 3.2);
     }
     if (esp) this.liniesConc(180, 200, 110, 0.22 * ease(p));
+  }
+  /**
+   * «Aixeca i pica»: el xutador (de perfil) ensuca la pilota amb l'estic a terra i l'AIXECA amb un gest de cullera (la pilota puja en vertical, gira i
+   * queda penjada a l'aire); llavors la PICA en baixar (pose de cop, aixafada i flaix). Cada part és la meitat del pla.
+   */
+  private plaAixeca(c: any, p: number): void {
+    const att = c.d.att, s = lerp(3.6, 4.2, ease(p)), X = 150, YB = 326;
+    const pujada = seg(p, 0.05, 0.5), baixada = seg(p, 0.5, 0.78), cop = p >= 0.5, q = puntaEstic(cop ? 'xut_pala_copeja' : 'xut_pala_carrega', 1);
+    this.liniesVerticals(300);
+    this.spn('att', att, cop ? 'xut_pala_copeja' : 'xut_pala_carrega', X, YB, s, 1, { fixa: true });
+    const x0 = X + q.x * s, y0 = YB + q.y * s, alt = 120;
+    const y = p < 0.5 ? y0 - alt * Math.sin(pujada * Math.PI / 2) : lerp(y0 - alt, y0 - 20, ease(baixada));   // puja frenant-se (arc) i cau sobre l'estic
+    const x = x0 + (p < 0.5 ? 4 * pujada : 4 + 10 * baixada);
+    this.bolaAnime(Math.round(this.N(x)), y, 3.2, 0, 0, p >= 0.5 && p < 0.58 ? 1 : 0);
+    if (p > 0.5 && p < 0.6) this.flaix(0.4 * (1 - (p - 0.5) / 0.1));   // flaix al cop
+    if (p < 0.5) this.liniesConc(this.N(x), y + 30, 40 + 30 * pujada, 0.12 * pujada);
   }
   /** Pla d'inserció: un quadre petit sobre fons fosc amb la bota (la pala) colpejant la pilota, ampliada, i un esclat al contacte. */
   private plaInsert(c: any, p: number): void {

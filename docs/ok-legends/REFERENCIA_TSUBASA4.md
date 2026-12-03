@@ -304,3 +304,19 @@ Cada punt: captura a `production/qa/evidence/` com demana `CLAUDE.md` (UI i Visu
 - Pla `xarxa` (només gols): pilota gran que entra a la xarxa, que es deforma i vibra; sense porter.
 - Menú del porter quan xuta el rival: primer pla de la cara del porter.
 - Sacada: la de la IA és automàtica (`sacada_ia_s`); la de l'usuari espera el seu toc.
+
+### 5.5.3 Gol: celebració amb clic, entrada multi-tàctil i sons
+- El gol es queda al pla `celebra` (golejador celebrant) fins que el jugador fa clic (mínim `gol_clic_min_s`); el primer clic continua amb `cara_gol` i graderia, el segon salta la cinemàtica. Es mostra "toca per continuar".
+- `input.ts`: un segon dit és una acció immediata (obre el menú d'acció, també patint sol); el toc d'un sol dit tolera 16 px / 450 ms.
+- `Sfx.ts`: només queden els tres xiulets de l'àrbitre.
+
+### 5.5.4 Cara a cara amb el porter, aixeca i pica, dorsals
+- Si el portador de l'usuari arriba a `cara_porter_radi` (3 m) del porter rival o travessa la línia de porteria, s'obre el menú **Xutar · Driblar · Passar · Aixeca i pica** (`menuPorteria`, `iniciaCaraAPorter`, `d.special = 'cara'`). El regat guanyat dóna xut de bonus.
+- **Aixeca i pica** (`x_aixeca`): una sola acció; el pla `aixeca` substitueix el `cos` (la pilota puja amb l'estic i es pica a l'aire).
+- A les vistes de joc i de duel només surten el portador i, si és al menú, el defensor: cap company o rival extra.
+- **Marcar** (`d_marcatge`) no costa energia: el menú ho indica («Energia: sense cost»).
+- Dorsals: el número es calcula amb l'origen real del sprite i l'escala de la textura.
+- El gol espera el clic sense text.
+
+### 5.5.5 Caps intercanviables
+Cos únic per a tots els jugadors + cap per codi segons la cara (veure `docs/ok-legends/CAPS.md`). Els moviments especials, lligats a una cara concreta, queden pendents.

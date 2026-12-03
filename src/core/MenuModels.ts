@@ -36,9 +36,11 @@ export function teclaMenu(i: number) { const m = menuActual(); if (!m || state.i
 // ---------------------------------------------------------------- constructors de menús
 /** Una acció es pot fer si és bàsica (sempre) o, si és una tècnica especial, si hi ha tota l'energia. */
 export const potUsar = (p: Jugador, id: string) => !ACT[id].sig || p.stamina >= ACT[id].cost;
+/** Text del cost d'una acció: «Energia 90», o «Energia: sense cost» si és gratuïta (Marcar). */
+export const costTxt = (cost: number): string => cost > 0 ? `${T.energy} ${cost}` : `${T.energy}: ${T.energiaGratis}`;
 export const botoAccio = (d: Duel, id: string, on: (id: string) => void) => {
   const A = ACT[id];
-  return { label: A.sig ? (T.especial[A.cat] ?? A.name) : A.name, sub: `${T.energy} ${A.cost} · ${A.hint}`, enabled: potUsar(d.att, id) && !(A.kind === 'pass' && jugadorsPista(d.att.team).length < 2), accent: A.cat, on: () => on(id) };
+  return { label: A.sig ? (T.especial[A.cat] ?? A.name) : A.name, sub: `${costTxt(A.cost)} · ${A.hint}`, enabled: potUsar(d.att, id) && !(A.kind === 'pass' && jugadorsPista(d.att.team).length < 2), accent: A.cat, on: () => on(id) };
 };
 export function triaAtac(d: Duel, id: string) {
   d.atkAct = id; d.kind = ACT[id].kind;
@@ -96,15 +98,29 @@ export function menuEspecial(d: Duel) {
     { label: T.freeShoot, sub: T.freeShootSub, enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuXuts(d, false)) },
   ] };
 }
+/**
+ * Menú cara a cara amb el porter (el portador de l'usuari l'ha arribat a tocar): Xutar · Driblar · Passar · Aixeca i pica.
+ * Tot passa amb `d.special = 'cara'`: el xut i el regat es resolen contra el porter (regat guanyat → xut de bonus); la passada surt del cara a cara.
+ */
+export function menuPorteria(d: Duel) {
+  const a = d.att, on = alTriarAtac(d), xuts = ['x_ras', 'x_slap'].concat(a.sig.filter((s: string) => ACT[s].cat === 'SHOOT')), dr = ['regat'].concat(a.sig.filter((s: string) => ACT[s].cat === 'DRIBBLE'));
+  const passa = (id: string) => { d.special = null; on(id); };   // la passada és una passada normal: surt del cara a cara
+  return { title: a.name, sub: T.menuTitolCara, actor: a, accent: 'SHOOT', headline: '', items: [
+    { label: T.menuXutar, sub: '', enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, xuts, T.menuTitolXutar, 'SHOOT')) },
+    { label: T.menuDriblar, sub: T.freeDribbleSub, enabled: true, accent: 'DRIBBLE', on: () => empenyMenu(menuLlista(d, dr, T.driblarPorter, 'DRIBBLE')) },
+    botoAccio(d, 'p_rasa', passa),
+    botoAccio(d, 'x_aixeca', on),
+  ] };
+}
 export function menuDefensa(d: Duel) {
   const p = d.def;
   return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'DEFENSE', headline: '',
-    items: POOL_DEF.filter(id => !(d.intercepta && id === 'd_entrada')).map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
+    items: POOL_DEF.filter(id => !(d.intercepta && id === 'd_entrada')).map(id => ({ label: ACT[id].name, sub: `${costTxt(ACT[id].cost)} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
 }
 export function menuPorter(d: Duel) {
   const p = d.def, ids = POOL_PORTER.concat(p.sig.filter((s: string) => ACT[s].cat === 'GOALKEEPER'));
   return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'GOALKEEPER', headline: '',
-    items: ids.map(id => ({ label: ACT[id].name, sub: `${T.energy} ${ACT[id].cost} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'GOALKEEPER', on: () => defensorDecideix(d, id) })) };
+    items: ids.map(id => ({ label: ACT[id].name, sub: `${costTxt(ACT[id].cost)} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'GOALKEEPER', on: () => defensorDecideix(d, id) })) };
 }
 /**
  * Menú del duel per la pilota solta (rebot, fora) o per una passada rival en vol: lluitar-la cara a cara, arribar-hi primer

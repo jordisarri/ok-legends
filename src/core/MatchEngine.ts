@@ -14,7 +14,7 @@ import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
 import { EQUIP, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE, kitPropi, kitRival, kitRivalTriat } from '../data/equipament';
-import { obreMenuAccio, empenyMenu, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota } from './MenuModels';
+import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota } from './MenuModels';
 
 // Màquina d'estats del partit: PATINATGE (temps real al radar), DUEL (temps congelat, menú JRPG)
 // i CINEMATICA (el visor superior resol la jugada). També gols, parts, faltes i lliures directes.
@@ -191,6 +191,10 @@ export function pasPartit(dt: number) {
 export function comprovaDuel() {
   const c = state.ball.carrier;
   if (!c || c.keeper || state.duelCool > 0 || (state.gracia || 0) > 0 || c.stun > 0) return;
+  if (c.team === 0) { // arribar al porter rival (o travessar la línia de porteria): menú cara a cara
+    const pt = porterDe(1), gl = atacPorteriaY(0), passada = c.y <= gl + 0.3;
+    if (pt && !pt.out && (Math.hypot(c.x - pt.x, c.y - pt.y) < tune.cara_porter_radi || (passada && Math.abs(c.x - 10) < 4))) { iniciaCaraAPorter(c, pt); return; }
+  }
   let o = null, od = 1e9;
   for (const p of jugadorsPista(1 - c.team)) {
     if (p.stun > 0) continue;
@@ -198,6 +202,13 @@ export function comprovaDuel() {
     od = d; o = p;
   }
   if (o) iniciaDuel(c, o, false);
+}
+/** El portador de l'usuari és davant del porter: s'obre el menú cara a cara (xutar, driblar, passar, aixeca i pica) i la pilota es juga contra ell. */
+export function iniciaCaraAPorter(att: Jugador, porter: Jugador): void {
+  const d: Duel = { kind: 'dribble', att, def: porter, atkAct: null, defAct: null, target: null, manual: false, special: 'cara', phase: 1 };
+  state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.45;
+  emet('DUEL', { att, def: porter, manual: false });
+  empenyMenu(menuPorteria(d));
 }
 /**
  * Pilota solta (rebot, fora) o passada del rival en vol: quan el jugador que controla l'usuari i un rival són a menys de
@@ -409,7 +420,9 @@ export function pasCinematica(dt: number) {
     else if (c.kind === 'sacada' && c.beat === 0 && c.d.att.team === 1 && c.bt >= tune.sacada_ia_s) passaBeat(c);   // la sacada de la IA és automàtica; la de l'usuari espera el seu toc
     return;
   }
-  c.t += dt; if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
+  c.t += dt;
+  if (c.kind === 'goal' && !c.clicat) { const espera = c.plans ? c.plans[0].dur : c.dur - 0.001; if (c.t >= espera) c.t = espera; return; }   // el gol es queda celebrant fins que el jugador fa clic
+  if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
 }
 /**
  * Clic (o Espai/Enter) durant la cinemàtica d'una jugada: si la frase del narrador encara s'està escrivint,
@@ -417,7 +430,10 @@ export function pasCinematica(dt: number) {
  */
 export function avancaCinematica() {
   const c = state.cine; if (!c) return;
-  if (c.kind === 'goal') { c.t = c.dur; return; }   // la celebració del gol es pot saltar amb un clic
+  if (c.kind === 'goal') { // la celebració espera el clic del jugador: el primer surt de la celebració (segueixen la cara i la graderia), el segon la salta
+    if (!c.clicat) { if (c.t >= tune.gol_clic_min_s) c.clicat = true; return; }
+    c.t = c.dur; return;
+  }
   if (!c.d) return;
   if (c.d.plans) { // jugada per plans: un clic salta al pla del resultat; allà, un altre clic salta el que quedi (el resultat i l'àrbitre)
     const res = c.d.plans.findIndex((q: { pla: string }) => q.pla === 'resultat');

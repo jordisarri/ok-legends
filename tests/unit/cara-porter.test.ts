@@ -1,0 +1,34 @@
+// Cara a cara amb el porter: en arribar-hi (o travessar la porteria) s'obre el menú Xutar · Driblar · Passar · Aixeca i pica.
+import { describe, expect, it } from 'vitest';
+import { CONFIG, setSeed, state } from '../../src/core/rt';
+import { nouPartit, donaBola, comprovaDuel, porterDe } from '../../src/core/MatchEngine';
+import { menuActual, botonsMenu } from '../../src/core/MenuModels';
+import { plansXut } from '../../src/core/Plans';
+import { ACT } from '../../src/data/accions';
+
+const nou = (): void => { setSeed(1); nouPartit(); };
+function davantPorter(y: number) {
+  nou();
+  const c = state.teams[0].players[2], pt = porterDe(1);
+  for (const q of state.teams[1].players) { if (q.keeper) continue; q.x = 2; q.y = 38; q.vx = q.vy = 0; q.stun = 0; }
+  c.x = 10; c.y = y; c.vx = c.vy = 0; c.stun = 0; donaBola(c); state.ctrl = c; state.mode = 'PATINATGE'; state.duelCool = 0; state.gracia = 0;
+  return { c, pt };
+}
+
+describe('cara a cara amb el porter', () => {
+  it("a prop del porter surt el menú amb Xutar, Driblar, Passar i Aixeca i pica", () => {
+    const { pt } = davantPorter(2.5); pt.x = 10; pt.y = 0.8;
+    comprovaDuel(); expect(state.mode).toBe('DUEL');
+    const m = menuActual(), noms = botonsMenu(m).map((b: any) => b.label);
+    expect(noms).toHaveLength(4); expect(noms).toContain(ACT.x_aixeca.name); expect(state.duel.special).toBe('cara');
+  });
+  it("travessar la línia de porteria també l'obre; lluny del porter no", () => {
+    const { pt } = davantPorter(-0.5); pt.x = 10; pt.y = 0.8; comprovaDuel(); expect(state.mode).toBe('DUEL');
+    davantPorter(12); comprovaDuel(); expect(state.mode).toBe('PATINATGE');
+  });
+  it("Aixeca i pica té el pla propi (aixeca en lloc de cos) i Marcar no té cost d'energia", () => {
+    const { c } = davantPorter(10); const d: any = { att: c, def: porterDe(1), atkAct: 'x_aixeca', res: 'save', kind: 'shot' };
+    const p = plansXut(d).map(q => q.pla); expect(p).toContain('aixeca'); expect(p).not.toContain('cos');
+    expect(ACT.d_marcatge.cost).toBe(0);
+  });
+});

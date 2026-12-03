@@ -182,13 +182,13 @@
     "d_marcatge": {
       "cat": "DEFENSE",
       "kind": "def",
-      "name": "Marcar",
+      "name": "Aguantar",
       "stat": "PAT",
       "cost": 0,
       "mult": 0.95,
       "foul": 0,
       "verb": "aguanta la posició",
-      "hint": "PAT contra REG: sense risc"
+      "hint": "Sense cost d’energia ni risc: aguantes la posició (PAT contra REG)"
     },
     "k_bloca": {
       "cat": "GOALKEEPER",
@@ -310,6 +310,20 @@
       "verb": "fa la Canonada",
       "hint": "Dante: tir de molt lluny",
       "effect": "XUT_ATURADOR"
+    },
+    "x_aixeca": {
+      "cat": "SHOOT",
+      "kind": "shot",
+      "name": "Aixeca i pica",
+      "stat": [
+        "XUT",
+        "REG"
+      ],
+      "cost": 110,
+      "mult": 1.12,
+      "foul": 0,
+      "verb": "aixeca la pilota amb l’estic i la pica a l’aire",
+      "hint": "Aixeca la pilota i la pica a l’aire: supera el porter"
     }
   },
   "counter": {
@@ -377,6 +391,11 @@
       "k_bloca": -10,
       "k_desvia": 0,
       "k_gran": 5
+    },
+    "x_aixeca": {
+      "k_bloca": 10,
+      "k_desvia": 5,
+      "k_gran": -15
     }
   }
 }

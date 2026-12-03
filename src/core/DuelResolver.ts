@@ -115,7 +115,7 @@ export function puntRebotTanca(att: Jugador): { x: number; y: number; vx: number
   return { x, y: tancaY, vx: (rng() * 2 - 1) * 1.5, vy: -cap * (tune.fora_vel_rebot + rng() * 2) };
 }
 /** Alçada típica de cada xut (0 = arran de terra, 1 = escaire): decideix si el porter para amb la cama o amb el braç. */
-const ALCADA_XUT: Record<string, number> = { x_ras: 0.15, x_pati: 0.1, xut_forcat: 0.4, x_slap: 0.5, x_cullera: 0.85 };
+const ALCADA_XUT: Record<string, number> = { x_ras: 0.15, x_pati: 0.1, xut_forcat: 0.4, x_slap: 0.5, x_cullera: 0.85, x_aixeca: 0.9 };
 /** Alçada d'un xut concret: la típica del tipus ± `parada_alcada_variacio` (rng), limitada a 0..1. */
 export function alcadaXut(base: string): number {
   const v = tune.parada_alcada_variacio;
