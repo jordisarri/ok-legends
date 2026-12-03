@@ -53,6 +53,14 @@ const SONS: Record<string, () => void> = {
   alerta: () => { nota(440, 0.12, 'square', 0.2); nota(880, 0.2, 'square', 0.2, 0.1); soroll(0.3, 300, 3000, 0.25); },
   whoosh: () => soroll(0.26, 300, 3200, 0.22), xoc: () => { soroll(0.2, 1800, 200, 0.5); nota(120, 0.2, 'sine', 0.5, 0, 40); },
   cop: () => { soroll(0.045, 5200, 1800, 0.6); nota(1450, 0.03, 'square', 0.22, 0, 700); nota(210, 0.09, 'triangle', 0.4, 0, 90); soroll(0.22, 2600, 600, 0.18, 0.03); },   // cop sec de la fusta contra la pilota + aire
+  /** Cop fort (xut potent o especial): crac sec + cos greu que retruny. */
+  copFort: () => { soroll(0.05, 6200, 1500, 0.7); nota(1600, 0.035, 'square', 0.26, 0, 600); nota(140, 0.18, 'triangle', 0.55, 0, 45); nota(70, 0.3, 'sine', 0.5, 0.01, 40); soroll(0.3, 3000, 400, 0.25, 0.03); },
+  /** Toc suau (passada): una frecada seca de l'estic sense el cos del xut. */
+  copSuau: () => { soroll(0.03, 4200, 2200, 0.32); nota(900, 0.025, 'square', 0.1, 0, 500); nota(260, 0.06, 'triangle', 0.22, 0, 120); },
+  /** Entrada: patí i cos que llisquen i xoquen. */
+  tacle: () => { soroll(0.28, 2400, 300, 0.4); nota(110, 0.2, 'sine', 0.5, 0.05, 40); soroll(0.08, 1500, 200, 0.5, 0.12); },
+  /** Ovació de la graderia: soroll de fons que puja i baixa. */
+  ovacio: () => { soroll(1.6, 500, 1900, 0.3); soroll(1.2, 900, 3000, 0.18, 0.2); [0, 0.15, 0.3].forEach(d => nota(1320, 0.12, 'triangle', 0.12, d)); },
   fusta: () => { nota(190, 0.1, 'square', 0.22, 0, 100); soroll(0.08, 900, 300, 0.3); },
   xiulet: () => xiuletReal(0.95),                                                            // sacada: un xiulet llarg i ple
   xiulet_falta: () => xiuletReal(0.6, 0, 1.03),                                             // falta: més sec i una mica més agut

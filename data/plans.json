@@ -1,5 +1,5 @@
 {
-  "_desc": "Guions de plans de les cinemàtiques (estil Captain Tsubasa 4). Cada jugada és una llista de plans curts, sense clics entre ells. `pla` és el tipus de pla que dibuixa ui/TopCinematicView; `dur` són els segons (es multipliquen per `plans_ritme` de config.json); `narra` és la clau de la frase del narrador (ui/Guio.ts): xut → crit, fa, bolaVa, porterResp, final; passada → mira, passa, vaPer, final; regat → avanca, troba, fa, final; o buida (cap frase nova). El darrer pla és sempre `resultat`. Referència: docs/ok-legends/REFERENCIA_TSUBASA4.md",
+  "_desc": "Guions de plans de les cinemàtiques (estil Captain Tsubasa 4). Cada jugada és una llista de plans curts, sense clics entre ells. `pla` és el tipus de pla que dibuixa ui/TopCinematicView; `dur` són els segons (es multipliquen per `plans_ritme` de config.json); `narra` és la clau de la frase del narrador (ui/Guio.ts): xut → crit, fa, bolaVa, porterResp, final; passada → mira, passa, vaPer, final; regat → avanca, troba, fa, final; o buida (cap frase nova). Plans condicionals (Plans.ts): `defensor` només si hi ha defensor de camp amb una acció de defensa, `no_arriba` només als xuts especials amb un rival a prop, `arbitre` s'afegeix al final si hi ha falta. `gol` són els plans de la celebració del gol (flag plans_gol). El darrer pla és sempre `resultat`. Referència: docs/ok-legends/REFERENCIA_TSUBASA4.md `pilota` són els plans del duel per la pilota solta o per una passada rival en vol (flag plans_pilota); `camp` és la vista de dalt de la passada amb la graderia inclinada. `factor_vol` multiplica la durada del vol de la pilota als beats antics (plans_xut a 0): xut potent = molt ràpid, cullera = lent.",
   "xut": {
     "normal": [
       {
@@ -21,6 +21,11 @@
         "pla": "cel",
         "dur": 1.4,
         "narra": "bolaVa"
+      },
+      {
+        "pla": "porter_cara",
+        "dur": 1.0,
+        "narra": "porterEspera"
       },
       {
         "pla": "porter",
@@ -45,6 +50,11 @@
         "narra": "fa"
       },
       {
+        "pla": "no_arriba",
+        "dur": 1.0,
+        "narra": "noArriba"
+      },
+      {
         "pla": "insert_bota",
         "dur": 0.9,
         "narra": ""
@@ -53,6 +63,11 @@
         "pla": "cel",
         "dur": 1.8,
         "narra": "bolaVa"
+      },
+      {
+        "pla": "porter_cara",
+        "dur": 1.2,
+        "narra": "porterEspera"
       },
       {
         "pla": "porter",
@@ -78,8 +93,18 @@
       "narra": "passa"
     },
     {
+      "pla": "defensor",
+      "dur": 0.9,
+      "narra": "defensa"
+    },
+    {
       "pla": "cel_passada",
-      "dur": 0.7,
+      "dur": 0.5,
+      "narra": ""
+    },
+    {
+      "pla": "camp",
+      "dur": 0.9,
       "narra": ""
     },
     {
@@ -106,6 +131,11 @@
         "narra": "troba"
       },
       {
+        "pla": "defensor",
+        "dur": 0.9,
+        "narra": "defensa"
+      },
+      {
         "pla": "jugada",
         "dur": 1.1,
         "narra": "fa"
@@ -128,6 +158,11 @@
         "narra": "troba"
       },
       {
+        "pla": "defensor",
+        "dur": 0.9,
+        "narra": "defensa"
+      },
+      {
         "pla": "estrelles",
         "dur": 1.3,
         "narra": "fa"
@@ -143,5 +178,51 @@
         "narra": "final"
       }
     ]
+  },
+  "gol": [
+    {
+      "pla": "celebra",
+      "dur": 2.0,
+      "narra": ""
+    },
+    {
+      "pla": "cara_gol",
+      "dur": 1.4,
+      "narra": ""
+    },
+    {
+      "pla": "grada",
+      "dur": 1.8,
+      "narra": ""
+    }
+  ],
+  "arbitre": {
+    "pla": "arbitre",
+    "dur": 1.8,
+    "narra": "arbitre"
+  },
+  "pilota": [
+    {
+      "pla": "pilota_busca",
+      "dur": 0.9,
+      "narra": "pilotaBusca"
+    },
+    {
+      "pla": "pilota_disputa",
+      "dur": 1.0,
+      "narra": "pilotaDisputa"
+    },
+    {
+      "pla": "resultat",
+      "dur": 1.6,
+      "narra": "final"
+    }
+  ],
+  "factor_vol": {
+    "x_slap": 0.6,
+    "xut_forcat": 0.8,
+    "x_ras": 1.0,
+    "x_pati": 0.9,
+    "x_cullera": 1.3
   }
 }

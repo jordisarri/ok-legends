@@ -210,7 +210,7 @@ describe('bully (faceoff)', () => {
 });
 
 describe("pilota en vol: la narració no atura l'escena", () => {
-  it("un xut avança sol pla a pla i ignora els clics mentre la pilota vola; el resultat va sol", () => {
+  it("un xut avança sol pla a pla; un clic salta al resultat i el resultat va sol", () => {
     nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
     iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
     const plans = state.cine.d.plans;
@@ -218,12 +218,21 @@ describe("pilota en vol: la narració no atura l'escena", () => {
     for (let b = 0; b < plans.length - 1; b++) {
       const pl = beatPla('shot', b, finalAuto(state.cine), state.cine.d);
       expect(state.cine.beat).toBe(b); expect(pl.auto).toBe(true); expect(pl.dur).toBeCloseTo(plans[b].dur, 5);
-      state.cine.complet = true; avancaCinematica(); expect(state.cine.beat).toBe(b);      // un clic no fa res
       for (let t = 0; t < pl.dur + 0.05; t += 1 / 60) pasPartit(1 / 60);
     }
     expect(state.cine.beat).toBe(plans.length - 1); expect(plans[plans.length - 1].pla).toBe('resultat');
     for (let i = 0; i < 900 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);
     expect(state.mode).not.toBe('CINEMATICA');                                              // el resultat no espera cap clic
+  });
+  it("un clic durant un xut salta al pla del resultat, i un altre clic acaba la jugada", () => {
+    nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
+    iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
+    const res = state.cine.d.plans.findIndex((q: any) => q.pla === 'resultat');
+    avancaCinematica(); expect(state.cine.beat).toBe(res); avancaCinematica(); expect(state.mode).not.toBe('CINEMATICA');
+  });
+  it("la celebració del gol es pot saltar amb un clic", () => {
+    nou(1); golMarcat(0, false); expect(state.cine.kind).toBe('goal'); avancaCinematica(); pasPartit(1 / 60);
+    expect(state.cine === null || state.cine.kind !== 'goal').toBe(true);
   });
   it('amb plans_xut a 0, el xut torna als 5 beats antics', () => {
     const v = CONFIG.plans_xut.value; CONFIG.plans_xut.value = 0;
@@ -357,6 +366,8 @@ describe('pilota solta i orientació', () => {
     comprovaPilotaSolta(); expect(state.duel.pas).toBe(true);
     expect(menuPilota(state.duel).items.map((i: any) => i.label)).toContain('Intercepta la passada');
     CONFIG.variance.value = 0; meu.stats.ENT = meu.stats.BLQ = 99; resolPilota(state.duel, 'intercepta');
+    expect(state.mode).toBe('CINEMATICA'); expect(state.cine.d.plans.map((q: any) => q.pla)).toEqual(['pilota_busca', 'pilota_disputa', 'resultat']);   // la pilota solta es resol amb una cinemàtica curta
+    for (let i = 0; i < 2000 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);
     expect(state.mode).toBe('PATINATGE'); expect(state.ball.carrier).toBe(meu); expect(state.duelCool).toBeGreaterThan(0);
   });
   it("qui recupera la pilota queda encarat cap a la porteria rival i el portador no es gira en moure's enrere", () => {

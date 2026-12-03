@@ -1,5 +1,6 @@
 import { tune } from './rt';
 import { ACT } from '../data/accions';
+import dadesPlans from '../../data/plans.json';
 
 /**
  * Pla d'un beat d'una jugada: si el beat avança SOL i quant dura, o si espera el clic del jugador.
@@ -13,9 +14,9 @@ import { ACT } from '../data/accions';
  */
 export interface BeatPla { auto: boolean; dur: number }
 
-/** Durada de cada beat que avança sol, en segons (data-driven: `beat_auto_s`, `vol_*_s` a data/config.json). L'últim beat (el resultat) no hi és: espera clic, tret de `finalAuto`. */
 /** Velocitat de la pilota segons el xut: la durada del vol es multiplica per aquest factor (xut potent = molt ràpid, cullera = lent i aixecat). */
-const FACTOR_VOL: Record<string, number> = { x_slap: 0.6, xut_forcat: 0.8, x_ras: 1.0, x_pati: 0.9, x_cullera: 1.3 };
+const FACTOR_VOL: Record<string, number> = dadesPlans.factor_vol;   // data/plans.json
+/** Durada de cada beat que avança sol, en segons (data-driven: `beat_auto_s`, `vol_*_s` a data/config.json). L'últim beat (el resultat) no hi és: espera clic, tret de `finalAuto`. */
 function durades(kind: string, d?: any): number[] {
   if (d && d.plans) return d.plans.map((p: { dur: number }) => p.dur);   // jugada per plans (data/plans.json): cada pla duu la seva durada, tots avancen sols
   const b = tune.beat_auto_s;
@@ -31,5 +32,5 @@ export function finalAuto(c: any): boolean { return !!c && !!c.d && c.kind !== '
 export function beatPla(kind: string, beat: number, autoFinal = false, duel?: any): BeatPla {
   const llista = durades(kind, duel), dur = llista[beat];
   if (dur) return { auto: true, dur };
-  return autoFinal && beat === llista.length ? { auto: true, dur: tune.beat_auto_s * 1.4 } : { auto: false, dur: 0 };
+  return autoFinal && beat === llista.length ? { auto: true, dur: tune.beat_auto_s * tune.beat_final_factor } : { auto: false, dur: 0 };
 }

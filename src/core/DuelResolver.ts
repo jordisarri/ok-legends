@@ -152,4 +152,4 @@ export function expulsa(p: Jugador, card: string) {
 }
 
 /** Nombre de beats (frases del narrador amb la seva imatge) de la cinemàtica d'una jugada. */
-export function nombreBeats(d: any): number { const k = ACT[d.atkAct].kind; return d.plans ? d.plans.length : k === 'shot' ? 5 : 4; }
+export function nombreBeats(d: any): number { if (d.plans) return d.plans.length; const k = ACT[d.atkAct].kind; return k === 'shot' ? 5 : 4; }   // el duel per la pilota solta no té acció d'atac: només té plans

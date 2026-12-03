@@ -240,6 +240,42 @@
     "max": 1,
     "step": 1
   },
+  "plans_gol": {
+    "value": 1,
+    "min": 0,
+    "max": 1,
+    "step": 1
+  },
+  "plans_pilota": {
+    "value": 1,
+    "min": 0,
+    "max": 1,
+    "step": 1
+  },
+  "plans_min_s": {
+    "value": 0.5,
+    "min": 0.2,
+    "max": 1,
+    "step": 0.1
+  },
+  "plans_noarriba_radi": {
+    "value": 9,
+    "min": 3,
+    "max": 20,
+    "step": 1
+  },
+  "plans_gol_fallback_s": {
+    "value": 2.6,
+    "min": 1,
+    "max": 6,
+    "step": 0.2
+  },
+  "beat_final_factor": {
+    "value": 1.4,
+    "min": 0.5,
+    "max": 3,
+    "step": 0.1
+  },
   "plans_ritme": {
     "value": 1,
     "min": 0.5,

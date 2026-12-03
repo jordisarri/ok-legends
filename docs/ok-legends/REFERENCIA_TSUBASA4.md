@@ -261,14 +261,28 @@ Cada punt: captura a `production/qa/evidence/` com demana `CLAUDE.md` (UI i Visu
   Regat: `avanca`, `troba`, `jugada` i `resultat`; el regat especial afegeix el pla `estrelles` (fons de camp d'estrelles amb la pose del regat).
   Flags `plans_passada` i `plans_regat` (0 = beats antics). Evidència: `passada-ok-*`, `passada-tallada-*`, `regat-ok-*`, `regat-especial-*` a
   `production/qa/evidence/`. 71 tests passen.
-- **PENDENT:** tacle, bloqueig, aturada amb cara del porter, falta/penal, pilota solta, celebració del gol com a pla, àrbitre, rellotge
-  congelat (ara ja s'atura en cinemàtica), so de cop revisat, fons de camp vist de dalt i graderia inclinada.
+- **FET — tacle, bloqueig i marcatge** (2026-12-03): pla `defensor` (franja amb el nom de l'acció: entrada vermella, bloqueig blau, marcatge verd) després de `troba`
+  al regat i de `passa` a la passada, només si hi ha un defensor de camp amb acció `d_*`. Tacle = llisca, bloqueig = salt amb línies que es tanquen, marcatge = pas lateral.
+- **FET — aturada amb la cara del porter**: pla `porter_cara` (franja blava, primer pla de cara) entre `cel` i `porter` a tots els xuts. El jugador només
+  decideix el porter en el menú d'acció davant d'un xut rival (`menuPorter`); la resta és automàtic.
+- **FET — defensor que «no arriba»**: pla `no_arriba` als xuts especials si hi ha un rival de camp (`d.noArriba`): es llança sobre línies de velocitat i cau.
+- **FET — celebració del gol per plans** (`gol` a `plans.json`, flag `plans_gol`): `celebra` (golejador i dos companys saltant), `cara_gol` (franja groga) i `grada`
+  (afició dibuixada amb confeti). Total 5,2 s.
+- **FET — àrbitre**: si hi ha falta, la jugada acaba amb el pla `arbitre` (FALTA!, qui l'ha comesa, targeta i PENAL!/LLIURE DIRECTE!); el retrat de l'àrbitre surt al narrador.
+- **FET — rellotge congelat**: el rellotge només baixa patinant; en duel, menú i cinemàtica és aturat (test «el rellotge del partit només baixa patinant»).
+- Evidència: `tacle-*`, `bloqueig-*`, `marcatge-*`, `passada-bloqueig-*`, `xut-especial-*`, `falta-penal-*`, `gol-*` a `production/qa/evidence/`. 77 tests.
+- **FET — pilota solta per plans** (`pilota` a `plans.json`, flag `plans_pilota`): `pilota_busca`, `pilota_disputa` (estic contra estic, carrera o intercepció segons l'opció triada) i `resultat`; el resultat s'aplica en acabar la cinemàtica (`aplicaPilota`).
+- **FET — vista de dalt amb graderia inclinada**: pla `camp` a la passada (entre `cel_passada` i `vol`): pista en planta amb tots els jugadors, el camí de la pilota i dues graderies en diagonal.
+- **FET — sons de cop revisats**: `copFort` (xut especial), `cop` (xut), `copSuau` (passada), `tacle`, `parada` al bloqueig, `xoc` a la disputa de la pilota i `ovacio` a la graderia del gol.
+- **FET — revisió d'art i jugabilitat (2026-12-03):** un clic salta al pla `resultat` (i un altre acaba la jugada); la celebració del gol també es pot saltar; `plans_ritme` invàlid ja no penja el joc i cap pla baixa de `plans_min_s` (0,5 s); `no_arriba` només si el rival és a menys de `plans_noarriba_radi` (9 m); el pla `defensor` mai queda mut; el sostre del pavelló substitueix el cel; `insert_bota` gairebé a pantalla completa amb flaix; cares a sang amb el nom gran; graderia del gol amb l'afició il·lustrada del fons i silueta de fans. 86 tests.
+- **FET — acabats:** paleta única per significat (`PAL` a `TopCinematicView.ts`: atac taronja; entrada vermella, bloqueig blau, marcatge verd; fons de xut verd, especial fosc amb estrelles), franja d'acció amb el nom de la jugada als plans `cos`, `passa`, `jugada` i `defensor`, àrbitre il·lustrat al seu pla, tipus `Duel`/`ClauNarra` a `Plans.ts` i `Guio.ts`, i `factor_vol` (`plans.json`) i `beat_final_factor` (`config.json`) fora de `Beats.ts`.
+- **PENDENT:** res.
 - **Diferències respecte a Tsubasa 4 (conscients):** el cos és el nostre sprite frontal/lateral (no vist de dalt); la inserció de la bota és la mateixa
   imatge ampliada i retallada, no un dibuix a part; el pla del defensor que «no arriba» (xuts especials) encara no hi és.
 
 ### 5.6 Preguntes obertes
-- Volem el **rellotge congelat** (estil Tsubasa) o seguir amb el rellotge continu actual? Afecta tot el ritme.
-- El porter el controla el jugador (menú «GK») o és automàtic com ara?
+- ~~Rellotge congelat?~~ **Decidit (2026-12-03): congelat** en duel, menú i cinemàtica; baixa només patinant.
+- ~~Porter controlat pel jugador?~~ **Decidit (2026-12-03):** només decideix l'acció del porter quan el rival xuta; la resta és automàtic.
 - Quin nivell de **cares** per xut: només al principi, com al joc de referència, o també al porter i al defensor?
 - Volem també **Neo Cyclone** i altres colps amb nom, o un sol catàleg de colps (ja n'hi ha a `data/accions.json`)?
 

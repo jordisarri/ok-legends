@@ -3,43 +3,71 @@
 // com es dibuixa cada pla és cosa de ui/TopCinematicView.ts i el text d'ui/Guio.ts.
 import dades from '../../data/plans.json';
 import { ACT } from '../data/accions';
-import { tune } from './rt';
+import type { Duel, Jugador } from './types';
+import { state, tune } from './rt';
 
 /** Tipus de pla que sap dibuixar el visor superior. */
 export type TipusPla =
-  | 'cara' | 'cos' | 'insert_bota' | 'cel' | 'porter'             // xut
-  | 'busca' | 'passa' | 'cel_passada' | 'vol'                       // passada
+  | 'cara' | 'cos' | 'no_arriba' | 'insert_bota' | 'cel' | 'porter_cara' | 'porter'   // xut
+  | 'busca' | 'passa' | 'cel_passada' | 'camp' | 'vol'                // passada (camp = vista de dalt amb la graderia inclinada)
+  | 'pilota_busca' | 'pilota_disputa'                                // pilota solta o passada rival en vol
   | 'avanca' | 'troba' | 'estrelles' | 'jugada'                     // regat
-  | 'resultat';                                                      // el darrer pla de totes les jugades
+  | 'defensor'                                                       // passada i regat: la resposta del defensor (entrada, bloqueig o marcatge)
+  | 'resultat' | 'arbitre'                                           // el resultat; i, si hi ha falta, el pla de l'àrbitre que xiula
+  | 'celebra' | 'cara_gol' | 'grada';                                // celebració del gol
+/** Clau de la frase del narrador d'un pla (veure ui/Guio.ts); buida = sense frase nova. */
+export type ClauNarra = '' | 'crit' | 'fa' | 'bolaVa' | 'porterResp' | 'porterEspera' | 'noArriba' | 'mira' | 'passa' | 'vaPer' | 'avanca' | 'troba'
+  | 'defensa' | 'pilotaBusca' | 'pilotaDisputa' | 'arbitre' | 'final';
 /** Un pla d'una jugada: tipus, durada (s, ja amb el ritme aplicat) i clau de la frase del narrador (buida = sense frase nova). */
-export interface Pla { pla: TipusPla; dur: number; narra: string }
+export interface Pla { pla: TipusPla; dur: number; narra: ClauNarra }
 
 /** Cert si l'acció és especial (colp amb nom o xut potent): el cos va sobre línies de velocitat o estrelles i la jugada dura més. */
-export function xutEspecial(d: any): boolean { const A = ACT[d.atkAct]; return !!A && (!!A.sig || (A.base || d.atkAct) === 'x_slap'); }
+export function xutEspecial(d: Duel): boolean { const A = ACT[d.atkAct]; return !!A && (!!A.sig || (A.base || d.atkAct) === 'x_slap'); }
 
-/** Aplica el ritme global (`plans_ritme`, config.json) a un guió; cap pla dura menys de 0,3 s. */
-function escala(guio: Pla[]): Pla[] { const k = tune.plans_ritme; return guio.map(p => ({ pla: p.pla, dur: Math.max(0.3, p.dur * k), narra: p.narra })); }
+/** Aplica el ritme global (`plans_ritme`, config.json) a un guió; cap pla dura menys de `plans_min_s` (perquè la frase es pugui llegir) i un ritme invàlid (NaN, 0) val 1: una durada NaN deixaria la cinemàtica esperant un clic. */
+function escala(guio: Pla[]): Pla[] { const r = tune.plans_ritme, k = Number.isFinite(r) && r > 0 ? r : 1, min = Number.isFinite(tune.plans_min_s) ? tune.plans_min_s : 0.5; return guio.map(p => ({ pla: p.pla, dur: Math.max(min, p.dur * k), narra: p.narra })); }
+
+/** El rival de camp (no porter) més a prop de `p`, o `null`. */
+function rivalDeCampProper(p: Jugador): Jugador | null {
+  let m: Jugador | null = null, md = tune.plans_noarriba_radi;   // només si és a prop: si no, el narrador diria que talla un xut des de lluny
+  for (const q of state.players) { if (q.team === p.team || q.out || q.bench || q.keeper) continue; const dd = Math.hypot(q.x - p.x, q.y - p.y); if (dd <= md) { md = dd; m = q; } }
+  return m;
+}
+/** Cert si la jugada té un defensor de camp amb una acció de defensa de camp (entrada, bloqueig o marcatge): llavors té el pla `defensor`. */
+function teDefensor(d: Duel): boolean { return !!d.def && !d.def.keeper && String(d.defAct || '').startsWith('d_'); }
+/** Treu de la llista els plans condicionals que aquesta jugada no necessita. */
+function filtra(llista: Pla[], d: Duel): Pla[] {
+  return llista.filter(q => q.pla === 'defensor' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : true);
+}
 
 /**
  * Plans d'un xut, en ordre. Exemple: `plansXut(d)` → `[{ pla: 'cara', dur: 1.1, narra: 'crit' }, …, { pla: 'resultat', dur: 2.1, narra: 'final' }]`.
+ * Als xuts especials, si hi ha un rival de camp a prop surt el pla `no_arriba` (el defensor que intenta tallar-lo i no hi arriba); el rival queda a `d.noArriba`.
  */
-export function plansXut(d: any): Pla[] { return escala((xutEspecial(d) ? dades.xut.especial : dades.xut.normal) as Pla[]); }
-/** Plans d'una passada: busca el company, passa, el cel, el vol (on el defensor pot tallar) i el resultat. */
-export function plansPassada(_d: any): Pla[] { return escala(dades.passada as Pla[]); }
-/** Plans d'un regat: avança, es troba el defensor, (estrelles si és especial,) la jugada i el resultat. */
-export function plansRegat(d: any): Pla[] { return escala((xutEspecial(d) ? dades.regat.especial : dades.regat.normal) as Pla[]); }
+export function plansXut(d: Duel): Pla[] {
+  const esp = xutEspecial(d);
+  d.noArriba = esp ? rivalDeCampProper(d.att) : null;
+  return escala(filtra((esp ? dades.xut.especial : dades.xut.normal) as Pla[], d));
+}
+/** Plans d'una passada: busca el company, passa, (el defensor que respon,) el cel, el vol (on el defensor pot tallar) i el resultat. */
+export function plansPassada(d: Duel): Pla[] { return escala(filtra(dades.passada as Pla[], d)); }
+/** Plans d'un regat: avança, es troba el defensor, (la seva resposta,) (estrelles si és especial,) la jugada i el resultat. */
+export function plansRegat(d: Duel): Pla[] { return escala(filtra((xutEspecial(d) ? dades.regat.especial : dades.regat.normal) as Pla[], d)); }
 
 /**
  * Plans de la jugada `d` segons el seu tipus, o `null` si no en té (sacada) o si el seu interruptor (`plans_xut`, `plans_passada`, `plans_regat`
- * a config.json) és 0: llavors la jugada es conta amb els beats antics.
+ * a config.json) és 0: llavors la jugada es conta amb els beats antics. Si hi ha falta, s'hi afegeix al final el pla de l'àrbitre.
  */
-export function plansJugada(d: any): Pla[] | null {
+export function plansJugada(d: Duel): Pla[] | null {
   const k = ACT[d.atkAct]?.kind;
-  if (k === 'shot') return tune.plans_xut ? plansXut(d) : null;
-  if (k === 'pass') return tune.plans_passada ? plansPassada(d) : null;
-  if (k === 'dribble') return tune.plans_regat ? plansRegat(d) : null;
-  return null;
+  const llista = k === 'shot' ? (tune.plans_xut ? plansXut(d) : null) : k === 'pass' ? (tune.plans_passada ? plansPassada(d) : null) : k === 'dribble' ? (tune.plans_regat ? plansRegat(d) : null) : null;
+  if (llista && d.foul) llista.push(...escala([dades.arbitre as Pla]));
+  return llista;
 }
+/** Plans del duel per la pilota solta (o per una passada rival en vol): els dos hi van, es disputen la pilota i el resultat; `null` si `plans_pilota` és 0. */
+export function plansPilota(): Pla[] | null { return tune.plans_pilota ? escala(dades.pilota as Pla[]) : null; }
+/** Plans de la celebració d'un gol (celebra, cara del golejador, graderia), o `null` si `plans_gol` és 0 (llavors, la imatge única antiga). */
+export function plansGol(): Pla[] | null { return tune.plans_gol ? escala(dades.gol as Pla[]) : null; }
 
 /** Durada total d'una llista de plans (s). */
 export function duradaTotal(plans: Pla[]): number { return plans.reduce((s, p) => s + p.dur, 0); }

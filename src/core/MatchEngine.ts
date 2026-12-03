@@ -10,7 +10,7 @@ import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
 import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, puntRebotTanca } from './DuelResolver';
 import { beatPla, finalAuto } from './Beats';
-import { plansJugada } from './Plans';
+import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
 import { EQUIP, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE, kitPropi, kitRival, kitRivalTriat } from '../data/equipament';
@@ -239,7 +239,16 @@ export function resolPilota(d: Duel, id: string): void {
   else if (id === 'arriba') { va = sua(a, 'PAT'); vr = sua(r, 'PAT'); }
   else { va = sua(a, 'REG'); vr = sua(r, 'REG'); }
   const guanya = va >= vr, w: Jugador = guanya ? a : (recv && id === 'intercepta' ? recv : r), l: Jugador = guanya ? r : a;
-  state.duel = null; state.menu = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown; donaGracia(tune.gracia_jugada_s);
+  const plans = plansPilota();
+  if (!plans) { aplicaPilota(d, id, guanya, w, l); return; }
+  // cinemàtica curta: van a per la pilota, se la disputen i surt qui se l'endú; el resultat s'aplica en acabar
+  d.plans = plans; d.win = guanya; d.guanyador = w; d.opcio = id; state.menu = null; state.mode = 'CINEMATICA';
+  state.cine = { kind: 'pilota', t: 0, d, beat: 0, bt: 0, nBeats: plans.length, complet: false, forcaText: false, despres: () => aplicaPilota(d, id, guanya, w, l) };
+}
+/** Aplica el resultat del duel per la pilota: qui guanya arriba a la pilota i se l'endú; qui perd es queda uns instants a terra. */
+function aplicaPilota(d: Duel, id: string, guanya: boolean, w: Jugador, l: Jugador): void {
+  const a = d.att, b = state.ball;
+  state.cine = null; state.duel = null; state.menu = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown; donaGracia(tune.gracia_jugada_s);
   w.x = clamp(b.x, 1, 19); w.y = clamp(b.y, 1.2, 38.8); // qui guanya arriba a la pilota; qui perd es queda uns instants a terra
   l.stun = 0.8; l.noPick = 0.8;
   donaBola(w);
@@ -289,7 +298,8 @@ export function golMarcat(equip: number, perPati: boolean) {
   }
   emet('GOL', { equip, score: state.score.slice() });
   state.mode = 'CINEMATICA';
-  state.cine = { kind: 'goal', t: 0, dur: 2.6, team: equip, scorer: state.lastShooter && state.lastShooter.team === equip ? state.lastShooter : jugadorsPista(equip)[0], despres: () => {
+  const plansG = plansGol();   // celebració per plans (celebra, cara del golejador, graderia) o, amb plans_gol a 0, la imatge única antiga
+  state.cine = { kind: 'goal', t: 0, dur: plansG ? duradaTotal(plansG) : tune.plans_gol_fallback_s, plans: plansG, team: equip, scorer: state.lastShooter && state.lastShooter.team === equip ? state.lastShooter : (jugadorsPista(equip)[0] ?? state.teams[equip].players[0]), despres: () => {
     if (state.golden) { acabaPartit(); return; }
     sacadaOficial(1 - equip, 'gol');
   } };
@@ -409,7 +419,15 @@ export function pasCinematica(dt: number) {
  * la mostra sencera; si ja és completa, passa al beat següent (o acaba la jugada).
  */
 export function avancaCinematica() {
-  const c = state.cine; if (!c || !c.d) return;
+  const c = state.cine; if (!c) return;
+  if (c.kind === 'goal') { c.t = c.dur; return; }   // la celebració del gol es pot saltar amb un clic
+  if (!c.d) return;
+  if (c.d.plans) { // jugada per plans: un clic salta al pla del resultat; allà, un altre clic salta el que quedi (el resultat i l'àrbitre)
+    const res = c.d.plans.findIndex((q: { pla: string }) => q.pla === 'resultat');
+    if (res > c.beat) { c.beat = res; c.bt = 0; c.complet = false; c.forcaText = false; emet('BEAT'); return; }
+    if (c.beat >= c.nBeats - 1 || c.complet) passaBeat(c); else c.forcaText = true;
+    return;
+  }
   if (beatPla(c.kind, c.beat, finalAuto(c), c.d).auto) { if (c.beat >= c.nBeats - 1) passaBeat(c); return; } // pilota en vol: ni s'atura ni s'accelera; el beat del resultat, que va sol, sí que es pot saltar amb un clic
   if (!c.complet) { c.forcaText = true; return; }
   passaBeat(c);
