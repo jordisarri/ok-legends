@@ -31,6 +31,7 @@ export class MatchScene extends Phaser.Scene {
   private ovG!: Phaser.GameObjects.Graphics; private ovT: Phaser.GameObjects.Text[] = [];
   private ovT0 = 0;
   private joystick!: Joystick;
+  private bullyG!: Phaser.GameObjects.Graphics; private bullyT!: Phaser.GameObjects.Text;
   /** Cert si el dit actual ha començat sobre un botó (llavors no és joystick). */
   constructor() { super('match'); }
 
@@ -47,6 +48,7 @@ export class MatchScene extends Phaser.Scene {
     for (let i = 0; i < 9; i++) this.ovT.push(this.add.text(FX0 + W / 2, 0, '', estilText(8)).setOrigin(0.5).setDepth(1010));
     this.ovG.setPosition(FX0, 0);
     this.joystick = new Joystick(this);
+    this.bullyG = this.add.graphics().setDepth(950); this.bullyT = this.add.text(W / 2, 506, '', estilText(22)).setOrigin(0.5).setDepth(960);
     enganxaPunter(this);
   }
 
@@ -152,6 +154,16 @@ export class MatchScene extends Phaser.Scene {
     this.narr.dibuixa(cine);
     this.cameras.main.setScroll(this.juice.off.x - W / 2, this.juice.off.y - H / 2);
     this.joystick.dibuixa(state.mode === 'PATINATGE' && !this.ovl && joy.actiu && Math.hypot(joy.x - joy.x0, joy.y - joy.y0) > 8 ? joy : null);
+    this.dibuixaBully(cine);
     this.dibuixaCapa();
+  }
+  /** Botó gran del minijoc del bully (a la part de baix; qualsevol toc compta): batega i es fa petit en prémer. */
+  private dibuixaBully(c: any): void {
+    const g = this.bullyG; g.clear();
+    if (!c || c.kind !== 'bully') { this.bullyT.setText(''); return; }
+    const r = 78 - c.puls * 10, cx = W / 2, cy = 506;
+    g.fillStyle(0x000000, 0.6); g.fillRect(0, 352, W, 288);
+    g.fillStyle(0x0a0f2c, 1); g.fillCircle(cx, cy + 6, r + 8); g.fillStyle(0xffe14a, 1); g.fillCircle(cx, cy, r); g.lineStyle(6, 0xffffff, 1); g.strokeCircle(cx, cy, r - 6);
+    this.bullyT.setText(T.bullyBoto).setPosition(cx, cy).setScale(1 - c.puls * 0.15).setColor('#0a0f2c');
   }
 }

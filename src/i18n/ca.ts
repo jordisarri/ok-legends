@@ -41,6 +41,7 @@ export const T: any = {
   },
   cartes: { blue: 'TARGETA BLAVA!', red: 'TARGETA VERMELLA!' },
   // banners a pantalla completa: títol i subtítol
+  bullyBoto: 'PREM!',
   banner: {
     anul: { t: 'GOL ANUL·LAT!', s: 'Regla del patí: lliure indirecte per al rival' },
     descans: { t: 'DESCANS', s: 'Final de la 1a part' },
@@ -49,6 +50,7 @@ export const T: any = {
     lliure: { t: 'LLIURE DIRECTE!', s: 'Des de 7,40 m' },
     penal: { t: 'PENAL!', s: 'Des de 5,40 m' },
     bully: { t: 'BULLY!', s: 'La bola es juga cara a cara' },
+    bullyPrem: { t: 'PREM PREM PREM!', s: 'Prem el botó tan de pressa com puguis per quedar-te la bola' },
     bullyGuanyat: { t: 'BULLY GUANYAT!', s: 'La bola és teva' },
     bullyPerdut: { t: 'BULLY PERDUT', s: 'La bola és del rival' },
   },

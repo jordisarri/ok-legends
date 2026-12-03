@@ -291,7 +291,7 @@ export class TopCinematicView {
   // ---------------------------------------------------------------- cinemàtiques per beats
   private cine(c: any): void {
     if (c.kind === 'goal') return this.cineGol(c);
-    if (c.kind === 'banner') return this.cineBanner(c);
+    if (c.kind === 'banner' || c.kind === 'bully') return this.cineBanner(c);
     this.dir = c.d.att.team === 0 ? 1 : -1;
     const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b, finalAuto(c), c.d), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
     if (c.d.plans) return this.cinePlans(c, b, p);   // jugada per plans (estil Captain Tsubasa 4)
@@ -1066,13 +1066,21 @@ export class TopCinematicView {
     if (jugs) { // bully: la pista, els dos jugadors cara a cara i la bola entre els estics
       const [a, r] = jugs, guanya = c.guanya;
       S.fons('pista', { scroll: 0 });
-      this.sp('att', a, guanya === a ? 'idle' : 'defensa', 150, yb, s); this.sp('def', r, guanya === r ? 'idle' : 'defensa', 270, yb, s, true);
-      const bx = guanya ? (guanya === a ? 150 + 56 : 270 - 56) : 210 + Math.sin(t * 16) * 3;
+      const joc = c.kind === 'bully', toc = joc ? c.toc : 0, ox = joc ? toc * 26 : 0;   // al minijoc els dos es belluguen amb la tira
+      this.sp('att', a, 'idle', 150 + ox + (joc ? Math.sin(t * 40) * c.puls * 2 : 0), yb, s); this.sp('def', r, 'idle', 270 + ox, yb, s, true);   // 'idle' té el cap en PNG
+      const bx = joc ? 210 + toc * 56 + Math.sin(t * 16) * 2 : guanya ? (guanya === a ? 150 + 56 : 270 - 56) : 210 + Math.sin(t * 16) * 3;
       this.bola(bx, yb + 2, 2.4);
     } else S.fons('color', { color: 0x0a0f2c });
     const y0 = jugs ? 40 : 130;
     S.gFront.fillStyle(parseInt(c.color.replace('#', ''), 16) || 0xffffff, 0.9); S.gFront.fillRect(S.ox, y0, W, 70);
     S.text('tit', Bn.t, W / 2, y0 + 35, 16, COL.blanc, { z: 4000, s: Math.min(1, 15 / Math.max(15, Bn.t.length)) * rebot(seg(t, 0, 0.3)) });
+    if (c.kind === 'bully') { // la tira de força: el teu color a l'esquerra, el del rival a la dreta; la marca blanca és qui va guanyant
+      const g = S.gFront, x0 = S.ox + 40, w = W - 80, y = 124, p = (c.toc + 1) / 2;
+      g.fillStyle(0x000000, 0.65); g.fillRoundedRect(x0 - 4, y - 4, w + 8, 26, 8);
+      g.fillStyle(0x4aa8ff, 1); g.fillRect(x0, y, w, 18); g.fillStyle(0xff6a6a, 1); g.fillRect(x0, y, w * p, 18);
+      g.fillStyle(0xffffff, 1); g.fillRect(x0 + w * p - 3, y - 6, 6, 30);
+      const rest = Math.max(0, c.dur - c.t); S.text('btemps', rest.toFixed(1), W / 2, y + 40, 10, COL.blanc, { z: 4000 });
+    }
   }
 
   /** Sons per beat; l'efecte visual només hi és als xuts especials i als gols. */

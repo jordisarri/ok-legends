@@ -56,7 +56,7 @@ export class Narrator {
   }
 
   dibuixa(c: any): void {
-    if (!c) { if (this.visible) this.mostra(false); return; }
+    if (!c || c.kind === 'bully') { if (this.visible) this.mostra(false); return; }   // al minijoc del bully el narrador calla: el botó ocupa el seu lloc
     if (!this.visible) this.mostra(true);
     const g = this.g; g.clear();
     const arb = this.arbitreParla(c);                                              // quan xiula, el retrat és el de l'àrbitre

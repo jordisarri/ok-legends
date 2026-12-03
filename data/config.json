@@ -448,6 +448,27 @@
     "step": 0.01,
     "desc": "Diferència relativa màxima entre atac i defensa en un regat perquè la jugada quedi embolicada i es faci bully (0 = mai)"
   },
+  "bully_dur_s": {
+    "value": 6,
+    "min": 3,
+    "max": 12,
+    "step": 0.5,
+    "desc": "Segons màxims del minijoc del bully (prémer el botó molts cops); si s'acaba el temps guanya qui va per davant"
+  },
+  "bully_toc": {
+    "value": 0.07,
+    "min": 0.02,
+    "max": 0.2,
+    "step": 0.01,
+    "desc": "Quant avança la tira del bully cada cop que el jugador prem el botó (0-1 és la tira sencera)"
+  },
+  "bully_rival": {
+    "value": 0.28,
+    "min": 0.05,
+    "max": 1,
+    "step": 0.01,
+    "desc": "Quant recula la tira del bully per segon pel rival (més alt = cal prémer més de pressa)"
+  },
   "pilota_solta_radi": {
     "value": 3,
     "min": 1.5,

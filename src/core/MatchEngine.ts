@@ -352,11 +352,22 @@ export function iniciaBully(x: number, y: number): void {
     const dd = Math.hypot(p.x - cx, p.y - cy); if (dd < 3) { p.x = clamp(cx + (p.x - cx) / (dd || 1) * 3.2, 1, 19); p.y = clamp(cy + (p.y - cy) / (dd || 1) * 3.2, 1, 39); }
   }
   state.stats.bullies = (state.stats.bullies || 0) + 1;
-  iniciaBanner({ clau: 'bully', dur: 1.6, color: '#ffe14a', jugs: [a, r], despres: () => {
-    const va = efectiva(a, 'REG') * (1 + (rng() * 2 - 1) * tune.variance), vr = efectiva(r, 'REG') * (1 + (rng() * 2 - 1) * tune.variance);
-    const guanya = va >= vr ? a : r; donaBola(guanya); state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown; donaGracia(tune.gracia_jugada_s);
-    iniciaBanner({ clau: guanya.team === 0 ? 'bullyGuanyat' : 'bullyPerdut', dur: 1.4, color: guanya.team === 0 ? '#7dffa8' : '#ff8a8a', jugs: [a, r], guanya });
+  iniciaBanner({ clau: 'bully', dur: 1.6, color: '#ffe14a', jugs: [a, r], despres: () => {   // després del bàner, el minijoc: el jugador prem el botó tan de pressa com pugui
+    const fi = (guanya: Jugador): void => {
+      donaBola(guanya); state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown; donaGracia(tune.gracia_jugada_s);
+      iniciaBanner({ clau: guanya.team === 0 ? 'bullyGuanyat' : 'bullyPerdut', dur: 1.4, color: guanya.team === 0 ? '#7dffa8' : '#ff8a8a', jugs: [a, r], guanya });
+    };
+    const forca = Math.max(0.8, Math.min(1.25, efectiva(r, 'REG') / Math.max(1, efectiva(a, 'REG'))));   // un rival més hàbil empeny una mica més fort
+    state.mode = 'CINEMATICA'; state.cine = { kind: 'bully', t: 0, dur: tune.bully_dur_s, toc: 0, puls: 0, forca, clau: 'bullyPrem', color: '#ffe14a', jugs: [a, r], fi: (g: boolean) => fi(g ? a : r) };
   } });
+}
+/** Un toc del botó del bully: la tira avança cap al jugador. */
+export function bullyToc(): void { const c = state.cine; if (c && c.kind === 'bully') { c.toc = Math.min(1, c.toc + tune.bully_toc); c.puls = 1; state.stats.bullyToc = (state.stats.bullyToc || 0) + 1; } }
+/** Un pas del minijoc del bully: el rival fa recular la tira (amb onades) i acaba en arribar a un extrem o quan s'acaba el temps (empat: guanya el rival). */
+function pasBully(dt: number): void {
+  const c = state.cine!; c.t += dt; c.puls = Math.max(0, c.puls - dt * 6);
+  c.toc = Math.max(-1, c.toc - tune.bully_rival * c.forca * (1 + 0.35 * Math.sin(c.t * 3.1)) * dt);
+  if (c.toc >= 1 || c.toc <= -1 || c.t >= c.dur) { const f = c.fi, g = c.toc > 0; state.cine = null; f(g); }
 }
 export function acabaPart() {
   if (state.half === 1) {
@@ -435,6 +446,7 @@ export function pasCinematica(dt: number) {
     else if (c.kind === 'sacada' && c.beat === 0 && c.d.att.team === 1 && c.bt >= tune.sacada_ia_s) passaBeat(c);   // la sacada de la IA és automàtica; la de l'usuari espera el seu toc
     return;
   }
+  if (c.kind === 'bully') return pasBully(dt);
   c.t += dt;
   if (c.kind === 'goal' && !c.clicat) { const espera = c.plans ? c.plans[0].dur : c.dur - 0.001; if (c.t >= espera) c.t = espera; return; }   // el gol es queda celebrant fins que el jugador fa clic
   if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
@@ -445,6 +457,7 @@ export function pasCinematica(dt: number) {
  */
 export function avancaCinematica() {
   const c = state.cine; if (!c) return;
+  if (c.kind === 'bully') { bullyToc(); return; }
   if (c.kind === 'goal') { // la celebració espera el clic del jugador: el primer surt de la celebració (segueixen la cara i la graderia), el segon la salta
     if (!c.clicat) { if (c.t >= tune.gol_clic_min_s) c.clicat = true; return; }
     c.t = c.dur; return;
