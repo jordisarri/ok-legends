@@ -1,0 +1,133 @@
+{
+ "cabells": [
+  {
+   "nom": "Calb",
+   "vol": 1.1,
+   "fil": -24,
+   "serrell": 0,
+   "puntes": 0,
+   "llargPuntes": 0.3,
+   "costat": 0.15,
+   "darrere": 0,
+   "calb": true
+  },
+  {
+   "nom": "Rapat",
+   "vol": 1.03,
+   "fil": -18,
+   "serrell": 0,
+   "puntes": 0,
+   "llargPuntes": 0.3,
+   "costat": 0.1,
+   "darrere": 0,
+   "png": "rapat"
+  },
+  {
+   "nom": "Curt despentinat",
+   "vol": 1.1,
+   "fil": -24,
+   "serrell": 0.2,
+   "puntes": 6,
+   "llargPuntes": 0.2,
+   "costat": 0.15,
+   "darrere": 0,
+   "png": "curt"
+  },
+  {
+   "nom": "Pentinat enrere",
+   "vol": 1.08,
+   "fil": -36,
+   "serrell": 0,
+   "puntes": 0,
+   "llargPuntes": 0.3,
+   "costat": 0.1,
+   "darrere": 0.25,
+   "png": "enrere"
+  },
+  {
+   "nom": "Mitja melena",
+   "vol": 1.15,
+   "fil": -24,
+   "serrell": 0.5,
+   "puntes": 0,
+   "llargPuntes": 0.3,
+   "costat": 0.7,
+   "darrere": 0.75,
+   "png": "melena"
+  }
+ ],
+ "barbes": [
+  {
+   "nom": "Sense barba",
+   "res": true,
+   "gruix": 0,
+   "llarg": 0,
+   "bigoti": false,
+   "perilla": false,
+   "galtes": 0
+  },
+  {
+   "nom": "Barba de 3 dies",
+   "gruix": 0.35,
+   "llarg": 0.1,
+   "bigoti": false,
+   "perilla": false,
+   "galtes": 0.3,
+   "png": "curta"
+  },
+  {
+   "nom": "Barba una mica més llarga",
+   "gruix": 0.85,
+   "llarg": 0.6,
+   "bigoti": true,
+   "perilla": false,
+   "galtes": 0.85,
+   "png": "llarga"
+  }
+ ],
+ "colors": [
+  "#1a1210",
+  "#3a2414",
+  "#5a3a22",
+  "#8a5a2e",
+  "#c89a4a",
+  "#d9d2c0",
+  "#8a2a1a",
+  "#2a2a38"
+ ],
+ "jugadors": {},
+ "pells": [
+  "#f8b068",
+  "#fcd0a8",
+  "#e8a878",
+  "#c98a56",
+  "#9a5e38",
+  "#6a3e24"
+ ],
+ "capes": {
+  "idle": {
+   "cap": [
+    20,
+    150,
+    215,
+    345
+   ]
+  },
+  "patina_cam_00": {
+   "cap": [
+    20,
+    160,
+    200,
+    330
+   ]
+  },
+  "esquena": {
+   "cap": [
+    15,
+    150,
+    200,
+    360
+   ]
+  }
+ }
+}

@@ -318,5 +318,5 @@ Cada punt: captura a `production/qa/evidence/` com demana `CLAUDE.md` (UI i Visu
 - Dorsals: el número es calcula amb l'origen real del sprite i l'escala de la textura.
 - El gol espera el clic sense text.
 
-### 5.5.5 Caps intercanviables
-Cos únic per a tots els jugadors + cap per codi segons la cara (veure `docs/ok-legends/CAPS.md`). Els moviments especials, lligats a una cara concreta, queden pendents.
+### 5.5.5 Constructor de cares
+Cos únic sense cap + cap buit vectorial + 10 cabells i 4 barbes per jugador, amb editor (`cares.html`); veure `docs/ok-legends/CAPS.md`. Els moviments especials, lligats a una cara concreta, queden pendents.

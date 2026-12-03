@@ -4,11 +4,13 @@
 import * as Phaser from 'phaser';
 import { recolorEquip } from './Recolor';
 import caps from '../../data/caps.json';
+import { posaCap, type Aspecte } from './CapsVector';
+import { URLS_CAPES, teCapesPng, caixaCap, tintaCapa, tintaPell } from './CapesPng';
 
 /** URL de cada PNG: «idle», «porter_idle», «porteria_34», «fons_pavello»... (Vite els resol i els empaqueta). */
 const FITXERS = import.meta.glob('../../assets/art/manga/**/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const IMATGES: Record<string, string> = {};
-for (const [cami, url] of Object.entries(FITXERS)) { if (cami.includes('/jugador_v/')) continue;   // els caps de les altres cares ja són a caps/ (veure tools/sprites/cabs.py)
+for (const [cami, url] of Object.entries(FITXERS)) { if (cami.includes('/jugador_v/') || cami.includes('/caps/')) continue;   // obsolets: els caps ara són vectorials (ui/CapsVector.ts)
    const nom = (cami.split('/').pop() as string).replace('.png', ''); IMATGES[cami.includes('/fons/') ? 'fons_' + nom : nom] = url; }
 
 /** Mida lògica d'un quadre PNG i píxels de PNG per unitat lògica. */
@@ -96,26 +98,41 @@ export function posicioNumero(pose: string, cara = 0): [number, number] | null {
 }
 
 /** Afegeix al carregador de Phaser tots els PNG (es crida a BootScene.preload). */
-export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); }
+export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); for (const [k, url] of Object.entries(URLS_CAPES)) loader.image(k, url); }
 export const teImatges = (): boolean => Object.keys(IMATGES).length > 0;
 
 type Kit = { shirt: string; shorts: string; sock: string; keeper: string; hair?: string; skin?: string };
 /** Textura d'un PNG recolorada amb l'equipació `kit` (es crea la primera vegada i es guarda). */
-export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, cara = 0): string {
-  const dc = (caps.poses as Record<string, { v: string; x: number; y: number; w: number; a: number }>)[nom], sc = `png_sc_${nom}`;
-  const ambCap = !!dc && scene.textures.exists(sc);   // cos sense cap + el cap de la cara del jugador (si falta aquesta cara en aquesta vista, el de la cara 0)
-  const capClau = ambCap ? [`png_cap_${cara}_${dc.v}`, `png_cap_0_${dc.v}`].find(k => scene.textures.exists(k)) : undefined;
-  const clau = `png_${nom}_${ambCap && capClau ? cara : 0}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.hair || ''}${kit.skin || ''}`.replace(/#/g, '');
+export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte?: { aspecte: Aspecte; clau: string }): string {
+  if (aspecte && teCapesPng(nom) && scene.textures.exists(`cares_${nom}_base`)) return texturaAmbCapes(scene, nom, kit, aspecte);   // cap calb del cos + capes PNG de cabell i barba
+  const dc = (caps.poses as Record<string, unknown>)[nom], sc = `png_sc_${nom}`;
+  const ambCap = !!dc && !!aspecte && scene.textures.exists(sc);   // cos sense cap (igual per a tothom) + el cap vectorial del jugador (ui/CapsVector.ts)
+  const clau = `png_${nom}_${ambCap ? aspecte!.clau : 'x'}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.hair || ''}${kit.skin || ''}`.replace(/#/g, '');
   if (scene.textures.exists(clau)) return clau;
-  const font = scene.textures.get(ambCap && capClau ? sc : 'png_' + nom).getSourceImage() as HTMLImageElement;
+  const font = scene.textures.get(ambCap ? sc : 'png_' + nom).getSourceImage() as HTMLImageElement;
   const cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
   const c = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D;
   c.drawImage(font, 0, 0);
-  if (ambCap && capClau) { // el cap s'escala al cabell de la pose i es posa pel seu punt d'ancoratge (rotació `a` opcional per pose)
-    const vi = (caps.vistes as Record<string, { ax: number; ay: number; w: number }>)[dc.v], img = scene.textures.get(capClau).getSourceImage() as HTMLImageElement, k = dc.w / vi.w;
-    c.save(); c.translate(dc.x, dc.y); c.rotate((dc.a * Math.PI) / 180); c.scale(k, k); c.imageSmoothingQuality = 'high'; c.drawImage(img, -vi.ax, -vi.ay); c.restore();
-  }
-  const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper, hair: kit.hair, skin: kit.skin }); c.putImageData(dades, 0, 0);
+  const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper, hair: ambCap ? undefined : kit.hair, skin: kit.skin }); c.putImageData(dades, 0, 0);
+  if (ambCap) posaCap(c, nom, { ...aspecte!.aspecte, samarreta: kit.shirt });   // el cap es dibuixa DESPRÉS del recolorat: el color dels cabells és el de cares.json
+  const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
+  (tex as any).customData = { u: cv.width / QUADRE / escalaExtra(nom), ox: 0.5, oy: BASE };
+  return clau;
+}
+/**
+ * Textura d'una pose amb art de cap en PNG: el cos amb el cap calb (recolorat amb l'equipació), la pell del cap tenyida, la barba i els cabells
+ * (aquests dos tenyits amb el color triat). Es guarda per equipació i aspecte.
+ */
+function texturaAmbCapes(scene: Phaser.Scene, nom: string, kit: Kit, aspecte: { aspecte: Aspecte; clau: string }): string {
+  const a = aspecte.aspecte, clau = `capes_${nom}_${aspecte.clau}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}`.replace(/#/g, '');
+  if (scene.textures.exists(clau)) return clau;
+  const font = scene.textures.get(`cares_${nom}_base`).getSourceImage() as HTMLImageElement;
+  const cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
+  const c = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D; c.drawImage(font, 0, 0);
+  const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper }); c.putImageData(dades, 0, 0);
+  if (a.pell) tintaPell(c, caixaCap(nom), a.pell);
+  const capa = (fitxer: string | undefined, color: string): void => { const k = fitxer ? `cares_${nom}_${fitxer}` : ''; if (k && scene.textures.exists(k)) c.drawImage(tintaCapa(scene.textures.get(k).getSourceImage() as HTMLImageElement, color), 0, 0); };
+  capa(a.barba.png ? `barba_${a.barba.png}` : undefined, a.color); capa(a.cabell.png ? `cabell_${a.cabell.png}` : undefined, a.color);
   const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
   (tex as any).customData = { u: cv.width / QUADRE / escalaExtra(nom), ox: 0.5, oy: BASE };
   return clau;

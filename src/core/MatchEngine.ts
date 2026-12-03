@@ -13,7 +13,8 @@ import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
-import { EQUIP, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE, kitPropi, kitRival, kitRivalTriat } from '../data/equipament';
+import { EQUIP, kitPropi, kitRival, kitRivalTriat, distanciaColor } from '../data/equipament';
+import { defecte, nomEquip, type Opcions, type EquipCfg } from './ConfigEquip';
 import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota } from './MenuModels';
 
 // Màquina d'estats del partit: PATINATGE (temps real al radar), DUEL (temps congelat, menú JRPG)
@@ -26,14 +27,14 @@ import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspeci
 
 /** Nom de l'equip i colors de l'equipació (samarreta, pantalons, mitgetes) triats al títol. */
 /** Opcions de la portada: nom i colors de l'equip propi i de l'equip rival (`rival.editat` = l'usuari hi ha tocat; si no, el rival s'adapta sol perquè no es confonguin). */
-export const OPCIONS = { name: T.nomPerDefecte, colors: { ...COLORS_PER_DEFECTE }, rival: { name: '', colors: { ...COLORS_RIVAL_DEFECTE }, editat: false } };
+export const OPCIONS: Opcions = defecte();
 
 /** Cua d'esdeveniments cap a la capa visual (tremolor, partícules, sons...). */
 
 // ---------------------------------------------------------------- jugadors i consultes
-export function creaEquip(idx: number, dades: any, kit: any, nom: string) {
+export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: EquipCfg) {
   const players = dades.players.map((d: any, i: number) => ({
-    id: idx * 10 + i, team: idx, i, role: d.role, name: d.name, number: d.number, cara: (d as any).cara ?? 0, personality: d.personality,
+    id: idx * 10 + i, team: idx, i, role: d.role, name: cfg?.jugadors[i]?.nom || d.name, nomBase: d.name, number: cfg?.jugadors[i]?.dorsal ?? d.number, look: cfg?.jugadors[i], cara: (d as any).cara ?? 0, personality: d.personality,
     stats: { ...d.stats }, stick: (EQUIP.sticks as any)[d.stick], skates: (EQUIP.skates as any)[d.skates],
     maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(),
     x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,
@@ -43,13 +44,27 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string) {
   }));
   return { idx, name: nom, kit, formation: dades.formation, players, fouls: 0, subTimer: 0 };
 }
+/**
+ * Equipacions del partit. L'equip propi juga amb la 1a. El rival, si no s'ha editat, tria sol la que contrasta més (`kitRival`); si s'ha editat,
+ * juga amb la seva 1a i canvia a la 2a si és massa semblant a la de l'usuari; si encara ho és, l'usuari passa a la seva 2a.
+ */
+export function triaEquipacions(o: Opcions) {
+  const prim = (c: any) => kitPropi(c), sega = (c: any, k: any) => kitPropi({ ...c, ...k });
+  let kit0: any = prim(o.colors);
+  if (!o.rival.editat) return { kit0, kit1: { ...kitRival(kit0.shirt, kit0.keeper), hair: o.rival.colors.hair } };
+  let kit1: any = kitRivalTriat(o.rival.colors);
+  if (distanciaColor(kit1.shirt, kit0.shirt) < 150) {
+    kit1 = { ...kitRivalTriat({ ...o.rival.colors, ...o.rival.segona }) };
+    if (distanciaColor(kit1.shirt, kit0.shirt) < 150) kit0 = sega(o.colors, o.segona);
+  }
+  return { kit0, kit1 };
+}
 /** Crea un partit nou. L'estat és un objecte pla (serialitzable) per facilitar tests i el port. */
 export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
-  const kit0 = kitPropi(OPCIONS.colors);
-  const t0 = creaEquip(0, TEAMS.alpicat, kit0, (OPCIONS.name || '').trim() || T.nomPerDefecte);
-  const kit1 = OPCIONS.rival.editat ? kitRivalTriat(OPCIONS.rival.colors) : { ...kitRival(kit0.shirt, kit0.keeper), hair: OPCIONS.rival.colors.hair };
-  const t1 = creaEquip(1, TEAMS.olimpic, kit1, (OPCIONS.rival.name || '').trim() || TEAMS.olimpic.name);
+  const { kit0, kit1 } = triaEquipacions(OPCIONS);
+  const t0 = creaEquip(0, TEAMS.alpicat, kit0, nomEquip(OPCIONS, 0), OPCIONS);
+  const t1 = creaEquip(1, TEAMS.olimpic, kit1, nomEquip(OPCIONS, 1), OPCIONS.rival);
   resetState({
     t: 0, mode: 'PATINATGE', half: 1, clock: tune.minuts_part * 60, tickT: 0, golden: false, goldenT: 0, playT: 0,
     score: [0, 0], teams: [t0, t1], players: [...t0.players, ...t1.players],

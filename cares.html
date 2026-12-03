@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><title>Constructor de cares · OK Legends</title>
+<style>
+ body{margin:0;background:#1b2030;color:#eef;font:13px system-ui,sans-serif;display:flex;gap:14px;padding:12px}
+ h2{margin:6px 0;font-size:14px;color:#ffd23f} fieldset{border:1px solid #445;margin:0 0 8px;padding:6px 8px;border-radius:6px}
+ canvas{background:#79a77a;border-radius:6px} label{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:2px 0}
+ input[type=range]{width:150px} select,button{background:#2b3350;color:#eef;border:1px solid #556;border-radius:4px;padding:3px 6px}
+ button{cursor:pointer} .fila{display:flex;gap:8px;flex-wrap:wrap} #estat{color:#7dff9a;min-height:1.2em}
+ table{border-collapse:collapse} td{padding:2px 4px} tr.sel{background:#33406a}
+</style></head>
+<body>
+<div id="esq" style="width:330px"></div>
+<div>
+ <h2>Cap (3 vistes)</h2><div class="fila"><canvas id="v_tq" width="300" height="300"></canvas><canvas id="v_front" width="300" height="300"></canvas><canvas id="v_esq" width="300" height="300"></canvas></div>
+ <h2>Sobre els cossos (les mateixes animacions per a tothom)</h2><canvas id="cossos" width="1000" height="260"></canvas>
+</div>
+<div id="dre" style="width:300px"></div>
+<script type="module" src="/src/editor/cares.ts"></script>
+</body></html>

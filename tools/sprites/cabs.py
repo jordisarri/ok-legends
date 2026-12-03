@@ -1,20 +1,14 @@
 #!/usr/bin/env python3
-"""Sistema de caps intercanviables: separa el cap del cos als sprites de jugador i desa els caps com a peces a part.
+"""Separa el cap del cos als sprites de jugador: esborra el cap original i desa on anava (data/caps.json).
+El cap nou el dibuixa el joc en vectors (src/ui/CapsVector.ts) amb els cabells i la barba de cada jugador.
 
 Ús:
-    python tools/sprites/cabs.py            # genera cossos sense cap, caps i data/caps.json
-    python tools/sprites/cabs.py --prova    # a més, desa un full de prova a production/qa/evidence/caps-prova.png
+    python tools/sprites/cabs.py
 
-Entrada (art existent, mai es modifica):
-    assets/art/manga/jugador/<pose>.png        els cossos base (la cara 0 és el cap que duen dibuixat)
-    assets/art/manga/jugador_v/<pose>_vN.png   les mateixes poses amb altres caps (cares 2, 3 i 4); només s'hi fa servir el cap
+Entrada (art existent, mai es modifica): assets/art/manga/jugador/<pose>.png (el cap original només serveix per localitzar-lo).
 Sortida:
-    assets/art/manga/cos/sc_<pose>.png         cos SENSE cap (el cap, el coll i els cabells s'esborren)
-    assets/art/manga/caps/cap_<cara>_<vista>.png   el cap de cada cara en cada vista (tq = tres quarts, front = de cara, esq = d'esquena)
-    data/caps.json                             on va el cap a cada pose (vista, centre i mida) i l'àncora de cada vista
-
-Així totes les animacions són el MATEIX cos per a tots els jugadors i només canvia el cap, que el joc enganxa per codi
-(src/ui/Sprites.ts, texturaEquip). Per afegir una cara nova: posar `cap_<cara>_<vista>.png` a la carpeta caps (veure docs/ok-legends/CAPS.md).
+    assets/art/manga/cos/sc_<pose>.png   cos SENSE cap (s'esborren el cap, el coll i els cabells)
+    data/caps.json                       per pose: vista del cap (tq, front o esq), centre x,y, mida w del cabell i rotació a (graus)
 Només fa servir numpy, scipy i Pillow.
 """
 import json, os, sys
@@ -24,9 +18,7 @@ from scipy import ndimage as ndi
 
 ARREL = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ART = os.path.join(ARREL, 'assets', 'art', 'manga')
-BASE, VARIANTS, COS, CAPS = [os.path.join(ART, d) for d in ('jugador', 'jugador_v', 'cos', 'caps')]
-CARES_DONANT = [2, 3, 4]                       # cares que es treuen de jugador_v (la 0 surt del cos base)
-VISTA_DONANT = {'tq': 'idle', 'front': 'patina_cam_00', 'esq': 'esquena'}   # pose de la qual es treu el cap de cada vista
+BASE, COS = [os.path.join(ART, d) for d in ('jugador', 'cos')]
 EXT_CARA = {'tq': 0.7, 'front': 0.7, 'esq': 0.25}   # fracció de l'alçada del cabell que el cap s'allarga cap avall (cara i coll)
 
 
@@ -78,10 +70,9 @@ def classes(im):
 
 
 def main():
-    prova = '--prova' in sys.argv
-    os.makedirs(COS, exist_ok=True); os.makedirs(CAPS, exist_ok=True)
+    os.makedirs(COS, exist_ok=True)
     poses = sorted(f[:-4] for f in os.listdir(BASE) if f.endswith('.png'))
-    dades = {'vistes': {}, 'poses': {}}; quadres = {}
+    dades = {'poses': {}}; quadres = {}
     for pose in poses:
         im = np.array(Image.open(os.path.join(BASE, pose + '.png')).convert('RGBA')); q = detecta_cabell(im)
         if not q: print('SENSE CAP:', pose); continue
@@ -92,41 +83,8 @@ def main():
         cos[..., 3] = ndi.binary_opening(cos[..., 3] > 0, structure=np.ones((2, 2))).astype(np.uint8) * cos[..., 3]
         Image.fromarray(cos).save(os.path.join(COS, f'sc_{pose}.png'))
         dades['poses'][pose] = {'v': v, 'x': round((q[0] + q[1]) / 2, 1), 'y': round((q[2] + q[3]) / 2, 1), 'w': q[1] - q[0], 'a': 0}
-    # caps: la regió del cap de cada vista, de la pose donant, tallada a cada cara
-    for vst, pose in VISTA_DONANT.items():
-        q, r, _ = quadres[pose]; w, h = q[1] - q[0], q[3] - q[2]
-        m = (int(0.35 * w), int(0.35 * h))                                   # marge: perruques més grans que el cabell base
-        c = (max(0, r[0] - m[0]), r[1] + m[0], max(0, r[2] - m[1]), r[3])    # el cap es talla per sota (coll) a la regió
-        dades['vistes'][vst] = {'ax': round((q[0] + q[1]) / 2 - c[0], 1), 'ay': round((q[2] + q[3]) / 2 - c[2], 1), 'w': w, 'pose': pose}
-        for cara in [0] + CARES_DONANT:
-            f = os.path.join(BASE, pose + '.png') if cara == 0 else os.path.join(VARIANTS, f'{pose}_v{cara}.png')
-            im = np.array(Image.open(f).convert('RGBA')); A, sam, guant = classes(im)
-            tall = im[c[2]:c[3], c[0]:c[1]].copy(); sm = sam[c[2]:c[3], c[0]:c[1]]; gu = guant[c[2]:c[3], c[0]:c[1]]
-            tall[sm | gu, 3] = 0                                              # sense samarreta ni guants
-            Image.fromarray(tall).save(os.path.join(CAPS, f'cap_{cara}_{vst}.png'))
     with open(os.path.join(ARREL, 'data', 'caps.json'), 'w', encoding='utf-8') as f: json.dump(dades, f, indent=1, ensure_ascii=False)
-    print(len(dades['poses']), 'poses,', len(dades['vistes']), 'vistes')
-    if prova: fullProva(dades)
-
-
-def fullProva(dades):
-    """Full de prova: unes quantes poses amb les 4 cares enganxades (el mateix que fa el joc)."""
-    triades = ['idle', 'patinac_03', 'xut_pala_carrega', 'anim_xut_lat_02', 'anim_xut_front_04', 'patina_cam_00', 'esquena', 'defensa', 'anim_intercepta_04', 'celebra']
-    sz = 256; fulla = Image.new('RGB', (len(triades) * sz, 4 * sz), (120, 170, 120))
-    for j, cara in enumerate([0] + CARES_DONANT):
-        for i, pose in enumerate(triades):
-            im = compon(pose, cara, dades).resize((sz, sz)); fulla.paste(im, (i * sz, j * sz), im)
-    os.makedirs(os.path.join(ARREL, 'production', 'qa', 'evidence'), exist_ok=True)
-    fulla.save(os.path.join(ARREL, 'production', 'qa', 'evidence', 'caps-prova.png'))
-
-
-def compon(pose, cara, dades):
-    """Pose amb el cap de la cara: cos sense cap + cap escalat al cabell de la pose (versió Python del que fa Sprites.ts)."""
-    cos = Image.open(os.path.join(COS, f'sc_{pose}.png')).convert('RGBA'); p = dades['poses'][pose]; vi = dades['vistes'][p['v']]
-    cap = Image.open(os.path.join(CAPS, f"cap_{cara}_{p['v']}.png")).convert('RGBA'); k = p['w'] / vi['w']
-    cap = cap.resize((max(1, round(cap.width * k)), max(1, round(cap.height * k))), Image.LANCZOS)
-    cos.alpha_composite(cap, (round(p['x'] - vi['ax'] * k), round(p['y'] - vi['ay'] * k))) if round(p['x'] - vi['ax'] * k) >= 0 and round(p['y'] - vi['ay'] * k) >= 0 else cos.paste(cap, (round(p['x'] - vi['ax'] * k), round(p['y'] - vi['ay'] * k)), cap)
-    return cos
+    print(len(dades['poses']), 'poses')
 
 
 if __name__ == '__main__': main()

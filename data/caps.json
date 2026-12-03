@@ -1,24 +1,4 @@
 {
- "vistes": {
-  "tq": {
-   "ax": 84.5,
-   "ay": 59.0,
-   "w": 89,
-   "pose": "idle"
-  },
-  "front": {
-   "ax": 80.5,
-   "ay": 56.0,
-   "w": 85,
-   "pose": "patina_cam_00"
-  },
-  "esq": {
-   "ax": 72.5,
-   "ay": 61.5,
-   "w": 77,
-   "pose": "esquena"
-  }
- },
  "poses": {
   "anim_corre_cam_00": {
    "v": "front",
