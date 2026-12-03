@@ -54,6 +54,21 @@ PUNTA.xut_front_carrega = [280, 468]; PUNTA.xut_front_copeja = [295, 464]; PUNTA
 const ESCALA_EXTRA: Record<string, number> = { passada: 1.3, xut_pala_copeja: 1.3, regat: 1.15, entrada: 1.4, intercepta: 1.4, xut_front_carrega: 1.11, xut_front_copeja: 1.11 };
 // el cicle de patinar de cara està desat al 90 % perquè el balanceig no surti del quadre
 for (let i = 0; i < 12; i++) ESCALA_EXTRA[`patina_cam_${String(i).padStart(2, '0')}`] = 1.11;
+// animacions per fotogrames (spritesheets `anim_<nom>_00..07`): escala per fotograma perquè la figura faci la mateixa alçada aparent que la resta
+const ESCALA_ANIM: Record<string, number[]> = {
+  corre_cam: [1.35, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35, 1.35], xut_lat: [1.45, 1.45, 1.5, 1.6, 1.6, 1.6, 1.6, 1.6],
+  xut_front: [1.6, 1.55, 1.4, 1.45, 1.5, 1.5, 1.5, 1.5], passa: [1.45, 1.5, 1.55, 1.6, 1.6, 1.55, 1.45, 1.45], intercepta: [1.15, 1.2, 1.75, 1.75, 1.75, 1.75, 1.75, 1.75],
+};
+/** Punta de l'estic (px del PNG de 512, cara base) a cada fotograma de les animacions: on es dibuixa la pilota. */
+const PUNTA_ANIM: Record<string, [number, number][]> = {
+  corre_cam: [[272, 434], [392, 403], [284, 437], [272, 412], [413, 419], [284, 438], [251, 403], [272, 434]],
+  xut_lat: [[144, 149], [160, 135], [207, 106], [132, 337], [429, 414], [425, 409], [424, 408], [424, 408]],
+  xut_front: [[365, 84], [286, 73], [70, 372], [267, 465], [282, 464], [283, 464], [283, 464], [283, 464]],
+  passa: [[494, 386], [449, 422], [325, 471], [172, 471], [141, 446], [372, 472], [500, 311], [500, 312]],
+  intercepta: [[421, 482], [418, 454], [398, 386], [471, 366], [476, 364], [476, 364], [476, 364], [476, 364]],
+};
+for (const [n, v] of Object.entries(ESCALA_ANIM)) v.forEach((k, f) => { ESCALA_EXTRA[`anim_${n}_${String(f).padStart(2, '0')}`] = k; });
+for (const [n, v] of Object.entries(PUNTA_ANIM)) v.forEach((t, f) => { PUNTA[`anim_${n}_${String(f).padStart(2, '0')}`] = t; });
 export const escalaExtra = (nom: string): number => ESCALA_EXTRA[nom.replace(/_v\d+$/, '')] ?? 1;
 /** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
 export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {

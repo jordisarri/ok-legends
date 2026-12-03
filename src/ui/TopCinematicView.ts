@@ -395,7 +395,7 @@ export class TopCinematicView {
       this.camN(lerp(-9, 4, e), lerp(1.5, 1.1, e), lerp(P0.x + 70, 235, e), lerp(275, 262, e));
       this.spn('att', att, this.anim('passa', 1, 'passada'), P0.x, P0.y, P0.s, 1);   // es queda al final de l'animació (sense tornar a 'idle')
       if (tg) this.spn('tg', tg, this.cadencia(3), P1.x, P1.y, P1.s, 1);
-      if (def && tall && p > 0.5) { const k = ease(seg(p, 0.5, 0.88)); this.spn('def', def, k > 0.15 ? pInt : 'defensa', lerp(dpos.x, posLl.x, k), lerp(dpos.y, posLl.y, k), dpos.s, -1); }   // es llança just abans que hi arribi la pilota
+      if (def && tall && p > 0.5) { const k = ease(seg(p, 0.5, 0.88)); this.spn('def', def, k > 0.1 ? this.anim('intercepta', k, pInt) : 'defensa', lerp(dpos.x, posLl.x, k), lerp(dpos.y, posLl.y, k), dpos.s, -1); }   // es llança just abans que hi arribi la pilota
       else if (def) this.spn('def', def, 'defensa', dpos.x, dpos.y, dpos.s, -1);
       const q2 = bola(Math.min(1, w + 0.03)); this.bolaAnime(this.N(q.x), q.y, q.s, this.angVol(q.x, q.y, q2.x, q2.y), 0.8);
     } else { // resultat: el receptor la rep, o el defensa la talla / hi ha falta
@@ -616,24 +616,24 @@ export class TopCinematicView {
    */
   private xutadorDeCara(c: any, b: number, p: number): void {
     const d = c.d, att = d.att, S = this.S, e = ease(p), esp = this.especial(d), front = this.tex('xut_front_carrega') && this.tex('xut_front_copeja');
-    const pCar = front ? 'xut_front_carrega' : 'xut_pala_carrega', pCop = front ? 'xut_front_copeja' : 'xut_pala_copeja';
+    const pCar = front ? 'xut_front_carrega' : 'xut_pala_carrega', pCop = front ? 'xut_front_copeja' : 'xut_pala_copeja', anf = this.tex('anim_xut_front_00');
     const X = 180, Y = 334, s = 3.3, fulla = (pose: string, x: number, y: number, sc: number) => { const f = FULLA[pose], q = f ? { x: (f[0] - 256) / PX, y: (f[1] - BASE * 512) / PX } : puntaEstic(pose, 1); return { x: x + q.x * sc, y: y + q.y * sc }; };
     c.flux = (c.flux ?? 0) - (b === 0 ? 150 : b === 2 ? 40 : 0) * this.dt;   // corre cap a la càmera: el parquet baixa cap a nosaltres (verticalment)
     if (b === 1 && esp) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else S.fons('pista', { scroll: 0, flux: c.flux });
     S.camera({ roll: 0, zoom: 1, dx: 0, dy: 0 });
     if (b === 0) { // s'acosta patinant: de cara (si hi ha el cicle patina_cam) o en diagonal cap a la càmera
-      const cam = this.tex('patina_cam_00'), sc = lerp(2.1, 3.0, e), x = cam ? X : lerp(110, 168, e), y = lerp(262, 326, e);
-      const pa = cam ? `patina_cam_${String(Math.floor(state.t * 11) % 12).padStart(2, '0')}` : this.cadencia(4);
+      const nova = this.tex('anim_corre_cam_00'), cam = nova || this.tex('patina_cam_00'), sc = lerp(2.1, 3.0, e), x = cam ? X : lerp(110, 168, e), y = lerp(262, 326, e);
+      const pa = nova ? this.anim('corre_cam', 0, 'idle', true, 10) : cam ? `patina_cam_${String(Math.floor(state.t * 11) % 12).padStart(2, '0')}` : this.cadencia(4);   // corre cap a la càmera amb la pala a terra (animació en bucle)
       this.sp('att', att, pa, x, y, sc, false, { fixa: true, vel: 4 });
-      const q = cam ? { x: x + 7 * sc, y: y + 1 } : fulla(pa, x, y, sc); this.bola(q.x, q.y, sc * 0.95);
+      const q = nova ? fulla(pa, x, y, sc) : cam ? { x: x + 7 * sc, y: y + 1 } : fulla(pa, x, y, sc); this.bola(q.x, q.y, sc * 0.95);
       if (p > 0.6) this.liniesConc(x, y - 70, 150, 0.35 * seg(p, 0.6, 1));
     } else if (b === 1) { // arma el xut, gran i centrat, amb línies de concentració
-      this.sp('att', att, pCar, X, Y, s, false, { fixa: true });
-      const q = fulla(pCar, X, Y, s); this.bola(q.x, q.y + 4, 3.4);
+      this.sp('att', att, anf ? this.anim('xut_front', p * 0.36, pCar) : pCar, X, Y, s, false, { fixa: true });   // armada: primera part de l'animació del xut de front
+      const q = fulla(anf ? 'anim_xut_front_03' : pCar, X, Y, s); this.bola(q.x, q.y + 4, 3.4);
       this.liniesConc(X, Y - 80, 130, 0.5);
     } else { // xuta cap a nosaltres: aixafada al cop i la pilota creix (perspectiva) fins a omplir el quadre; tall diagonal al final
-      this.sp('att', att, pCop, X, Y, s, false, { fixa: true });
-      const c0 = fulla(pCop, X, Y, s), k = seg(p, 0.16, 0.82), sc = 3.4 / (1 - 0.86 * k);
+      this.sp('att', att, anf ? this.anim('xut_front', (3 + 5 * p) / 8, pCop) : pCop, X, Y, s, false, { fixa: true });   // cop i seguiment
+      const c0 = fulla(anf ? 'anim_xut_front_03' : pCop, X, Y, s), k = seg(p, 0.16, 0.82), sc = 3.4 / (1 - 0.86 * k);
       if (p < 0.16) this.bolaAnime(c0.x, c0.y + 4, 3.4, 0, 0, 1);
       else { this.liniesConc(lerp(c0.x, 186, k), lerp(c0.y, 176, k), 18 + sc * 2.2, 0.8); this.bolaAnime(lerp(c0.x, 186, ease(k)), lerp(c0.y + 4, 176 + sc * 1.9, ease(k)), sc, 0, 0, 0, 1200); }
       if (esp && p > 0.1 && p < 0.2) this.flaix(0.55);
@@ -657,7 +657,7 @@ export class TopCinematicView {
     else if (salva) { tgx = xk + ct.x; tgy = ky + ct.y; }                                                // just al guant o a la guarda
     else { tgx = POR.cx + tgPla[0]; tgy = 292 + tgPla[1] * 1.6; if (!alt && tgy > ky - 30) tgy = ky - 30; }
     if (b <= 2) { // ---- escena del xutador: SENSE porteria
-      const nx0 = 130, v = this.varXut(d), pCar = `xut_${v}_carrega`, pCop = `xut_${v}_copeja`;
+      const nx0 = 130, v = this.varXut(d), pCar = `xut_${v}_carrega`, pCop = `xut_${v}_copeja`, golpe = this.tex('anim_xut_lat_04') ? 'anim_xut_lat_04' : pCop;
       if (b === 1 && esp) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else this.pista(b === 0 ? 85 : b === 2 ? 220 : 0);
       if (b === 0) { // s'enfila: càmera baixa, ell creix cap a la lent
         const nx = lerp(95, 150, e), s = lerp(3.0, 3.5, e);
@@ -665,12 +665,12 @@ export class TopCinematicView {
         { const pa = this.cadencia(4), t = this.punta(pa, nx, yb, s); this.spn('att', att, pa, nx, yb, s, 1); this.bn(t.x, t.y, 2.7); }
       } else if (b === 1) { // arma el xut: primer pla tancat
         this.camN(-4, lerp(1.3, 1.8, e), nx0 + 40, lerp(240, 265, e));
-        { const t = this.punta(pCar, nx0, yb, 4.0); this.spn('att', att, pCar, nx0, yb, 4.0, 1); this.bn(t.x, t.y, 3.4); }
+        { const t = this.punta(golpe, nx0, yb, 4.0); this.spn('att', att, this.anim('xut_lat', p * 0.36, pCar), nx0, yb, 4.0, 1); this.bn(t.x, t.y, 3.4); }   // l'armada és la primera part de l'animació del xut; la pilota espera on la colpejarà
         this.liniesConc(this.N(nx0 + 10), yb - 90, 120, 0.35 * e);
       } else { // xuta: la pilota surt a tota velocitat de l'escena (cap a +x, on és l'atac) i un tall diagonal ens porta a la porteria
-        const k = seg(p, 0.16, 0.85), kk = 1 - Math.pow(1 - k, 2.6) /* surt disparada de l'estic i després es frena */, tc = this.punta(pCop, nx0, yb, 4.0), xBola = lerp(tc.x, nx0 + 700, kk), yBola = lerp(tc.y, tc.y - 55 + (base === 'x_cullera' ? -40 : 0), k);
+        const k = seg(p, 0.16, 0.85), kk = 1 - Math.pow(1 - k, 2.6) /* surt disparada de l'estic i després es frena */, tc = this.punta(golpe, nx0, yb, 4.0), xBola = lerp(tc.x, nx0 + 700, kk), yBola = lerp(tc.y, tc.y - 55 + (base === 'x_cullera' ? -40 : 0), k);
         this.camN(lerp(-4, 3, seg(p, 0.1, 0.9)), lerp(1.8, 1.2, ease(seg(p, 0.05, 0.8))), lerp(nx0 + 40, nx0 + 230, ease(seg(p, 0.12, 0.85))), lerp(265, 235, e));
-        this.spn('att', att, pCop, nx0, yb, 4.0, 1);
+        this.spn('att', att, this.anim('xut_lat', (3 + 5 * p) / 8, pCop), nx0, yb, 4.0, 1);   // el cop i el seguiment: la resta de l'animació
         if (p < 0.16) this.bolaAnime(this.N(tc.x), tc.y, 3.4, 0, 0, 1); // aixafada al cop
         else this.bolaAnime(this.N(xBola), yBola, lerp(3.4, 1.4, k), this.dir === 1 ? -12 : 12, 0.9); // surt estirada
         if (esp && p > 0.1 && p < 0.2) this.flaix(0.55);

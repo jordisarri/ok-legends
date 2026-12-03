@@ -421,3 +421,7 @@
 
 - path: assets/art/manga/fons/logo.png
   source: logo OK Legends (user-supplied, 2026-12-03); white background removed by flood fill, cropped to content and quantized
+
+- path: assets/art/manga/jugador/anim_{corre_cam,xut_lat,xut_front,passa,intercepta}_00..07.png, assets/art/manga/jugador_v/anim_*_00..07_v2..v4.png
+  source: AutoSprite (turbo custom animation, raw prompt, 8 frames, 512 px) from per-face poses (generate_pose) used as first frame (and last frame for xut_lat, xut_front, intercepta); 3x3 sheet sliced into 8 frames, one shared transform per animation (scale 0.8-0.9, centred by median, feet near y=471), small detached specks (pucks) and white swooshes removed, quantized to 128 colors; corre_cam loops, the other four do not
+  date: 2026-12-03
