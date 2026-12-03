@@ -151,10 +151,27 @@ export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte
   if (pellHex) tintaMascara(scene, c, ambCap ? `pell_sc_${nom}` : `pell_${nom}`, pellHex);   // braços, cames i coll amb el color de pell triat (el cap vectorial ja el porta)
   if (porterLook?.pell) tintaMascara(scene, c, `pell_${nom}`, porterLook.pell, 0.88);          // porter: la cara
   if (porterLook?.cabell) tintaMascara(scene, c, `pell_${nom}_cab`, porterLook.cabell, 0.94);   // porter: els cabells que surten del casc
-  if (ambCap) posaCap(c, nom, { ...aspecte!.aspecte, samarreta: kit.shirt });   // el cap es dibuixa DESPRÉS del recolorat: el color dels cabells és el de cares.json
+  if (ambCap && !posaCapEsquenaPng(scene, c, nom, aspecte!.aspecte)) posaCap(c, nom, { ...aspecte!.aspecte, samarreta: kit.shirt });   // el cap es dibuixa DESPRÉS del recolorat: el color dels cabells és el de cares.json
   const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
   (tex as any).customData = { u: cv.width / QUADRE / escalaExtra(nom), ox: 0.5, oy: BASE };
   return clau;
+}
+/**
+ * Cap de les vistes d'esquena sense art propi (defensa d'esquena, xutador d'esquena): s'agafa el cap en PNG de la pose `esquena` (cap calb tenyit de pell + cabells),
+ * es retalla i es posa a la posició i mida de data/caps.json. Torna fals si la pose no és d'esquena o falta l'art (llavors es dibuixa el cap vectorial).
+ */
+function posaCapEsquenaPng(scene: Phaser.Scene, c: CanvasRenderingContext2D, nom: string, a: Aspecte): boolean {
+  const d = (caps.poses as Record<string, { v: string; x: number; y: number; w: number; a: number }>)[nom], ref = (caps.poses as Record<string, { x: number; y: number; w: number }>).esquena;
+  if (!d || d.v !== 'esq' || nom === 'esquena' || !ref || !scene.textures.exists('cares_esquena_base')) return false;
+  const base = scene.textures.get('cares_esquena_base').getSourceImage() as HTMLImageElement;
+  const cv = document.createElement('canvas'); cv.width = base.width; cv.height = base.height;
+  const t = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D; t.drawImage(base, 0, 0);
+  if (a.pell && a.pell !== PELL_BASE) tintaMascara(scene, t, 'pell_cares_esquena_base', a.pell);
+  const k = d.w / ref.w; c.save(); c.translate(d.x, d.y); c.rotate((d.a * Math.PI) / 180); c.scale(k, k); c.translate(-ref.x, -ref.y);
+  c.drawImage(cv, 250, 0, 100, 104, 250, 0, 100, 104);   // només el cap i el coll: la samarreta és la del cos d'aquesta pose
+  const capa = (fitxer: string | undefined): void => { const q = fitxer ? `cares_esquena_${fitxer}` : ''; if (q && scene.textures.exists(q)) c.drawImage(tintaCapa(scene.textures.get(q).getSourceImage() as HTMLImageElement, a.color), 0, 0); };
+  capa(a.barba.png ? `barba_${a.barba.png}` : undefined); capa(a.cabell.png ? `cabell_${a.cabell.png}` : undefined);
+  c.restore(); return true;
 }
 /**
  * Textura d'una pose amb art de cap en PNG: el cos amb el cap calb (recolorat amb l'equipació), la pell del cap tenyida, la barba i els cabells
