@@ -59,11 +59,12 @@ export class TitleScene extends Phaser.Scene {
       this.add.sprite(110, 322, spriteJugador(this, a, state.teams[0].kit, 'idle')),
       this.add.sprite(255, 322, spriteJugador(this, b, state.teams[1].kit, 'defensa')).setFlipX(true),
     ];
+    this.jug.forEach(j => j.setDepth(5));                                                    // els jugadors per davant del logo
     this.ajustaJugadors(a, b);
     this.add.rectangle(0, 330, W, H - 330, 0x070a24).setOrigin(0).setDepth(-1).setVisible(false);
     this.g = this.add.graphics();
     // logo del joc (substitueix el títol i el subtítol en text)
-    if (this.textures.exists('png_fons_logo')) { const l = this.add.image(W / 2, 96, 'png_fons_logo'); l.setScale(250 / l.width); this.logo = l; }
+    if (this.textures.exists('png_fons_logo')) { const l = this.add.image(W / 2, 96, 'png_fons_logo'); l.setScale(250 / l.width).setDepth(1); this.logo = l; }   // el logo va darrere els jugadors
     else this.tit = this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);
     this.textTabs = [T.tabPropi, T.tabRival].map((t, i) => this.add.text(TABS[i].x + TABS[i].w / 2, TABS[i].y + 11, t.toUpperCase(), estilText(8, COL.blanc)).setOrigin(0.5));
     PARTS.forEach((k, f) => this.add.text(W / 2, FILA_Y[f] - 9, T.kitPart[k], estilText(8, COL.blau)).setOrigin(0.5));
