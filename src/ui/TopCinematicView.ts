@@ -1039,10 +1039,10 @@ export class TopCinematicView {
     if (!f[q]) { f[q] = 1; if (q === 'grada') so('ovacio'); else if (q !== 'celebra') so('whoosh'); }
     if (q === 'cara_gol') { if (sc) this.bandaCara(sc, p, PAL.caraGol, this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9); S.text('gola', T.res.goal, W / 2, 40, 18, COL.groc, { z: 4000, s: rebot(seg(p, 0, 0.3)) }); return; }
     if (q === 'grada') { this.plaGrada(c, p); return; }
-    S.fons('pista', { scroll: 0 }); this.camN(-4, lerp(1.0, 1.25, ease(seg(p, 0, 0.7))), 180, 230);
-    const salt = (k: number): number => Math.abs(Math.sin(state.t * 7 + k)) * 16, comp = jugadorsPista(c.team).filter((x: any) => x !== sc && !x.keeper).slice(0, 2);
-    comp.forEach((x: any, k: number) => this.sp('mate' + k, x, 'celebra', k ? 275 : 85, 322 - salt(k + 1), 0, k === 0));
-    if (sc) this.sp('sc', sc, 'celebra', 180, 322 - salt(0), 0, false);
+    // primer pla del golejador (sol) celebrant: la càmera s'acosta i el jugador salta
+    S.fons('pista', { scroll: 0 }); this.camN(0, lerp(1.3, 1.5, ease(seg(p, 0, 0.8))), 180, 235);
+    const salt = Math.abs(Math.sin(state.t * 6)) * 14;
+    if (sc) this.sp('sc', sc, 'celebra', 180, 350 - salt, 5.0, false, { fixa: true });
     this.golText(t);
   }
   /** El cartell GOOOL! i el nom de l'equip que marca. */
