@@ -6,7 +6,7 @@ import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { recolorEquip, hsv } from '../../src/ui/Recolor';
 import { OPCIONS } from '../../src/core/MatchEngine';
 import { COLORS_PER_DEFECTE, KITS, distanciaColor, kitPropi, kitRival } from '../../src/data/equipament';
-import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix, comprovaPilotaSolta, resolPilota } from '../../src/core/MatchEngine';
+import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, bullyToc, pasCinematica, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix, comprovaPilotaSolta, resolPilota } from '../../src/core/MatchEngine';
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { rivalTallaPassada } from '../../src/core/consultes';
@@ -192,8 +192,17 @@ describe('bully (faceoff)', () => {
     nou(1); iniciaBully(10, 20);
     expect(state.mode).toBe('CINEMATICA'); expect(state.cine.kind).toBe('banner');
     const f = state.cine.despres; state.cine = null; f();
-    expect(state.ball.carrier).toBeTruthy(); expect([0, 1]).toContain(state.ball.carrier.team);
-    expect(state.cine.clau === 'bullyGuanyat' || state.cine.clau === 'bullyPerdut').toBe(true);
+    expect(state.cine.kind).toBe('bully');   // minijoc: el jugador prem el botó
+    for (let i = 0; i < 20; i++) bullyToc();
+    expect(state.cine.toc).toBeGreaterThan(0.9);
+    for (let i = 0; i < 600 && state.cine.kind === 'bully'; i++) { bullyToc(); pasCinematica(1 / 60); }
+    expect(state.ball.carrier).toBeTruthy(); expect(state.ball.carrier.team).toBe(0);   // prement molt, guanya el jugador
+    expect(state.cine.clau).toBe('bullyGuanyat');
+  });
+  it('sense prémer, el rival guanya el bully', () => {
+    nou(1); iniciaBully(10, 20); const f = state.cine.despres; state.cine = null; f();
+    for (let i = 0; i < 900 && state.cine.kind === 'bully'; i++) pasCinematica(1 / 60);
+    expect(state.ball.carrier.team).toBe(1); expect(state.cine.clau).toBe('bullyPerdut');
   });
   it('una aturada del porter amb bully no dona la bola al porter', () => {
     nou(1); const att = state.teams[0].players[2], porter = state.teams[1].players[0];
