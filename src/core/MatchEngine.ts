@@ -13,7 +13,7 @@ import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
-import { EQUIP, kitPropi, kitRival, kitRivalTriat, distanciaColor } from '../data/equipament';
+import { EQUIP, kitPropi, kitRival, kitRivalTriat, equipPorterTriat, distanciaColor } from '../data/equipament';
 import { defecte, nomEquip, type Opcions, type EquipCfg } from './ConfigEquip';
 import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota } from './MenuModels';
 
@@ -51,7 +51,7 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: 
 export function triaEquipacions(o: Opcions) {
   const prim = (c: any) => kitPropi(c), sega = (c: any, k: any) => kitPropi({ ...c, ...k });
   let kit0: any = prim(o.colors);
-  if (!o.rival.editat) return { kit0, kit1: { ...kitRival(kit0.shirt, kit0.keeper), hair: o.rival.colors.hair } };
+  if (!o.rival.editat) return { kit0, kit1: { ...kitRival(kit0.shirt, kit0.keeper), hair: o.rival.colors.hair, ...equipPorterTriat(o.rival.colors) } };
   let kit1: any = kitRivalTriat(o.rival.colors);
   if (distanciaColor(kit1.shirt, kit0.shirt) < 150) {
     kit1 = { ...kitRivalTriat({ ...o.rival.colors, ...o.rival.segona }) };

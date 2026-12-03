@@ -20,9 +20,14 @@ export const PALETA_EQUIP = ['#d7263d', '#2d6cdf', '#f4f1ea', '#15151c', '#f2c20
 /** Colors de cabell triables: el primer és el natural dels PNG (sense recolorar). */
 export const PALETA_CABELL = ['#2a1a14', '#6b3f1d', '#d9a441', '#c2412d', '#d9d9d9', '#4d7cff'];
 export const CABELL_NATURAL = PALETA_CABELL[0];
-export const COLORS_PER_DEFECTE = { shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, keeper: KITS.home.keeper, hair: CABELL_NATURAL };
+/** Equipament del porter: el casc i les guardes dels PNG són blancs (primer color = el de l'art, no es tenyeix) i els guants blau marí. */
+export const PORTER_BLANC = '#f4f1ea', GUANTS_ORIGINAL = '#1c2a5c';
+export const PALETA_GUANTS = [GUANTS_ORIGINAL, '#d7263d', '#2d6cdf', '#f4f1ea', '#15151c', '#f2c200', '#24b070', '#ff7a2a'];
+/** Colors de l'equipament del porter (casc, guardes de les cames i guants). */
+export const EQUIP_PORTER = { casc: PORTER_BLANC, guardes: PORTER_BLANC, guants: GUANTS_ORIGINAL };
+export const COLORS_PER_DEFECTE = { shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, keeper: KITS.home.keeper, hair: CABELL_NATURAL, ...EQUIP_PORTER };
 /** Colors per defecte de l'equip rival (editables a la portada). */
-export const COLORS_RIVAL_DEFECTE = { shirt: KITS.rival.shirt, shorts: KITS.rival.shorts, sock: KITS.rival.sock, keeper: KITS.rival.keeper, hair: CARES.rival.hair };
+export const COLORS_RIVAL_DEFECTE = { shirt: KITS.rival.shirt, shorts: KITS.rival.shorts, sock: KITS.rival.sock, keeper: KITS.rival.keeper, hair: CARES.rival.hair, ...EQUIP_PORTER };
 
 const rgb = (h: string): number[] => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 /** Distància entre dos colors `#rrggbb` (0 = iguals, ~441 = blanc contra negre). */
@@ -33,11 +38,15 @@ const esClar = (h: string): boolean => { const c = rgb(h); return 0.299 * c[0] +
  * Equipació pròpia a partir dels colors triats pel jugador: samarreta, pantalons, mitgetes i samarreta del porter (groga per
  * defecte). Els detalls (vores, números) són blancs o foscos segons la samarreta.
  */
-export function kitPropi(c: { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string }) {
-  return { shirt: c.shirt, shorts: c.shorts, sock: c.sock, trim: esClar(c.shirt) ? '#15151c' : '#ffffff', keeper: c.keeper || '#f2c200', name: 'propi', ...(c.hair && c.hair !== CABELL_NATURAL ? { hair: c.hair } : {}) };
+/** Colors de l'equipament del porter que s'han canviat respecte als de l'art (els altres no es tenyeixen). */
+export function equipPorterTriat(c: { casc?: string; guardes?: string; guants?: string }) {
+  return { ...(c.casc && c.casc !== PORTER_BLANC ? { casc: c.casc } : {}), ...(c.guardes && c.guardes !== PORTER_BLANC ? { guardes: c.guardes } : {}), ...(c.guants && c.guants !== GUANTS_ORIGINAL ? { guants: c.guants } : {}) };
+}
+export function kitPropi(c: { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string; casc?: string; guardes?: string; guants?: string }) {
+  return { shirt: c.shirt, shorts: c.shorts, sock: c.sock, trim: esClar(c.shirt) ? '#15151c' : '#ffffff', keeper: c.keeper || '#f2c200', name: 'propi', ...(c.hair && c.hair !== CABELL_NATURAL ? { hair: c.hair } : {}), ...equipPorterTriat(c) };
 }
 /** Equipació del rival triada a mà: els mateixos colors que l'equip propi més la pell clara de l'equip rival. */
-export function kitRivalTriat(c: { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string }) { return { ...kitPropi(c), name: 'rival', skin: CARES.rival.skin }; }
+export function kitRivalTriat(c: { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string; casc?: string; guardes?: string; guants?: string }) { return { ...kitPropi(c), name: 'rival', skin: CARES.rival.skin }; }
 /** Equipació del rival: la blava de sempre, o la més diferent de la samarreta de l'usuari si s'hi assemblés (que no es confonguin). */
 export function kitRival(shirtUsuari: string, porterUsuari: string = KITS.home.keeper) {
   // el porter rival evita el color del porter de l'usuari

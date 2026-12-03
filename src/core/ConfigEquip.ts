@@ -1,14 +1,14 @@
 // Configuració dels dos equips triada pel jugador (noms, equipacions, jugadors) i la seva persistència. Mòdul pur: sense Phaser ni DOM;
 // el magatzem (localStorage) s'injecta, de manera que es pot provar amb Vitest. Les escenes d'edició (equips i jugadors) i `nouPartit` el llegeixen.
 import { T } from '../i18n/ca';
-import { PALETA_EQUIP, PALETA_CABELL, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE, KITS } from '../data/equipament';
+import { PALETA_EQUIP, PALETA_CABELL, PALETA_GUANTS, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE, KITS } from '../data/equipament';
 import { TEAMS } from '../data/equips';
 import cares from '../../data/cares.json';
 
 /** Colors d'una equipació: samarreta, pantalons i mitgetes. */
 export interface Kit3 { shirt: string; shorts: string; sock: string }
 /** Colors d'un equip: la 1a equipació, més el porter i el cabell d'equip. */
-export interface ColorsEquip extends Kit3 { keeper: string; hair: string }
+export interface ColorsEquip extends Kit3 { keeper: string; hair: string; casc: string; guardes: string; guants: string }
 /**
  * Canvis d'un jugador sobre les dades base (només es desa el que s'ha tocat): nom, dorsal i aspecte.
  * `cabell`, `barba`, `color` (color de cabell) i `pell` són índexs de data/cares.json (`cabells`, `barbes`, `colors`, `pells`).
@@ -57,7 +57,7 @@ function kit3(v: any, per: Kit3): Kit3 { return { shirt: esColor(v?.shirt, PALET
 
 /** Valida i neteja l'equip `t` d'un blob (qualsevol valor fora de rang o repetit es descarta i queda el per defecte). */
 function equipValid(v: any, per: EquipCfg, t: number): EquipCfg {
-  const c = { ...kit3(v?.colors, per.colors), keeper: esColor(v?.colors?.keeper, PALETA_EQUIP) ? v.colors.keeper : per.colors.keeper, hair: esColor(v?.colors?.hair, PALETA_CABELL) ? v.colors.hair : per.colors.hair };
+  const c = { ...kit3(v?.colors, per.colors), casc: esColor(v?.colors?.casc, PALETA_EQUIP) ? v.colors.casc : per.colors.casc, guardes: esColor(v?.colors?.guardes, PALETA_EQUIP) ? v.colors.guardes : per.colors.guardes, guants: esColor(v?.colors?.guants, PALETA_GUANTS) ? v.colors.guants : per.colors.guants, keeper: esColor(v?.colors?.keeper, PALETA_EQUIP) ? v.colors.keeper : per.colors.keeper, hair: esColor(v?.colors?.hair, PALETA_CABELL) ? v.colors.hair : per.colors.hair };
   const e: EquipCfg = { name: typeof v?.name === 'string' ? v.name.trim().slice(0, LIMITS.nomEquip) : per.name, colors: c, segona: kit3(v?.segona, per.segona), jugadors: {} };
   BASE[t].players.forEach((p, i) => { const j = v?.jugadors?.[i]; if (j && typeof j === 'object') {
     const r: JugCfg = {};

@@ -134,14 +134,14 @@ export function tintaMascara(scene: Phaser.Scene, c: CanvasRenderingContext2D, c
 export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); for (const [k, url] of Object.entries(URLS_CAPES)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_PELL)) loader.image(k, url); }
 export const teImatges = (): boolean => Object.keys(IMATGES).length > 0;
 
-type Kit = { shirt: string; shorts: string; sock: string; keeper: string; hair?: string; skin?: string };
+type Kit = { shirt: string; shorts: string; sock: string; keeper: string; hair?: string; skin?: string; casc?: string; guardes?: string; guants?: string };
 /** Textura d'un PNG recolorada amb l'equipació `kit` (es crea la primera vegada i es guarda). */
 export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte?: { aspecte: Aspecte; clau: string }, porterLook?: { pell?: string; cabell?: string }): string {
   if (aspecte && teCapesPng(nom) && scene.textures.exists(`cares_${nom}_base`)) return texturaAmbCapes(scene, nom, kit, aspecte);   // cap calb del cos + capes PNG de cabell i barba
   const dc = (caps.poses as Record<string, unknown>)[nom], sc = `png_sc_${nom}`;
   const ambCap = !!dc && !!aspecte && scene.textures.exists(sc);   // cos sense cap (igual per a tothom) + el cap vectorial del jugador (ui/CapsVector.ts)
   const pellHex = aspecte?.aspecte.pell && aspecte.aspecte.pell !== PELL_BASE ? aspecte.aspecte.pell : undefined;   // pell triada (no la base): es tenyeix tot el cos
-  const clau = `png_${nom}_${ambCap ? aspecte!.clau : 'x'}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.hair || ''}${kit.skin || ''}_${pellHex || ''}${porterLook?.pell || ''}${porterLook?.cabell || ''}`.replace(/#/g, '');
+  const clau = `png_${nom}_${ambCap ? aspecte!.clau : 'x'}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.hair || ''}${kit.skin || ''}${porterLook ? (kit.casc || '') + (kit.guardes || '') + (kit.guants || '') : ''}_${pellHex || ''}${porterLook?.pell || ''}${porterLook?.cabell || ''}`.replace(/#/g, '');
   if (scene.textures.exists(clau)) return clau;
   const font = scene.textures.get(ambCap ? sc : 'png_' + nom).getSourceImage() as HTMLImageElement;
   const cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
@@ -151,6 +151,11 @@ export function texturaEquip(scene: Phaser.Scene, nom: string, kit: Kit, aspecte
   if (pellHex) tintaMascara(scene, c, ambCap ? `pell_sc_${nom}` : `pell_${nom}`, pellHex);   // braços, cames i coll amb el color de pell triat (el cap vectorial ja el porta)
   if (porterLook?.pell) tintaMascara(scene, c, `pell_${nom}`, porterLook.pell, 0.88);          // porter: la cara
   if (porterLook?.cabell) tintaMascara(scene, c, `pell_${nom}_cab`, porterLook.cabell, 0.94);   // porter: els cabells que surten del casc
+  if (porterLook) { // equipament del porter triat a l'editor d'equips: casc i guardes (blancs a l'art) i guants (blau marí)
+    if (kit.casc) tintaMascara(scene, c, `pell_${nom}_casc`, kit.casc, 0.96);
+    if (kit.guardes) tintaMascara(scene, c, `pell_${nom}_guardes`, kit.guardes, 0.96);
+    if (kit.guants) tintaMascara(scene, c, `pell_${nom}_guants`, kit.guants, 0.22);
+  }
   if (ambCap && !posaCapPng(scene, c, nom, aspecte!.aspecte, kit)) posaCap(c, nom, { ...aspecte!.aspecte, samarreta: kit.shirt });   // el cap es dibuixa DESPRÉS del recolorat: el color dels cabells és el de cares.json
   const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
   (tex as any).customData = { u: cv.width / QUADRE / escalaExtra(nom), ox: 0.5, oy: BASE };

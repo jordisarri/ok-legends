@@ -38,7 +38,8 @@ export class FiguresScene extends Phaser.Scene {
   /** Totes les poses amb cap de data/caps.json, 35 per pàgina (5 columnes), amb jugadors diferents perquè es vegin cabells, barbes i pells. */
   private totesLesPoses(pag: number): void {
     const un = new URLSearchParams(location.search).get('pose');   // &pose=a,b,c: poses concretes en gran (3 per fila)
-    if (un) { un.split(',').forEach((nom, i) => { const p = state.teams[0].players[2], clau = spriteJugador(this, p, state.teams[0].kit, nom), im = this.add.image(60 + (i % 3) * 120, 150 + Math.floor(i / 3) * 190, clau); ajustaSprite(this, im, clau, 2.4, TEX); }); return; }
+    const eq = (new URLSearchParams(location.search).get('porter') || '').split(',');   // &porter=casc,guardes,guants (#rrggbb sense #)
+    if (un) { un.split(',').forEach((nom, i) => { const kp = nom.startsWith('k_') || nom.startsWith('porter'), p = state.teams[0].players[kp ? 0 : 2], kit = kp && eq.length === 3 ? { ...state.teams[0].kit, casc: '#' + eq[0], guardes: '#' + eq[1], guants: '#' + eq[2] } : state.teams[0].kit, clau = spriteJugador(this, p, kit, nom), im = this.add.image(60 + (i % 3) * 120, 150 + Math.floor(i / 3) * 190, clau); ajustaSprite(this, im, clau, 2.4, TEX); }); return; }
     const noms = Object.keys(caps.poses), pj = [2, 1, 3, 4].map(i => state.teams[0].players[i]), pj2 = [2, 1, 3, 4].map(i => state.teams[1].players[i]);
     noms.slice(pag * 35, pag * 35 + 35).forEach((nom, i) => {
       const x = 36 + (i % 5) * 72, y = 80 + Math.floor(i / 5) * 88, t = i % 2 ? state.teams[1] : state.teams[0], p = (i % 2 ? pj2 : pj)[i % 4];

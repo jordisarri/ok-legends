@@ -6,7 +6,7 @@ import { T } from '../i18n/ca';
 import { OPCIONS, nouPartit, triaEquipacions } from '../core/MatchEngine';
 import { defecte, desa, equipDe, nomEquip, LIMITS } from '../core/ConfigEquip';
 import { kitPropi } from '../data/equipament';
-import { PALETA_EQUIP } from '../data/equipament';
+import { PALETA_EQUIP, PALETA_GUANTS, equipPorterTriat } from '../data/equipament';
 import { spriteJugador, TEX } from '../ui/VectorArt';
 import { ajustaSprite } from '../ui/Sprites';
 import { FK } from '../ui/Fons';
@@ -21,6 +21,8 @@ const SEGMENTS: Rect[] = [{ x: 12, y: 330, w: 108, h: 24 }, { x: 126, y: 330, w:
 const INPUT: Rect = { x: 70, y: 292, w: 220, h: 28 };
 const BTN_JUG: Rect = { x: 50, y: 526, w: 260, h: 34 }, BTN_REST: Rect = { x: 50, y: 572, w: 260, h: 28 };
 const FILES_Y = [388, 432, 476];
+/** Segment del porter: samarreta, casc, guardes de les cames i guants (4 files, més juntes). */
+const FILES_PORTER_Y = [376, 416, 456, 496], PECES_PORTER = ['keeper', 'casc', 'guardes', 'guants'] as const;
 const PARTS = ['shirt', 'shorts', 'sock'] as const;
 
 export class EquipsScene extends Phaser.Scene {
@@ -41,7 +43,7 @@ export class EquipsScene extends Phaser.Scene {
     this.etiqs = [T.tabPropi, T.tabRival].map((t, i) => textEn(this, TABS[i], t.toUpperCase(), COL.blanc));
     [T.eqTitular, T.eqSuplent, T.eqPorter].forEach((t, i) => textEn(this, SEGMENTS[i], t, COL.blanc));
     PARTS.forEach((p, f) => this.etiqs.push(this.add.text(W / 2, FILES_Y[f] - 10, T.kitPart[p], estilText(8, COL.blau)).setOrigin(0.5)));
-    this.etiqs.push(this.add.text(W / 2, FILES_Y[0] - 10, T.kitPart.keeper, estilText(8, COL.blau)).setOrigin(0.5));
+    PECES_PORTER.forEach((p, f) => this.etiqs.push(this.add.text(W / 2, FILES_PORTER_Y[f] - 10, T.kitPart[p], estilText(8, COL.blau)).setOrigin(0.5)));
     this.auto = this.add.text(W / 2, 366, T.eqAuto, estilText(8, COL.gris)).setOrigin(0.5);
     textEn(this, BTN_JUG, T.eqEditaJug, COL.blanc, 9); this.etiqs.push(textEn(this, BTN_REST, T.eqRestablir, COL.gris));
     this.input_ = document.getElementById('nomEquip') as HTMLInputElement; this.input_.maxLength = LIMITS.nomEquip; this.carregaNom();
@@ -60,7 +62,7 @@ export class EquipsScene extends Phaser.Scene {
     const k = triaEquipacions(OPCIONS); return this.tab === 0 ? k.kit0 : k.kit1;
   }
   private refrescaPrevi(): void {
-    nouPartit(); const t = state.teams[this.tab], kit = { ...this.kitPrevi() }; if (this.seg === 2) kit.keeper = this.cfg().colors.keeper;
+    nouPartit(); const t = state.teams[this.tab], kit = { ...this.kitPrevi() }; if (this.seg === 2) { const cc = this.cfg().colors; kit.keeper = cc.keeper; Object.assign(kit, equipPorterTriat(cc)); }
     const a = t.players[2], k = t.players[0];
     this.jug[0].setTexture(spriteJugador(this, a, kit, 'idle')); ajustaSprite(this, this.jug[0], spriteJugador(this, a, kit, 'idle'), 3.4, TEX);
     this.jug[1].setTexture(spriteJugador(this, k, kit, 'k_idle')); ajustaSprite(this, this.jug[1], spriteJugador(this, k, kit, 'k_idle'), 3.4, TEX);
@@ -75,8 +77,8 @@ export class EquipsScene extends Phaser.Scene {
   update(): void {
     // nom de l'equip (camp DOM): es desa a cada canvi
     if (this.input_.value !== this.ultim) { this.ultim = this.input_.value; this.cfg().name = this.ultim.trim().slice(0, LIMITS.nomEquip) || (this.tab === 0 ? T.nomPerDefecte : ''); if (this.tab === 1 && this.ultim.trim()) OPCIONS.rival.editat = true; this.desa(); }
-    const files = this.seg === 2 ? 1 : 3;
-    const mostresDe = (f: number) => filaMostres(PALETA_EQUIP.length, FILES_Y[f]);
+    const files = this.seg === 2 ? 4 : 3;
+    const mostresDe = (f: number) => filaMostres(PALETA_EQUIP.length, this.seg === 2 ? FILES_PORTER_Y[f] : FILES_Y[f]);
     while (taps.length) {
       const p = taps.shift()!;
       if (dins(BTN_ENRERE, p)) { this.torna(); return; }
@@ -84,8 +86,8 @@ export class EquipsScene extends Phaser.Scene {
       const sg = SEGMENTS.findIndex(r => dins(r, p)); if (sg >= 0 && sg !== this.seg) { this.seg = sg; this.refrescaPrevi(); so('clic'); continue; }
       let fet = false;
       for (let f = 0; f < files && !fet; f++) mostresDe(f).forEach((r, i) => { if (fet || !dins(r, p)) return; fet = true;
-        const c = this.cfg(), col = PALETA_EQUIP[i];
-        this.canvia(() => { if (this.seg === 2) c.colors.keeper = col; else if (this.seg === 0) c.colors[PARTS[f]] = col; else c.segona[PARTS[f]] = col; }); });
+        const c = this.cfg(), col = (this.seg === 2 && f === 3 ? PALETA_GUANTS : PALETA_EQUIP)[i];
+        this.canvia(() => { if (this.seg === 2) (c.colors as any)[PECES_PORTER[f]] = col; else if (this.seg === 0) c.colors[PARTS[f]] = col; else c.segona[PARTS[f]] = col; }); });
       if (fet) continue;
       if (dins(BTN_JUG, p)) { so('clic'); hit.clear(); taps.length = 0; this.scene.start('jugadors', { equip: this.tab }); return; }
       if (dins(BTN_REST, p)) { if (this.confirma > 0) { this.confirma = 0; this.restableix(); } else this.confirma = 3; }
@@ -98,10 +100,10 @@ export class EquipsScene extends Phaser.Scene {
     SEGMENTS.forEach((r, i) => boto(g, r, i === this.seg ? 0xffe14a : 0x5a6090, i === this.seg));
     const c = this.cfg();
     for (let f = 0; f < files; f++) {
-      const cols = this.seg === 2 ? c.colors.keeper : this.seg === 0 ? c.colors[PARTS[f]] : c.segona[PARTS[f]];
-      mostres(g, mostresDe(f), PALETA_EQUIP, cols);
+      const cols = this.seg === 2 ? (c.colors as any)[PECES_PORTER[f]] : this.seg === 0 ? c.colors[PARTS[f]] : c.segona[PARTS[f]];
+      mostres(g, mostresDe(f), this.seg === 2 && f === 3 ? PALETA_GUANTS : PALETA_EQUIP, cols);
     }
-    PARTS.forEach((_p, f) => this.etiqs[2 + f].setVisible(this.seg !== 2 && f < files)); this.etiqs[5].setVisible(this.seg === 2);
+    PARTS.forEach((_p, f) => this.etiqs[2 + f].setVisible(this.seg !== 2 && f < files)); for (let q = 5; q < 9; q++) this.etiqs[q].setVisible(this.seg === 2);
     this.auto.setVisible(this.tab === 1 && !OPCIONS.rival.editat);
     boto(g, BTN_JUG, 0xffe14a); boto(g, BTN_REST, 0x5a6090);
     posaInput(this.game.canvas, this.input_, INPUT);

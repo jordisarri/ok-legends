@@ -49,4 +49,10 @@ describe('ConfigEquip', () => {
   it('el rival sense editar tria sol l\'equipació que contrasta amb la de l\'usuari', () => {
     OPCIONS.colors.shirt = '#2d6cdf'; const k = triaEquipacions(OPCIONS).kit1; expect(k.shirt).not.toBe('#2d6cdf');
   });
+  it("l'equipament del porter (casc, guardes, guants) es valida, es desa i arriba a l'equipació", () => {
+    const m = memoria(); OPCIONS.colors.casc = '#d7263d'; OPCIONS.colors.guants = '#f2c200'; desa(m, OPCIONS);
+    const o = carrega(m); expect(o.colors.casc).toBe('#d7263d'); expect(o.colors.guants).toBe('#f2c200'); expect(o.colors.guardes).toBe('#f4f1ea');
+    const k = triaEquipacions(o).kit0; expect(k.casc).toBe('#d7263d'); expect(k.guants).toBe('#f2c200'); expect(k.guardes).toBeUndefined();   // el color de l'art no es tenyeix
+    const dolent = migra({ colors: { casc: '#123456', guants: 'vermell' } }); expect(dolent.colors.casc).toBe('#f4f1ea'); expect(dolent.colors.guants).toBe('#1c2a5c');
+  });
 });
