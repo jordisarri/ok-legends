@@ -59,126 +59,6 @@
   "ay": 396.0,
   "cw": 435.2
  },
- "h_arrissat_esq": {
-  "t": "h",
-  "e": "arrissat",
-  "v": "esq",
-  "w": 512,
-  "h": 496,
-  "ax": 256.0,
-  "ay": 39.7,
-  "cw": 317.4
- },
- "h_arrissat_front": {
-  "t": "h",
-  "e": "arrissat",
-  "v": "front",
-  "w": 512,
-  "h": 428,
-  "ax": 256.0,
-  "ay": 34.2,
-  "cw": 317.4
- },
- "h_arrissat_perfil": {
-  "t": "h",
-  "e": "arrissat",
-  "v": "perfil",
-  "w": 512,
-  "h": 483,
-  "ax": 256.0,
-  "ay": 38.6,
-  "cw": 317.4
- },
- "h_arrissat_tq": {
-  "t": "h",
-  "e": "arrissat",
-  "v": "tq",
-  "w": 512,
-  "h": 480,
-  "ax": 256.0,
-  "ay": 38.4,
-  "cw": 317.4
- },
- "h_cresta_esq": {
-  "t": "h",
-  "e": "cresta",
-  "v": "esq",
-  "w": 296,
-  "h": 512,
-  "ax": 148.0,
-  "ay": 41.0,
-  "cw": 118.4
- },
- "h_cresta_front": {
-  "t": "h",
-  "e": "cresta",
-  "v": "front",
-  "w": 386,
-  "h": 512,
-  "ax": 193.0,
-  "ay": 41.0,
-  "cw": 146.7
- },
- "h_cresta_perfil": {
-  "t": "h",
-  "e": "cresta",
-  "v": "perfil",
-  "w": 413,
-  "h": 512,
-  "ax": 206.5,
-  "ay": 41.0,
-  "cw": 371.7
- },
- "h_cresta_tq": {
-  "t": "h",
-  "e": "cresta",
-  "v": "tq",
-  "w": 512,
-  "h": 461,
-  "ax": 256.0,
-  "ay": 36.9,
-  "cw": 512.0
- },
- "h_cua_esq": {
-  "t": "h",
-  "e": "cua",
-  "v": "esq",
-  "w": 512,
-  "h": 484,
-  "ax": 256.0,
-  "ay": 38.7,
-  "cw": 409.6
- },
- "h_cua_front": {
-  "t": "h",
-  "e": "cua",
-  "v": "front",
-  "w": 406,
-  "h": 512,
-  "ax": 203.0,
-  "ay": 41.0,
-  "cw": 324.8
- },
- "h_cua_perfil": {
-  "t": "h",
-  "e": "cua",
-  "v": "perfil",
-  "w": 454,
-  "h": 512,
-  "ax": 227.0,
-  "ay": 41.0,
-  "cw": 363.2
- },
- "h_cua_tq": {
-  "t": "h",
-  "e": "cua",
-  "v": "tq",
-  "w": 512,
-  "h": 419,
-  "ax": 256.0,
-  "ay": 33.5,
-  "cw": 409.6
- },
  "h_curt_esq": {
   "t": "h",
   "e": "curt",
@@ -219,49 +99,9 @@
   "ay": 34.8,
   "cw": 440.3
  },
- "h_llarg_esq": {
+ "h_despentinat_esq": {
   "t": "h",
-  "e": "llarg",
-  "v": "esq",
-  "w": 372,
-  "h": 512,
-  "ax": 186.0,
-  "ay": 41.0,
-  "cw": 316.2
- },
- "h_llarg_front": {
-  "t": "h",
-  "e": "llarg",
-  "v": "front",
-  "w": 396,
-  "h": 512,
-  "ax": 198.0,
-  "ay": 41.0,
-  "cw": 336.6
- },
- "h_llarg_perfil": {
-  "t": "h",
-  "e": "llarg",
-  "v": "perfil",
-  "w": 258,
-  "h": 512,
-  "ax": 129.0,
-  "ay": 41.0,
-  "cw": 219.3
- },
- "h_llarg_tq": {
-  "t": "h",
-  "e": "llarg",
-  "v": "tq",
-  "w": 296,
-  "h": 512,
-  "ax": 148.0,
-  "ay": 41.0,
-  "cw": 251.6
- },
- "h_serrells_esq": {
-  "t": "h",
-  "e": "serrells",
+  "e": "despentinat",
   "v": "esq",
   "w": 512,
   "h": 493,
@@ -269,9 +109,9 @@
   "ay": 39.4,
   "cw": 419.8
  },
- "h_serrells_front": {
+ "h_despentinat_front": {
   "t": "h",
-  "e": "serrells",
+  "e": "despentinat",
   "v": "front",
   "w": 512,
   "h": 449,
@@ -279,9 +119,9 @@
   "ay": 35.9,
   "cw": 419.8
  },
- "h_serrells_perfil": {
+ "h_despentinat_perfil": {
   "t": "h",
-  "e": "serrells",
+  "e": "despentinat",
   "v": "perfil",
   "w": 512,
   "h": 488,
@@ -289,14 +129,54 @@
   "ay": 39.0,
   "cw": 419.8
  },
- "h_serrells_tq": {
+ "h_despentinat_tq": {
   "t": "h",
-  "e": "serrells",
+  "e": "despentinat",
   "v": "tq",
   "w": 512,
   "h": 437,
   "ax": 256.0,
   "ay": 35.0,
   "cw": 419.8
+ },
+ "h_mitja_esq": {
+  "t": "h",
+  "e": "mitja",
+  "v": "esq",
+  "w": 512,
+  "h": 498,
+  "ax": 256.0,
+  "ay": 39.8,
+  "cw": 450.6
+ },
+ "h_mitja_front": {
+  "t": "h",
+  "e": "mitja",
+  "v": "front",
+  "w": 512,
+  "h": 471,
+  "ax": 256.0,
+  "ay": 37.7,
+  "cw": 450.6
+ },
+ "h_mitja_perfil": {
+  "t": "h",
+  "e": "mitja",
+  "v": "perfil",
+  "w": 512,
+  "h": 512,
+  "ax": 256.0,
+  "ay": 41.0,
+  "cw": 450.6
+ },
+ "h_mitja_tq": {
+  "t": "h",
+  "e": "mitja",
+  "v": "tq",
+  "w": 512,
+  "h": 493,
+  "ax": 256.0,
+  "ay": 39.4,
+  "cw": 450.6
  }
 }

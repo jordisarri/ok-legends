@@ -71,7 +71,7 @@ canvas{display:block;width:100%;height:100%}
     <label class="ctl" for="bs"><span>Mida barba</span><input id="bs" type="range" min="0.5" max="1.7" step="0.01"><output id="bso"></output></label>
     <label class="ctl" for="a"><span>Inclinació</span><input id="a" type="range" min="-60" max="60" step="0.5"><output id="ao"></output></label>
     <div class="row">
-      <select id="oh" aria-label="Pentinat" style="flex:1 1 130px"><option value="curt">Pentinat: curt</option><option value="serrells">serrells</option><option value="arrissat">arrissat</option><option value="llarg">llarg</option><option value="cua">cua</option><option value="cresta">cresta</option><option value="cap">sense cabell</option></select>
+      <select id="oh" aria-label="Pentinat" style="flex:1 1 130px"><option value="curt">Pentinat: curt</option><option value="despentinat">despentinat (manga)</option><option value="mitja">mitja melena</option><option value="cap">calb (sense cabell)</option></select>
       <select id="ob" aria-label="Barba" style="flex:1 1 130px"><option value="3dies">Barba: de 3 dies</option><option value="curta">curta</option><option value="cap">sense barba</option></select>
       <select id="oc" aria-label="Color del cabell" style="flex:1 1 130px"><option value="castany">Cabell: castany (original)</option><option value="negre">negre</option><option value="ros">ros</option><option value="rossa">pèl-roig</option><option value="gris">gris</option><option value="blanc">blanc</option><option value="blau">blau</option><option value="rosa">rosa</option></select>
       <select id="obc" aria-label="Color de la barba" style="flex:1 1 130px"><option value="igual">Barba: igual que cabell</option><option value="orig">original</option><option value="negre">negra</option><option value="ros">rossa</option><option value="rossa">pèl-roja</option><option value="gris">grisa</option><option value="blanc">blanca</option></select>
@@ -102,6 +102,11 @@ canvas{display:block;width:100%;height:100%}
   </div>
 
   <div class="strip" id="strip" aria-label="Fotogrames"></div>
+  <div class="panel">
+    <div class="stat" id="tot"></div>
+    <div class="row"><button id="exp" class="pri">Descarrega les coordenades (JSON)</button><button id="cpj">Copia el JSON</button></div>
+    <div class="stat" id="expm">Tot es desa sol en aquesta pàgina. Quan vulguis passar-ho al joc, digues-m'ho al xat i ho copio al repositori.</div>
+  </div>
   <p class="stat">Coordenades en fracció del costat del fotograma. Els fotogrames marcats amb punt verd són els que has donat per bons.</p>
 </div>
 
@@ -180,13 +185,29 @@ canvas{display:block;width:100%;height:100%}
     $('w').value=s.w;$('wo').textContent=s.w.toFixed(3);$('a').value=s.a||0;$('ao').textContent=(s.a||0).toFixed(1)+'°';$('vista').value=s.v||'tq';$('hs').value=s.hs||1;$('hso').textContent=(s.hs||1).toFixed(2);$('bs').value=s.bs||1;$('bso').textContent=(s.bs||1).toFixed(2);$('flip').classList.toggle('on',!!s.f);
     var tot=frames(),oks=0;for(var i=0;i<tot;i++)if(isOk(clau(cur,i)))oks++;
     $('stat').textContent=(cur.t==='pose'?'Pose':'Animació')+' '+cur.n+' · fotograma '+(idx+1)+'/'+tot+' · bons: '+oks+'/'+tot+(isOk(K())?' · aquest és bo':'');
+    totals();
     document.querySelectorAll('.th').forEach(function(t,i){t.classList.toggle('sel',i===idx);t.classList.toggle('ok',isOk(clau(cur,i)))});
+  }
+  function totals(){
+    var n=0,t=0;Object.keys(init).forEach(function(k){t++;if(isOk(k))n++});
+    $('tot').textContent='Revisats en total: '+n+' de '+t+' fotogrames.';
+  }
+  function exportJSON(){
+    var o={};Object.keys(init).forEach(function(k){var s=get(k);o[k]={v:s.v,hx:s.hx,hy:s.hy,w:s.w,a:s.a||0,bx:s.bx,by:s.by,f:s.f?1:0,hs:s.hs||1,bs:s.bs||1,ok:isOk(k)?1:0}});
+    return JSON.stringify({versio:1,frames:o},null,1);
   }
   function thumbs(){
     document.querySelectorAll('.th canvas').forEach(function(c,i){
       var x=c.getContext('2d');drawView(x,cur,i,c.width,{x0:0,y0:0,z:1},{ghost:false,handles:false});
     });
   }
+  $('exp').onclick=function(){
+    window.claude.use('downloads').then(function(d){if(!d){$('expm').textContent='Aquí no es pot descarregar: fes servir «Copia el JSON».';return}
+      return d.save({filename:'ancoratges_calb.json',data:exportJSON()}).then(function(){$('expm').textContent='Fitxer desat.'})}).catch(function(){$('expm').textContent='No s\'ha pogut descarregar: fes servir «Copia el JSON».'});
+  };
+  $('cpj').onclick=function(){
+    var t=exportJSON();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$('expm').textContent='JSON copiat.'}).catch(function(){$('expm').textContent='El navegador no deixa copiar. Digues-m\'ho al xat i ho llegeixo jo directament.'});
+  };
   function build(){
     var st=$('strip');st.textContent='';
     for(var i=0;i<frames();i++){

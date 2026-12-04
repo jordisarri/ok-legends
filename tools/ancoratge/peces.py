@@ -8,8 +8,7 @@ import numpy as np
 from PIL import Image
 
 # amplada del cap com a fracció de l'amplada de la peça
-CAP_FRAC = {'curt': .86, 'serrells': .82, 'arrissat': .62, 'llarg': .85, 'cua': .8}
-CRESTA = {'front': .38, 'tq': 1.0, 'perfil': .9, 'esq': .4}
+CAP_FRAC = {'curt': .86, 'despentinat': .82, 'mitja': .88}
 BARBA = {'front': .96, 'tq': .85, 'perfil': .8}
 
 def treu_blanc(im):
@@ -29,8 +28,7 @@ if __name__ == '__main__':
         w, h = im.size; al = np.array(im.getchannel('A')) > 40
         if tipus == 'h':
             ax = w / 2; ay = h * 0.08
-            cf = CRESTA[vista] if estil == 'cresta' else CAP_FRAC[estil]
-            cw = w * cf
+            cw = w * CAP_FRAC[estil]
         else:
             ys, xs = np.where(al); y0 = ys.max(); fila = xs[ys > y0 - max(3, h * 0.04)]
             ax = float(fila.mean()); ay = float(y0); cw = w * BARBA[vista]
