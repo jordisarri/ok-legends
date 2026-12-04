@@ -1,0 +1,244 @@
+<title>Ancoratge de cabells i barba</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: visor quadrat del fotograma a dalt, controls sota, tira de fotogrames al final. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --fg:#17202b; --mut:#5d6b7a; --line:#d5dce5;
+  --cabell:#e8590c; --barba:#1c9a5f; --ok:#1c9a5f; --ac:#2552d8; --acfg:#ffffff;
+  --font:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171e; --panel:#1b222b; --fg:#e6ebf1; --mut:#97a4b3; --line:#2e3844;
+  --cabell:#ff8a3d; --barba:#3ccf8b; --ok:#3ccf8b; --ac:#7aa2ff; --acfg:#0b1220; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171e; --panel:#1b222b; --fg:#e6ebf1; --mut:#97a4b3; --line:#2e3844;
+  --cabell:#ff8a3d; --barba:#3ccf8b; --ok:#3ccf8b; --ac:#7aa2ff; --acfg:#0b1220; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);padding-block:12px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-size:18px;margin:0}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,button{font:inherit;font-size:14px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-height:40px}
+button{cursor:pointer}
+button.pri{background:var(--ac);color:var(--acfg);border-color:var(--ac)}
+button.on{outline:2px solid var(--ac)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+select{flex:1;min-width:0}
+.stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none;width:100%;aspect-ratio:1/1}
+canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:8px;bottom:6px;font-size:12px;color:#445;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px;pointer-events:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.ctl{display:grid;grid-template-columns:92px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.ctl input[type=range]{width:100%;min-width:0}
+.ctl output{font-family:var(--mono);font-size:12px;color:var(--mut);text-align:right}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
+.c{background:var(--cabell)}.b{background:var(--barba)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.th{flex:0 0 auto;width:64px;height:64px;border:2px solid var(--line);border-radius:8px;background:#fff;position:relative;cursor:pointer;padding:0;overflow:hidden}
+.th canvas{width:100%;height:100%}
+.th.sel{border-color:var(--ac)}
+.th.ok::after{content:"";position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:1px solid #fff}
+.stat{font-size:12px;color:var(--mut)}
+.pad{display:grid;grid-template-columns:repeat(3,44px);gap:6px}
+.pad button{padding:0;min-height:44px;font-size:18px}
+.cols{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+</style>
+
+<div class="wrap">
+  <div>
+    <h1>Ancoratge de cabells i barba</h1>
+    <p class="sub">Posa el punt taronja a la coroní del crani i el verd a la punta de la barbeta, fotograma a fotograma. Es desa sol.</p>
+  </div>
+
+  <div class="row">
+    <select id="sel" aria-label="Pose o animació"></select>
+    <button id="prev" aria-label="Fotograma anterior">‹</button>
+    <button id="next" aria-label="Fotograma següent">›</button>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="cv" width="800" height="800"></canvas>
+    <div class="hint" id="hint">Arrossega els punts</div>
+  </div>
+
+  <div class="panel">
+    <div class="ctl"><span><i class="dot c"></i> Cabell</span><span class="stat" id="xyC"></span><span></span></div>
+    <div class="ctl"><span><i class="dot b"></i> Barba</span><span class="stat" id="xyB"></span><span></span></div>
+    <label class="ctl" for="w"><span>Amplada cap</span><input id="w" type="range" min="0.04" max="0.5" step="0.001"><output id="wo"></output></label>
+    <label class="ctl" for="a"><span>Inclinació</span><input id="a" type="range" min="-60" max="60" step="0.5"><output id="ao"></output></label>
+    <div class="row">
+      <button id="zoom">Zoom al cap</button>
+      <button id="ghost" class="on">Mostra cabell i barba</button>
+      <select id="vista" aria-label="Vista del cap" style="flex:0 0 auto">
+        <option value="tq">Vista: tres quarts</option><option value="front">Vista: de cara</option><option value="esq">Vista: d'esquena</option><option value="perfil">Vista: perfil</option>
+      </select>
+    </div>
+    <div class="cols">
+      <div class="pad" aria-label="Moure els dos punts">
+        <span></span><button data-m="0,-1" aria-label="Amunt">↑</button><span></span>
+        <button data-m="-1,0" aria-label="Esquerra">←</button><button data-m="0,0" aria-label="Centra" disabled>·</button><button data-m="1,0" aria-label="Dreta">→</button>
+        <span></span><button data-m="0,1" aria-label="Avall">↓</button><span></span>
+      </div>
+      <div class="row" style="flex:1;min-width:200px">
+        <button id="ok" class="pri">Marca com a bo i següent</button>
+        <button id="cpn">Copia al següent</button>
+        <button id="cpa">Copia a tots</button>
+        <button id="int">Interpola entre bons</button>
+        <button id="rst">Torna a la proposta</button>
+      </div>
+    </div>
+    <div class="stat" id="stat"></div>
+  </div>
+
+  <div class="strip" id="strip" aria-label="Fotogrames"></div>
+  <p class="stat">Coordenades en fracció del costat del fotograma. Els fotogrames marcats amb punt verd són els que has donat per bons.</p>
+</div>
+
+<script>
+(function(){
+  var DB=null, docs={}, S={}, init={}, llista=null, cur=null, idx=0, zoom=false, ghost=true, imgs={}, timers={};
+  var cv=document.getElementById('cv'), ctx=cv.getContext('2d'), $=function(i){return document.getElementById(i)};
+
+  function clau(g,i){return g.t==='pose'?'pose__'+g.n:g.n+'__'+i}
+  function frames(){return cur.t==='pose'?1:cur.frames}
+  function K(){return clau(cur,idx)}
+  function get(k){return S[k]||init[k]||{v:'tq',hx:.5,hy:.2,w:.2,a:0,bx:.5,by:.43}}
+  function isOk(k){return !!(S[k]&&S[k].ok)}
+
+  function loadImg(g){
+    var u='img/'+(g.t==='pose'?'pose__'+g.n:g.n)+'.jpg';
+    if(imgs[u])return imgs[u];
+    var im=new Image();im.onload=function(){draw();thumbs()};im.src=u;imgs[u]=im;return im;
+  }
+  function frameRect(g,i,im){
+    if(g.t==='pose')return[0,0,im.naturalWidth,im.naturalHeight];
+    var fw=im.naturalWidth/4,c=i%4,r=Math.floor(i/4);return[c*fw,r*fw,fw,fw];
+  }
+  function viewFor(s){
+    if(!zoom)return{x0:0,y0:0,z:1};
+    var z=3;return{x0:Math.min(Math.max(s.hx-1/(2*z),0),1-1/z),y0:Math.min(Math.max(s.hy+s.w*.5-1/(2*z),0),1-1/z),z:z};
+  }
+  function drawView(x,g,i,size,view,over){
+    var im=loadImg(g);x.fillStyle='#fff';x.fillRect(0,0,size,size);
+    if(!im.complete||!im.naturalWidth)return;
+    var r=frameRect(g,i,im),z=view.z;
+    x.drawImage(im,r[0]+view.x0*r[2],r[1]+view.y0*r[3],r[2]/z,r[3]/z,0,0,size,size);
+    if(over)overlay(x,get(clau(g,i)),size,view,over);
+  }
+  function P(v,size,px,py){return[(px-v.x0)*v.z*size,(py-v.y0)*v.z*size]}
+  function overlay(x,s,size,v,mode){
+    var z=v.z,hw=s.w*z*size,c=P(v,size,s.hx,s.hy),b=P(v,size,s.bx,s.by),ang=(s.a||0)*Math.PI/180,front=s.v==='front',back=s.v==='esq';
+    if(mode.ghost){
+      x.save();x.globalAlpha=.55;
+      // cabell: calota sobre la coroní
+      x.translate(c[0],c[1]);x.rotate(ang);
+      x.fillStyle='#3b2a1d';x.beginPath();
+      x.ellipse(0,hw*.14,hw*.58,hw*.42,0,Math.PI,0);x.lineTo(hw*.5,hw*.2);x.quadraticCurveTo(0,hw*(front?.02:.1),-hw*.5,hw*.2);x.closePath();x.fill();
+      x.restore();
+      if(!back){
+        x.save();x.globalAlpha=.55;x.translate(b[0],b[1]);x.rotate(ang);x.fillStyle='#5a3a24';x.beginPath();
+        x.moveTo(-hw*.46,-hw*.42);x.quadraticCurveTo(-hw*.5,hw*.32,0,hw*.36);x.quadraticCurveTo(hw*.5,hw*.32,hw*.46,-hw*.42);
+        x.quadraticCurveTo(hw*.22,-hw*.18,0,-hw*.16);x.quadraticCurveTo(-hw*.22,-hw*.18,-hw*.46,-hw*.42);x.fill();x.restore();
+      }
+    }
+    // caixa del cap
+    x.save();x.strokeStyle='rgba(37,82,216,.6)';x.lineWidth=1.5;x.setLineDash([5,4]);
+    x.translate(c[0],c[1]);x.rotate(ang);x.strokeRect(-hw/2,0,hw,hw*1.15);x.restore();
+    if(mode.handles){
+      function dot(p,col,lab){x.beginPath();x.arc(p[0],p[1],12,0,7);x.fillStyle=col;x.fill();x.lineWidth=3;x.strokeStyle='#fff';x.stroke();
+        x.beginPath();x.arc(p[0],p[1],3,0,7);x.fillStyle='#fff';x.fill();}
+      var cs=getComputedStyle(document.documentElement);
+      dot(c,'#e8590c');dot(b,'#1c9a5f');
+    }
+  }
+  function draw(){
+    if(!cur)return;var s=get(K()),v=viewFor(s);drawView(ctx,cur,idx,cv.width,v,{ghost:ghost,handles:true});
+    $('xyC').textContent='x '+s.hx.toFixed(3)+'   y '+s.hy.toFixed(3);$('xyB').textContent='x '+s.bx.toFixed(3)+'   y '+s.by.toFixed(3);
+    $('w').value=s.w;$('wo').textContent=s.w.toFixed(3);$('a').value=s.a||0;$('ao').textContent=(s.a||0).toFixed(1)+'°';$('vista').value=s.v||'tq';
+    var tot=frames(),oks=0;for(var i=0;i<tot;i++)if(isOk(clau(cur,i)))oks++;
+    $('stat').textContent=(cur.t==='pose'?'Pose':'Animació')+' '+cur.n+' · fotograma '+(idx+1)+'/'+tot+' · bons: '+oks+'/'+tot+(isOk(K())?' · aquest és bo':'');
+    document.querySelectorAll('.th').forEach(function(t,i){t.classList.toggle('sel',i===idx);t.classList.toggle('ok',isOk(clau(cur,i)))});
+  }
+  function thumbs(){
+    document.querySelectorAll('.th canvas').forEach(function(c,i){
+      var x=c.getContext('2d');drawView(x,cur,i,c.width,{x0:0,y0:0,z:1},{ghost:false,handles:false});
+    });
+  }
+  function build(){
+    var st=$('strip');st.textContent='';
+    for(var i=0;i<frames();i++){
+      (function(i){var b=document.createElement('button');b.className='th';b.setAttribute('aria-label','Fotograma '+(i+1));
+        var c=document.createElement('canvas');c.width=96;c.height=96;b.appendChild(c);b.onclick=function(){idx=i;draw()};st.appendChild(b)})(i);
+    }
+    thumbs();draw();
+  }
+  function setCur(g){cur=g;idx=0;build()}
+
+  // desat compartit
+  function save(k){
+    var s=S[k];if(!s)return;clearTimeout(timers[k]);
+    timers[k]=setTimeout(function(){if(DB)DB.collection('frames').doc(k).set(s).catch(function(){})},350);
+  }
+  function edit(patch){
+    var k=K(),s=Object.assign({},get(k),patch);delete s.auto;S[k]=s;save(k);draw();
+  }
+
+  // arrossegar
+  var drag=null;
+  function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+  function toImg(p){var s=get(K()),v=viewFor(s);return[v.x0+p[0]/v.z,v.y0+p[1]/v.z]}
+  cv.addEventListener('pointerdown',function(e){
+    var p=toImg(pos(e)),s=get(K()),dc=Math.hypot(p[0]-s.hx,p[1]-s.hy),db=Math.hypot(p[0]-s.bx,p[1]-s.by),vz=viewFor(s).z;
+    var lim=.06/vz;drag=null;
+    if(dc<lim||db<lim)drag=dc<=db?'c':'b';else drag=dc<db?'c':'b';
+    cv.setPointerCapture(e.pointerId);move(e);
+  });
+  function move(e){
+    if(!drag)return;var p=toImg(pos(e));
+    if(drag==='c')edit({hx:+p[0].toFixed(4),hy:+p[1].toFixed(4)});else edit({bx:+p[0].toFixed(4),by:+p[1].toFixed(4)});
+  }
+  cv.addEventListener('pointermove',move);
+  cv.addEventListener('pointerup',function(){drag=null});
+  cv.addEventListener('pointercancel',function(){drag=null});
+
+  $('w').oninput=function(){edit({w:+this.value})};
+  $('a').oninput=function(){edit({a:+this.value})};
+  $('vista').onchange=function(){edit({v:this.value})};
+  $('zoom').onclick=function(){zoom=!zoom;this.classList.toggle('on',zoom);draw()};
+  $('ghost').onclick=function(){ghost=!ghost;this.classList.toggle('on',ghost);draw()};
+  document.querySelectorAll('.pad button').forEach(function(b){b.onclick=function(){
+    var m=b.dataset.m.split(',').map(Number),s=get(K()),d=.002;
+    edit({hx:+(s.hx+m[0]*d).toFixed(4),hy:+(s.hy+m[1]*d).toFixed(4),bx:+(s.bx+m[0]*d).toFixed(4),by:+(s.by+m[1]*d).toFixed(4)})}});
+  function go(d){var n=idx+d;if(n>=0&&n<frames()){idx=n;draw()}}
+  $('prev').onclick=function(){go(-1)};$('next').onclick=function(){go(1)};
+  document.addEventListener('keydown',function(e){if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+  $('ok').onclick=function(){var k=K();S[k]=Object.assign({},get(k),{ok:true});delete S[k].auto;save(k);if(idx<frames()-1)idx++;draw()};
+  function copyTo(i,src){var k=clau(cur,i);S[k]=Object.assign({},src,{ok:false});save(k)}
+  $('cpn').onclick=function(){if(idx<frames()-1){copyTo(idx+1,get(K()));idx++;draw()}};
+  $('cpa').onclick=function(){var s=get(K());for(var i=0;i<frames();i++)if(i!==idx)copyTo(i,s);draw()};
+  $('rst').onclick=function(){var k=K();delete S[k];if(DB)DB.collection('frames').doc(k).delete().catch(function(){});draw()};
+  $('int').onclick=function(){
+    var n=frames(),oks=[];for(var i=0;i<n;i++)if(isOk(clau(cur,i)))oks.push(i);
+    for(var j=0;j<oks.length-1;j++){var a=oks[j],b=oks[j+1],A=get(clau(cur,a)),B=get(clau(cur,b));
+      for(var i=a+1;i<b;i++){var t=(i-a)/(b-a),o={v:A.v};['hx','hy','w','a','bx','by'].forEach(function(f){o[f]=+((A[f]||0)+((B[f]||0)-(A[f]||0))*t).toFixed(4)});
+        var k=clau(cur,i);S[k]=Object.assign({},o,{ok:false});save(k)}}
+    draw();
+  };
+  $('sel').onchange=function(){var v=this.value.split(':');setCur(v[0]==='p'?{t:'pose',n:v[1]}:{t:'anim',n:v[1],frames:+v[2]})};
+
+  function fill(){
+    var sel=$('sel');sel.textContent='';
+    llista.anims.forEach(function(a){var o=document.createElement('option');o.value='a:'+a.n+':'+a.frames;o.textContent='Animació · '+a.n;sel.appendChild(o)});
+    llista.poses.forEach(function(p){var o=document.createElement('option');o.value='p:'+p;o.textContent='Pose · '+p;sel.appendChild(o)});
+    sel.value='a:'+llista.anims[0].n+':'+llista.anims[0].frames;setCur({t:'anim',n:llista.anims[0].n,frames:llista.anims[0].frames});
+  }
+  fetch('init.json').then(function(r){return r.json()}).then(function(j){llista=j.llista;init=j.init;fill();return window.claude&&window.claude.use?window.claude.use('db'):null}).then(function(db){
+    if(!db)return;DB=db;
+    var to=setTimeout(function(){},10000);
+    db.collection('frames').onSnapshot(function(snap){clearTimeout(to);
+      snap.docChanges().forEach(function(c){if(c.doc.metadata.hasPendingWrites)return;if(c.type==='removed')delete S[c.doc.id];else S[c.doc.id]=c.doc.data()});draw()},function(){});
+  }).catch(function(){$('hint').textContent='No s\'ha pogut carregar'});
+})();
+</script>
