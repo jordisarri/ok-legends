@@ -8,7 +8,11 @@ import numpy as np
 from PIL import Image
 
 # amplada del cap com a fracció de l'amplada de la peça
-CAP_FRAC = {'curt': .86, 'despentinat': .82, 'mitja': .88}
+CAP_FRAC = {'curt': .92, 'despentinat': .82, 'mitja': .88}
+# estils amb capa del darrere (la peça sencera, que es dibuixa SOTA el cap) i capa del davant `_f` (la mateixa peça amb la zona de la cara buidada)
+SPLIT = {'despentinat', 'mitja'}
+# zona de la cara buidada: (centre x com a fracció de l'amplada, radi x com a fracció de l'amplada del cap, inici y com a fracció de l'alçada)
+CARA = {'front': (.5, .43, .44), 'tq': (.58, .40, .44), 'perfil': (.68, .30, .44)}
 BARBA = {'front': .96, 'tq': .85, 'perfil': .8}
 
 def treu_blanc(im):
@@ -33,6 +37,11 @@ if __name__ == '__main__':
             ys, xs = np.where(al); y0 = ys.max(); fila = xs[ys > y0 - max(3, h * 0.04)]
             ax = float(fila.mean()); ay = float(y0); cw = w * BARBA[vista]
         im.save(os.path.join(dst, n + '.png'), optimize=True)
+        if tipus == 'h' and estil in SPLIT and vista in CARA:
+            fx, fr, fy = CARA[vista]; yy, xx = np.mgrid[0:h, 0:w]; ry = h * (1 - fy) * 1.25
+            dins = ((xx - fx * w) / (fr * cw)) ** 2 + ((yy - (fy * h + ry)) / ry) ** 2 < 1
+            a2 = np.array(im); a2[dins, 3] = 0; Image.fromarray(a2, 'RGBA').save(os.path.join(dst, n + '_f.png'), optimize=True)
+            man[n + '_f'] = {'t': tipus, 'e': estil, 'v': vista, 'w': w, 'h': h, 'ax': round(ax, 1), 'ay': round(ay, 1), 'cw': round(cw, 1)}
         man[n] = {'t': tipus, 'e': estil, 'v': vista, 'w': w, 'h': h, 'ax': round(ax, 1), 'ay': round(ay, 1), 'cw': round(cw, 1)}
     json.dump(man, open(os.path.join(dst, 'manifest.json'), 'w'), indent=1)
     print(len(man), 'peces')
