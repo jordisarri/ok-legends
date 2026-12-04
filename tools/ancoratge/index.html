@@ -69,8 +69,15 @@ canvas{display:block;width:100%;height:100%}
     <label class="ctl" for="w"><span>Amplada cap</span><input id="w" type="range" min="0.04" max="0.5" step="0.001"><output id="wo"></output></label>
     <label class="ctl" for="a"><span>Inclinació</span><input id="a" type="range" min="-60" max="60" step="0.5"><output id="ao"></output></label>
     <div class="row">
+      <select id="oh" aria-label="Pentinat" style="flex:1 1 130px"><option value="curt">Pentinat: curt</option><option value="serrells">serrells</option><option value="arrissat">arrissat</option><option value="llarg">llarg</option><option value="cua">cua</option><option value="cresta">cresta</option><option value="cap">sense cabell</option></select>
+      <select id="ob" aria-label="Barba" style="flex:1 1 130px"><option value="completa">Barba: completa</option><option value="perilla">perilla</option><option value="bigoti">bigoti</option><option value="patilles">patilles</option><option value="cap">sense barba</option></select>
+      <select id="oc" aria-label="Color del cabell" style="flex:1 1 130px"><option value="castany">Cabell: castany</option><option value="negre">negre</option><option value="ros">ros</option><option value="rossa">pèl-roig</option><option value="gris">gris</option><option value="blanc">blanc</option><option value="blau">blau</option><option value="rosa">rosa</option></select>
+      <select id="obc" aria-label="Color de la barba" style="flex:1 1 130px"><option value="igual">Barba: igual</option><option value="negre">negra</option><option value="castany">castanya</option><option value="ros">rossa</option><option value="rossa">pèl-roja</option><option value="gris">grisa</option><option value="blanc">blanca</option></select>
+    </div>
+    <div class="row">
       <button id="zoom">Zoom al cap</button>
       <button id="ghost" class="on">Mostra cabell i barba</button>
+      <button id="flip">Mirall</button>
       <select id="vista" aria-label="Vista del cap" style="flex:0 0 auto">
         <option value="tq">Vista: tres quarts</option><option value="front">Vista: de cara</option><option value="esq">Vista: d'esquena</option><option value="perfil">Vista: perfil</option>
       </select>
@@ -98,7 +105,7 @@ canvas{display:block;width:100%;height:100%}
 
 <script>
 (function(){
-  var DB=null, docs={}, S={}, init={}, llista=null, cur=null, idx=0, zoom=false, ghost=true, imgs={}, timers={};
+  var OPT={hair:'curt',beard:'completa',color:'castany',bcolor:'igual'},DB=null, docs={}, S={}, init={}, llista=null, cur=null, idx=0, zoom=false, ghost=true, imgs={}, timers={};
   var cv=document.getElementById('cv'), ctx=cv.getContext('2d'), $=function(i){return document.getElementById(i)};
 
   function clau(g,i){return g.t==='pose'?'pose__'+g.n:g.n+'__'+i}
@@ -128,35 +135,79 @@ canvas{display:block;width:100%;height:100%}
     if(over)overlay(x,get(clau(g,i)),size,view,over);
   }
   function P(v,size,px,py){return[(px-v.x0)*v.z*size,(py-v.y0)*v.z*size]}
+  // ---------- PENTINATS I BARBES (vector, en unitats d'amplada de cap; origen del cabell = coroní, el de la barba = punta de la barbeta) ----------
+  var CAP={
+    front:{o:[[-.54,.42],[-.55,.22],[-.46,.02],[-.25,-.1],[0,-.14],[.25,-.1],[.46,.02],[.55,.22],[.54,.42]],
+           i:[[.46,.36],[.44,.2],[.3,.1],[.12,.14],[0,.2],[-.12,.14],[-.3,.1],[-.44,.2],[-.46,.36]]},
+    tq:{o:[[-.4,.64],[-.56,.5],[-.58,.2],[-.45,-.02],[-.2,-.14],[.1,-.14],[.35,-.04],[.5,.12]],
+        i:[[.48,.22],[.34,.14],[.2,.12],[.1,.2],[.02,.3],[-.05,.5],[-.2,.62]]},
+    esq:{o:[[-.42,.68],[-.52,.5],[-.55,.2],[-.45,0],[-.22,-.12],[0,-.15],[.22,-.12],[.45,0],[.55,.2],[.52,.5],[.42,.68]],
+         i:[[.2,.74],[0,.76],[-.2,.74]]}
+  };
+  var CEN={front:[0,.3],tq:[-.05,.3],esq:[0,.3]};
+  function dens(o){var r=[];for(var i=0;i<o.length-1;i++){var p=o[i],q=o[i+1];r.push(p,[(2*p[0]+q[0])/3,(2*p[1]+q[1])/3],[(p[0]+2*q[0])/3,(p[1]+2*q[1])/3]);}r.push(o[o.length-1]);return r}
+  function modul(o,c,fn){return o.map(function(p,i){if(i===0||i===o.length-1)return p;var k=1+fn(i);return[c[0]+(p[0]-c[0])*k,c[1]+(p[1]-c[1])*k]})}
+  var HAIR={
+    curt:function(v){var c=CAP[v];return{back:[],cap:{pts:c.o.concat(c.i),smooth:1}}},
+    serrells:function(v){var c=CAP[v],o=modul(dens(c.o),CEN[v],function(i){return i%2?.38:.02});return{back:[],cap:{pts:o.concat(c.i),smooth:0}}},
+    arrissat:function(v){var c=CAP[v],o=modul(dens(c.o),CEN[v],function(i){return .42+.1*Math.sin(i*1.7)});return{back:[],cap:{pts:o.concat(c.i),smooth:1}}},
+    llarg:function(v){var c=CAP[v],bk={front:[[-.5,.3],[-.66,.8],[-.7,1.35],[-.42,1.3],[-.4,.7],[.4,.7],[.42,1.3],[.7,1.35],[.66,.8],[.5,.3]],
+      tq:[[-.45,.2],[-.78,.7],[-.74,1.35],[-.3,1.25],[-.08,.7]],esq:[[-.6,.3],[-.72,1.3],[0,1.42],[.72,1.3],[.6,.3]]}[v];
+      return{back:[{pts:bk,smooth:1}],cap:{pts:c.o.concat(c.i),smooth:1}}},
+    cua:function(v){var c=CAP[v],bk={front:[[.46,.3],[.74,.4],[.82,.8],[.66,.95],[.6,.6]],tq:[[-.5,.25],[-.85,.35],[-1.02,.9],[-.9,1.32],[-.72,.8],[-.55,.5]],esq:[[-.13,.5],[-.17,1.3],[0,1.52],[.17,1.3],[.13,.5]]}[v];
+      return{back:[{pts:bk,smooth:1}],cap:{pts:c.o.concat(c.i),smooth:1}}},
+    cresta:function(v){var m={front:[[-.14,.04],[-.17,-.2],[-.1,-.42],[0,-.52],[.1,-.42],[.17,-.2],[.14,.04],[.1,.14],[0,.2],[-.1,.14]],
+      tq:[[-.5,.15],[-.56,-.1],[-.36,-.38],[0,-.48],[.3,-.38],[.46,-.12],[.42,.06],[.28,-.02],[0,-.1],[-.3,-.04]],
+      esq:[[-.14,.72],[-.17,.1],[-.17,-.2],[-.1,-.42],[0,-.52],[.1,-.42],[.17,-.2],[.17,.1],[.14,.72],[0,.78]]}[v];
+      return{back:[],cap:{pts:m,smooth:1}}}
+  };
+  var BARBA={
+    perilla:function(v){return[{pts:[[-.16,-.15],[-.2,.05],[-.1,.26],[0,.3],[.1,.26],[.2,.05],[.16,-.15],[.08,-.2],[0,-.14],[-.08,-.2]],smooth:1}]},
+    bigoti:function(v){return[{pts:[[-.3,-.32],[-.14,-.38],[0,-.32],[.14,-.38],[.3,-.32],[.22,-.2],[0,-.25],[-.22,-.2]],smooth:1}]},
+    completa:function(v){return v==='tq'
+      ?[{pts:[[-.26,-.56],[-.32,-.2],[-.2,.1],[0,.26],[.2,.31],[.4,.23],[.47,.05],[.41,-.15],[.3,-.22],[.15,-.2],[0,-.3],[-.1,-.42]],smooth:1}]
+      :[{pts:[[-.46,-.55],[-.49,-.15],[-.38,.12],[-.18,.3],[0,.35],[.18,.3],[.38,.12],[.49,-.15],[.46,-.55],[.34,-.3],[.18,-.22],[0,-.26],[-.18,-.22],[-.34,-.3]],smooth:1}]},
+    patilles:function(v){return v==='tq'?[{pts:[[-.26,-.62],[-.3,-.3],[-.22,-.12],[-.14,-.3],[-.14,-.55]],smooth:1}]
+      :[{pts:[[-.5,-.62],[-.5,-.3],[-.42,-.1],[-.34,-.3],[-.36,-.6]],smooth:1},{pts:[[.5,-.62],[.5,-.3],[.42,-.1],[.34,-.3],[.36,-.6]],smooth:1}]}
+  };
+  var COL={negre:'#2a211d',castany:'#6b4328',ros:'#d9a441',rossa:'#c2521f',gris:'#9ea4ab',blanc:'#e9e9e6',blau:'#2f63d6',rosa:'#e0559c'};
+  function shade(h,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=function(c){return Math.max(0,Math.min(255,Math.round(c+(k<0?c*k:(255-c)*k))))};return'rgb('+f(r)+','+f(g)+','+f(b)+')'}
+  function trace(x,pts,smooth){
+    var n=pts.length;x.beginPath();
+    if(!smooth){x.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<n;i++)x.lineTo(pts[i][0],pts[i][1]);x.closePath();return}
+    var m=function(i){return pts[(i+n)%n]};x.moveTo(m(0)[0],m(0)[1]);
+    for(var i=0;i<n;i++){var p0=m(i-1),p1=m(i),p2=m(i+1),p3=m(i+2);
+      x.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1])}
+    x.closePath();
+  }
+  function paint(x,sh,col,u){
+    trace(x,sh.pts,sh.smooth);x.fillStyle=col;x.fill();
+    x.save();x.clip();x.fillStyle=shade(col,.35);x.globalAlpha=.45;x.translate(-.05,-.08);trace(x,sh.pts,sh.smooth);x.fill();x.restore();
+    trace(x,sh.pts,sh.smooth);x.lineWidth=.028;x.lineJoin='round';x.strokeStyle=shade(col,-.55);x.stroke();
+  }
   function overlay(x,s,size,v,mode){
-    var z=v.z,hw=s.w*z*size,c=P(v,size,s.hx,s.hy),b=P(v,size,s.bx,s.by),ang=(s.a||0)*Math.PI/180,front=s.v==='front',back=s.v==='esq';
+    var z=v.z,hw=s.w*z*size,c=P(v,size,s.hx,s.hy),b=P(v,size,s.bx,s.by),ang=(s.a||0)*Math.PI/180,vw=s.v==='perfil'?'tq':(s.v||'tq'),fl=s.f?-1:1,ps=s.v==='perfil'?.82:1;
     if(mode.ghost){
-      x.save();x.globalAlpha=.55;
-      // cabell: calota sobre la coroní
-      x.translate(c[0],c[1]);x.rotate(ang);
-      x.fillStyle='#3b2a1d';x.beginPath();
-      x.ellipse(0,hw*.14,hw*.58,hw*.42,0,Math.PI,0);x.lineTo(hw*.5,hw*.2);x.quadraticCurveTo(0,hw*(front?.02:.1),-hw*.5,hw*.2);x.closePath();x.fill();
-      x.restore();
-      if(!back){
-        x.save();x.globalAlpha=.55;x.translate(b[0],b[1]);x.rotate(ang);x.fillStyle='#5a3a24';x.beginPath();
-        x.moveTo(-hw*.46,-hw*.42);x.quadraticCurveTo(-hw*.5,hw*.32,0,hw*.36);x.quadraticCurveTo(hw*.5,hw*.32,hw*.46,-hw*.42);
-        x.quadraticCurveTo(hw*.22,-hw*.18,0,-hw*.16);x.quadraticCurveTo(-hw*.22,-hw*.18,-hw*.46,-hw*.42);x.fill();x.restore();
-      }
+      var hc=COL[OPT.color]||COL.castany,bc=OPT.bcolor==='igual'?hc:(COL[OPT.bcolor]||hc);
+      function at(p,fn){x.save();x.translate(p[0],p[1]);x.rotate(ang);x.scale(fl*hw*ps,hw);var u=hw;fn(u);x.restore()}
+      var H=OPT.hair!=='cap'&&HAIR[OPT.hair]?HAIR[OPT.hair](vw):null;
+      if(H)at(c,function(u){H.back.forEach(function(sh){paint(x,sh,shade(hc,-.15),u)})});
+      if(vw!=='esq'&&OPT.beard!=='cap'&&BARBA[OPT.beard])at(b,function(u){BARBA[OPT.beard](vw).forEach(function(sh){paint(x,sh,bc,u)})});
+      if(H)at(c,function(u){paint(x,H.cap,hc,u)});
     }
-    // caixa del cap
     x.save();x.strokeStyle='rgba(37,82,216,.6)';x.lineWidth=1.5;x.setLineDash([5,4]);
     x.translate(c[0],c[1]);x.rotate(ang);x.strokeRect(-hw/2,0,hw,hw*1.15);x.restore();
     if(mode.handles){
-      function dot(p,col,lab){x.beginPath();x.arc(p[0],p[1],12,0,7);x.fillStyle=col;x.fill();x.lineWidth=3;x.strokeStyle='#fff';x.stroke();
+      function dot(p,col){x.beginPath();x.arc(p[0],p[1],12,0,7);x.fillStyle=col;x.fill();x.lineWidth=3;x.strokeStyle='#fff';x.stroke();
         x.beginPath();x.arc(p[0],p[1],3,0,7);x.fillStyle='#fff';x.fill();}
-      var cs=getComputedStyle(document.documentElement);
       dot(c,'#e8590c');dot(b,'#1c9a5f');
     }
   }
+
   function draw(){
     if(!cur)return;var s=get(K()),v=viewFor(s);drawView(ctx,cur,idx,cv.width,v,{ghost:ghost,handles:true});
     $('xyC').textContent='x '+s.hx.toFixed(3)+'   y '+s.hy.toFixed(3);$('xyB').textContent='x '+s.bx.toFixed(3)+'   y '+s.by.toFixed(3);
-    $('w').value=s.w;$('wo').textContent=s.w.toFixed(3);$('a').value=s.a||0;$('ao').textContent=(s.a||0).toFixed(1)+'°';$('vista').value=s.v||'tq';
+    $('w').value=s.w;$('wo').textContent=s.w.toFixed(3);$('a').value=s.a||0;$('ao').textContent=(s.a||0).toFixed(1)+'°';$('vista').value=s.v||'tq';$('flip').classList.toggle('on',!!s.f);
     var tot=frames(),oks=0;for(var i=0;i<tot;i++)if(isOk(clau(cur,i)))oks++;
     $('stat').textContent=(cur.t==='pose'?'Pose':'Animació')+' '+cur.n+' · fotograma '+(idx+1)+'/'+tot+' · bons: '+oks+'/'+tot+(isOk(K())?' · aquest és bo':'');
     document.querySelectorAll('.th').forEach(function(t,i){t.classList.toggle('sel',i===idx);t.classList.toggle('ok',isOk(clau(cur,i)))});
@@ -206,6 +257,8 @@ canvas{display:block;width:100%;height:100%}
   $('w').oninput=function(){edit({w:+this.value})};
   $('a').oninput=function(){edit({a:+this.value})};
   $('vista').onchange=function(){edit({v:this.value})};
+  $('oh').onchange=function(){OPT.hair=this.value;draw()};$('ob').onchange=function(){OPT.beard=this.value;draw()};$('oc').onchange=function(){OPT.color=this.value;draw()};$('obc').onchange=function(){OPT.bcolor=this.value;draw()};
+  $('flip').onclick=function(){edit({f:get(K()).f?0:1})};
   $('zoom').onclick=function(){zoom=!zoom;this.classList.toggle('on',zoom);draw()};
   $('ghost').onclick=function(){ghost=!ghost;this.classList.toggle('on',ghost);draw()};
   document.querySelectorAll('.pad button').forEach(function(b){b.onclick=function(){
