@@ -12,10 +12,10 @@
 ## L'editor
 `npm run dev` i obrir `http://localhost:5173/cares.html` (el port pot canviar). A l'esquerra, sliders de cada tipus de cabells i de barba i els colors; al centre, el cap en 3 vistes i sobre vuit cossos del joc; a la dreta, els jugadors de l'Alpicat (tipus, barba, color, 🎲 aleatori). **Desa** escriu `data/cares.json` (només en desenvolupament); **Descarrega** baixa el JSON si no es pot desar.
 
-## Tipus de cabells (0-9)
-Calb · Rapat · Curt · Despentinat · Serrell llarg · Pentinat enrere · Cresta · Afro · Mitja melena · Cua.
+## Tipus de cabells
+Calb · Curt · Despentinat (estil manga) · Mitja melena (per sobre de les espatlles).
 ## Tipus de barba (0-3)
-Sense barba · Barba curta · Barba plena · Bigoti i perilla.
+Sense barba · Barba de 3 dies · Barba curta (una mica més llarga).
 
 ## Pendent
 - **Moviments especials:** són els únics lligats a una cara concreta; no s'han tocat.

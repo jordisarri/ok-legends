@@ -18,9 +18,6 @@ export interface Cabell {
   llargPuntes: number; // 0..1: llargada de les punxes
   costat: number;      // 0..1: llargada de les patilles i els cabells de les orelles
   darrere: number;     // 0..1: llargada del cabell per darrere (nuca i coll)
-  cresta?: boolean;    // cresta central (mohawk)
-  rull?: boolean;      // contorn de rínxols
-  cua?: boolean;       // cua de cavall
 }
 /** Paràmetres d'un tipus de barba. */
 export interface Barba {
@@ -106,46 +103,25 @@ function cabells(c: Ctx, v: Vista, h: Cabell, color: string, capa: 'darrere' | '
   if (h.calb) return;
   const om = fosca(color, 0.66), llum = fosca(color, 1.35), { fx } = cara(v);
   const rr = (x: number): number => x;
-  if (capa === 'darrere') { // cabell per darrere i cua: es veu darrere del crani a tres quarts i a la vista d'esquena (i les ponts laterals de cara)
+  if (capa === 'darrere') { // cabell per darrere: es veu darrere del crani a tres quarts i a la vista d'esquena (i les ponts laterals de cara)
     const baix = 20 + h.darrere * 56;
-    if (h.darrere > 0.12 || h.cua || h.rull) {
+    if (h.darrere > 0.12) {
       if (v === 'tq') cami(c, [['M', -22, -30], ['C', -52 - h.darrere * 10, -24, -52 - h.darrere * 8, 0, -46 - h.darrere * 6, baix], ['L', -10, baix + 4], ['L', -10, -10], ['Z']]);
       else if (v === 'esq') cami(c, [['M', -44, -20], ['C', -52, 0, -50, baix - 10, -34, baix], ['L', 34, baix], ['C', 50, baix - 10, 52, 0, 44, -20], ['Z']]);
       else cami(c, [['M', -44, -20], ['C', -52, 0, -50 - h.darrere * 8, baix - 10, -40 - h.darrere * 6, baix], ['L', 40 + h.darrere * 6, baix], ['C', 50 + h.darrere * 8, baix - 10, 52, 0, 44, -20], ['Z']]);
       omple(c, om, 2.6);
     }
-    if (h.cua) { // cua de cavall: un manyoc que surt de darrere
-      const sx = v === 'tq' ? -1 : v === 'esq' ? 1 : 1; c.save(); c.translate(sx * 40, -20); cami(c, [['M', 0, 0], ['C', sx * 20, -6, sx * 34, 18, sx * 22, 54], ['C', sx * 12, 40, sx * 4, 24, 0, 12], ['Z']]); omple(c, color, 2.6); c.restore();
-    }
     return;
   }
   const vol = h.vol, n = Math.max(14, h.puntes * 2 + 2);
-  let pts: P[] = contorn(vol, h.rull ? 16 : n, v);
-  if (h.cresta) { // cresta (mohawk): una banda de cabells al llarg del cap amb punxes; els costats rapats
-    const alt = 14 + h.llargPuntes * 22, np = Math.max(3, Math.round(h.puntes || 5));
-    c.beginPath();
-    if (v === 'front' || v === 'esq') { // banda vertical al mig del cap
-      const base = v === 'front' ? -12 : 26, top = -46 - alt;
-      c.moveTo(-14, base);
-      for (let i = 0; i <= np; i++) { const x = -14 + (28 * i) / np; c.lineTo(x, top + (i % 2 ? 10 : 0) - (i === Math.floor(np / 2) ? 6 : 0)); }
-      c.lineTo(14, base); c.closePath();
-    } else { // a tres quarts, la cresta recorre el cap de davant (dreta) a darrere (esquerra), seguint el contorn del crani
-      const ext: P[] = [], int: P[] = [], t0 = 1.78 * Math.PI, t1 = 1.1 * Math.PI;
-      for (let i = 0; i <= np * 2; i++) { const t = t0 + (t1 - t0) * (i / (np * 2)), r = 1 + (alt / 50) * (i % 2 ? 0.5 : 1); ext.push([Math.cos(t) * 45 * r, -4 + Math.sin(t) * 50 * r]); int.push([Math.cos(t) * 45 * 0.8, -4 + Math.sin(t) * 50 * 0.8]); }
-      c.moveTo(ext[0][0], ext[0][1]); for (const q of ext) c.lineTo(q[0], q[1]); for (let i = int.length - 1; i >= 0; i--) c.lineTo(int[i][0], int[i][1]); c.closePath();
-    }
-    omple(c, color, 2.8); c.save(); c.clip(); c.fillStyle = llum; c.globalAlpha = 0.35; c.fillRect(-40, -110, 80, 22); c.restore();
-    return;
-  }
-  const tall = (p: P, i: number): P => {   // punxes o rínxols sobre el contorn
-    if (h.rull) { const k = 1 + 0.22 + (i % 2 ? 0.14 : -0.04); return punt(p, vol * k / vol); }
+  let pts: P[] = contorn(vol, n, v);
+  const tall = (p: P, i: number): P => {   // punxes sobre el contorn
     if (h.puntes > 0 && i > 0 && i < pts.length - 1) { const pic = i % 2 === 1 ? 1 + h.llargPuntes * 0.55 : 1; return punt(p, pic); }
     return p;
   };
   const cont = pts.map(tall);
   c.beginPath(); c.moveTo(cont[0][0], cont[0][1] + 8);
-  if (h.rull) { for (let i = 1; i < cont.length; i++) c.quadraticCurveTo(cont[i - 1][0] * 1.08, cont[i - 1][1] * 1.02 - 3, cont[i][0], cont[i][1]); }
-  else for (let i = 0; i < cont.length; i++) c.lineTo(cont[i][0], cont[i][1]);
+  for (let i = 0; i < cont.length; i++) c.lineTo(cont[i][0], cont[i][1]);
   // fil de la cabellera i serrell: de la dreta cap a l'esquerra per sota
   const fy = h.fil, dx = v === 'tq' ? 10 : 0;
   c.lineTo(cont[cont.length - 1][0] - 2, cont[cont.length - 1][1] + 10 + h.costat * 22);

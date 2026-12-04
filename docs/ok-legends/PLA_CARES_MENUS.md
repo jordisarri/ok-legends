@@ -23,7 +23,7 @@ Tot s'autodesa. «Enrere» sempre dalt a l'esquerra.
 
 ## Art (AutoSprite)
 - Mètode (validat): pose original → «treu tots els cabells» (cap calb) → sobre el calb es generen els cabells i la barba en **verd pla #00FF00** amb ombres verd fosc → la capa és la diferència amb el calb (clau verda + màscara de cap). El joc les tenyeix substituint el to i conservant saturació i valor (`src/ui/CapesPng.ts`).
-- Catàleg final: 5 pentinats (calb, rapat, curt despentinat, pentinat enrere, mitja melena curta) i 3 barbes (sense, de 3 dies, una mica més llarga). Els altres (cresta, afro, cua, serrell llarg, bigoti i perilla, barba plena) s'han descartat.
+- Catàleg final: 4 pentinats (calb, curt, despentinat estil manga, mitja melena per sobre de les espatlles) i 3 barbes (sense, de 3 dies, curta). La resta s'ha descartat.
 - Poses amb PNG: `idle` (tres quarts), `patina_cam_00` (frontal) i `esquena`, a `assets/art/cares/<pose>/` (`base.png`, `cabell_*.png`, `barba_*.png`). La resta de poses mantenen el cap vectorial fins que s'hi generin capes (uns 3 crèdits per peça i pose).
 - La pell només es tenyeix al cap i al coll (la pell de la resta del cos no canvia, com abans).
 

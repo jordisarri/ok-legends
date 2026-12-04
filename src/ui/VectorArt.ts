@@ -46,7 +46,6 @@ function genollera(c: CanvasRenderingContext2D, x: number, y: number): void { rr
 function guant(c: CanvasRenderingContext2D, x: number, y: number, r = 2): void { cercle(c, x, y, r, '#22222e'); }
 /** Cap de perfil mirant a la dreta: cara, cabell per rol i ull gran de manga. */
 function cap(c: CanvasRenderingContext2D, pal: Paleta, rol: string, hx: number, hy: number): void {
-  if (rol === 'ALA_ESQUERRE') seg(c, [hx - 4, hy - 1], [hx - 8, hy + 6], 2.2, pal.hair);                    // cua de cavall
   cercle(c, hx, hy, 5.2, pal.skin);
   if (rol === 'PORTER') { // casc blanc amb reixa metàl·lica
     c.beginPath(); c.arc(hx, hy - 0.5, 6, Math.PI * 0.95, Math.PI * 2.05); c.closePath(); c.fillStyle = '#f4f4f8'; c.fill(); c.lineWidth = 0.9; c.strokeStyle = OUT; c.stroke();

@@ -330,7 +330,7 @@ Beats automàtics de 1,5 s; vols de pilota de 0,9–1,3 s; **mai accelerar la ve
 - Equipament en **colors clau** per recolorar: samarreta, pantalons, mitgetes, guants i vora. L'usuari tria els colors de l'equip i el rival s'adapta sol. En 3D → materials parametritzats (no textures cuites).
 - **Dorsal i nom** aplicats per codi.
 - **Cara/cap:** a la versió 2D el cap i el cos desquadraven quan es componia el cap per codi. **En 3D el cap va dins del model (mateix rig), i la variació de cara/cabell/barba/pell es fa amb peces del mateix rig (cabell com a malla extra, barba com a malla o textura, tons de pell com a paràmetre del material).** No hi ha cap necessitat de "posar" el cap.
-- Cabells previstos: *Calb, Rapat, Curt despentinat, Pentinat enrere, Mitja melena* (cap cabell llarg ni cua de cavall); colors de cabell: `#1a1210, #3a2414, #5a3a22, #8a5a2e, #c89a4a, #d9d2c0, #8a2a1a, #2a2a38`; barbes: *sense barba, barba de 3 dies, barba una mica més llarga amb bigoti*; 6 tons de pell. Les estrelles (Arnau, Dante) es distingeixen pel cabell; la resta, "una sola cara".
+- Cabells previstos: *Calb, Curt, Despentinat (manga), Mitja melena* (per sobre de les espatlles); colors de cabell: `#1a1210, #3a2414, #5a3a22, #8a5a2e, #c89a4a, #d9d2c0, #8a2a1a, #2a2a38`; barbes: *sense barba, barba de 3 dies, barba curta*; 6 tons de pell. Les estrelles (Arnau, Dante) es distingeixen pel cabell; la resta, "una sola cara".
 - Aspectes de cara de la versió 2D: 0 (cabell fosc curt i punxegut, base), 2 (cabell rapat, cara rodona), 3 (barba curta i cabell mig), 4 (cabell curt pentinat de costat, cara fina).
 
 ### 9.3 Porter

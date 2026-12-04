@@ -105,9 +105,9 @@ poses i per a tots els jugadors. **Cap prompt parla de colors d'equip:** tots po
 
 | Qui | Equip | Disseny | Prompt (després del bloc base) |
 |---|---|---|---|
-| **Jugador base** (Teo, Pol, Kenneth; Ragnar, Orion, Lucian) | Tots | **Morè, pell bronzejada, cabell negre i curt, cara decidida** | `field player, tanned skin, short black hair, determined square-jawed face, athletic build, no headband, no beard, no ponytail` |
-| **Arnau** (2) — estrella | HC Alpicat | Diferent: es veu de lluny | `STAR player, tanned skin, brown spiky hair tied in a long flowing ponytail with a lock over one eye, big confident grin, glowing sharp eyes, slightly taller and more muscular, the player the camera loves` |
-| **Dante** (8) — estrella | Rival Olímpic | Diferent | `STAR player, tanned skin, long silver-white hair tied back in a ponytail, a scar across the left eyebrow, fierce smirk, glowing sharp eyes, slightly taller and more muscular` |
+| **Jugador base** (Teo, Pol, Kenneth; Ragnar, Orion, Lucian) | Tots | **Morè, pell bronzejada, cabell negre i curt, cara decidida** | `field player, tanned skin, short black hair, determined square-jawed face, athletic build, no headband, no beard` |
+| **Arnau** (2) — estrella | HC Alpicat | Diferent: es veu de lluny | `STAR player, tanned skin, brown spiky messy manga-style hair with a lock over one eye, big confident grin, glowing sharp eyes, slightly taller and more muscular, the player the camera loves` |
+| **Dante** (8) — estrella | Rival Olímpic | Diferent | `STAR player, tanned skin, silver-white shoulder-length hair (above the shoulders), a scar across the left eyebrow, fierce smirk, glowing sharp eyes, slightly taller and more muscular` |
 | **Adam** (1) — porter | HC Alpicat | **Cabell ros** | `goalkeeper, blond hair visible under the mask pushed up, calm and calculating look, white face mask with dark visor, chest protector in pure green #00FF00 with a darker green shadow, enormous leg guards, huge keeper gloves, short stick, tanned skin` |
 | **Zeno** (1) — porter | Rival Olímpic | Com el base, amb mascareta | `goalkeeper, short black hair under the mask pushed up, tanned skin, white face mask with dark visor, chest protector in pure green #00FF00, enormous leg guards, huge gloves, imposing wall-like presence` |
 
@@ -141,7 +141,7 @@ Cada una porta una **càmera** pensada per ser espectacular (l'últim paràgraf 
 | Pose (codi) | Fotogrames | Què es veu | Frase del prompt (afegir al jugador) |
 |---|---|---|---|
 | `idle` | 2 | Esperant, balanceig suau | `standing ready on quad skates, knees deeply bent, stick low in front, one shoulder dropped, confident stare. Frame 2: same pose with the body 1px higher and the stick tip slightly moved. Slight low-angle camera` |
-| `corre` (patina) | **4** | Patinant amb la bola | `skating at full speed with the ball on the stick, body leaning forward at an extreme angle, one gigantic leg pushing back, the other gliding, hair and ponytail streaming back, speed lines. Frame 1: right leg pushing back. Frame 2: legs together gliding. Frame 3: left leg pushing back. Frame 4: legs together gliding. Chase camera slightly below, front skate enlarged by perspective` |
+| `corre` (patina) | **4** | Patinant amb la bola | `skating at full speed with the ball on the stick, body leaning forward at an extreme angle, one gigantic leg pushing back, the other gliding, hair streaming back, speed lines. Frame 1: right leg pushing back. Frame 2: legs together gliding. Frame 3: left leg pushing back. Frame 4: legs together gliding. Chase camera slightly below, front skate enlarged by perspective` |
 | `carrega` | 2 | Prepara el xut | `winding up for a monstrous shot, stick pulled far back behind the body, torso twisted like a spring, eyes locked on the target, veins on the forearm, sweat flying. Dutch angle camera` |
 | `copeja` | 2 | Cop de xut | `follow-through of a powerful shot, stick swung forward and down so fast it blurs, white impact flash at the ball, speed lines, body stretched like a bow. Extreme foreshortening on the stick` |
 | `driblat` | 2 | Fa un regat | `dribbling pose, ball glued to the stick, hips twisted impossibly to one side, a quick feint with an after-image trail of two ghost copies, sly smile` |
@@ -213,7 +213,7 @@ continua en colors clau.
 | **Rebot de Tanca** | Arnau | `dramatic key frame, Arnau passing the ball against the wooden board, the black ball rebounding off the board with a bright flash and a curved trajectory line to a teammate, cold calculating look, dutch angle` |
 | **Estirada Fulminant** | Adam | `dramatic key frame, Adam in a full horizontal dive, glove and leg guard stretched to the limit, golden energy aura, speed lines, intense focused eyes, extreme perspective with the glove huge in the foreground` |
 | **Ganxo Olímpic** | Ragnar | `dramatic key frame, Ragnar in a deep hooking turn with the stick wrapped around the ball, blue-white sweep arc, sparks at the stick tip, hard tough face, camera spiraling around him` |
-| **Canonada** | Dante | `dramatic key frame, Dante firing a cannon shot from far away, explosion of speed lines and a yellow-white trail behind the black ball, wind blowing his ponytail, low-angle` |
+| **Canonada** | Dante | `dramatic key frame, Dante firing a cannon shot from far away, explosion of speed lines and a yellow-white trail behind the black ball, wind blowing his hair, low-angle` |
 
 ## 6. Elements i fons
 
@@ -279,7 +279,7 @@ Per a les poses de cara o d'esquena, dir-ho explícitament. El cabell ros del po
 
 ## 3 bis. Variants de cara i pentinat (desembre 2026)
 
-La decisió de dalt (una sola cara) queda substituïda: els jugadors de pista tenen **4 aspectes** i **cap porta cabell llarg ni cua de cavall** (no és habitual a l'hoquei patins).
+La decisió de dalt (una sola cara) queda substituïda: els jugadors de pista tenen **4 aspectes** i **cap porta cabell llarg** (no és habitual a l'hoquei patins).
 Cada aspecte té les 13 poses (`assets/art/manga/jugador/` = aspecte 0; `assets/art/manga/jugador_v/<pose>_v2|v3|v4.png`):
 
 | `cara` | Aspecte | Prompt de canvi (AutoSprite `generate_pose`, sobre la pose original) |

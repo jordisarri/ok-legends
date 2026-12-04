@@ -49,7 +49,7 @@ function panell(): void {
   const sc = document.createElement('select'); D.cabells.forEach((h, i) => sc.add(new Option(`${i} · ${h.nom}`, String(i)))); sc.value = String(tipusCab); sc.onchange = () => { tipusCab = Number(sc.value); panell(); };
   fc.append(sc); const h = D.cabells[tipusCab] as any;
   for (const [k, a, b, s] of [['vol', 0.9, 1.6, 0.01], ['fil', -46, -8, 1], ['serrell', 0, 1, 0.05], ['puntes', 0, 14, 1], ['llargPuntes', 0, 1, 0.05], ['costat', 0, 1, 0.05], ['darrere', 0, 1, 0.05]] as [string, number, number, number][]) slider(fc, h, k, a, b, s);
-  for (const k of ['calb', 'cresta', 'rull', 'cua']) check(fc, h, k);
+  for (const k of ['calb']) check(fc, h, k);
   e.append(fc);
   const fb = document.createElement('fieldset'); fb.innerHTML = '<legend>Tipus de barba</legend>';
   const sb = document.createElement('select'); D.barbes.forEach((b, i) => sb.add(new Option(`${i} · ${b.nom}`, String(i)))); sb.value = String(tipusBar); sb.onchange = () => { tipusBar = Number(sb.value); panell(); };
