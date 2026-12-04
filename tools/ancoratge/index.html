@@ -60,7 +60,7 @@ canvas{display:block;width:100%;height:100%}
 
   <div class="stage" id="stage">
     <canvas id="cv" width="800" height="800"></canvas>
-    <div class="hint" id="hint">Arrossega els punts</div>
+    <div class="hint" id="hint">Arrossega els punts · fletxes = mou (Maj = més) · H/B/T tria · [ ] canvia de fotograma</div>
   </div>
 
   <div class="panel">
@@ -85,7 +85,10 @@ canvas{display:block;width:100%;height:100%}
       </select>
     </div>
     <div class="cols">
-      <div class="pad" aria-label="Moure els dos punts">
+      <div class="row" id="tgt" role="group" aria-label="Què es mou amb les fletxes" style="flex:1 1 100%">
+        <button data-t="h" class="on">Mou: cabell (H)</button><button data-t="b">Mou: barba (B)</button><button data-t="hb">Mou: tots dos</button>
+      </div>
+      <div class="pad" aria-label="Moure amb les fletxes">
         <span></span><button data-m="0,-1" aria-label="Amunt">↑</button><span></span>
         <button data-m="-1,0" aria-label="Esquerra">←</button><button data-m="0,0" aria-label="Centra" disabled>·</button><button data-m="1,0" aria-label="Dreta">→</button>
         <span></span><button data-m="0,1" aria-label="Avall">↓</button><span></span>
@@ -249,7 +252,7 @@ canvas{display:block;width:100%;height:100%}
     var p=toImg(pos(e)),s=get(K()),dc=Math.hypot(p[0]-s.hx,p[1]-s.hy),db=Math.hypot(p[0]-s.bx,p[1]-s.by),vz=viewFor(s).z;
     var lim=.06/vz;drag=null;
     if(dc<lim||db<lim)drag=dc<=db?'c':'b';else drag=dc<db?'c':'b';
-    cv.setPointerCapture(e.pointerId);move(e);
+    setTg(drag==='c'?'h':'b');cv.setPointerCapture(e.pointerId);move(e);
   });
   function move(e){
     if(!drag)return;var p=toImg(pos(e));
@@ -267,12 +270,26 @@ canvas{display:block;width:100%;height:100%}
   $('flip').onclick=function(){edit({f:get(K()).f?0:1})};
   $('zoom').onclick=function(){zoom=!zoom;this.classList.toggle('on',zoom);draw()};
   $('ghost').onclick=function(){ghost=!ghost;this.classList.toggle('on',ghost);draw()};
-  document.querySelectorAll('.pad button').forEach(function(b){b.onclick=function(){
-    var m=b.dataset.m.split(',').map(Number),s=get(K()),d=.002;
-    edit({hx:+(s.hx+m[0]*d).toFixed(4),hy:+(s.hy+m[1]*d).toFixed(4),bx:+(s.bx+m[0]*d).toFixed(4),by:+(s.by+m[1]*d).toFixed(4)})}});
+  var TG='h';
+  function setTg(t){TG=t;document.querySelectorAll('#tgt button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)})}
+  document.querySelectorAll('#tgt button').forEach(function(b){b.onclick=function(){setTg(b.dataset.t)}});
+  function nudge(dx,dy,big){
+    var s=get(K()),d=big?.01:.002,p={};
+    if(TG!=='b'){p.hx=+(s.hx+dx*d).toFixed(4);p.hy=+(s.hy+dy*d).toFixed(4)}
+    if(TG!=='h'){p.bx=+(s.bx+dx*d).toFixed(4);p.by=+(s.by+dy*d).toFixed(4)}
+    edit(p);
+  }
+  document.querySelectorAll('.pad button').forEach(function(b){b.onclick=function(){var m=b.dataset.m.split(',').map(Number);nudge(m[0],m[1],false)}});
   function go(d){var n=idx+d;if(n>=0&&n<frames()){idx=n;draw()}}
   $('prev').onclick=function(){go(-1)};$('next').onclick=function(){go(1)};
-  document.addEventListener('keydown',function(e){if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+  document.addEventListener('keydown',function(e){
+    var t=e.target.tagName;if(t==='SELECT'||t==='INPUT'&&e.target.type!=='range'&&e.target.type!=='checkbox')return;
+    var K2={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(K2){e.preventDefault();nudge(K2[0],K2[1],e.shiftKey);return}
+    if(e.key==='PageDown'||e.key===']'||e.key==='.'){e.preventDefault();go(1)}
+    else if(e.key==='PageUp'||e.key==='['||e.key===','){e.preventDefault();go(-1)}
+    else if(e.key==='h'||e.key==='H')setTg('h');else if(e.key==='b'||e.key==='B')setTg('b');else if(e.key==='t'||e.key==='T')setTg('hb');
+  });
   $('ok').onclick=function(){var k=K();S[k]=Object.assign({},get(k),{ok:true});delete S[k].auto;save(k);if(idx<frames()-1)idx++;draw()};
   function copyTo(i,src){var k=clau(cur,i);S[k]=Object.assign({},src,{ok:false});save(k)}
   $('cpn').onclick=function(){if(idx<frames()-1){copyTo(idx+1,get(K()));idx++;draw()}};
