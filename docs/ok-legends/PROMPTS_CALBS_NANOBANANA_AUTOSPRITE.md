@@ -32,13 +32,13 @@ La fitxa actual ja porta colors plans. Per recolorar sense màscares, **cada pe�
 | Mitgetes | **groc pur `#FFFF00`** | ombres groc fosc |
 | **Genolleres** | **vermell pur `#FF0000`** | ombres vermell fosc; plaques sense dibuixos ni logos |
 | **Botes dels patins** | **taronja pur `#FF8000`** | només la bota (cordons beix clar) |
-| **Guants** | **blanc `#FFFFFF`-gris clar** *(o blau pur `#0000FF`, si prefereixes que es recoloreixi per tint; vegeu nota)* | plaques i puny del guant |
+| **Guants** | **blau pur `#0000FF`** *(decidit)* | plaques i puny del guant; ombres blau fosc; **cap altre blau al cos** |
 | Rodes dels patins | **beix/crema** (no blanc pur) i eixos grisos | **No** s'han de recolorar |
 | Pell | to taronja-pell mitjà (`≈#F8B068`) | és el to base; es pot tintar per màscara |
 | Estic | fusta clara (`≈#E8B070`) | no es recolora |
 | Contorns | negre-marró fosc | |
 
-> **Nota guants.** Els guants blancs de la fitxa es poden tenyir multiplicant per un color (funciona, però el gris de les ombres s'enfosqueix). Si vols que siguin tan flexibles com la resta, genera'ls **blau pur `#0000FF`**; també et serviran per als porters (guants llampants). Decideix-ho **abans** de generar totes les poses i no ho canviïs a mitja feina.
+> **Guants: decisió presa = BLAU PUR `#0000FF`.** El recolor funciona igual que la resta de peces, i serveixen també de base per als guants llampants dels porters. La fitxa mestra actual té guants blancs: **en cada prompt cal dir que són blau pur** (el bloc base ja ho porta); si Nano Banana els torna blancs, afegeix «fix: gloves must be pure blue #0000FF».
 
 **Afegit al prompt base (secció 2):** els colors clau ja hi són.
 
@@ -61,7 +61,7 @@ eyebrows, big brown eyes, serious face. Head always clean and fully visible.
 KIT IN FLAT KEY COLORS (each color used only for its part): jersey pure
 magenta #FF00FF, shorts pure cyan #00FFFF, socks pure yellow #FFFF00, knee
 pads pure red #FF0000, skate boots pure orange #FF8000 with beige laces and
-cream wheels, gloves white (or pure blue #0000FF), wooden hockey stick (one
+cream wheels, gloves PURE BLUE #0000FF (flat blue with darker blue shading, not white), wooden hockey stick (one
 single piece with a curved blade) held with BOTH hands. Flat darker shades of
 the same hue for shading, no stripes, no logos, no numbers, no text.
 
@@ -135,7 +135,7 @@ POSE: <aquí la pose de la taula>
 
 **Com fer-ho amb AutoSprite:** puja la **pose base** corresponent (la millor imatge de la secció 3) com a personatge i genera l'spritesheet amb el prompt de la taula. 8 quadres (cicles curts) o 12 (patinar). Descarrega'l i digue'm el nom.
 
-> **Prompt d'animació (afegir sempre al final):** `Keep the character exactly identical in every frame: same bald head, same face, same kit key colors (magenta jersey, cyan shorts, yellow socks, red knee pads, orange skate boots, white gloves), same scale. NO ball, NO speed lines, NO motion blur, white background.`
+> **Prompt d'animació (afegir sempre al final):** `Keep the character exactly identical in every frame: same bald head, same face, same kit key colors (magenta jersey, cyan shorts, yellow socks, red knee pads, orange skate boots, pure blue #0000FF gloves), same scale. NO ball, NO speed lines, NO motion blur, white background.`
 
 | Spritesheet | Pose base | Prompt d'animació | Quadres |
 |---|---|---|---|
@@ -157,7 +157,7 @@ Revisa cada resultat abans de seguir:
 
 - [ ] El cap és **calb net** (sense cabell, barba, patilles, cinta); orelles visibles.
 - [ ] **2 mans i 2 braços**, **1 estic sencer** (no partit ni doble).
-- [ ] Colors clau **purs i plans**: samarreta magenta, pantalons cian, mitgetes grogues, genolleres vermelles, botes taronja, guants blancs/blaus. **Cap altre color repeteix aquests.**
+- [ ] Colors clau **purs i plans**: samarreta magenta, pantalons cian, mitgetes grogues, genolleres vermelles, botes taronja, guants blau pur. **Cap altre color repeteix aquests.**
 - [ ] **Sense pilota**, línies de velocitat, ombra ni text.
 - [ ] Personatge **sencer dins la imatge** amb marge; fons **blanc pla**.
 - [ ] La **cara és la mateixa** que a la fitxa (celles, ulls, expressió).
@@ -170,7 +170,7 @@ Revisa cada resultat abans de seguir:
 
 ## 6. Ordre de feina recomanat
 
-1. **Bloqueja el kit** (secció 1): decideix guants blancs o blaus.
+1. **Kit bloquejat** (secció 1): samarreta magenta, pantalons cian, mitgetes grogues, genolleres vermelles, botes taronja, **guants blau pur**.
 2. Genera `idle`, `patina_1..3`, `driblat`, `defensa`, `cau`, `celebra` (**prova de consistència**: poseu-les en fila i revisa-les amb mi).
 3. Genera xuts (24) i esquenes (4).
 4. Genera les animacions (secció 4).
