@@ -30,7 +30,7 @@ select{flex:1;min-width:0}
 canvas{display:block;width:100%;height:100%}
 .hint{position:absolute;left:8px;bottom:6px;font-size:12px;color:#445;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px;pointer-events:none}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
-.ctl{display:grid;grid-template-columns:92px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.ctl{display:grid;grid-template-columns:104px 1fr 64px;gap:8px;align-items:center;font-size:13px}
 .ctl input[type=range]{width:100%;min-width:0}
 .ctl output{font-family:var(--mono);font-size:12px;color:var(--mut);text-align:right}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}
@@ -45,6 +45,9 @@ canvas{display:block;width:100%;height:100%}
 .fix .stage{width:min(100%,50vh)}
 .bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 .bar button{min-height:44px}
+.stp{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.stp button{min-width:56px;min-height:44px;font-size:18px}
+.stp output{flex:1;text-align:center}
 .pad{display:grid;grid-template-columns:repeat(4,48px);gap:6px}
 .pad button{padding:0;min-height:44px;font-size:18px}
 .cols{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
@@ -69,11 +72,12 @@ canvas{display:block;width:100%;height:100%}
   </div>
   <div class="bar">
     <div class="row" id="tgt" role="group" aria-label="Què es mou amb les fletxes">
-      <button data-t="h" class="on">Cabell</button><button data-t="b">Barba</button><button data-t="hb">Tots</button>
+      <button data-t="h" class="on">Cabell</button><button data-t="b">Barba</button><button data-t="hb">Tots dos</button>
     </div>
     <div class="pad" aria-label="Moure amb les fletxes">
       <button data-m="-1,0" aria-label="Esquerra">←</button><button data-m="0,-1" aria-label="Amunt">↑</button><button data-m="0,1" aria-label="Avall">↓</button><button data-m="1,0" aria-label="Dreta">→</button>
     </div>
+    <div class="row"><button id="szm" aria-label="Més petit">Mida −</button><button id="szp" aria-label="Més gran">Mida +</button><button id="mir" aria-label="Mirall horitzontal">Mirall</button></div>
     <div class="row"><button data-go="-1" aria-label="Fotograma anterior">‹</button><button data-go="1" aria-label="Fotograma següent">›</button></div>
   </div>
   </div>
@@ -81,22 +85,17 @@ canvas{display:block;width:100%;height:100%}
   <div class="panel">
     <div class="ctl"><span><i class="dot c"></i> Cabell</span><span class="stat" id="xyC"></span><span></span></div>
     <div class="ctl"><span><i class="dot b"></i> Barba</span><span class="stat" id="xyB"></span><span></span></div>
-    <label class="ctl" for="w"><span>Amplada cap</span><input id="w" type="range" min="0.04" max="0.5" step="0.001"><output id="wo"></output></label>
-    <label class="ctl" for="hs"><span>Mida cabell</span><input id="hs" type="range" min="0.5" max="1.7" step="0.01"><output id="hso"></output></label>
-    <label class="ctl" for="bs"><span>Mida barba</span><input id="bs" type="range" min="0.5" max="1.7" step="0.01"><output id="bso"></output></label>
-    <label class="ctl" for="a"><span>Inclinació</span><input id="a" type="range" min="-60" max="60" step="0.5"><output id="ao"></output></label>
+    <div class="ctl"><span>Amplada cap</span><div class="stp"><button data-p="w" data-d="-1" aria-label="Cap més estret">−</button><output id="wo"></output><button data-p="w" data-d="1" aria-label="Cap més ample">+</button></div></div>
+    <div class="ctl"><span>Inclinació</span><div class="stp"><button data-p="a" data-d="-1" aria-label="Inclina a l'esquerra">↺</button><output id="ao"></output><button data-p="a" data-d="1" aria-label="Inclina a la dreta">↻</button></div></div>
+    <div class="ctl"><span>Mida cabell</span><output id="hso"></output><span></span></div>
+    <div class="ctl"><span>Mida barba</span><output id="bso"></output><span></span></div>
     <div class="row">
       <select id="oh" aria-label="Pentinat" style="flex:1 1 130px"><option value="curt">Pentinat: curt</option><option value="despentinat">despentinat (manga)</option><option value="mitja">mitja melena</option><option value="cap">calb (sense cabell)</option></select>
       <select id="ob" aria-label="Barba" style="flex:1 1 130px"><option value="3dies">Barba: de 3 dies</option><option value="curta">curta</option><option value="cap">sense barba</option></select>
-      <select id="oc" aria-label="Color del cabell" style="flex:1 1 130px"><option value="castany">Cabell: castany (original)</option><option value="negre">negre</option><option value="ros">ros</option><option value="rossa">pèl-roig</option><option value="gris">gris</option><option value="blanc">blanc</option><option value="blau">blau</option><option value="rosa">rosa</option></select>
-      <select id="obc" aria-label="Color de la barba" style="flex:1 1 130px"><option value="igual">Barba: igual que cabell</option><option value="orig">original</option><option value="negre">negra</option><option value="ros">rossa</option><option value="rossa">pèl-roja</option><option value="gris">grisa</option><option value="blanc">blanca</option></select>
-          <label class="ctl" style="flex:1 1 130px"><span>Color cabell lliure</span><input id="ocl" type="color" value="#8a5a2e"></label>
-      <label class="ctl" style="flex:1 1 130px"><span>Color barba lliure</span><input id="obl" type="color" value="#3a2414"></label>
     </div>
     <div class="row">
       <button id="zoom">Zoom al cap</button>
       <button id="ghost" class="on">Mostra cabell i barba</button>
-      <button id="flip">Mirall</button>
       <select id="vista" aria-label="Vista del cap" style="flex:0 0 auto">
         <option value="tq">Vista: tres quarts</option><option value="front">Vista: de cara</option><option value="esq">Vista: d'esquena</option><option value="perfil">Vista: perfil</option>
       </select>
@@ -188,12 +187,14 @@ canvas{display:block;width:100%;height:100%}
   }
   function hairKey(s){return 'h_'+OPT.hair+'_'+(s.v||'tq')}
   function hasBack(s){return OPT.hair!=='cap'&&!!MAN[hairKey(s)+'_f']}
-  function geo(s,size,v){var z=v.z;return{hw:s.w*z*size,c:P(v,size,s.hx,s.hy),ang:(s.a||0)*Math.PI/180,fl:s.f?-1:1}}
+  function fH(s){return(s.hf!==undefined?s.hf:s.f)?-1:1}
+  function fB(s){return(s.bf!==undefined?s.bf:s.f)?-1:1}
+  function geo(s,size,v){var z=v.z;return{hw:s.w*z*size,c:P(v,size,s.hx,s.hy),ang:(s.a||0)*Math.PI/180,fl:fH(s)}}
   function backLayer(x,s,size,v){var q=geo(s,size,v);putPiece(x,q.c,'h',OPT.hair,s.v||'tq',OPT.color==='castany'?'orig':OPT.color,s.hs||1,q.fl,q.ang,q.hw)}
   function overlay(x,s,size,v,mode){
-    var z=v.z,hw=s.w*z*size,c=P(v,size,s.hx,s.hy),b=P(v,size,s.bx,s.by),ang=(s.a||0)*Math.PI/180,vw=s.v||'tq',fl=s.f?-1:1;
+    var z=v.z,hw=s.w*z*size,c=P(v,size,s.hx,s.hy),b=P(v,size,s.bx,s.by),ang=(s.a||0)*Math.PI/180,vw=s.v||'tq',fl=fH(s),flb=fB(s);
     if(mode.ghost){
-      if(OPT.beard!=='cap'&&vw!=='esq'){var bcol=OPT.bcolor==='igual'?(OPT.color==='castany'?'orig':OPT.color):OPT.bcolor;putPiece(x,b,'b',OPT.beard,vw,bcol,s.bs||1,fl,ang,hw)}
+      if(OPT.beard!=='cap'&&vw!=='esq'){var bcol=OPT.bcolor==='igual'?(OPT.color==='castany'?'orig':OPT.color):OPT.bcolor;putPiece(x,b,'b',OPT.beard,vw,bcol,s.bs||1,flb,ang,hw)}
       if(OPT.hair!=='cap')putPiece(x,c,'h',OPT.hair+(MAN[hairKey(s)+'_f']?'':''),vw+(MAN[hairKey(s)+'_f']?'_f':''),OPT.color==='castany'?'orig':OPT.color,s.hs||1,fl,ang,hw);
     }
     x.save();x.strokeStyle='rgba(37,82,216,.6)';x.lineWidth=1.5;x.setLineDash([5,4]);
@@ -208,7 +209,7 @@ canvas{display:block;width:100%;height:100%}
   function draw(){
     if(!cur)return;var s=get(K()),v=viewFor(s);drawView(ctx,cur,idx,cv.width,v,{ghost:ghost,handles:true});
     $('xyC').textContent='x '+s.hx.toFixed(3)+'   y '+s.hy.toFixed(3);$('xyB').textContent='x '+s.bx.toFixed(3)+'   y '+s.by.toFixed(3);
-    $('w').value=s.w;$('wo').textContent=s.w.toFixed(3);$('a').value=s.a||0;$('ao').textContent=(s.a||0).toFixed(1)+'°';$('vista').value=s.v||'tq';$('hs').value=s.hs||1;$('hso').textContent=(s.hs||1).toFixed(2);$('bs').value=s.bs||1;$('bso').textContent=(s.bs||1).toFixed(2);$('flip').classList.toggle('on',!!s.f);
+    $('wo').textContent=s.w.toFixed(3);$('ao').textContent=(s.a||0).toFixed(1)+'°';$('vista').value=s.v||'tq';$('hso').textContent=(s.hs||1).toFixed(2)+(fH(s)<0?'  · mirall':'');$('bso').textContent=(s.bs||1).toFixed(2)+(fB(s)<0?'  · mirall':'');
     var tot=frames(),oks=0;for(var i=0;i<tot;i++)if(isOk(clau(cur,i)))oks++;
     $('stat').textContent=(cur.t==='pose'?'Pose':'Animació')+' '+cur.n+' · fotograma '+(idx+1)+'/'+tot+' · bons: '+oks+'/'+tot+(isOk(K())?' · aquest és bo':'');
     totals();
@@ -219,7 +220,7 @@ canvas{display:block;width:100%;height:100%}
     $('tot').textContent='Revisats en total: '+n+' de '+t+' fotogrames.';
   }
   function exportJSON(){
-    var o={};Object.keys(init).forEach(function(k){var s=get(k);o[k]={v:s.v,hx:s.hx,hy:s.hy,w:s.w,a:s.a||0,bx:s.bx,by:s.by,f:s.f?1:0,hs:s.hs||1,bs:s.bs||1,ok:isOk(k)?1:0}});
+    var o={};Object.keys(init).forEach(function(k){var s=get(k);o[k]={v:s.v,hx:s.hx,hy:s.hy,w:s.w,a:s.a||0,bx:s.bx,by:s.by,hf:fH(s)<0?1:0,bf:fB(s)<0?1:0,hs:s.hs||1,bs:s.bs||1,ok:isOk(k)?1:0}});
     return JSON.stringify({versio:1,frames:o},null,1);
   }
   function thumbs(){
@@ -271,12 +272,19 @@ canvas{display:block;width:100%;height:100%}
   cv.addEventListener('pointerup',function(){drag=null});
   cv.addEventListener('pointercancel',function(){drag=null});
 
-  $('w').oninput=function(){edit({w:+this.value})};
-  $('hs').oninput=function(){edit({hs:+this.value})};$('bs').oninput=function(){edit({bs:+this.value})};
-  $('a').oninput=function(){edit({a:+this.value})};
-  $('vista').onchange=function(){edit({v:this.value})};
-  $('oh').onchange=function(){OPT.hair=this.value;draw()};$('ob').onchange=function(){OPT.beard=this.value;draw()};$('oc').onchange=function(){OPT.color=this.value;draw()};$('obc').onchange=function(){OPT.bcolor=this.value;draw()};$('ocl').oninput=function(){OPT.color=this.value;draw()};$('obl').oninput=function(){OPT.bcolor=this.value;draw()};
-  $('flip').onclick=function(){edit({f:get(K()).f?0:1})};
+  var STEP={w:.002,a:.5};
+  document.querySelectorAll('.stp button').forEach(function(b){b.onclick=function(){
+    var p=b.dataset.p,d=Number(b.dataset.d),s=get(K()),v=(s[p]||0)+d*STEP[p];
+    edit(p==='w'?{w:+Math.max(.04,Math.min(.5,v)).toFixed(4)}:{a:+Math.max(-60,Math.min(60,v)).toFixed(2)})}});
+  function size(d,big){var s=get(K()),st=big?.05:.01,p={};
+    if(TG!=='b')p.hs=+Math.max(.3,Math.min(2.5,(s.hs||1)+d*st)).toFixed(3);
+    if(TG!=='h')p.bs=+Math.max(.3,Math.min(2.5,(s.bs||1)+d*st)).toFixed(3);edit(p)}
+  function mirall(){var s=get(K()),p={};
+    if(TG!=='b')p.hf=fH(s)<0?0:1;
+    if(TG!=='h')p.bf=fB(s)<0?0:1;edit(p)}
+  $('szm').onclick=function(){size(-1,false)};$('szp').onclick=function(){size(1,false)};$('mir').onclick=mirall;
+  $('oh').onchange=function(){OPT.hair=this.value;draw()};$('ob').onchange=function(){OPT.beard=this.value;draw()};
+  
   $('zoom').onclick=function(){zoom=!zoom;this.classList.toggle('on',zoom);draw()};
   $('ghost').onclick=function(){ghost=!ghost;this.classList.toggle('on',ghost);draw()};
   var TG='h';
@@ -297,7 +305,7 @@ canvas{display:block;width:100%;height:100%}
     if(K2){e.preventDefault();nudge(K2[0],K2[1],e.shiftKey);return}
     if(e.key==='PageDown'||e.key===']'||e.key==='.'){e.preventDefault();go(1)}
     else if(e.key==='PageUp'||e.key==='['||e.key===','){e.preventDefault();go(-1)}
-    else if(e.key==='h'||e.key==='H')setTg('h');else if(e.key==='b'||e.key==='B')setTg('b');else if(e.key==='t'||e.key==='T')setTg('hb');
+    else if(e.key==='h'||e.key==='H')setTg('h');else if(e.key==='b'||e.key==='B')setTg('b');else if(e.key==='t'||e.key==='T')setTg('hb');else if(e.key==='+'||e.key==='=')size(1,e.shiftKey);else if(e.key==='-')size(-1,e.shiftKey);else if(e.key==='m'||e.key==='M')mirall();
   });
   $('ok').onclick=function(){var k=K();S[k]=Object.assign({},get(k),{ok:true});delete S[k].auto;save(k);if(idx<frames()-1)idx++;draw()};
   function copyTo(i,src){var k=clau(cur,i);S[k]=Object.assign({},src,{ok:false});save(k)}

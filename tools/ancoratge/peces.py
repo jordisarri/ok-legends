@@ -11,8 +11,8 @@ from PIL import Image
 CAP_FRAC = {'curt': .92, 'despentinat': .82, 'mitja': .88}
 # estils amb capa del darrere (la peça sencera, que es dibuixa SOTA el cap) i capa del davant `_f` (la mateixa peça amb la zona de la cara buidada)
 SPLIT = {'despentinat', 'mitja'}
-# zona de la cara buidada: (centre x com a fracció de l'amplada, radi x com a fracció de l'amplada del cap, inici y com a fracció de l'alçada)
-CARA = {'front': (.5, .43, .44), 'tq': (.58, .40, .44), 'perfil': (.68, .30, .44)}
+# zona de la cara buidada: (centre x com a fracció de l'amplada, radi x com a fracció de l'amplada del cap, inici y com a fracció de l'alçada del cap, comptada des del coroní)
+CARA = {'front': (.5, .42, .56), 'tq': (.58, .40, .56), 'perfil': (.68, .30, .56)}
 BARBA = {'front': .96, 'tq': .85, 'perfil': .8}
 
 def treu_blanc(im):
@@ -38,8 +38,9 @@ if __name__ == '__main__':
             ax = float(fila.mean()); ay = float(y0); cw = w * BARBA[vista]
         im.save(os.path.join(dst, n + '.png'), optimize=True)
         if tipus == 'h' and estil in SPLIT and vista in CARA:
-            fx, fr, fy = CARA[vista]; yy, xx = np.mgrid[0:h, 0:w]; ry = h * (1 - fy) * 1.25
-            dins = ((xx - fx * w) / (fr * cw)) ** 2 + ((yy - (fy * h + ry)) / ry) ** 2 < 1
+            fx, fr, fy = CARA[vista]; yy, xx = np.mgrid[0:h, 0:w]
+            top = ay + fy * 1.15 * cw; ry = max(8.0, (h - top) * 1.3)   # el cap fa 1,15 cops la seva amplada; el serrell ha de quedar fins a les celles
+            dins = ((xx - fx * w) / (fr * cw)) ** 2 + ((yy - (top + ry)) / ry) ** 2 < 1
             a2 = np.array(im); a2[dins, 3] = 0; Image.fromarray(a2, 'RGBA').save(os.path.join(dst, n + '_f.png'), optimize=True)
             man[n + '_f'] = {'t': tipus, 'e': estil, 'v': vista, 'w': w, 'h': h, 'ax': round(ax, 1), 'ay': round(ay, 1), 'cw': round(cw, 1)}
         man[n] = {'t': tipus, 'e': estil, 'v': vista, 'w': w, 'h': h, 'ax': round(ax, 1), 'ay': round(ay, 1), 'cw': round(cw, 1)}
