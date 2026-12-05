@@ -1,0 +1,65 @@
+{
+ "cau": {
+  "pelo": true
+ },
+ "celebra": {
+  "pelo": true
+ },
+ "defensa": {
+  "pelo": true
+ },
+ "driblat": {
+  "pelo": true,
+  "punta": [
+   477,
+   430
+  ]
+ },
+ "idle": {
+  "pelo": true,
+  "punta": [
+   414,
+   442
+  ]
+ },
+ "intercepta": {
+  "pelo": true,
+  "punta": [
+   466,
+   264
+  ]
+ },
+ "patina_1": {
+  "pelo": true,
+  "punta": [
+   432,
+   440
+  ]
+ },
+ "patina_3": {
+  "pelo": true,
+  "punta": [
+   466,
+   452
+  ]
+ },
+ "patina_cam": {
+  "pelo": true
+ },
+ "xut_front_carrega": {
+  "pelo": true
+ },
+ "xut_front_copeja": {
+  "pelo": true
+ },
+ "xut_pala_carrega": {
+  "pelo": true
+ },
+ "xut_pala_copeja": {
+  "pelo": true,
+  "punta": [
+   469,
+   449
+  ]
+ }
+}

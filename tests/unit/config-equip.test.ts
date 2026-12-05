@@ -28,8 +28,8 @@ describe('ConfigEquip', () => {
     expect(dorsalDe(o, 0, 2)).toBe(0); expect(dorsalRepetit(o, 0, 9, 1)).toBe(4); expect(dorsalRepetit(o, 1, 9, 1)).toBe(-1);
   });
   it('desa i carrega, i tolera magatzem absent, corrupte o ple', () => {
-    const m = memoria(); const o = defecte(); o.name = 'Prova'; o.jugadors[3] = { cabell: 4 };
-    expect(desa(m, o)).toBe(true); expect(carrega(m).name).toBe('Prova'); expect(carrega(m).jugadors[3]).toEqual({ cabell: 4 });
+    const m = memoria(); const o = defecte(); o.name = 'Prova'; o.jugadors[3] = { cabell: 3 };
+    expect(desa(m, o)).toBe(true); expect(carrega(m).name).toBe('Prova'); expect(carrega(m).jugadors[3]).toEqual({ cabell: 3 });
     m.d[CLAU] = '{trencat'; expect(carrega(m)).toEqual(defecte()); expect(carrega(null)).toEqual(defecte());
     expect(desa({ getItem: () => null, setItem: () => { throw new Error('quota'); } }, o)).toBe(false); expect(desa(null, o)).toBe(false);
     const v1 = memoria(); v1.d[CLAU_ANTIGA] = JSON.stringify({ name: 'Antic' }); expect(carrega(v1).name).toBe('Antic');

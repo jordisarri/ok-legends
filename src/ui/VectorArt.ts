@@ -5,7 +5,7 @@
 // guants, estic de fusta corbat i patins de QUATRE rodes (de perfil se'n veuen dues). La bola és
 // SEMPRE negra. Els mitjons de l'Alpicat són negres (data/equipament.ts).
 import * as Phaser from 'phaser';
-import { nomPng, texturaEquip } from './Sprites';
+import { nomPng, texturaEquip, texturaCap } from './Sprites';
 import { aspecteJugador, aspectePorter } from './Cares';
 
 /** Factor de resolució de les textures respecte a la mida lògica (les mides de sprite es divideixen per això). */
@@ -224,6 +224,7 @@ function kitPersonal(p: any, kit: any): any {
 }
 /** Clau de la textura d'un jugador (camp o porter) en una postura; es dibuixa la primera vegada. */
 export function spriteJugador(scene: Phaser.Scene, p: any, kit: any, pose: string): string {
+  if (!p.keeper) { const cap = texturaCap(scene, pose, kitPersonal(p, kit), aspecteJugador(p)); if (cap) return cap; }   // poses manga completes (cabell i barba dins del dibuix, color per jugador)
   const png = nomPng(pose); if (png && scene.textures.exists('png_' + png)) return texturaEquip(scene, png, kitPersonal(p, kit), p.keeper ? undefined : aspecteJugador(p), p.keeper ? aspectePorter(p) : undefined);   // el cos és el mateix per a tothom; només canvia el cap // art final; els vectors són de reserva
   const base = `v${p.id}${quinKit(kit)}_${pose}`;
   if (pose === 'esquena') return crea(scene, base + p.number, () => esquena(paleta(kit, p), p.role, p.number, 1));

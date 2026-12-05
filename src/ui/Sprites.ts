@@ -6,6 +6,7 @@ import { recolorEquip } from './Recolor';
 import caps from '../../data/caps.json';
 import { posaCap, type Aspecte } from './CapsVector';
 import { URLS_CAPES, teCapesPng, caixaCap, tintaCapa, tintaPell } from './CapesPng';
+import { URLS_CAP, teCap, poseNova, comboCap, ES_ESQUENA, PUNTA_CAP, NUM_CAP, tePelo } from './PosesCap';
 
 /** URL de cada PNG: «idle», «porter_idle», «porteria_34», «fons_pavello»... (Vite els resol i els empaqueta). */
 const FITXERS = import.meta.glob('../../assets/art/manga/**/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -76,6 +77,8 @@ for (const [n, v] of Object.entries(PUNTA_ANIM)) v.forEach((t, f) => { PUNTA[`an
 export const escalaExtra = (nom: string): number => ESCALA_EXTRA[nom.replace(/_v\d+$/, '')] ?? 1;
 /** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
 export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
+  const nv = teCap() ? poseNova(ALIAS[pose] ?? pose) : null, tc = nv ? PUNTA_CAP[nv] ?? PUNTA[nv === 'patina_cam' ? 'patina_cam_00' : nv] : undefined;   // poses manga completes: mateixa escala per a totes (sense escala extra)
+  if (tc) return { x: ((tc[0] - 256) / PX) * cara, y: (tc[1] - BASE * 512) / PX };
   const n = nomPng(pose), t = n ? PUNTA[n] : undefined;
   if (!t) return { x: 22 * cara, y: -1.5 };
   const k = escalaExtra(n as string);
@@ -93,6 +96,7 @@ const CENTRE_SAMARRETA: Record<string, [number, number]> = {
 /** On es dibuixa el número d'un jugador (amb la cara `cara`) en una vista d'esquena: el centre de la seva samarreta més el desplaçament de la pose base; null si la pose no és d'esquena. */
 export function posicioNumero(pose: string, cara = 0): [number, number] | null {
   const base = NUM_ESQUENA[pose]; if (!base) return null;
+  if (teCap()) { const nv = poseNova(ALIAS[pose] ?? pose); if (nv && NUM_CAP[nv]) return NUM_CAP[nv]; }   // poses manga completes: el centre de la samarreta, mesurat sobre cada vista d'esquena
   const c0 = CENTRE_SAMARRETA[pose], c = CENTRE_SAMARRETA[cara > 0 ? `${pose}_v${cara}` : pose] ?? c0;
   return c0 && c ? [c[0] + (base[0] - c0[0]), c[1] + (base[1] - c0[1])] : base;
 }
@@ -133,7 +137,7 @@ export function tintaMascara(scene: Phaser.Scene, c: CanvasRenderingContext2D, c
 /** Afegeix al carregador de Phaser tots els PNG (es crida a BootScene.preload). */
 /** Fulls de parla (8 quadres de 128 px) del comentarista i l'àrbitre: bust en estil manga amb la boca que s'obre i es tanca. */
 const FULLS_PARLA = import.meta.glob('../../assets/art/narrador/*_parla.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [cami, url] of Object.entries(FULLS_PARLA)) loader.spritesheet('parla_' + (cami.split('/').pop() as string).replace('_parla.png', ''), url, { frameWidth: 128, frameHeight: 128 }); for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); for (const [k, url] of Object.entries(URLS_CAPES)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_PELL)) loader.image(k, url); }
+export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [cami, url] of Object.entries(FULLS_PARLA)) loader.spritesheet('parla_' + (cami.split('/').pop() as string).replace('_parla.png', ''), url, { frameWidth: 128, frameHeight: 128 }); for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); for (const [k, url] of Object.entries(URLS_CAPES)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_CAP)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_PELL)) loader.image(k, url); }
 export const teImatges = (): boolean => Object.keys(IMATGES).length > 0;
 
 type Kit = { shirt: string; shorts: string; sock: string; keeper: string; hair?: string; skin?: string; casc?: string; guardes?: string; guants?: string };
@@ -225,4 +229,27 @@ export function ajustaSprite(scene: Phaser.Scene, spr: Phaser.GameObjects.Image,
 /** Dóna a les textures PNG sense recolorar (porteries) les dades d'escala i origen (cridar un cop carregades, a BootScene.create). */
 export function preparaTextures(scene: Phaser.Scene): void {
   for (const nom of Object.keys(IMATGES)) { if (nom.startsWith('fons_')) continue; const t = scene.textures.get('png_' + nom) as any; if (t && t.key !== '__MISSING') t.customData = { u: 512 / QUADRE / escalaExtra(nom), ox: 0.5, oy: BASE }; }
+}
+
+/**
+ * Textura d'un jugador de camp amb les poses manga completes: el dibuix de la seva combinació de cabell i barba (`cap_<combo>_<pose>`), recolorat amb
+ * l'equipació, i a sobre la capa de cabell i barba tenyida amb el color triat. Torna null si el jugador és calb, o la pose o la combinació no tenen art
+ * (llavors es dibuixa amb l'art anterior). Es guarda per equipació i color.
+ */
+export function texturaCap(scene: Phaser.Scene, pose: string, kit: Kit, aspecte: { aspecte: Aspecte; clau: string }): string | null {
+  if (!teCap()) return null;
+  const nom = ALIAS[pose] ?? pose, nova = poseNova(nom); if (!nova) return null;
+  const a = aspecte.aspecte, combo = comboCap((a.cabell as { cap?: string }).cap, (a.barba as { cap?: string }).cap, ES_ESQUENA.has(nova)); if (!combo) return null;
+  const base = `cap_${combo}_${nova}`; if (!scene.textures.exists(base)) return null;
+  const pelo = tePelo(combo, nova) && scene.textures.exists(`${base}_pelo`);
+  const clau = `${base}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}_${pelo ? a.color : ''}`.replace(/#/g, '');
+  if (scene.textures.exists(clau)) return clau;
+  const font = scene.textures.get(base).getSourceImage() as HTMLImageElement;
+  const cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
+  const c = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D; c.drawImage(font, 0, 0);
+  const dades = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(dades.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper }); c.putImageData(dades, 0, 0);
+  if (pelo) c.drawImage(tintaCapa(scene.textures.get(`${base}_pelo`).getSourceImage() as HTMLImageElement, a.color), 0, 0);
+  const tex = scene.textures.addCanvas(clau, cv) as Phaser.Textures.Texture;
+  (tex as any).customData = { u: cv.width / QUADRE, ox: 0.5, oy: BASE };
+  return clau;
 }

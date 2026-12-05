@@ -12,7 +12,7 @@
    "calb": true
   },
   {
-   "nom": "Rapat",
+   "nom": "Curt",
    "vol": 1.03,
    "fil": -18,
    "serrell": 0,
@@ -20,10 +20,10 @@
    "llargPuntes": 0.3,
    "costat": 0.1,
    "darrere": 0,
-   "png": "rapat"
+   "cap": "curt"
   },
   {
-   "nom": "Curt despentinat",
+   "nom": "Despentinat",
    "vol": 1.1,
    "fil": -24,
    "serrell": 0.2,
@@ -31,18 +31,7 @@
    "llargPuntes": 0.2,
    "costat": 0.15,
    "darrere": 0,
-   "png": "curt"
-  },
-  {
-   "nom": "Pentinat enrere",
-   "vol": 1.08,
-   "fil": -36,
-   "serrell": 0,
-   "puntes": 0,
-   "llargPuntes": 0.3,
-   "costat": 0.1,
-   "darrere": 0.25,
-   "png": "enrere"
+   "cap": "despentinat"
   },
   {
    "nom": "Mitja melena",
@@ -53,7 +42,7 @@
    "llargPuntes": 0.3,
    "costat": 0.7,
    "darrere": 0.75,
-   "png": "melena"
+   "cap": "mitja"
   }
  ],
  "barbes": [
@@ -64,7 +53,8 @@
    "llarg": 0,
    "bigoti": false,
    "perilla": false,
-   "galtes": 0
+   "galtes": 0,
+   "cap": "sense"
   },
   {
    "nom": "Barba de 3 dies",
@@ -73,16 +63,18 @@
    "bigoti": false,
    "perilla": false,
    "galtes": 0.3,
-   "png": "curta"
+   "png": "curta",
+   "cap": "3dies"
   },
   {
-   "nom": "Barba una mica més llarga",
+   "nom": "Barba curta",
    "gruix": 0.85,
    "llarg": 0.6,
    "bigoti": true,
    "perilla": false,
    "galtes": 0.85,
-   "png": "llarga"
+   "png": "llarga",
+   "cap": "curta"
   }
  ],
  "colors": [
@@ -129,5 +121,27 @@
     360
    ]
   }
+ },
+ "combos": {
+  "curt": {
+   "sense": "curt0",
+   "3dies": "curt3",
+   "curta": "curt3"
+  },
+  "despentinat": {
+   "sense": "desp3",
+   "3dies": "desp3",
+   "curta": "desp3"
+  },
+  "mitja": {
+   "sense": "mitja0",
+   "3dies": "mitja0",
+   "curta": "mitjac"
+  }
+ },
+ "esquena": {
+  "curt": "curt0",
+  "despentinat": "desp3",
+  "mitja": "mitja0"
  }
 }
