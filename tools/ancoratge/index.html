@@ -85,7 +85,6 @@ canvas{display:block;width:100%;height:100%}
   <div class="panel">
     <div class="ctl"><span><i class="dot c"></i> Cabell</span><span class="stat" id="xyC"></span><span></span></div>
     <div class="ctl"><span><i class="dot b"></i> Barba</span><span class="stat" id="xyB"></span><span></span></div>
-    <div class="ctl"><span>Amplada cap</span><div class="stp"><button data-p="w" data-d="-1" aria-label="Cap més estret">−</button><output id="wo"></output><button data-p="w" data-d="1" aria-label="Cap més ample">+</button></div></div>
     <div class="ctl"><span>Inclinació</span><div class="stp"><button data-p="a" data-d="-1" aria-label="Inclina a l'esquerra">↺</button><output id="ao"></output><button data-p="a" data-d="1" aria-label="Inclina a la dreta">↻</button></div></div>
     <div class="ctl"><span>Mida cabell</span><output id="hso"></output><span></span></div>
     <div class="ctl"><span>Mida barba</span><output id="bso"></output><span></span></div>
@@ -236,7 +235,7 @@ canvas{display:block;width:100%;height:100%}
   function draw(){
     if(!cur)return;var s=get(K()),v=viewFor(s);drawView(ctx,cur,idx,cv.width,v,{ghost:ghost,handles:true});
     $('xyC').textContent='x '+s.hx.toFixed(3)+'   y '+s.hy.toFixed(3);$('xyB').textContent='x '+s.bx.toFixed(3)+'   y '+s.by.toFixed(3);
-    $('wo').textContent=s.w.toFixed(3);$('ao').textContent=(s.a||0).toFixed(1)+'°';$('vista').value=s.v||'tq';$('hso').textContent=(s.hs||1).toFixed(2)+(fH(s)<0?'  · mirall':'');$('bso').textContent=(s.bs||1).toFixed(2)+(fB(s)<0?'  · mirall':'');
+    $('ao').textContent=(s.a||0).toFixed(1)+'°';$('vista').value=s.v||'tq';$('hso').textContent=(s.hs||1).toFixed(2)+(fH(s)<0?'  · mirall':'');$('bso').textContent=(s.bs||1).toFixed(2)+(fB(s)<0?'  · mirall':'');
     var tot=frames(),oks=0;for(var i=0;i<tot;i++)if(isOk(clau(cur,i)))oks++;
     $('stat').textContent=(cur.t==='pose'?'Pose':'Animació')+' '+cur.n+' · fotograma '+(idx+1)+'/'+tot+' · bons: '+oks+'/'+tot+(isOk(K())?' · aquest és bo':'');
     totals();
