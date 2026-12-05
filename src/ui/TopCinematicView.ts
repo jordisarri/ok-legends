@@ -585,7 +585,8 @@ export class TopCinematicView {
       if (!def) return;
       const shuffle = b <= 1 && !davant ? Math.sin(t * 3) * 4 : 0, ue = ease(seg(u, 0.1, 0.75));
       const treu = !fora && u > 0.55, x = lerp(CX, xk, ue) + shuffle, mira = salva ? side : -side;
-      this.sp('por', def, treu ? poseK : poseB, x, gb - 2, ks, treu ? mira < 0 : false, { fixa: true, z: 400 });
+      const salt = !fora ? Math.sin(Math.PI * seg(u, 0.4, 0.75)) : 0;   // pas intermedi entre ajupit i parada: s'inclina cap al costat i fa un petit salt
+      this.sp('por', def, treu ? poseK : poseB, x, gb - 2 - salt * 5, ks, treu ? mira < 0 : false, { fixa: true, z: 400, angle: salt * 9 * (salva ? side : -side) * (treu ? 0.4 : 1) });
     };
     // ---- xutador d'esquena en primer pla (només des de darrere)
     // el xutador queda a l'altra banda d'on va la pilota, perquè el vol es vegi net (no passa per darrere del seu cos)
@@ -992,7 +993,8 @@ export class TopCinematicView {
     const porter = (u: number): void => {
       if (!def) return;
       const treu = !fora && u > 0.55, x = lerp(kx, xk, ease(seg(u, 0.05, 0.75)));
-      this.spn('por', def, treu ? poseK : poseB, x, ky, ks, -1, { fixa: true });
+      const salt = !fora ? Math.sin(Math.PI * seg(u, 0.4, 0.75)) : 0;   // pas intermedi entre ajupit i parada: s'inclina i fa un petit salt
+      this.spn('por', def, treu ? poseK : poseB, x, ky - salt * 5, ks, -1, { fixa: true, angle: salt * -8 * (treu ? 0.4 : 1) });
     };
     if (b === 3) { // la pilota hi entra volant per l'esquerra normalitzada i arriba al porter
       const pb = lerp(-40, tgx, p * p * 0.35 + p * 0.65), yBola = lerp(tgy - 70, tgy, p) - (base === 'x_cullera' ? 30 * Math.sin(p * Math.PI) : 0);
