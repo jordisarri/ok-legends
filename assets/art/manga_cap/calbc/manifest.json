@@ -29,11 +29,32 @@
    261
   ]
  },
+ "intercepta_ini": {
+  "pelo": false,
+  "punta": [
+   460,
+   423
+  ]
+ },
+ "passa_mig": {
+  "pelo": false,
+  "punta": [
+   465,
+   414
+  ]
+ },
  "patina_1": {
   "pelo": false,
   "punta": [
    467,
    433
+  ]
+ },
+ "patina_2": {
+  "pelo": false,
+  "punta": [
+   438,
+   446
   ]
  },
  "patina_3": {
@@ -46,10 +67,19 @@
  "patina_cam": {
   "pelo": false
  },
+ "patina_cam_a": {
+  "pelo": false
+ },
+ "patina_cam_b": {
+  "pelo": false
+ },
  "xut_front_carrega": {
   "pelo": false
  },
  "xut_front_copeja": {
+  "pelo": false
+ },
+ "xut_front_seguiment": {
   "pelo": false
  },
  "xut_pala_carrega": {
@@ -60,6 +90,13 @@
   "punta": [
    449,
    440
+  ]
+ },
+ "xut_pala_seguiment": {
+  "pelo": false,
+  "punta": [
+   472,
+   114
   ]
  }
 }

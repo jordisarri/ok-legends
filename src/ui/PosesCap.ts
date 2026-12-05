@@ -17,23 +17,26 @@ export const teCap = (): boolean => Object.keys(URLS_CAP).length > 0;
 export const ES_ESQUENA = new Set(['esquena', 'esq_xut0', 'esq_xut1']);
 /** Poses dibuixades (nom de fitxer). */
 const NOVES = new Set(['idle', 'patina_1', 'patina_3', 'driblat', 'defensa', 'intercepta', 'cau', 'celebra', 'xut_pala_carrega', 'xut_pala_copeja',
-  'xut_front_carrega', 'xut_front_copeja', 'patina_cam', 'esquena', 'esq_xut0', 'esq_xut1']);
+  'xut_front_carrega', 'xut_front_copeja', 'patina_cam', 'esquena', 'esq_xut0', 'esq_xut1',
+  // poses clau de les animacions (2-3 fotogrames per moviment)
+  'patina_2', 'patina_cam_a', 'patina_cam_b', 'xut_pala_seguiment', 'xut_front_seguiment', 'passa_mig', 'intercepta_ini']);
 
 /**
  * Pose dibuixada que fa servir una pose del joc (ja resolta pels àlies de Sprites.ts), o null si no n'hi ha (porters...).
  * Moltes poses del joc comparteixen dibuix: la passada, l'entrada i la intercepció són `intercepta`; el regat és `driblat`; el cicle de patinar
- * alterna `patina_1`, `idle` i `patina_3`; els fotogrames de les animacions agafen la pose d'armar o la de colpejar.
+ * alterna `patina_1`, `patina_2` (lliscar), `patina_3`; de cara, `patina_cam_a`, `patina_cam`, `patina_cam_b`; els xuts, passes i intercepcions
+ * fan servir 2-3 poses clau (armar, colpejar, seguiment; començar, mig, final).
  */
 export function poseNova(n: string): string | null {
   if (NOVES.has(n)) return n;
   const k = Number(/_(\d+)$/.exec(n)?.[1] ?? 0);
-  if (n.startsWith('patinac_')) return ['patina_1', 'idle', 'patina_3', 'idle'][Math.floor(k / 3) % 4];
-  if (n.startsWith('patina_cam') || n.startsWith('anim_corre_cam_')) return 'patina_cam';
-  if (n.startsWith('anim_xut_front_')) return k < 3 ? 'xut_front_carrega' : 'xut_front_copeja';
-  if (n.startsWith('anim_xut_lat_')) return k < 4 ? 'xut_pala_carrega' : 'xut_pala_copeja';
-  if (n.startsWith('anim_passa_')) return k < 4 ? 'driblat' : 'intercepta';
-  if (n.startsWith('anim_intercepta_')) return 'intercepta';
-  return ({ patina_2: 'idle', passada: 'intercepta', entrada: 'intercepta', regat: 'driblat', def_esquena: 'esquena' } as Record<string, string>)[n] ?? null;
+  if (n.startsWith('patinac_')) return ['patina_1', 'patina_2', 'patina_3', 'patina_2'][Math.floor(k / 3) % 4];
+  if (n.startsWith('patina_cam') || n.startsWith('anim_corre_cam_')) return ['patina_cam_a', 'patina_cam', 'patina_cam_b', 'patina_cam'][Math.floor(k / 3) % 4];
+  if (n.startsWith('anim_xut_front_')) return k < 3 ? 'xut_front_carrega' : k < 5 ? 'xut_front_copeja' : 'xut_front_seguiment';
+  if (n.startsWith('anim_xut_lat_')) return k < 3 ? 'xut_pala_carrega' : k < 5 ? 'xut_pala_copeja' : 'xut_pala_seguiment';
+  if (n.startsWith('anim_passa_')) return k < 3 ? 'driblat' : k < 5 ? 'passa_mig' : 'intercepta';
+  if (n.startsWith('anim_intercepta_')) return k < 2 ? 'intercepta_ini' : 'intercepta';
+  return ({ passada: 'intercepta', entrada: 'intercepta', regat: 'driblat', def_esquena: 'esquena' } as Record<string, string>)[n] ?? null;
 }
 
 /** Combinació de poses d'un jugador (`curt3`, `mitja0`...) segons el tipus de cabell i de barba (claus `cap` de data/cares.json), o null si és calb. */

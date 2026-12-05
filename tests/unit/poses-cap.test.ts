@@ -7,13 +7,15 @@ describe('poseNova', () => {
   it('la passada, l\'entrada i la intercepció comparteixen dibuix; el regat és el driblat', () => {
     expect(poseNova('passada')).toBe('intercepta'); expect(poseNova('entrada')).toBe('intercepta'); expect(poseNova('regat')).toBe('driblat');
   });
-  it('el cicle de patinar alterna patina_1, idle i patina_3', () => {
-    expect([0, 3, 6, 9].map(i => poseNova(`patinac_${String(i).padStart(2, '0')}`))).toEqual(['patina_1', 'idle', 'patina_3', 'idle']);
+  it('el cicle de patinar alterna patina_1, patina_2 (lliscar) i patina_3', () => {
+    expect([0, 3, 6, 9].map(i => poseNova(`patinac_${String(i).padStart(2, '0')}`))).toEqual(['patina_1', 'patina_2', 'patina_3', 'patina_2']);
   });
   it('els fotogrames de les animacions agafen la pose d\'armar o la de colpejar', () => {
-    expect(poseNova('anim_xut_lat_01')).toBe('xut_pala_carrega'); expect(poseNova('anim_xut_lat_05')).toBe('xut_pala_copeja');
-    expect(poseNova('anim_xut_front_00')).toBe('xut_front_carrega'); expect(poseNova('anim_xut_front_06')).toBe('xut_front_copeja');
-    expect(poseNova('patina_cam_07')).toBe('patina_cam');
+    expect(poseNova('anim_xut_lat_01')).toBe('xut_pala_carrega'); expect(poseNova('anim_xut_lat_04')).toBe('xut_pala_copeja'); expect(poseNova('anim_xut_lat_06')).toBe('xut_pala_seguiment');
+    expect(poseNova('anim_xut_front_00')).toBe('xut_front_carrega'); expect(poseNova('anim_xut_front_04')).toBe('xut_front_copeja'); expect(poseNova('anim_xut_front_06')).toBe('xut_front_seguiment');
+    expect([0, 3, 6, 9].map(i => poseNova(`patina_cam_${String(i).padStart(2, '0')}`))).toEqual(['patina_cam_a', 'patina_cam', 'patina_cam_b', 'patina_cam']);
+    expect(poseNova('anim_passa_04')).toBe('passa_mig'); expect(poseNova('anim_passa_06')).toBe('intercepta');
+    expect(poseNova('anim_intercepta_00')).toBe('intercepta_ini'); expect(poseNova('anim_intercepta_03')).toBe('intercepta');
   });
   it('les poses del porter no tenen art de camp', () => { expect(poseNova('porter_ajupit')).toBeNull(); expect(poseNova('k_idle')).toBeNull(); });
 });
