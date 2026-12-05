@@ -22,8 +22,7 @@ export function aspecteJugador(p: Qui): { aspecte: Aspecte; clau: string } {
   return { aspecte: { cabell: dades.cabells[t.cabell], barba: dades.barbes[t.barba], color: dades.colors[t.color], pell: dades.pells[pell] } as Aspecte, clau: `${t.cabell}-${t.barba}-${t.color}-${pell}` };
 }
 
-/** Aspecte editable d'un porter: només la pell de la cara i el color dels cabells que surten del casc (els índexs de l'editor; sense triar, queda l'art original). */
-export function aspectePorter(p: Qui): { pell?: string; cabell?: string } {
-  const l = p.look ?? {};
-  return { pell: l.pell !== undefined ? dades.pells[l.pell] : undefined, cabell: l.color !== undefined ? dades.colors[l.color] : undefined };
+/** El porter és d'un sol tipus: cara i cabells els porta el dibuix i no es poden triar; només canvien els colors de l'equipament (samarreta, casc, guardes i guants, al kit). Torna buit perquè Sprites.texturaEquip sàpiga que és un porter. */
+export function aspectePorter(_p: Qui): { pell?: string; cabell?: string } {
+  return {};
 }
