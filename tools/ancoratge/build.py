@@ -35,7 +35,7 @@ def cap(im):
     return (x1 + x2) / 2 / n, y0 / n, (x2 - x1 + 1) / n
 
 def vista(nom):
-    if any(nom.startswith(p) for p in ('anim_corre_cam', 'anim_patina_cam', 'anim_xut_front', 'patina_cam', 'xut_front', 'front_alt')): return 'front'
+    if any(nom.startswith(p) for p in ('anim_corre_cam', 'anim_patina_cam', 'anim_xut_front', 'patina_cam', 'xut_front', 'front_alt', 'celebra', 'cau', 'defensa')): return 'front'
     if nom in ('esquena', 'def_esquena', 'esq_xut0', 'esq_xut1'): return 'esq'
     return 'tq'
 
