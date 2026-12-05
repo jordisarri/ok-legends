@@ -72,6 +72,9 @@ def capa_verda(rgba: np.ndarray, m: np.ndarray) -> np.ndarray:
     _, _, v = hsv(rgba[..., :3])
     ref = max(float(np.percentile(v[m], 90)), 0.12)
     val = np.clip(0.95 * v / ref, 0.22, 0.95)
+    mitja = float(val[m].mean())
+    if mitja < 0.55:  # pèl molt fosc a l'original: puja el nivell perquè el to s'apliqui igual que a la resta de poses
+        val = np.clip(val * 0.58 / mitja, 0.22, 1.0)
     out = np.zeros(rgba.shape, np.float32)
     out[..., 1] = val * 255.0; out[..., 0] = val * 40.0; out[..., 2] = val * 20.0
     out[..., 3] = np.where(m, rgba[..., 3], 0)
