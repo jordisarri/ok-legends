@@ -3,7 +3,8 @@ import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import cares from '../../data/cares.json';
 
-const POSES = ['idle', 'patina_1', 'patina_3', 'driblat', 'defensa', 'intercepta', 'cau', 'celebra', 'xut_pala_carrega', 'xut_pala_copeja', 'xut_front_carrega', 'xut_front_copeja', 'patina_cam'];
+const POSES = ['idle', 'patina_1', 'patina_3', 'driblat', 'defensa', 'intercepta', 'cau', 'celebra', 'xut_pala_carrega', 'xut_pala_copeja', 'xut_front_carrega', 'xut_front_copeja', 'patina_cam',
+  'patina_2', 'patina_cam_a', 'patina_cam_b', 'xut_pala_seguiment', 'xut_front_seguiment', 'passa_mig', 'intercepta_ini'];
 const ESQUENA = ['esquena', 'esq_xut0', 'esq_xut1'];
 
 describe('catàleg de cares', () => {
