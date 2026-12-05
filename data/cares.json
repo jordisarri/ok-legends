@@ -9,7 +9,8 @@
    "llargPuntes": 0.3,
    "costat": 0.15,
    "darrere": 0,
-   "calb": true
+   "calb": true,
+   "cap": "calb"
   },
   {
    "nom": "Curt",
@@ -123,6 +124,11 @@
   }
  },
  "combos": {
+  "calb": {
+   "sense": "calb0",
+   "3dies": "calb3",
+   "curta": "calbc"
+  },
   "curt": {
    "sense": "curt0",
    "3dies": "curt3",
@@ -140,6 +146,7 @@
   }
  },
  "esquena": {
+  "calb": "calb0",
   "curt": "curt0",
   "despentinat": "desp3",
   "mitja": "mitja0"
