@@ -23,7 +23,7 @@ FACTOR = 0.5 * 0.93          # les poses noves omplen tot el quadre de 1024: es 
 CENTRAR: set[str] = set()    # poses que es centrarien verticalment en lloc d'alinear els peus (cap: fins i tot `cau` i `celebra` van alineades pel punt més baix)
 FINA: set[str] = set()   # combinacions amb barba fina: màscara amb obertura més petita (cap per ara)
 SENSE_PELO = {'calb0', 'calb3', 'calbc'}   # calbs: sense barba, amb ombrejat de 3 dies o amb barba curta fina (la màscara no la separa bé de celles i rodes): es queden tal com estan dibuixats
-LATERALS = {'idle', 'patina_1', 'patina_2', 'patina_3', 'driblat', 'xut_pala_copeja', 'xut_pala_seguiment', 'passa_mig', 'intercepta', 'intercepta_ini'}   # el punt més a la dreta és la fulla de l'estic
+LATERALS = {'idle', 'patina_1', 'patina_2', 'patina_3', 'driblat', 'xut_pala_copeja', 'intercepta'}   # el punt més a la dreta és la fulla de l'estic
 
 
 def hsv(rgb: np.ndarray):

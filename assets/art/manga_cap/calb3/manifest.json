@@ -30,18 +30,10 @@
   ]
  },
  "intercepta_ini": {
-  "pelo": false,
-  "punta": [
-   484,
-   349
-  ]
+  "pelo": false
  },
  "passa_mig": {
-  "pelo": false,
-  "punta": [
-   452,
-   398
-  ]
+  "pelo": false
  },
  "patina_1": {
   "pelo": false,
@@ -93,10 +85,6 @@
   ]
  },
  "xut_pala_seguiment": {
-  "pelo": false,
-  "punta": [
-   475,
-   106
-  ]
+  "pelo": false
  }
 }
