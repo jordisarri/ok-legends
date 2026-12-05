@@ -41,7 +41,11 @@ canvas{display:block;width:100%;height:100%}
 .th.sel{border-color:var(--ac)}
 .th.ok::after{content:"";position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--ok);border:1px solid #fff}
 .stat{font-size:12px;color:var(--mut)}
-.pad{display:grid;grid-template-columns:repeat(3,44px);gap:6px}
+.fix{position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0 6px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.fix .stage{width:min(100%,50vh)}
+.bar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.bar button{min-height:44px}
+.pad{display:grid;grid-template-columns:repeat(4,48px);gap:6px}
 .pad button{padding:0;min-height:44px;font-size:18px}
 .cols{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 </style>
@@ -58,9 +62,20 @@ canvas{display:block;width:100%;height:100%}
     <button id="next" aria-label="Fotograma següent">›</button>
   </div>
 
+  <div class="fix">
   <div class="stage" id="stage">
     <canvas id="cv" width="800" height="800"></canvas>
-    <div class="hint" id="hint">Arrossega els punts · fletxes = mou (Maj = més) · H/B/T tria · [ ] canvia de fotograma</div>
+    <div class="hint" id="hint">Arrossega els punts o fes servir les fletxes</div>
+  </div>
+  <div class="bar">
+    <div class="row" id="tgt" role="group" aria-label="Què es mou amb les fletxes">
+      <button data-t="h" class="on">Cabell</button><button data-t="b">Barba</button><button data-t="hb">Tots</button>
+    </div>
+    <div class="pad" aria-label="Moure amb les fletxes">
+      <button data-m="-1,0" aria-label="Esquerra">←</button><button data-m="0,-1" aria-label="Amunt">↑</button><button data-m="0,1" aria-label="Avall">↓</button><button data-m="1,0" aria-label="Dreta">→</button>
+    </div>
+    <div class="row"><button data-go="-1" aria-label="Fotograma anterior">‹</button><button data-go="1" aria-label="Fotograma següent">›</button></div>
+  </div>
   </div>
 
   <div class="panel">
@@ -87,14 +102,6 @@ canvas{display:block;width:100%;height:100%}
       </select>
     </div>
     <div class="cols">
-      <div class="row" id="tgt" role="group" aria-label="Què es mou amb les fletxes" style="flex:1 1 100%">
-        <button data-t="h" class="on">Mou: cabell (H)</button><button data-t="b">Mou: barba (B)</button><button data-t="hb">Mou: tots dos</button>
-      </div>
-      <div class="pad" aria-label="Moure amb les fletxes">
-        <span></span><button data-m="0,-1" aria-label="Amunt">↑</button><span></span>
-        <button data-m="-1,0" aria-label="Esquerra">←</button><button data-m="0,0" aria-label="Centra" disabled>·</button><button data-m="1,0" aria-label="Dreta">→</button>
-        <span></span><button data-m="0,1" aria-label="Avall">↓</button><span></span>
-      </div>
       <div class="row" style="flex:1;min-width:200px">
         <button id="ok" class="pri">Marca com a bo i següent</button>
         <button id="cpn">Copia al següent</button>
@@ -283,7 +290,7 @@ canvas{display:block;width:100%;height:100%}
   }
   document.querySelectorAll('.pad button').forEach(function(b){b.onclick=function(){var m=b.dataset.m.split(',').map(Number);nudge(m[0],m[1],false)}});
   function go(d){var n=idx+d;if(n>=0&&n<frames()){idx=n;draw()}}
-  $('prev').onclick=function(){go(-1)};$('next').onclick=function(){go(1)};
+  document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){go(Number(b.dataset.go))}});$('prev').onclick=function(){go(-1)};$('next').onclick=function(){go(1)};
   document.addEventListener('keydown',function(e){
     var t=e.target.tagName;if(t==='SELECT'||t==='INPUT'&&e.target.type!=='range'&&e.target.type!=='checkbox')return;
     var K2={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
