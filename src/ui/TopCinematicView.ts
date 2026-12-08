@@ -148,16 +148,17 @@ export class TopCinematicView {
     s = Math.max(s, 3.0) * BOLA_K * 1.15;
     const S = this.S, gB = S.gBack, gF = S.gFront, o = S.ox, t = state.t, r0 = 4.5 * s, cy = y - r0, ar = ang * Math.PI / 180, dx = Math.cos(ar), sg = dx >= 0 ? 1 : -1;
     gB.fillStyle(0x000000, 0.34); gB.fillEllipse(o + x - dx * r0 * 0.6, y + r0 * 0.1, r0 * 4.2, r0 * 0.85);   // ombra allargada cap enrere
-    gB.fillStyle(0xfff3c0, 0.16); gB.fillEllipse(o + x - dx * r0 * 2.2, y + r0 * 0.32, r0 * 6.5, r0 * 0.5);     // llum rebotada al parquet
-    for (let i = 0; i < 7; i++) { // ratlles de velocitat a la franja de la pilota: llum blanca i càlida
-      const h = hashN(i * 7.3 + Math.floor(t * 30)), yy = cy + (i - 3) * r0 * 0.34 + (h - 0.5) * r0 * 0.2, l0 = r0 * (1.2 + (i % 3) * 0.7), l1 = l0 + r0 * (2.6 + h * 3.4);
-      gF.lineStyle(i % 2 ? 2 : 3, i % 3 ? 0xffffff : 0xfff0a0, 0.75 - i * 0.07); gF.lineBetween(o + x - dx * l0, yy, o + x - dx * l1, yy);
+    const dy = Math.sin(ar), nx = -dy, ny = dx;   // direcció del moviment (dx, dy) i la perpendicular
+    for (let i = -1; i <= 1; i++) { // tres estries fines i llargues, alineades amb la direcció del moviment (la central, la més llarga i clara)
+      const l0 = r0 * (1.3 + Math.abs(i) * 0.5), l1 = l0 + r0 * (i === 0 ? 5.2 : 3.4), off = i * r0 * 0.55;
+      const ax = x - dx * l0 + nx * off, ay = cy - dy * l0 + ny * off, bx = x - dx * l1 + nx * off, by = cy - dy * l1 + ny * off;
+      gF.lineStyle(i === 0 ? 2.5 : 1.5, 0xffffff, i === 0 ? 0.7 : 0.4); gF.lineBetween(o + ax, ay, o + bx, by);
     }
-    for (let i = 0; i < 5; i++) { // polseguera: boirets que es queden enrere i s'esvaeixen
-      const k = ((t * 9 + i * 0.2) % 1), px = x - dx * (r0 * 1.4 + k * r0 * 6) + (hashN(i * 3.1) - 0.5) * r0, py = y - 1 - k * r0 * 0.9;
-      gB.fillStyle(0xf3e3c3, 0.45 * (1 - k)); gB.fillCircle(o + px, py, r0 * (0.28 + k * 0.45));
+    for (let i = 0; i < 3; i++) { // una mica de polseguera enrere, que s'esvaeix
+      const k = ((t * 7 + i / 3) % 1), px = x - dx * (r0 * 1.6 + k * r0 * 4.5), py = y - 1 - dy * (r0 * 1.6 + k * r0 * 4.5) * 0.6 - k * r0 * 0.5;
+      gB.fillStyle(0xf3e3c3, 0.35 * (1 - k)); gB.fillCircle(o + px, py, r0 * (0.25 + k * 0.4));
     }
-    for (let i = 2; i >= 1; i--) S.sprite('bola_r' + i, spriteBola(this.scene), undefined, x - dx * r0 * 1.1 * i, cy, { ox: 0.5, oy: 0.5, s: s * (1 - i * 0.1), z: z - i, alpha: 0.36 - i * 0.1, angle: ((t * 1500 * sg) % 360) - 40 * i });   // imatges fantasma
+    for (let i = 2; i >= 1; i--) S.sprite('bola_r' + i, spriteBola(this.scene), undefined, x - dx * r0 * 1.1 * i, cy - dy * r0 * 1.1 * i, { ox: 0.5, oy: 0.5, s: s * (1 - i * 0.1), z: z - i, alpha: 0.36 - i * 0.1, angle: ((t * 1500 * sg) % 360) - 40 * i });   // imatges fantasma
     S.sprite('bola_rf', spriteBola(this.scene), undefined, x, y + r0 * 0.95, { ox: 0.5, oy: 0.5, s: s * 0.92, z: z - 6, alpha: 0.18, angle: 180 });   // reflex al parquet
     S.sprite('bola', spriteBola(this.scene), undefined, x, cy, { ox: 0.5, oy: 0.5, s, z, angle: (t * 1500 * sg) % 360 });   // gira de pressa
     const sp = (t * 22 * sg) % (Math.PI * 2), gx = x + Math.cos(sp) * r0 * 0.45, gy = cy - r0 * 0.4 + Math.sin(sp) * r0 * 0.15, pols = 0.55 + 0.45 * Math.sin(t * 38);
