@@ -909,7 +909,7 @@ export class TopCinematicView {
     gF.fillStyle(PAL.arbitre, 0.96); gF.fillRect(o, cy - 52, W, 84); gF.fillStyle(0xffe14a, 1); gF.fillRect(o, cy - 52, W, 4); gF.fillRect(o, cy + 28, W, 4);
     const cop = Math.floor(t * 7) % 2, kA = `arbitre_xiula_${cop ? 'b' : 'a'}`;
     if (this.scene.textures.exists('arbitre_xiula_a')) { // primer pla de l'àrbitre xiulant amb la mà alçada: alterna dues poses i tremola; surt gran, per davant de la franja
-      const e = ease(seg(p, 0, 0.25)), D = lerp(380, 415, e) + 3 * Math.sin(t * 30), W0 = this.scene.textures.get(kA).getSourceImage() as HTMLImageElement;   // D: alçada a pantalla (px); l'àrbitre ocupa tot el quadre, cara en primer pla
+      const e = ease(seg(p, 0, 0.25)), D = lerp(345, 378, e) + 3 * Math.sin(t * 30), W0 = this.scene.textures.get(kA).getSourceImage() as HTMLImageElement;   // D: alçada a pantalla (px); l'àrbitre ocupa tot el quadre, cara en primer pla
       if (p < 0.03) this.arbitreSo = false;
       S.sprite('arbitre', kA, undefined, D / 2 - 14 + Math.sin(t * 55) * 1.2, TOP_H + 40, { ox: 0.5, oy: 1, s: D * TEX / W0.width, z: 4100, angle: Math.sin(t * 9) * 1.4 });
       if (!this.arbitreSo) { this.arbitreSo = true; const J = this.juice; if (J) { J.tremola(3); J.vibra([40, 30, 40]); } }
