@@ -19,7 +19,7 @@ export const ES_ESQUENA = new Set(['esquena', 'esq_xut0', 'esq_xut1']);
 const NOVES = new Set(['idle', 'patina_1', 'patina_3', 'driblat', 'defensa', 'intercepta', 'cau', 'celebra', 'xut_pala_carrega', 'xut_pala_copeja',
   'xut_front_carrega', 'xut_front_copeja', 'patina_cam', 'esquena', 'esq_xut0', 'esq_xut1',
   // poses clau de les animacions (2-3 fotogrames per moviment)
-  'patina_2', 'patina_cam_a', 'patina_cam_b', 'xut_pala_seguiment', 'xut_front_seguiment', 'passa_mig', 'intercepta_ini']);
+  'celebra_puny', 'patina_2', 'patina_cam_a', 'patina_cam_b', 'xut_pala_seguiment', 'xut_front_seguiment', 'passa_mig', 'intercepta_ini']);
 
 /**
  * Pose dibuixada que fa servir una pose del joc (ja resolta pels àlies de Sprites.ts), o null si no n'hi ha (porters...).

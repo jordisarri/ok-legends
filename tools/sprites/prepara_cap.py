@@ -121,11 +121,15 @@ def main() -> None:
     for combo in sorted(os.listdir(ent)):
         if nomes and combo not in nomes:
             continue
-        os.makedirs(f'{sort}/{combo}', exist_ok=True); man = {}
+        os.makedirs(f'{sort}/{combo}', exist_ok=True)
+        nomes_pose = set(filter(None, os.environ.get('POSES', '').split(',')))   # POSES=celebra_puny,...: només aquestes poses (la resta del manifest es conserva)
+        man = json.load(open(f'{sort}/{combo}/manifest.json')) if nomes_pose and os.path.exists(f'{sort}/{combo}/manifest.json') else {}
         for f in sorted(os.listdir(f'{ent}/{combo}')):
             if not f.endswith('.png'):
                 continue
             pose = f[:-4]
+            if nomes_pose and pose not in nomes_pose:
+                continue
             im, capa = prepara(f'{ent}/{combo}/{f}', pose in CENTRAR, combo not in SENSE_PELO, combo in FINA)
             im.save(f'{sort}/{combo}/{pose}.png', optimize=True)
             if capa is not None:
