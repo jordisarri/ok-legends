@@ -22,7 +22,7 @@ import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
 import { PanelSlot } from './PanelSlot';
 import { Juice } from './Juice';
-import { spriteJugador, spriteBola, spriteArbitre } from './VectorArt';
+import { spriteJugador, spriteBola, spriteArbitre, TEX } from './VectorArt';
 import { so } from './Sfx';
 import { puntaEstic, posicioNumero, PX, BASE } from './Sprites';
 import { beatPla, finalAuto } from '../core/Beats';
@@ -302,6 +302,7 @@ export class TopCinematicView {
   private punta(pose: string, nx: number, yb: number, s: number, cara = 1): { x: number; y: number } { const t = puntaEstic(pose, 1); return { x: nx + cara * t.x * ESC_Y(yb), y: yb + t.y * ESC_Y(yb) }; }
   /** Direcció de l'atac a la pantalla: +1 l'equip de l'usuari (cap a la dreta), -1 el rival (cap a l'esquerra). */
   private dir = 1;
+  private arbitreSo = false;
   /** X normalitzada (l'atac sempre cap a +x) → X de pantalla. */
   private N(x: number): number { return this.dir === 1 ? x : W - x; }
   /** Jugador a X normalitzada; `cara` +1 mira cap a l'atac, -1 cap a la pròpia porteria. */
@@ -903,9 +904,16 @@ export class TopCinematicView {
     S.fons('color', { color: 0x14101c });
     for (let i = 0; i < 14; i++) { const a0 = (i / 14) * Math.PI * 2 + t * 0.5, a1 = a0 + 0.12; g.fillStyle(0xffe14a, 0.14); g.fillTriangle(o + W / 2, cy, o + W / 2 + Math.cos(a0) * 520, cy + Math.sin(a0) * 520, o + W / 2 + Math.cos(a1) * 520, cy + Math.sin(a1) * 520); }
     gF.fillStyle(PAL.arbitre, 0.96); gF.fillRect(o, cy - 52, W, 84); gF.fillStyle(0xffe14a, 1); gF.fillRect(o, cy - 52, W, 4); gF.fillRect(o, cy + 28, W, 4);
-    S.sprite('arbitre', spriteArbitre(this.scene, Math.floor(t * 6) % 2 === 0), undefined, 78, cy + 76, { ox: 0.5, oy: 1, s: 5.6 + 0.3 * Math.sin(t * 14), z: 4100 });   // l'àrbitre surt gran, per davant de la franja, i li tremola el xiulet
-    S.text('falta', T.res.falta, cx, cy - 24, 20, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)) });
-    S.text('culpable', String(d.def.name).toUpperCase() + (d.card ? ' · ' + T.cartes[d.card as 'blue' | 'red'] : ''), cx, cy + 12, 12, COL.blanc, { z: 4000 });
+    const cop = Math.floor(t * 7) % 2, kA = `arbitre_xiula_${cop ? 'b' : 'a'}`;
+    if (this.scene.textures.exists('arbitre_xiula_a')) { // primer pla de l'àrbitre xiulant amb la mà alçada: alterna dues poses i tremola; surt gran, per davant de la franja
+      const e = ease(seg(p, 0, 0.25)), D = lerp(380, 415, e) + 3 * Math.sin(t * 30), W0 = this.scene.textures.get(kA).getSourceImage() as HTMLImageElement;   // D: alçada a pantalla (px); l'àrbitre ocupa tot el quadre, cara en primer pla
+      if (p < 0.03) this.arbitreSo = false;
+      S.sprite('arbitre', kA, undefined, D / 2 - 14 + Math.sin(t * 55) * 1.2, TOP_H + 40, { ox: 0.5, oy: 1, s: D * TEX / W0.width, z: 4100, angle: Math.sin(t * 9) * 1.4 });
+      if (!this.arbitreSo) { this.arbitreSo = true; const J = this.juice; if (J) { J.tremola(3); J.vibra([40, 30, 40]); } }
+    } else S.sprite('arbitre', spriteArbitre(this.scene, Math.floor(t * 6) % 2 === 0), undefined, 78, cy + 76, { ox: 0.5, oy: 1, s: 5.6 + 0.3 * Math.sin(t * 14), z: 4100 });   // retrat vectorial de reserva
+    const tx = this.scene.textures.exists('arbitre_xiula_a') ? 304 : cx;   // amb el primer pla gran, el text va a la dreta (la cara i la mà ocupen l'esquerra)
+    S.text('falta', T.res.falta, tx, cy - 24, 20, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)) });
+    S.text('culpable', String(d.def.name).toUpperCase() + (d.card ? '\n' + T.cartes[d.card as 'blue' | 'red'] : ''), tx, cy + 12, 12, COL.blanc, { z: 4000, estil: { align: 'center', wordWrap: { width: 110 } } });
     const despres = d.after === 'penal' ? T.banner.penal.t : d.after === 'free' ? T.banner.lliure.t : '';
     if (despres) S.text('despres', despres, W / 2, cy + 90, 14, COL.groc, { z: 4000, s: rebot(seg(p, 0.35, 0.65)) });
   }

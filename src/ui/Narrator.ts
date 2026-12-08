@@ -70,7 +70,8 @@ export class Narrator {
     this.med.setText(s); this.tx.setText(s.slice(0, n)).setY(TSUBASA ? Math.max(556, 616 - this.med.height) : Math.max(BAIX_Y + 14, 596 - this.med.height));   // la frase queda a la part de baix del quadre
     const parla = !complet && Math.floor(state.t * 8) % 2 === 0;
     const clauPng = arb ? 'parla_arbitre' : 'parla_comentarista';
-    if (this.scene.textures.exists(clauPng)) { this.spr.setTexture(clauPng, parla || (arb && complet) ? 1 + Math.floor(state.t * 8) % 7 : 0); this.spr.setScale((TSUBASA ? 70 : 108) / 128); if (!TSUBASA) this.spr.setPosition(62, 624); }   // retrat manga amb animació de parlar
+    if (arb && this.scene.textures.exists('arbitre_xiula_a')) { this.spr.setTexture('arbitre_xiula_' + (Math.floor(state.t * 7) % 2 ? 'b' : 'a')); this.spr.setScale((TSUBASA ? 70 : 108) / 640); if (!TSUBASA) this.spr.setPosition(62, 624); }   // l'àrbitre xiula amb la mà alçada
+    else if (this.scene.textures.exists(clauPng)) { this.spr.setTexture(clauPng, parla || (arb && complet) ? 1 + Math.floor(state.t * 8) % 7 : 0); this.spr.setScale((TSUBASA ? 70 : 108) / 128); if (!TSUBASA) this.spr.setPosition(62, 624); }   // retrat manga amb animació de parlar
     else this.spr.setTexture(arb ? spriteArbitre(this.scene, parla || complet) : spriteNarrador(this.scene, parla, this.emocio(c)));
     this.marca.setVisible(false);
     if (n > this.ultimLletres && n % 3 === 0) so('text');
