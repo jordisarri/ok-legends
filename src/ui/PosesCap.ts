@@ -34,9 +34,9 @@ export function poseNova(n: string): string | null {
   if (n.startsWith('patina_cam') || n.startsWith('anim_corre_cam_')) return ['patina_cam_a', 'patina_cam', 'patina_cam_b', 'patina_cam'][Math.floor(k / 3) % 4];
   if (n.startsWith('anim_xut_front_')) return k < 3 ? 'xut_front_carrega' : k < 5 ? 'xut_front_copeja' : 'xut_front_seguiment';
   if (n.startsWith('anim_xut_lat_')) return k < 3 ? 'xut_pala_carrega' : k < 5 ? 'xut_pala_copeja' : 'xut_pala_seguiment';
-  if (n.startsWith('anim_passa_')) return k < 3 ? 'driblat' : k < 5 ? 'passa_mig' : 'intercepta';
+  if (n.startsWith('anim_passa_')) return k < 3 ? 'driblat' : 'passa_mig';
   if (n.startsWith('anim_intercepta_')) return k < 2 ? 'intercepta_ini' : 'intercepta';
-  return ({ passada: 'intercepta', entrada: 'intercepta', regat: 'driblat', def_esquena: 'esquena' } as Record<string, string>)[n] ?? null;
+  return ({ passada: 'passa_mig', entrada: 'intercepta', regat: 'driblat', def_esquena: 'esquena' } as Record<string, string>)[n] ?? null;
 }
 
 /** Combinació de poses d'un jugador (`curt3`, `mitja0`...) segons el tipus de cabell i de barba (claus `cap` de data/cares.json), o null si és calb. */

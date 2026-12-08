@@ -16,7 +16,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from prepare_sprites import treu_fons, BASE  # noqa: E402
+from prepare_sprites import treu_fons, BASE, BUIT_MIN  # noqa: E402
 
 MIDA = 512
 FACTOR = 0.5 * 0.93          # les poses noves omplen tot el quadre de 1024: es redueixen perquè el personatge faci la mateixa alçada que l'art anterior
@@ -81,9 +81,9 @@ def capa_verda(rgba: np.ndarray, m: np.ndarray) -> np.ndarray:
     return out.clip(0, 255).astype(np.uint8)
 
 
-def prepara(path: str, centre: bool, pelo: bool = True, fina: bool = False):
+def prepara(path: str, centre: bool, pelo: bool = True, fina: bool = False, primer_pla: bool = False):
     src = Image.open(path).convert('RGB')
-    rgba = treu_fons(np.asarray(src))
+    rgba = treu_fons(np.asarray(src), 0 if primer_pla else BUIT_MIN)   # primer pla: sense «forats grans» (les dents blanques de la boca oberta no han de quedar transparents)
     m = (mascara_pelo(rgba, 2, 250, 70, True) if fina else mascara_pelo(rgba)) if pelo else np.zeros(rgba.shape[:2], bool)
     capa = capa_verda(rgba, m) if m.sum() > 300 else None
     n = round(src.width * FACTOR)
@@ -130,7 +130,7 @@ def main() -> None:
             pose = f[:-4]
             if nomes_pose and pose not in nomes_pose:
                 continue
-            im, capa = prepara(f'{ent}/{combo}/{f}', pose in CENTRAR, combo not in SENSE_PELO, combo in FINA)
+            im, capa = prepara(f'{ent}/{combo}/{f}', pose in CENTRAR, combo not in SENSE_PELO, combo in FINA, pose.startswith('celebra_puny'))
             im.save(f'{sort}/{combo}/{pose}.png', optimize=True)
             if capa is not None:
                 capa.save(f'{sort}/{combo}/{pose}_pelo.png', optimize=True)

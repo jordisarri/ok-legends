@@ -249,7 +249,7 @@ export class TopCinematicView {
       const yb = YV(p.x), flip = p.keeper ? p.team === 1 : !dreta;
       this.sp('j' + p.id, p, pose, Math.round(x), yb, 0, flip, { vel, zoom: ZOOM_PAT });
       if (p === b.carrier) { // la pilota, a la fulla de l'estic de la pose (de cara a la càmera: davant dels patins)
-        const s = ESC_Y(yb) * ZOOM_PAT, t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaEstic(pose, flip ? -1 : 1);
+        const s = ESC_Y(yb) * ZOOM_PAT, t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaEstic('patinac_00', flip ? -1 : 1);   // desplaçament FIX: la pilota va enganxada a l'estic i no salta amb els fotogrames
         bolaPortador = p.keeper ? { x: Math.round(x), y: yb - 3 } : { x: Math.round(x) + t.x * s, y: yb + t.y * s };
       }
     }
@@ -258,7 +258,10 @@ export class TopCinematicView {
       this.dRatlles += sg * v * dt;
       if (vc > 2.4) S.ratlles(v, 1, this.dRatlles / v);
     }
-    if (bolaPortador) this.bola(bolaPortador.x, bolaPortador.y, 2 * ZOOM_PAT);
+    if (bolaPortador) { // portada: enganxada a l'estic i rodant (gira segons la velocitat i el sentit de la marxa)
+      const vc = c ? Math.hypot(c.vx, c.vy) : 0, sg = c && c.vy > 0.2 ? -1 : 1, k = 2 * ZOOM_PAT * BOLA_K;
+      this.S.sprite('bola', spriteBola(this.scene), undefined, bolaPortador.x, bolaPortador.y - 4.5 * k, { ox: 0.5, oy: 0.5, s: k, z: 900, angle: (state.t * (200 + vc * 160) * sg) % 360 });
+    }
     else this.bola(Math.round(X(b.y)), YV(b.x) - 3, 2 * ZOOM_PAT);
   }
   /** Línia de mig i cercle central en perspectiva, de marge a marge de la pista, quan són a la vista. */
@@ -367,12 +370,12 @@ export class TopCinematicView {
     const A = { x: 190, y: 296, s: 2.9 }, M = { x: 95, y: 300, s: 3.1 };
     const bola0 = this.punta('idle', A.x, A.y, A.s), bolaP = this.punta('passada', A.x, A.y, A.s, -1), bolaM = this.punta('patina_2', M.x, M.y, M.s);
     this.camN(0, 1.1, 150, 200);
-    if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(bola0.x, bola0.y, 2.6); }                       // xiulet: només el sacador
+    if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(180, 296, 2.6); }   // la pilota, EXACTAMENT al centre del cercle                       // xiulet: només el sacador
     else if (b === 1) { // passada enrere: el sacador gira l'estic cap a la seva porteria i la pilota surt cap a l'esquerra
       // el sacador es queda congelat amb la postura de passada fins al final del pla (com als animes), sense tornar a la postura de preparat
       const w = seg(p, 0.15, 1), q = { x: lerp(bolaP.x, -30, ease(w)), y: lerp(bolaP.y, bolaM.y, ease(w)), s: 2.6 };
       this.spn('att', a, 'passada', A.x, A.y, A.s, -1);
-      if (w > 0) this.bolaRodant(q.x, q.y, q.s, 180); else this.bn(bolaP.x, bolaP.y, q.s); }   // la passada rodant pel parquet
+      if (w > 0) this.bolaRodant(this.N(q.x), q.y, q.s, this.dir === 1 ? 180 : 0); else this.bn(bolaP.x, bolaP.y, q.s); }   // la passada rodant pel parquet
     else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(340, bolaM.x, w), y: bolaM.y, s: 2.6 };   // el company la rep patinant: la pilota li arriba des de la dreta (continuïtat del moviment cap a l'esquerra)
       this.spn('tg', m, 'patina_2', M.x, M.y, M.s, 1); this.bn(q.x, q.y, q.s); }
   }
