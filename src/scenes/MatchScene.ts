@@ -17,7 +17,7 @@ import { Narrator } from '../ui/Narrator';
 import { Hud } from '../ui/Hud';
 import { Juice } from '../ui/Juice';
 import { so, silenci } from '../ui/Sfx';
-import { enganxaPunter, taps, ptr, down, hit, pressed, clics, joy } from '../input';
+import { enganxaPunter, suprimeClic, taps, ptr, down, hit, pressed, clics, joy } from '../input';
 import { Joystick } from '../ui/Joystick';
 import { escena } from '../escena';
 
@@ -76,8 +76,8 @@ export class MatchScene extends Phaser.Scene {
     const s = state;
     while (taps.length) {
       const p = taps.shift()!;
-      if (s.mode === 'DUEL') { if (s.eligeixCompany) this.trobaCompany(p); else this.menu.toc(p.x, p.y); continue; }
-      if (s.mode === 'CINEMATICA') { avancaCinematica(); continue; }
+      if (s.mode === 'DUEL') { if (s.eligeixCompany) this.trobaCompany(p); else this.menu.toc(p.x, p.y); suprimeClic(); continue; }
+      if (s.mode === 'CINEMATICA') { avancaCinematica(); suprimeClic(); continue; }
       if (s.mode !== 'PATINATGE') continue;
       void p;   // en patinar, els tocs nets (clics) són l'acció; no hi ha botó
     }
