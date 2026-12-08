@@ -923,11 +923,11 @@ export class TopCinematicView {
     S.fons('color', { color: 0x14101c });
     for (let i = 0; i < 14; i++) { const a0 = (i / 14) * Math.PI * 2 + t * 0.5, a1 = a0 + 0.12; g.fillStyle(0xffe14a, 0.14); g.fillTriangle(o + W / 2, cy, o + W / 2 + Math.cos(a0) * 520, cy + Math.sin(a0) * 520, o + W / 2 + Math.cos(a1) * 520, cy + Math.sin(a1) * 520); }
     gF.fillStyle(PAL.arbitre, 0.96); gF.fillRect(o, cy - 52, W, 84); gF.fillStyle(0xffe14a, 1); gF.fillRect(o, cy - 52, W, 4); gF.fillRect(o, cy + 28, W, 4);
-    const cop = Math.floor(t * 7) % 2, kA = `arbitre_xiula_${cop ? 'b' : 'a'}`;
+    const kA = 'arbitre_xiula_a';   // UNA sola pose fixa (alternar-ne dues feia parpellejar l'àrbitre)
     if (this.scene.textures.exists('arbitre_xiula_a')) { // primer pla de l'àrbitre xiulant amb la mà alçada: alterna dues poses i tremola; surt gran, per davant de la franja
-      const e = ease(seg(p, 0, 0.25)), D = lerp(345, 378, e) + 3 * Math.sin(t * 30), W0 = this.scene.textures.get(kA).getSourceImage() as HTMLImageElement;   // D: alçada a pantalla (px); l'àrbitre ocupa tot el quadre, cara en primer pla
+      const e = ease(seg(p, 0, 0.25)), D = lerp(345, 378, e), W0 = this.scene.textures.get(kA).getSourceImage() as HTMLImageElement;   // D: alçada a pantalla (px); l'àrbitre ocupa tot el quadre, cara en primer pla
       if (p < 0.03) this.arbitreSo = false;
-      S.sprite('arbitre', kA, undefined, D / 2 - 14 + Math.sin(t * 55) * 1.2, TOP_H + 40, { ox: 0.5, oy: 1, s: D * TEX / W0.width, z: 4100, angle: Math.sin(t * 9) * 1.4 });
+      S.sprite('arbitre', kA, undefined, D / 2 - 14, TOP_H + 40, { ox: 0.5, oy: 1, s: D * TEX / W0.width, z: 4100 });
       if (!this.arbitreSo) { this.arbitreSo = true; const J = this.juice; if (J) { J.tremola(3); J.vibra([40, 30, 40]); } }
     } else S.sprite('arbitre', spriteArbitre(this.scene, Math.floor(t * 6) % 2 === 0), undefined, 78, cy + 76, { ox: 0.5, oy: 1, s: 5.6 + 0.3 * Math.sin(t * 14), z: 4100 });   // retrat vectorial de reserva
     const tx = this.scene.textures.exists('arbitre_xiula_a') ? 304 : cx;   // amb el primer pla gran, el text va a la dreta (la cara i la mà ocupen l'esquerra)
