@@ -686,7 +686,8 @@ export class TopCinematicView {
       else bs = 3.2;                                                                             // el guant l'atrapa
       if (k < 1) { this.bolaAnime(tx, ty, 3.8, 0, 0, 1 - k); return; }
     }
-    this.bola(bx, by, bs, 900);
+    if (erra) { gF.fillStyle(0xfff3b0, 0.28 * (1 - p * 0.6)); gF.fillCircle(o + bx, by - 4.5 * bs * BOLA_K, 5.5 * bs * BOLA_K * 1.5); }   // halo: la pilota que supera el porter es veu clarament, darrere seu
+    this.bola(bx, by, bs, erra ? 200 : 900);
   }
 
   /**
@@ -976,8 +977,13 @@ export class TopCinematicView {
     S.fons('color', { color: 0x0a0f2c });
     g.fillStyle(0x0d4a1a, 1); g.fillRect(o + FX, FY, FW, FH);
     for (let i = 0; i < 14; i++) { g.fillStyle(0x4be06a, 0.55); g.fillRect(o + FX + hashN(i * 2.9) * FW, FY, 2 + (i % 3), FH); }
-    this.sp('ins', att, nom, CX - q.x * s, CY - q.y * s, s, !davant && this.dir === -1, { fixa: true, z: 50 });
-    this.bolaAnime(CX, CY + 4.5 * 6 * BOLA_K, 6, 0, 0, 1 - seg(p, 0, 0.5));
+    if (this.scene.textures.exists('efecte_cop_estic')) { // primer pla manga (fet amb AutoSprite): la pala colpeja la pilota amb un esclat; entra amb un cop de zoom i tremola al contacte
+      const W0 = this.scene.textures.get('efecte_cop_estic').getSourceImage() as HTMLImageElement, px = lerp(380, 320, ease(Math.min(1, p * 3))) * (1 + 0.04 * Math.sin(p * 40) * (1 - p)), fl = this.dir === -1;
+      S.sprite('ins', 'efecte_cop_estic', undefined, CX + (fl ? 8 : -8) + Math.sin(p * 90) * 3 * (1 - p), CY - 24 + Math.cos(p * 80) * 2 * (1 - p), { ox: 0.5, oy: 0.5, s: px * TEX / W0.width, z: 50, flip: fl, angle: (fl ? 1 : -1) * 3 * (1 - p) });
+    } else {
+      this.sp('ins', att, nom, CX - q.x * s, CY - q.y * s, s, !davant && this.dir === -1, { fixa: true, z: 50 });
+      this.bolaAnime(CX, CY + 4.5 * 6 * BOLA_K, 6, 0, 0, 1 - seg(p, 0, 0.5));
+    }
     if (p < 0.3) this.flaix(0.35 * (1 - p / 0.3));   // flaix d'impacte
     gF.fillStyle(0x0a0f2c, 1);   // tapa tot el que queda fora del quadre
     gF.fillRect(o - 300, -300, W + 600, 300 + FY); gF.fillRect(o - 300, FY + FH, W + 600, TOP_H + 300 - FY - FH);
@@ -1089,7 +1095,8 @@ export class TopCinematicView {
       else if (tipus === 'cama') { by = lerp(tgy, ky - 2, ease(seg(p, 0.15, 0.5))); }
       if (k < 1) { this.bolaAnime(this.N(tgx), tgy, 5.8, 0, 0, 1 - k); return; }
     }
-    this.bn(bx, by, bs);
+    if (erra) { const gg = S.gFront; gg.fillStyle(0xfff3b0, 0.28 * (1 - p * 0.6)); gg.fillCircle(S.ox + this.N(bx), by - 4.5 * bs * BOLA_K, 5.5 * bs * BOLA_K * 1.5); }   // halo: la pilota que supera el porter es veu clarament, DARRERE d'ell i dins la porteria
+    this.bn(bx, by, bs, erra ? 200 : 900);
   }
 
   /**
