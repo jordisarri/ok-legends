@@ -77,10 +77,11 @@ export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
     if (pell && PELL_ACTIVA && h >= PELL.toMin && h <= PELL.toMax && s >= PELL.satMin && v >= PELL.valMin) { // pell de l'equip, amb les seves ombres
       const f = v / PELL.valBase; for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(pell[k] * f)); continue;
     }
-    if (s < SAT_MIN || v < VAL_MIN) continue;
+    const ombraMitja = (v < VAL_MIN && v >= 0.05 && s >= 0.5 && h >= 50 && h <= 85) || (v >= VAL_MIN && s >= 0.45 && h >= 37 && h < 50 && (v < 0.5 || (s >= 0.85 && h >= 39)));   // + el to d'ombra del groc (~40-45°, ombra mitjana o groc fosc saturat) que queda fora de la finestra   // ombra fosca de les mitgetes (groc oliva): si no es recolora queda groguenca amb mitgetes negres
+    if (s < SAT_MIN || (v < VAL_MIN && !ombraMitja)) continue;
     for (const c of dest) {
-      if (!c.rgb) continue;
-      const dif = Math.min(Math.abs(h - c.to), 360 - Math.abs(h - c.to));
+      if (!c.rgb || (ombraMitja && c.to !== 60)) continue;
+      const dif = ombraMitja ? 0 : Math.min(Math.abs(h - c.to), 360 - Math.abs(h - c.to));
       if (dif > c.fin) continue;
       const w = Math.min(1, (1 - dif / c.fin) / 0.35) * Math.min(1, (s - SAT_MIN) / 0.2 + 0.4); // 1 a la major part de la finestra, baixa només als vorets
       for (let k = 0; k < 3; k++) px[i + k] = Math.round(px[i + k] * (1 - w) + c.rgb[k] * v * w);
