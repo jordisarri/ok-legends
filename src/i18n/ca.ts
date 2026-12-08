@@ -12,7 +12,7 @@ export const T: any = {
   eqAuto: 'Equipació automàtica: la que contrasta més', eqEditaJug: 'EDITAR JUGADORS', eqRestablir: 'RESTABLEIX L’EQUIP',
   jugTitol: 'JUGADORS', jugNom: 'NOM', jugDorsal: 'DORSAL', jugCabells: 'CABELLS', jugBarba: 'BARBA', jugColorCabell: 'COLOR DE CABELL', jugPell: 'PELL', jugRestablir: 'RESTABLEIX EL JUGADOR', jugVista: 'VISTA', segur: 'SEGUR?',
   half1: '1a PART', half2: '2a PART', golden: 'GOL D’OR',
-  kitPart: { shirt: 'SAMARRETA', shorts: 'PANTALONS', sock: 'MITGETES', keeper: 'PORTER', hair: 'CABELL', casc: 'CASC', guardes: 'GUARDES', guants: 'GUANTS' } as Record<string, string>, tabPropi: 'El teu equip', tabRival: 'Equip rival',
+  kitPart: { shirt: 'SAMARRETA', shorts: 'PANTALONS', sock: 'MITGETES', keeper: 'PORTER', hair: 'CABELL', casc: 'CASC', guardes: 'GUARDES', guants: 'GUANTS', guantsJug: 'GUANTS' } as Record<string, string>, tabPropi: 'El teu equip', tabRival: 'Equip rival',
   fouls: 'FALTES', energy: 'Energia', tactic: 'TÀCTICA', tocaContinua: 'toca per continuar', triaCompany: 'TOCA EL COMPANY AL MAPA', pause: 'PAUSA',
   paused: 'Pausa', resume: 'P o toca: continua',
   powerPlay: 'POWER PLAY', blue: 'Targeta blava', red: 'Targeta vermella',

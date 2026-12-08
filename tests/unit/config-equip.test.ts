@@ -55,4 +55,10 @@ describe('ConfigEquip', () => {
     const k = triaEquipacions(o).kit0; expect(k.casc).toBe('#d7263d'); expect(k.guants).toBe('#f2c200'); expect(k.guardes).toBeUndefined();   // el color de l'art no es tenyeix
     const dolent = migra({ colors: { casc: '#123456', guants: 'vermell' } }); expect(dolent.colors.casc).toBe('#f4f1ea'); expect(dolent.colors.guants).toBe('#ff6a00');
   });
+  it("el color dels guants dels jugadors de camp es valida, es desa i arriba a l'equipació (blau de sèrie, sense canvi)", () => {
+    expect(triaEquipacions(OPCIONS).kit0.guantsJug).toBeUndefined();
+    const m = memoria(); OPCIONS.colors.guantsJug = '#f2c200'; desa(m, OPCIONS);
+    const o = carrega(m); expect(o.colors.guantsJug).toBe('#f2c200'); expect(triaEquipacions(o).kit0.guantsJug).toBe('#f2c200');
+    expect(migra({ colors: { guantsJug: 'vermell' } }).colors.guantsJug).toBe('#2d6cdf');
+  });
 });

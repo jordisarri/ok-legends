@@ -212,7 +212,7 @@ function crea(scene: Phaser.Scene, clau: string, f: () => HTMLCanvasElement): st
   return clau;
 }
 /** Clau de la textura segons els colors de l'equipació (cada combinació de colors té les seves textures). */
-const quinKit = (kit: any): string => `${kit.shirt}${kit.shorts}${kit.sock}${kit.trim}${kit.keeper}${kit.casc || ''}${kit.guardes || ''}${kit.guants || ''}`.replace(/#/g, '');
+const quinKit = (kit: any): string => `${kit.shirt}${kit.shorts}${kit.sock}${kit.trim}${kit.keeper}${kit.casc || ''}${kit.guardes || ''}${kit.guants || ''}${kit.guantsJug || ''}`.replace(/#/g, '');
 
 /** Colors de cabell per donar a cada jugador una cara pròpia (a més dels 4 pentinats): com més varietat, millor. */
 const CABELLS = ['#17110d', '#3a2414', '#6a4322', '#b98a45', '#8a3a1c', '#2b2b2b', '#5a3a28'];

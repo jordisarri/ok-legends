@@ -5,7 +5,7 @@
 // És una funció pura sobre els píxels (sense Phaser), així es pot provar sense navegador.
 
 /** Colors triats (`#rrggbb`) per a cada peça. `keeper` és la samarreta del porter; `hair` i `skin` (opcionals) canvien el cabell i la pell de tot l'equip. */
-export interface ColorsEquip { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string; skin?: string }
+export interface ColorsEquip { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string; skin?: string; gloves?: string }
 
 /** Peça i finestra de to (graus, 0-360) del seu color clau. */
 const CLAUS: { peca: keyof ColorsEquip; to: number; fin: number }[] = [
@@ -15,7 +15,7 @@ const CLAUS: { peca: keyof ColorsEquip; to: number; fin: number }[] = [
   { peca: 'keeper', to: 120, fin: 22 },  // verd #00FF00
 ];
 /** Els guants dels PNG són blau marí (to ~205-225°, saturació ~0,6, valor 0,2-0,45): sempre es mostren NEGRES, tot i el color de l'equipació. */
-const GUANT_TO_MIN = 200, GUANT_TO_MAX = 235, GUANT_SAT_MIN = 0.35, GUANT_VAL_MIN = 0.12, GUANT_VAL_MAX = 0.65, GUANT_FOSCOR = 0.4;
+const GUANT_TO_MIN = 200, GUANT_TO_MAX = 235, GUANT_SAT_MIN = 0.35, GUANT_VAL_MIN = 0.12, GUANT_VAL_MAX = 0.65, GUANT_FOSCOR = 0.4, GUANT_VAL_BASE = 0.34;   // GUANT_VAL_BASE: valor mitjà del blau marí (= color triat exacte)
 /** Cabell: marró molt fosc dels PNG (to 10-40°, saturació 0,2-0,55, valor 0,10-0,42; el contorn, de valor < 0,10, no es toca). Pell: to 22-34° (la fusta de l'estic és de ~38°). */
 const CABELL = { toMin: 10, toMax: 40, satMin: 0.2, satMax: 0.55, valMin: 0.1, valMax: 0.42, valBase: 0.2 };
 /** Fracció superior de l'alçada de la silueta on es busca el cabell. */
@@ -53,7 +53,7 @@ export function hsv(r: number, g: number, b: number): [number, number, number] {
  */
 export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
   const dest = CLAUS.map(c => ({ to: c.to, fin: c.fin, rgb: colors[c.peca] ? rgb(colors[c.peca] as string) : null }));
-  const cabell = colors.hair ? rgb(colors.hair) : null, pell = colors.skin ? rgb(colors.skin) : null;
+  const gloves = colors.gloves ? rgb(colors.gloves) : null, cabell = colors.hair ? rgb(colors.hair) : null, pell = colors.skin ? rgb(colors.skin) : null;
   // el cabell té el mateix color que les ombres de genolleres i patins: només es recolora al quart superior de la silueta (el cap)
   let cabellFins = -1;
   if (cabell) {
@@ -65,7 +65,11 @@ export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
     if (px[i + 3] === 0) continue;
     const [h, s, v] = hsv(px[i], px[i + 1], px[i + 2]);
     if (h >= GUANT_TO_MIN && h <= GUANT_TO_MAX && s >= GUANT_SAT_MIN && v >= GUANT_VAL_MIN && v <= GUANT_VAL_MAX) { // guants blau marí del PNG → negres, conservant les ombres
+      if (gloves) { const f = Math.min(1.25, Math.max(0.45, v / GUANT_VAL_BASE)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(gloves[k] * f)); continue; }   // guants del color triat, amb les ombres
       const g = Math.round(v * 255 * GUANT_FOSCOR); px[i] = px[i + 1] = px[i + 2] = g; continue;
+    }
+    if (gloves && h >= 220 && h <= 260 && s >= 0.8 && v >= 0.3) { // guants de l'art manga: blau pur (to ~240°, saturació ~1) → color triat, conservant les ombres
+      const f = Math.min(1.1, Math.max(0.35, v / 0.9)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(gloves[k] * f)); continue;
     }
     if (cabell && i < cabellFins && h >= CABELL.toMin && h <= CABELL.toMax && s >= CABELL.satMin && s <= CABELL.satMax && v >= CABELL.valMin && v <= CABELL.valMax) { // cabell de l'equip, amb les seves ombres
       const f = Math.min(1.1, Math.max(0.4, v / CABELL.valBase)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(cabell[k] * f)); continue;
