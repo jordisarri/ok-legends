@@ -1,6 +1,6 @@
 // Poses manga completes: traducció de les poses del joc a les dibuixades i tria de la combinació de cabell i barba.
 import { describe, it, expect } from 'vitest';
-import { poseNova, comboCap, URLS_CAP } from '../../src/ui/PosesCap';
+import { poseNova, comboCap, comboPuny, URLS_CAP } from '../../src/ui/PosesCap';
 
 describe('poseNova', () => {
   it('les poses dibuixades es queden com són', () => { expect(poseNova('idle')).toBe('idle'); expect(poseNova('xut_front_copeja')).toBe('xut_front_copeja'); });
@@ -41,5 +41,15 @@ describe('comboCap', () => {
     for (const n of ['patina_2', 'passada', 'entrada', 'regat', 'idle', 'defensa', 'cau', 'celebra']) noms.add(poseNova(n)!);
     const combos = ['calb0', 'calb3', 'calbc', 'curt0', 'curt3', 'desp3', 'mitja0', 'mitjac'];
     for (const c of combos) for (const n of noms) expect(URLS_CAP[`cap_${c}_${n}`], `${c} ${n}`).toBeTruthy();
+  });
+});
+
+describe('celebra_puny: les 12 combinacions de cabell i barba', () => {
+  it('cada cabell amb cada barba té la seva pose de primer pla', () => {
+    for (const cap of ['calb', 'curt', 'despentinat', 'mitja']) for (const barba of ['sense', '3dies', 'curta']) {
+      const c = comboPuny(cap, barba); expect(c, `${cap} ${barba}`).toBeTruthy();
+      expect(URLS_CAP[`cap_${c}_celebra_puny`], `${cap} ${barba} → ${c}`).toBeTruthy();
+    }
+    expect(new Set(['calb', 'curt', 'despentinat', 'mitja'].flatMap(h => ['sense', '3dies', 'curta'].map(b => comboPuny(h, b)))).size).toBe(12);
   });
 });

@@ -6,7 +6,7 @@ import { recolorEquip } from './Recolor';
 import caps from '../../data/caps.json';
 import { posaCap, type Aspecte } from './CapsVector';
 import { URLS_CAPES, teCapesPng, caixaCap, tintaCapa, tintaPell } from './CapesPng';
-import { URLS_CAP, teCap, poseNova, comboCap, ES_ESQUENA, PUNTA_CAP, NUM_CAP, tePelo } from './PosesCap';
+import { URLS_CAP, teCap, poseNova, comboCap, comboPuny, ES_ESQUENA, PUNTA_CAP, NUM_CAP, tePelo } from './PosesCap';
 
 /** URL de cada PNG: «idle», «porter_idle», «porteria_34», «fons_pavello»... (Vite els resol i els empaqueta). */
 const FITXERS = import.meta.glob('../../assets/art/manga/**/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -239,7 +239,7 @@ export function preparaTextures(scene: Phaser.Scene): void {
 export function texturaCap(scene: Phaser.Scene, pose: string, kit: Kit, aspecte: { aspecte: Aspecte; clau: string }): string | null {
   if (!teCap()) return null;
   const nom = ALIAS[pose] ?? pose, nova = poseNova(nom); if (!nova) return null;
-  const a = aspecte.aspecte, combo = comboCap((a.cabell as { cap?: string }).cap, (a.barba as { cap?: string }).cap, ES_ESQUENA.has(nova)); if (!combo) return null;
+  const a = aspecte.aspecte, combo = nova === 'celebra_puny' ? comboPuny((a.cabell as { cap?: string }).cap, (a.barba as { cap?: string }).cap) : comboCap((a.cabell as { cap?: string }).cap, (a.barba as { cap?: string }).cap, ES_ESQUENA.has(nova)); if (!combo) return null;
   const base = `cap_${combo}_${nova}`; if (!scene.textures.exists(base)) return null;
   const pelo = tePelo(combo, nova) && scene.textures.exists(`${base}_pelo`);
   const clau = `${base}_${kit.shirt}${kit.shorts}${kit.sock}${kit.keeper}${kit.guantsJug || ''}_${pelo ? a.color : ''}`.replace(/#/g, '');

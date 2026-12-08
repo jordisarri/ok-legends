@@ -150,5 +150,6 @@
   "curt": "curt0",
   "despentinat": "desp3",
   "mitja": "mitja0"
- }
+ },
+  "puny": { "calb": { "sense": "calb0", "3dies": "calb3", "curta": "calbc" }, "curt": { "sense": "curt0", "3dies": "curt3", "curta": "curtc" }, "despentinat": { "sense": "desp0", "3dies": "desp3", "curta": "despc" }, "mitja": { "sense": "mitja0", "3dies": "mitja3", "curta": "mitjac" } }
 }

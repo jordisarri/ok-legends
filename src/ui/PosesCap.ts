@@ -46,6 +46,12 @@ export function comboCap(cabell: string | undefined, barba: string | undefined, 
   return (cares.combos as Record<string, Record<string, string>>)[cabell]?.[barba ?? 'sense'] ?? null;
 }
 
+/** Combinació de la pose del primer pla del gol (`celebra_puny`): hi ha una per a cada una de les 12 (4 cabells x 3 barbes), no només les 8 de la resta de poses. */
+export function comboPuny(cabell: string | undefined, barba: string | undefined): string | null {
+  if (!cabell) return null;
+  return (cares.puny as Record<string, Record<string, string>>)[cabell]?.[barba ?? 'sense'] ?? null;
+}
+
 const mediana = (v: number[]): number => { const s = [...v].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 function medianes(camp: 'punta' | 'num'): Record<string, [number, number]> {
   const recull: Record<string, [number, number][]> = {};
