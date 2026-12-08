@@ -81,9 +81,9 @@ def capa_verda(rgba: np.ndarray, m: np.ndarray) -> np.ndarray:
     return out.clip(0, 255).astype(np.uint8)
 
 
-def prepara(path: str, centre: bool, pelo: bool = True, fina: bool = False, primer_pla: bool = False):
+def prepara(path: str, centre: bool, pelo: bool = True, fina: bool = False, primer_pla: bool = False, pose_nom: str = ''):
     src = Image.open(path).convert('RGB')
-    rgba = treu_fons(np.asarray(src), 0 if primer_pla else BUIT_MIN)   # primer pla: sense «forats grans» (les dents blanques de la boca oberta no han de quedar transparents)
+    rgba = treu_fons(np.asarray(src), 0 if primer_pla else BUIT_MIN, 0 if (primer_pla or pose_nom.startswith(('cau', 'celebra'))) else 150)   # primer pla: sense «forats grans» (les dents blanques de la boca oberta no han de quedar transparents)
     m = (mascara_pelo(rgba, 2, 250, 70, True) if fina else mascara_pelo(rgba)) if pelo else np.zeros(rgba.shape[:2], bool)
     capa = capa_verda(rgba, m) if m.sum() > 300 else None
     n = round(src.width * FACTOR)
@@ -130,7 +130,7 @@ def main() -> None:
             pose = f[:-4]
             if nomes_pose and pose not in nomes_pose:
                 continue
-            im, capa = prepara(f'{ent}/{combo}/{f}', pose in CENTRAR, combo not in SENSE_PELO, combo in FINA, pose.startswith('celebra_puny'))
+            im, capa = prepara(f'{ent}/{combo}/{f}', pose in CENTRAR, combo not in SENSE_PELO, combo in FINA, pose.startswith('celebra_puny'), pose)
             im.save(f'{sort}/{combo}/{pose}.png', optimize=True)
             if capa is not None:
                 capa.save(f'{sort}/{combo}/{pose}_pelo.png', optimize=True)

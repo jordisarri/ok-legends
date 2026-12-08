@@ -5,6 +5,9 @@
  "celebra": {
   "pelo": false
  },
+ "celebra_puny": {
+  "pelo": false
+ },
  "defensa": {
   "pelo": false
  },
@@ -106,9 +109,6 @@
   ]
  },
  "xut_pala_seguiment": {
-  "pelo": false
- },
- "celebra_puny": {
   "pelo": false
  }
 }

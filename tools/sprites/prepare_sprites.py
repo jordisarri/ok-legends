@@ -53,12 +53,14 @@ def flood_fons(blanc: np.ndarray) -> np.ndarray:
     return vist
 
 
-def forats_grans(blanc: np.ndarray, fons: np.ndarray, area_min: float) -> np.ndarray:
+def forats_grans(blanc: np.ndarray, fons: np.ndarray, area_min: float, area_baix: float = 0, y_cap: float = 0.33) -> np.ndarray:
     """Zones blanques TANCADES (no connectades a la vora) prou grans per ser fons que es veu entre braç i tors, cames, etc."""
     resta = blanc & ~fons
     h, w = resta.shape
     vist = np.zeros_like(resta)
     gran = np.zeros_like(resta)
+    fig = np.nonzero((~fons).any(axis=1))[0]
+    y_top, y_alt = (int(fig[0]), int(fig[-1] - fig[0] + 1)) if len(fig) else (0, h)
     for y0, x0 in zip(*np.nonzero(resta)):
         if vist[y0, x0]:
             continue
@@ -69,17 +71,18 @@ def forats_grans(blanc: np.ndarray, fons: np.ndarray, area_min: float) -> np.nda
                 continue
             vist[y, x] = True; px.append((y, x))
             pila += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
-        if len(px) >= area_min:
+        cy = sum(p[0] for p in px) / len(px)
+        if len(px) >= (area_baix if area_baix and cy > y_top + y_cap * y_alt else area_min):   # sota el cap el llindar és més baix: els petits forats entre braços i cames són fons (els ulls i les dents, al cap, no)
             ys, xs = zip(*px); gran[list(ys), list(xs)] = True
     return gran
 
 
-def treu_fons(rgb: np.ndarray, buit_min: float = BUIT_MIN) -> np.ndarray:
+def treu_fons(rgb: np.ndarray, buit_min: float = BUIT_MIN, buit_baix: float = 0) -> np.ndarray:
     """RGB (h, w, 3) uint8 → RGBA amb el fons transparent i les vores desbarrejades del blanc."""
     blanc = (rgb >= BLANC).all(axis=2)
     fons = flood_fons(blanc)
     if buit_min > 0:
-        fons = fons | forats_grans(blanc, fons, buit_min * (rgb.shape[1] / 1024.0) ** 2)
+        fons = fons | forats_grans(blanc, fons, buit_min * (rgb.shape[1] / 1024.0) ** 2, buit_baix * (rgb.shape[1] / 1024.0) ** 2)
     alfa = (~fons).astype(np.float32)
     img = rgb.astype(np.float32)
     # dues passades sobre la franja de vora: estima l'alfa pel que s'allunya del blanc i recupera el color del contorn
