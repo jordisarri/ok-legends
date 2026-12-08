@@ -28,6 +28,7 @@ import { puntaEstic, posicioNumero, PX, BASE } from './Sprites';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
 
+const BOOST_VEL = 2.8;                                  // multiplicador del desplaçament visual del terra i el fons en patinar (sensació de velocitat)
 const S_M = 26;                                        // píxels per metre a la vista lateral
 const ZOOM_PAT = 1.25;                                  // patinant sol, el jugador i la pilota es veuen més grans (primer pla)
 const FOCUS_X = 180;                                   // la bola/portador queda al centre
@@ -200,6 +201,8 @@ export class TopCinematicView {
   private fasePat = new Map<number, number>(); private capCam = new Map<number, boolean>();
   /** Distància acumulada de les ratlles de velocitat (px), perquè no salten quan canvia la velocitat. */
   private dRatlles = 0;
+  /** Sensació de velocitat en patinar: el terra i el fons es mouen més que el moviment real (ULT_* = darrera posició per acumular el sobredesplaçament), i de tant en tant el jugador ve de cara a la càmera (ràfega). */
+  private extraScroll = 0; private extraFlux = 0; private ultFoco: number | null = null; private ultOfY = 0; private velT = 0; private rafega = 0; private cdRafega = 0;
   private tex(nom: string): boolean { return this.scene.textures.exists('png_' + nom); }
   /**
    * Fotograma d'una animació en forma d'spritesheet (`anim_<nom>_00`..`_NN`): amb `loop` el fotograma avança amb el temps (`fps`), si no segons
@@ -230,7 +233,16 @@ export class TopCinematicView {
     const focus = this.focoY, X = (ym: number) => FOCUS_X + (focus - ym) * S_M;
     this.ofY = (this.focoX - 10) * (84 / 20) * 0.5;
     const YV = (xm: number) => YB(xm) - this.ofY;
-    S.fons('pista', { scroll: -(focus * S_M), flux: this.ofY });
+    { // sobredesplaçament: el parquet (llistons) i el fons es mouen BOOST_VEL vegades més de pressa que el moviment real al mapa
+      const cc = b.carrier || state.ctrl, vcc = cc ? Math.hypot(cc.vx || 0, cc.vy || 0) : 0;
+      if (this.ultFoco != null && Math.abs(focus - this.ultFoco) < 6) { this.extraScroll += -(focus - this.ultFoco) * S_M * (BOOST_VEL - 1); this.extraFlux += (this.ofY - this.ultOfY) * (BOOST_VEL - 1); }
+      this.ultFoco = focus; this.ultOfY = this.ofY;
+      this.velT = cc && !cc.keeper && vcc > 1.8 ? this.velT + dt : Math.max(0, this.velT - 2 * dt);
+      if (this.rafega > 0) this.rafega -= dt; else if (this.velT > 1.4 && this.cdRafega <= 0) { this.rafega = 1.4; this.cdRafega = 5; }
+      this.cdRafega -= dt;
+      if (this.rafega > 0) this.extraFlux += 330 * dt * Math.sin(Math.PI * Math.min(1, (1.4 - this.rafega) / 1.4)) * 1.4;   // en la ràfega el terra flueix cap a la càmera
+    }
+    S.fons('pista', { scroll: -(focus * S_M) + this.extraScroll, flux: this.ofY + this.extraFlux });
     this.liniaMig(X);   // la porteria (i el porter) no es veuen mai en joc: només a les escenes de xut
     // com a Captain Tsubasa: patines sol; només surten rivals o companys quan hi has d'interactuar
     const visibles = new Set<any>();
@@ -242,12 +254,12 @@ export class TopCinematicView {
       const vel = Math.hypot(p.vx, p.vy), dreta = p === b.carrier && !p.keeper ? p.team === 0 : p.vy < -0.35 ? true : p.vy > 0.35 ? false : p.team === 0;   // el portador sempre mira cap a la porteria rival
       const abans = this.patina.get(p.id) ?? false, patina = abans ? vel > 0.3 : vel > 1.0; this.patina.set(p.id, patina);
       // de cara a la càmera quan s'hi apropa molt (al mapa, +x és cap a la càmera), si ja hi ha els sprites patina_cam_*
-      const ac = this.capCam.get(p.id) ?? false, cam = patina && !p.keeper && this.tex('patina_cam_00') && (ac ? p.vx > 0.8 && p.vx > Math.abs(p.vy) * 0.8 : p.vx > 1.4 && p.vx > Math.abs(p.vy) * 1.3);
+      const ac = this.capCam.get(p.id) ?? false, ràfega = p === b.carrier && !p.keeper && this.rafega > 0 && !!this.tex('patina_cam_00'), cam = ràfega || patina && !p.keeper && this.tex('patina_cam_00') && (ac ? p.vx > 0.8 && p.vx > Math.abs(p.vy) * 0.8 : p.vx > 1.4 && p.vx > Math.abs(p.vy) * 1.3);
       this.capCam.set(p.id, !!cam);
       const pose = p.keeper ? (this.tex('porter_ajupit') ? 'porter_ajupit' : 'k_idle') : p.stun > 0 ? 'cau'
         : patina ? this.cicle(cam ? 'patina_cam' : 'patinac', p, vel) : (p.team === b.lastTeam || p === b.carrier ? 'idle' : 'defensa');   // quiet: l'equip amb la pilota 'idle', l'altre en posició de defensa
       const yb = YV(p.x), flip = p.keeper ? p.team === 1 : !dreta;
-      this.sp('j' + p.id, p, pose, Math.round(x), yb, 0, flip, { vel, zoom: ZOOM_PAT });
+      this.sp('j' + p.id, p, pose, Math.round(x), yb, 0, flip, { vel, zoom: ZOOM_PAT * (ràfega ? 1 + 0.22 * Math.sin(Math.PI * Math.min(1, (1.4 - this.rafega) / 1.4)) : 1) });
       if (p === b.carrier) { // la pilota, a la fulla de l'estic de la pose (de cara a la càmera: davant dels patins)
         const s = ESC_Y(yb) * ZOOM_PAT, t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaEstic('patinac_00', flip ? -1 : 1);   // desplaçament FIX: la pilota va enganxada a l'estic i no salta amb els fotogrames
         bolaPortador = p.keeper ? { x: Math.round(x), y: yb - 3 } : { x: Math.round(x) + t.x * s, y: yb + t.y * s };
@@ -256,7 +268,8 @@ export class TopCinematicView {
     if (c && !c.keeper) { // ratlles de velocitat proporcionals a la velocitat real (també en diagonal), quan va ràpid
       const vc = Math.hypot(c.vx, c.vy), sg = c.vy < -0.2 ? 1 : c.vy > 0.2 ? -1 : (c.team === 0 ? 1 : -1), v = vc * S_M * 1.2;
       this.dRatlles += sg * v * dt;
-      if (vc > 2.4) S.ratlles(v, 1, this.dRatlles / v);
+      if (vc > 0.8) S.ratlles(v * 2.2, 1, this.dRatlles / v);   // ratlles de velocitat des de velocitats baixes (més intenses com més corre)
+      if (this.rafega > 0) this.liniesConc(FOCUS_X, 255, 70, 0.55 * Math.sin(Math.PI * Math.min(1, (1.4 - this.rafega) / 1.4)));
     }
     if (bolaPortador) { // portada: enganxada a l'estic i rodant (gira segons la velocitat i el sentit de la marxa)
       const vc = c ? Math.hypot(c.vx, c.vy) : 0, sg = c && c.vy > 0.2 ? -1 : 1, k = 2 * ZOOM_PAT * BOLA_K;
