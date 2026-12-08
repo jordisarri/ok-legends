@@ -397,7 +397,7 @@ export class TopCinematicView {
       this.camN(-10, 2.0, 215, 292);
       // el xoc: l'atacant s'hi llança amb el regat i el defensa fa l'entrada (poses exagerades); esclat al punt de contacte
       this.spn('att', att, p > 0.12 ? 'regat' : 'driblat', 172, yb, 3.8);
-      if (def) this.spn('def', def, p > 0.08 ? 'entrada' : 'defensa', 262, yb, 3.8, -1);
+      if (def) this.spn('def', def, p > 0.08 ? this.anim('intercepta', seg(p, 0.08, 0.5), 'entrada') : 'defensa', lerp(275, 262, ease(seg(p, 0, 0.5))), yb, 3.8, -1);
       if (p < 0.22) this.bolaAnime(this.N(224), yb - 2, 3.4, 0, 0, 1 - p / 0.22); else this.bn(224 + Math.sin(p * 11) * 9, yb - 6, 3.4);
     } else if (d.foul) { // falta
       this.camN(-6, 1.35, 215, 262);
@@ -837,7 +837,10 @@ export class TopCinematicView {
     const col = base === 'd_entrada' ? PAL.entrada : base === 'd_bloqueig' ? PAL.bloqueig : PAL.marcatge;
     this.pista(base === 'd_marcatge' ? 60 : 150); this.camN(0, 1.1, 190, 215);
     { const pa = this.cadencia(4), t = this.punta(pa, 90, 326, 3.2); this.spn('att', d.att, pa, 90, 326, 3.2); this.bn(t.x, t.y, 2.6); }   // l'atacant, a l'esquerra, amb la pilota
-    if (base === 'd_entrada') this.spn('def', def, p > 0.3 ? 'entrada' : 'defensa', lerp(340, 205, e), 330, 3.8, -1);
+    if (base === 'd_entrada') { // arriba patinant i s'hi llança: UN sol moviment continu cap a l'atacant (sense tornar enrere en canviar de pose)
+      const llanca = seg(p, 0.4, 0.8), pd = p < 0.4 ? this.cadencia(3) : this.anim('intercepta', llanca, 'entrada'), x = lerp(345, 205, ease(seg(p, 0, 0.85)));
+      this.spn('def', def, pd, x, 330, 3.8, -1);
+    }
     else if (base === 'd_bloqueig') { this.spn('def', def, 'defensa', 235, 330 - 14 * Math.sin(Math.PI * p), lerp(3.2, 4.1, e), -1); this.liniesConc(this.N(235), 230, lerp(150, 40, e), 0.45); }
     else this.spn('def', def, 'defensa', 235 + Math.sin(p * 9) * 12, 330, 3.6, -1);
     this.franja(nom, col, p);
