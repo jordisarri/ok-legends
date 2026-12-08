@@ -647,7 +647,7 @@ export class TopCinematicView {
     if (!davant) this.sp('att', att, b >= 2 && (b > 2 || p > 0.12) ? 'esquena' : 'esq_xut0', sx, syb, ss, fl, { z: 800, fixa: true });
     // ---- pilota: des de l'estic (darrere) o des de la càmera (davant) fins a la porteria, en un sol vol continu
     const t0 = puntaEstic('esq_xut0', fl ? -1 : 1), P0 = davant ? { x: CX + 34, y: TOP_H + 30, s: 9 } : { x: sx + t0.x * ss, y: syb + t0.y * ss, s: 2.8 };
-    const vol = (u: number) => { const w = davant ? 1 - Math.pow(1 - u, 2.2) : u; return { x: lerp(P0.x, tx, w), y: lerp(P0.y, ty, w) - (davant ? 26 : 12) * Math.sin(Math.PI * u), s: lerp(P0.s, 3.4, w) }; };
+    const vol = (u: number) => { const w = davant ? 1 - Math.pow(1 - u, 2.2) : u; return { x: lerp(P0.x, tx, w), y: lerp(P0.y, ty, w) - (davant ? 26 : 12) * Math.sin(Math.PI * u), s: lerp(P0.s, 2.8, w) }; };
     const volAnim = (u: number, estira: number) => { const q = vol(u), q2 = vol(Math.min(1, u + 0.03)); this.bolaAnime(q.x, q.y, q.s, Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI, estira); };
     if (b <= 1) { this.bola(P0.x, P0.y, 2.8, 900); porter(0); }
     else if (b === 2) { // al cop s'aixafa; després surt cap a la porteria
@@ -667,24 +667,24 @@ export class TopCinematicView {
   private resultatFront(c: any, p: number, g: { tx: number; ty: number; side: number; alt: boolean; tipus: string; GW: number; GH: number; GB: number; CX: number; KY: number }, porter: (u: number) => void): void {
     const d = c.d, S = this.S, o = S.ox, gF = S.gFront, e = ease(p), { tx, ty, side, CX, GW, KY } = g;
     const erra = d.res === 'goal' || d.res === 'anul', fora = d.res === 'fora';
-    porter(1); let bx = tx, by = ty, bs = 3.2;
+    porter(1); let bx = tx, by = ty, bs = 2.6;
     if (fora) { // segueix fins a la tanca del fons, hi xoca (esclat i so de fusta) i torna rebotant cap a la pista
       const k = seg(p, 0, 0.28), r = seg(p, 0.28, 1), fx = tx + side * 30, fy = TSUBASA ? 132 : 170;
-      if (r <= 0) { bx = lerp(tx, fx, k); by = lerp(ty, fy, k); bs = lerp(3.2, 2.6, k); }
-      else { bx = lerp(fx, CX + side * 40, r); by = lerp(fy, 318, ease(r)) - 46 * Math.sin(Math.PI * r); bs = lerp(2.6, 4.2, ease(r)); this.xocTanca(c, fx, fy - 2); }
-      if (r > 0 && r < 0.2) { this.bolaAnime(fx, fy, 2.0, 0, 0, 1 - r / 0.2); return; }
-    } else if (erra) { by = ty - 6 * ease(seg(p, 0, 0.5)); bs = 3.2; gF.lineStyle(2, 0xffffff, 1 - p); gF.strokeCircle(o + tx, ty, 6 + p * 36); gF.strokeCircle(o + tx, ty, 3 + p * 20); }
+      if (r <= 0) { bx = lerp(tx, fx, k); by = lerp(ty, fy, k); bs = lerp(2.6, 2.1, k); }
+      else { bx = lerp(fx, CX + side * 40, r); by = lerp(fy, 318, ease(r)) - 46 * Math.sin(Math.PI * r); bs = lerp(2.1, 3.4, ease(r)); this.xocTanca(c, fx, fy - 2); }
+      if (r > 0 && r < 0.2) { this.bolaAnime(fx, fy, 1.6, 0, 0, 1 - r / 0.2); return; }
+    } else if (erra) { by = ty - 6 * ease(seg(p, 0, 0.5)); bs = 2.6; gF.lineStyle(2, 0xffffff, 1 - p); gF.strokeCircle(o + tx, ty, 6 + p * 36); gF.strokeCircle(o + tx, ty, 3 + p * 20); }
     else if (d.pal) {
       const post = CX + side * GW / 2, k = seg(p, 0, 0.4), r = seg(p, 0.4, 1);
-      bx = r > 0 ? lerp(post, post - side * 60, r) : lerp(tx, post, k); by = r > 0 ? lerp(ty, 332, r) - 40 * Math.sin(Math.PI * r) : ty; bs = r > 0 ? lerp(3.2, 4.2, r) : 3.2;
+      bx = r > 0 ? lerp(post, post - side * 60, r) : lerp(tx, post, k); by = r > 0 ? lerp(ty, 332, r) - 40 * Math.sin(Math.PI * r) : ty; bs = r > 0 ? lerp(2.6, 3.4, r) : 2.6;
       if (r > 0) this.impacte(c, 'pal', post, ty, 0.5, [0xffffff, 0xff7a2a]);
     } else { // aturada: la pilota toca el guant o la guarda
       this.impacte(c, 'para', tx, ty - 2, 1.1);
       const k = seg(p, 0, 0.22);
-      if (d.res === 'rebound') { const r = ease(seg(p, 0.12, 1)); bx = lerp(tx, tx + side * 90, r); by = lerp(ty, 332, r) - 50 * Math.sin(Math.PI * r); bs = lerp(3.2, 4.2, r); }
-      else if (g.tipus === 'cama') { by = lerp(ty, KY, ease(seg(p, 0.15, 0.5))); bs = 3.2; }   // la guarda la mata i cau davant del porter
-      else bs = 3.2;                                                                             // el guant l'atrapa
-      if (k < 1) { this.bolaAnime(tx, ty, 3.8, 0, 0, 1 - k); return; }
+      if (d.res === 'rebound') { const r = ease(seg(p, 0.12, 1)); bx = lerp(tx, tx + side * 90, r); by = lerp(ty, 332, r) - 50 * Math.sin(Math.PI * r); bs = lerp(2.6, 3.4, r); }
+      else if (g.tipus === 'cama') { by = lerp(ty, KY, ease(seg(p, 0.15, 0.5))); bs = 2.6; }   // la guarda la mata i cau davant del porter
+      else bs = 2.6;                                                                             // el guant l'atrapa
+      if (k < 1) { this.bolaAnime(tx, ty, 3.2, 0, 0, 1 - k); return; }
     }
     if (erra) { gF.fillStyle(0xfff3b0, 0.28 * (1 - p * 0.6)); gF.fillCircle(o + bx, by - 4.5 * bs * BOLA_K, 5.5 * bs * BOLA_K * 1.5); }   // halo: la pilota que supera el porter es veu clarament, darrere seu
     this.bola(bx, by, bs, erra ? 200 : 900);
@@ -1068,21 +1068,21 @@ export class TopCinematicView {
     if (b === 3) { // la pilota hi entra volant per l'esquerra normalitzada i arriba al porter
       const pb = lerp(-40, tgx, p * p * 0.35 + p * 0.65), yBola = lerp(tgy - 70, tgy, p) - (base === 'x_cullera' ? 30 * Math.sin(p * Math.PI) : 0);
       this.camN(lerp(2, 3, e), lerp(1.0, 1.15, e), lerp(150, tgx - 20, e), lerp(190, tgy + 10, e));
-      porter(p); this.bolaAnime(this.N(pb), yBola, lerp(8, 5.8, p), this.angVol(pb, yBola, tgx, tgy), lerp(1.2, 0.2, p));
+      porter(p); this.bolaAnime(this.N(pb), yBola, lerp(6.4, 4.6, p), this.angVol(pb, yBola, tgx, tgy), lerp(1.2, 0.2, p));
       this.tallSurt(seg(p, 0, 0.16));
       return;
     }
     // b === 4: resultat — xarxa, parada, rebot, pal o fora
     this.camN(3, 1.15, lerp(tgx - 20, tgx - 5, e), tgy + 10);
     porter(1);
-    let bx = tgx, by = tgy, bs = 5.5;
+    let bx = tgx, by = tgy, bs = 4.4;
     if (fora) { // passa de llarg, xoca contra la tanca del fons (esclat i fusta) i torna rebotant cap a la pista
       const k = seg(p, 0, 0.3), r = seg(p, 0.3, 1), fx = POR.x1 + DEP[0] + 40, fy = TSUBASA ? 128 : 150;
-      if (r <= 0) { bx = lerp(tgx, fx, k); by = lerp(tgy, fy, k); bs = lerp(5.5, 4.0, k); }
-      else { bx = lerp(fx, POR.x1 - 40, r); by = lerp(fy, 330, ease(r)) - 50 * Math.sin(Math.PI * r); bs = lerp(4.0, 5.8, ease(r)); this.xocTanca(c, this.N(fx), fy - 3); }
-      if (r > 0 && r < 0.2) { this.bolaAnime(this.N(fx), fy, 5.2, 0, 0, 1 - r / 0.2); return; }
+      if (r <= 0) { bx = lerp(tgx, fx, k); by = lerp(tgy, fy, k); bs = lerp(4.4, 3.2, k); }
+      else { bx = lerp(fx, POR.x1 - 40, r); by = lerp(fy, 330, ease(r)) - 50 * Math.sin(Math.PI * r); bs = lerp(3.2, 4.6, ease(r)); this.xocTanca(c, this.N(fx), fy - 3); }
+      if (r > 0 && r < 0.2) { this.bolaAnime(this.N(fx), fy, 4.2, 0, 0, 1 - r / 0.2); return; }
     } else if (erra) { // a la xarxa: la pilota s'enfonsa cap al fons i la xarxa fa onades
-      const k = ease(seg(p, 0, 0.6)); bx = lerp(tgx, tgx + DEP[0] * 0.55, k); by = lerp(tgy, tgy + DEP[1] * 0.55 + 38, k); bs = lerp(5.5, 4.5, k);
+      const k = ease(seg(p, 0, 0.6)); bx = lerp(tgx, tgx + DEP[0] * 0.55, k); by = lerp(tgy, tgy + DEP[1] * 0.55 + 38, k); bs = lerp(4.4, 3.6, k);
       const g = S.gFront, o = S.ox; g.lineStyle(2, 0xffffff, 1 - p); g.strokeCircle(o + this.N(bx), by, 8 + p * 46); g.strokeCircle(o + this.N(bx), by, 4 + p * 26);
     } else if (d.pal) { // toca el pal i torna
       const post = tgPla[0] >= 0 ? POR.x1 : POR.x0, k = seg(p, 0, 0.45), r = seg(p, 0.45, 1);
@@ -1093,7 +1093,7 @@ export class TopCinematicView {
       const k = seg(p, 0, 0.22);
       if (d.res === 'rebound') { const r = ease(seg(p, 0.12, 1)); bx = lerp(tgx, kx - 95, r); by = lerp(tgy, 300, r) - 70 * Math.sin(r * Math.PI); }
       else if (tipus === 'cama') { by = lerp(tgy, ky - 2, ease(seg(p, 0.15, 0.5))); }
-      if (k < 1) { this.bolaAnime(this.N(tgx), tgy, 5.8, 0, 0, 1 - k); return; }
+      if (k < 1) { this.bolaAnime(this.N(tgx), tgy, 4.6, 0, 0, 1 - k); return; }
     }
     if (erra) { const gg = S.gFront; gg.fillStyle(0xfff3b0, 0.28 * (1 - p * 0.6)); gg.fillCircle(S.ox + this.N(bx), by - 4.5 * bs * BOLA_K, 5.5 * bs * BOLA_K * 1.5); }   // halo: la pilota que supera el porter es veu clarament, DARRERE d'ell i dins la porteria
     this.bn(bx, by, bs, erra ? 200 : 900);
