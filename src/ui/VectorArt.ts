@@ -200,10 +200,13 @@ function narrador(boca: boolean, emo: Emocio = 'neutre'): HTMLCanvasElement {
   else if (boca) { c.beginPath(); c.ellipse(16, 20.4, 2.8, 2, 0, 0, Math.PI * 2); c.fillStyle = '#7a1230'; c.fill(); } else seg(c, [13.6, 20.6], [18.4, 20.6], 0.9, '#8a3a2a');
   return cv;
 }
-function bola(): HTMLCanvasElement { // la bola d'hoquei és SEMPRE negra
-  const { cv, c } = llenç(9, 9); c.beginPath(); c.arc(4.5, 4.5, 4, 0, Math.PI * 2); c.fillStyle = '#0c0c12'; c.fill(); c.lineWidth = 0.8; c.strokeStyle = '#f4f1ea'; c.stroke();   // vora clara perquè no es perdi contra genolleres i patins negres
- 
-  c.beginPath(); c.arc(3.4, 3.2, 1.2, Math.PI, Math.PI * 1.7); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 0.7; c.stroke(); return cv;
+function bola(): HTMLCanvasElement { // la bola d'hoquei és SEMPRE negra; sense contorn blanc: el contrast el dona la il·luminació (degradat, llum de vora i reflex)
+  const { cv, c } = llenç(9, 9);
+  const g = c.createRadialGradient(3.4, 3.1, 0.3, 4.6, 4.7, 4.4); g.addColorStop(0, '#4a4c5e'); g.addColorStop(0.35, '#1d1e28'); g.addColorStop(1, '#050508');
+  c.beginPath(); c.arc(4.5, 4.5, 4.1, 0, Math.PI * 2); c.fillStyle = g; c.fill();
+  c.beginPath(); c.arc(4.5, 4.5, 3.8, Math.PI * 0.05, Math.PI * 0.75); c.strokeStyle = 'rgba(120,130,170,.45)'; c.lineWidth = 0.6; c.stroke();   // llum de vora a la part baixa (rebot del terra)
+  c.beginPath(); c.ellipse(3.3, 3.0, 1.1, 0.7, -0.6, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,.55)'; c.fill();                              // reflex
+  return cv;
 }
 
 // ---------------------------------------------------------------- textures amb memòria cau

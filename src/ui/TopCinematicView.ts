@@ -122,7 +122,7 @@ export class TopCinematicView {
     if (estira > 0) { // pilota en vol: halo, ombra a terra, imatges fantasma enrere i gir; més «pes» i vida (no és cap sprite nou)
       const ar = ang * Math.PI / 180, dx = Math.cos(ar), dy = Math.sin(ar), pulse = 0.8 + 0.2 * Math.sin(state.t * 30);
       g.fillStyle(0x000000, 0.22); g.fillEllipse(o + x, y + r0 * 1.2, r0 * 2.2, r0 * 0.7);
-      g.fillStyle(0xfff3b0, 0.22 * pulse); g.fillCircle(o + x, cy, r0 * 1.9); g.fillStyle(0xffffff, 0.3 * pulse); g.fillCircle(o + x, cy, r0 * 1.35);
+      g.fillStyle(0xfff3b0, 0.12 * pulse); g.fillCircle(o + x, cy, r0 * 1.7);   // halo càlid suau (sense anell blanc al voltant de la bola)
       for (let i = 3; i >= 1; i--) this.S.sprite('bola_f' + i, spriteBola(this.scene), undefined, x - dx * r0 * 1.5 * i, cy - dy * r0 * 1.5 * i, { ox: 0.5, oy: 0.5, s: s * (1 - i * 0.12), z: z - i, alpha: 0.38 - i * 0.09 });
       this.S.sprite('bola', spriteBola(this.scene), undefined, x, cy, { ox: 0.5, oy: 0.5, s, z, angle: (state.t * 720) % 360 });
       return;
