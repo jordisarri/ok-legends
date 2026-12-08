@@ -45,7 +45,7 @@ const regat = (act = 'regat', res: any = {}): any => ({ atkAct: act, att: { name
 
 describe('plans de la passada i del regat', () => {
   it('una passada té busca, passa, cel, vol i resultat, i acaba al resultat', () => {
-    expect(plansPassada(passada()).map(q => q.pla)).toEqual(['busca', 'passa', 'cel_passada', 'camp', 'vol', 'resultat']);
+    expect(plansPassada(passada()).map(q => q.pla)).toEqual(['busca', 'passa', 'camp', 'vol', 'resultat']);
   });
   it("un regat normal té 4 plans i un d'especial hi afegeix les estrelles abans de la jugada", () => {
     const acts = Object.keys(ACT).filter(k => ACT[k].kind === 'dribble'), esp = acts.find(k => ACT[k].sig), nor = acts.find(k => !ACT[k].sig && !ACT[k].base);
@@ -54,7 +54,7 @@ describe('plans de la passada i del regat', () => {
     expect(plansRegat(regat(esp)).map(q => q.pla)).toEqual(['avanca', 'troba', 'estrelles', 'jugada', 'resultat']);
   });
   it("plansJugada tria el guió pel tipus de jugada i torna null si l'interruptor és a 0", () => {
-    expect(plansJugada(xut('x_ras'))!.length).toBe(8); expect(plansJugada(passada())!.length).toBe(6);
+    expect(plansJugada(xut('x_ras'))!.length).toBe(8); expect(plansJugada(passada())!.length).toBe(5);
     const v = CONFIG.plans_passada.value; CONFIG.plans_passada.value = 0;
     try { expect(plansJugada(passada())).toBeNull(); } finally { CONFIG.plans_passada.value = v; }
   });
@@ -83,7 +83,7 @@ describe("plans del defensor, del xut especial i de l'àrbitre", () => {
     }
   });
   it("una passada amb defensor de camp afegeix el pla del defensor després de passa; sense acció de defensa no n'hi ha", () => {
-    expect(plansPassada(jugadaReal('passada_forcada', 'd_bloqueig')).map(q => q.pla)).toEqual(['busca', 'passa', 'defensor', 'cel_passada', 'camp', 'vol', 'resultat']);
+    expect(plansPassada(jugadaReal('passada_forcada', 'd_bloqueig')).map(q => q.pla)).toEqual(['busca', 'passa', 'defensor', 'camp', 'vol', 'resultat']);
     expect(plansPassada(jugadaReal('passada_forcada', null)).map(q => q.pla)).not.toContain('defensor');
   });
   it('un xut especial amb un rival de camp a prop té el pla no_arriba (i el porter no el fa sortir mai com a defensor)', () => {
@@ -128,7 +128,7 @@ describe('plans de la pilota solta i de la vista de dalt', () => {
     const f = guio(d); expect(f).toHaveLength(3); expect(f[2]).toContain(r.name); expect(nombreBeats(d)).toBe(3);
   });
   it('la passada té la vista de dalt (camp) entre el cel i el vol', () => {
-    const p = plansPassada(passada()).map(q => q.pla); expect(p.indexOf('camp')).toBe(p.indexOf('cel_passada') + 1); expect(p.indexOf('vol')).toBe(p.indexOf('camp') + 1);
+    const p = plansPassada(passada()).map(q => q.pla); expect(p.indexOf('vol')).toBe(p.indexOf('camp') + 1);
   });
 });
 

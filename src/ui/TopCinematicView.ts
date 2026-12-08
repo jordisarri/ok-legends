@@ -736,7 +736,7 @@ export class TopCinematicView {
       else this.cineXut(c, pl.pla === 'porter' ? 3 : 4, p, 'lateral');
     } else if (c.kind === 'pass') { // busca → passa → cel (la pilota ja vola) → vol (el defensor pot tallar) → resultat; reaprofiten els beats 0-3 de la passada
       if (pl.pla === 'cel_passada') this.plaCel(c, p, 'passada');
-      else this.cinePassada(c, pl.pla === 'busca' ? 0 : pl.pla === 'passa' ? 1 : pl.pla === 'vol' ? 2 : 3, p, pl.pla === 'vol' ? 0.15 : 0);
+      else this.cinePassada(c, pl.pla === 'busca' ? 0 : pl.pla === 'passa' ? 1 : pl.pla === 'vol' ? 2 : 3, p, 0);
     } else { // regat: avança → es troba → (estrelles) → jugada → resultat; reaprofiten els beats 0-3 del regat
       if (pl.pla === 'estrelles') this.plaEstrelles(c, p);
       else this.cineRegat(c, pl.pla === 'avanca' ? 0 : pl.pla === 'troba' ? 1 : pl.pla === 'jugada' ? 2 : 3, p);
