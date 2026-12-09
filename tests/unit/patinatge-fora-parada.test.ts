@@ -3,7 +3,7 @@
 // (interceptor) i aturada del porter amb el braç o amb la cama.
 import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
-import { nouPartit, pasPartit, donaBola, aplicaResultat, resultatXut, comprovaDuel, atacantDecideix } from '../../src/core/MatchEngine';
+import { canviaControl, actualitzaControl, nouPartit, pasPartit, donaBola, aplicaResultat, resultatXut, comprovaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { avalua } from '../../src/core/DuelResolver';
 import { tancaMenu } from '../../src/core/MenuModels';
 
@@ -59,6 +59,20 @@ describe('1. patinar uns segons sense haver de fer cap acció', () => {
       return Math.hypot(r.x - c.x, r.y - c.y);
     };
     expect(corre(10)).toBeGreaterThan(corre(0) + 0.3);
+  });
+});
+
+describe('canvi de jugador controlat en defensa', () => {
+  it('amb el rival amb pilota, es controla el defensor que és davant (cap a la porteria pròpia) abans que un de més proper però superat', () => {
+    nou(1); const r = state.teams[1].players[2]; donaBola(r); r.x = 10; r.y = 20;
+    const [a, b] = state.teams[0].players.filter((q: any) => !q.keeper);
+    for (const q of state.teams[0].players) { if (q !== a && q !== b && !q.keeper) { q.x = 1; q.y = 2; } }
+    a.x = 10; a.y = 18.5; b.x = 10; b.y = 24; state.ctrl = null; state.dit = false;   // a és més a prop però ja ha estat superat (darrere el portador); b és davant
+    actualitzaControl(); expect(state.ctrl).toBe(b);
+  });
+  it('el canvi manual passa al següent i l\'automàtic no el desfà de seguida', () => {
+    nou(1); const r = state.teams[1].players[2]; donaBola(r); r.x = 10; r.y = 20; actualitzaControl(); const abans = state.ctrl;
+    canviaControl(); expect(state.ctrl).not.toBe(abans); const triat = state.ctrl; actualitzaControl(); expect(state.ctrl).toBe(triat);
   });
 });
 

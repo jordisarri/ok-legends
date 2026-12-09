@@ -24,7 +24,7 @@ export function enganxaTeclat(): void {
     iniciaAudio();
     if ((e.target as HTMLElement)?.id === 'nomEquip' && e.code !== 'Enter') return; // escrivint el nom de l'equip
     if (!e.repeat) { down.add(e.code); hit.add(e.code); }
-    if (e.code === 'Space' || e.code.startsWith('Arrow')) e.preventDefault();
+    if (e.code === 'Space' || e.code === 'Tab' || e.code.startsWith('Arrow')) e.preventDefault();
   });
   addEventListener('keyup', e => down.delete(e.code));
   addEventListener('pointerup', () => iniciaAudio()); // el pointerdown d'un toc no compta com a gest d'àudio

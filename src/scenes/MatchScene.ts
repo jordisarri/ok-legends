@@ -5,7 +5,7 @@
 import * as Phaser from 'phaser';
 import { W, H, COL, estilText, rebot, seg, clampN, posaCamera } from '../ui/Estil';
 import { state } from '../core/rt';
-import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista, sacadaOficial } from '../core/MatchEngine';
+import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista, sacadaOficial, canviaControl } from '../core/MatchEngine';
 import { obreMenuAccio, accioPossible, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancelaEleccio } from '../core/MenuModels';
 import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
@@ -79,7 +79,7 @@ export class MatchScene extends Phaser.Scene {
       if (s.mode === 'DUEL') { if (s.eligeixCompany) this.trobaCompany(p); else this.menu.toc(p.x, p.y); suprimeClic(); continue; }
       if (s.mode === 'CINEMATICA') { avancaCinematica(); suprimeClic(); continue; }
       if (s.mode !== 'PATINATGE') continue;
-      void p;   // en patinar, els tocs nets (clics) són l'acció; no hi ha botó
+      if (dinsRadar(p.x, p.y)) { const q = jugadorsPista(0).filter((j: any) => !j.keeper).map((j: any) => ({ j, d: Math.hypot(ptRadar(j.x, j.y).x - p.x, ptRadar(j.x, j.y).y - p.y) })).sort((a: any, b: any) => a.d - b.d)[0]; if (q && q.d < 24 && q.j !== s.ctrl) { canviaControl(q.j); suprimeClic(); } }   // toc a un company al mapa: passes a controlar-lo
     }
     // un clic net (no un arrossegament) a la part de dalt obre el menú d'accions; arrossegar és per moure el jugador pel mapa
     const nets = clics.splice(0);
@@ -93,6 +93,7 @@ export class MatchScene extends Phaser.Scene {
       if (joy.actiu && jd > 8 && s.ctrl) { const k = 4 / jd; s.target = { x: clampN(s.ctrl.x + jdy * k, 1, 19), y: clampN(s.ctrl.y - jdx * k, 1.2, 38.8) }; }
       if (pressed('KeyP') || pressed('Escape')) { this.mostraCapa('pause'); return; }
       if ((pressed('Space') || pressed('Enter')) && accioPossible()) obreMenuAccio();
+      if (pressed('Tab') || pressed('KeyQ') || pressed('KeyC')) canviaControl();   // canvi de jugador controlat (defensant)
       const dx = (down.has('ArrowRight') ? 1 : 0) - (down.has('ArrowLeft') ? 1 : 0), dy = (down.has('ArrowDown') ? 1 : 0) - (down.has('ArrowUp') ? 1 : 0);
       if ((dx || dy) && s.ctrl) s.target = { x: clampN(s.ctrl.x + dy * 4, 1, 19), y: clampN(s.ctrl.y - dx * 4, 1.2, 38.8) };   // mateixa orientació que el mapa: dreta = cap a la porteria rival
     } else if (s.mode === 'CINEMATICA') {

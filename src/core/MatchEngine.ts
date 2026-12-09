@@ -139,13 +139,28 @@ export function actualitzaControl() {
     return;
   }
   const ref = b.carrier || b;
-  let millor = null, bd = 1e9;
-  for (const p of meus) { const d = Math.hypot(p.x - ref.x, p.y - ref.y); if (d < bd) { bd = d; millor = p; } }
+  if ((state.ctrlBloqueig || 0) > 0 && state.ctrl && !state.ctrl.out && !state.ctrl.bench && state.ctrl.team === 0) return;   // canvi manual recent: l'automàtic no el desfà
+  const ordre = candidatsControl(ref), millor = ordre[0] ?? null, bd = millor ? puntsControl(millor, ref) : 1e9;
   const c = state.ctrl;
   // mentre l'usuari té el dit posat (joystick) no se li canvia el jugador: si no, el que movia s'atura i un altre corre cap al dit
-  if (!c || c.out || c.bench || c.team !== 0 || (!state.dit && millor !== c && Math.hypot(c.x - ref.x, c.y - ref.y) - bd > 2.0)) {
+  if (!c || c.out || c.bench || c.team !== 0 || (!state.dit && millor !== c && puntsControl(c, ref) - bd > 2.0)) {
     state.ctrl = millor; state.target = null; if (millor) emet('CONTROL', { p: millor });
   }
+}
+/** Puntuació per triar qui controla l'usuari sense pilota: la distància a la pilota (o al portador), amb +4 si és darrere del portador rival (el que li pot tallar el pas és el que és davant, cap a la porteria pròpia). */
+function puntsControl(p: Jugador, ref: { x: number; y: number }): number {
+  const darrere = state.ball.carrier && state.ball.carrier.team === 1 && (p.y - ref.y) * avant(1) < -0.5;
+  return Math.hypot(p.x - ref.x, p.y - ref.y) + (darrere ? 4 : 0);
+}
+/** Jugadors de l'usuari ordenats del que més convé controlar al que menys. */
+function candidatsControl(ref: { x: number; y: number }): Jugador[] { return jugadorsPista(0).filter((p: Jugador) => !p.keeper).sort((a: Jugador, c: Jugador) => puntsControl(a, ref) - puntsControl(c, ref)); }
+/** Canvi manual de jugador (tecla Tab/Q o toc al mapa): passa al següent més convenient (o a `a`) i l'automàtic no el desfà durant `control_bloqueig_s`. */
+export function canviaControl(a?: Jugador): void {
+  const b = state.ball; if (b.carrier && b.carrier.team === 0) return;   // amb la pilota ja controles qui la porta
+  const ref = b.carrier || b, ordre = candidatsControl(ref); if (!ordre.length) return;
+  const nou = a ?? ordre[(Math.max(0, ordre.indexOf(state.ctrl)) + 1) % ordre.length];
+  if (nou === state.ctrl) return;
+  state.ctrl = nou; state.target = null; state.ctrlBloqueig = tune.control_bloqueig_s; emet('CONTROL', { p: nou });
 }
 export function velocitat(p: Jugador) {
   let s = (tune.speed_base + tune.speed_stat * efectiva(p, 'PAT') / 100) * tune.vel_global; // vel_global: ritme pausat de tothom
@@ -188,7 +203,7 @@ export function pasPartit(dt: number) {
   // ---- PATINATGE: temps real
   s.playT += dt;
   s.scroll += (Math.hypot(s.ball.carrier ? s.ball.carrier.vx : 1, s.ball.carrier ? s.ball.carrier.vy : 1) * 60 + 30) * dt;
-  s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt); s.gracia = Math.max(0, (s.gracia || 0) - dt); s.graciaRival = Math.max(0, (s.graciaRival || 0) - dt);
+  s.ctrlBloqueig = Math.max(0, (s.ctrlBloqueig || 0) - dt); s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt); s.gracia = Math.max(0, (s.gracia || 0) - dt); s.graciaRival = Math.max(0, (s.graciaRival || 0) - dt);
   actualitzaControl();
   const c = s.ctrl;
   if (c) actualitzaRitme(c, dt);
