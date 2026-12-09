@@ -8,7 +8,7 @@ import { rng, state, tune } from './rt';
 
 /** Tipus de pla que sap dibuixar el visor superior. */
 export type TipusPla =
-  | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'insert_bota' | 'cel' | 'porter_cara' | 'porter' | 'xarxa'   // xut (xarxa: només si és gol, la pilota entra a la xarxa en primer pla)
+  | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'bloca' | 'insert_bota' | 'cel' | 'porter_cara' | 'porter' | 'xarxa'   // xut (xarxa: només si és gol, la pilota entra a la xarxa en primer pla)
   | 'busca' | 'passa' | 'cel_passada' | 'camp' | 'vol'                // passada (camp = vista de dalt amb la graderia inclinada)
   | 'pilota_busca' | 'pilota_disputa'                                // pilota solta o passada rival en vol
   | 'avanca' | 'troba' | 'estrelles' | 'jugada'                     // regat
@@ -17,7 +17,7 @@ export type TipusPla =
   | 'celebra' | 'cara_gol' | 'grada';                                // celebració del gol
 /** Clau de la frase del narrador d'un pla (veure ui/Guio.ts); buida = sense frase nova. */
 export type ClauNarra = '' | 'crit' | 'fa' | 'bolaVa' | 'porterResp' | 'porterEspera' | 'noArriba' | 'mira' | 'passa' | 'vaPer' | 'avanca' | 'troba'
-  | 'defensa' | 'pilotaBusca' | 'pilotaDisputa' | 'arbitre' | 'final';
+  | 'defensa' | 'bloca' | 'pilotaBusca' | 'pilotaDisputa' | 'arbitre' | 'final';
 /** Un pla d'una jugada: tipus, durada (s, ja amb el ritme aplicat) i clau de la frase del narrador (buida = sense frase nova). */
 export interface Pla { pla: TipusPla; dur: number; narra: ClauNarra }
 
@@ -46,7 +46,8 @@ function filtra(llista: Pla[], d: Duel): Pla[] {
  */
 export function plansXut(d: Duel): Pla[] {
   const esp = xutEspecial(d);
-  d.noArriba = esp ? rivalDeCampProper(d.att) : null;
+  if (d.res === 'blocat') return escala(dades.xut.blocat as Pla[]);   // tallat per un jugador de camp: el xut, el vol i el defensor que hi arriba
+  d.noArriba = d.blocadorFalla || (esp ? rivalDeCampProper(d.att) : null);   // qui ha intentat tallar-lo i ha fallat, o (xut especial) el rival de la vora
   if (d.res === 'goal') d.xarxaVar = (['front', 'front2', 'lat'] as const)[Math.floor(rng() * 3)];   // el pla de la xarxa del gol: una de les dues il·lustracions, a l'atzar (amb la llavor del joc)
   const llista = filtra((esp ? dades.xut.especial : dades.xut.normal) as Pla[], d);
   if (d.atkAct === 'x_aixeca') return escala(llista.map(q => q.pla === 'cos' ? { ...q, pla: 'aixeca' as const, dur: q.dur + 0.9 } : q));   // «aixeca i pica»: el pla del cos és la seva pròpia animació

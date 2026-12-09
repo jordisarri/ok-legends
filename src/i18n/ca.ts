@@ -35,7 +35,7 @@ export const T: any = {
   res: {
     dribbleWin: 'REGAT SUPERAT!', dribbleLose: 'HA PERDUT LA BOLA!',
     passWin: 'PASSADA COMPLETADA!', passLose: 'PASSADA INTERCEPTADA!',
-    goal: 'GOOOL!', save: 'ATURADA DEL PORTER!', rebound: 'REBOT VIU!', pal: 'LA PILOTA TOCA EL PAL!', fora: 'EL XUT SURT FORA!',
+    goal: 'GOOOL!', save: 'ATURADA DEL PORTER!', rebound: 'REBOT VIU!', pal: 'LA PILOTA TOCA EL PAL!', fora: 'EL XUT SURT FORA!', blocat: 'XUT TALLAT!',
     anul: 'GOL ANUL·LAT!', falta: 'FALTA!', embolicada: 'JUGADA EMBOLICADA!',
     free2: 'PORTER SUPERAT! ARA XUTA!', freeDribbleFail: 'EL PORTER ES QUEDA LA BOLA!',
   },
@@ -71,6 +71,10 @@ export const T: any = {
   menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuDriblar: 'Driblar >', menuPassarPorteria: 'Passar', menuTitolCara: 'Cara a cara amb el porter', energiaGratis: 'sense cost', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
   menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
+  /** Pronòstic en tres nivells de les opcions dels menús. */
+  pronostic: { dificil: '▲ Difícil', igualat: '◆ Igualat', favorable: '● Favorable' },
+  /** Menú del jugador de camp que és a la línia d'un xut rival. */
+  bloqueigXut: { titol: (xut: string) => `Ets a la línia de xut! ${xut}!`, desvia: 'Desviar el xut', queda: 'Quedar-se la pilota', deixa: 'Deixar-ho al porter', deixaSub: 'No t’hi poses' },
   /** Duel per la pilota solta o per una passada rival en vol (menú de l'usuari). */
   pilota: {
     titol: 'PILOTA SOLTA', titolPassada: 'PASSADA RIVAL',
@@ -132,6 +136,9 @@ export const T: any = {
     defensaEntrada: (d: string) => `${d} surt a fer-li una entrada!`,
     defensaBloqueig: (d: string) => `${d} es llança a bloquejar-la!`,
     defensaMarcatge: (d: string) => `${d} el marca de ben a prop.`,
+    blocaVa: (d: string) => `${d} es posa a la línia de xut!`,
+    blocaQueda: (d: string) => `${d} talla el xut i es queda la pilota!`,
+    blocaDesvia: (d: string) => `${d} desvia el xut! Pilota solta!`,
     noArribaDef: (d: string) => `${d} intenta tallar-lo però no hi arriba!`,
     pilotaBusca: (a: string, r: string) => `${a} i ${r} van a per la pilota.`,
     pilotaDisputa: (a: string, id: string) => id === 'intercepta' ? `${a} s'avança per tallar la passada!` : id === 'arriba' ? `${a} s'hi llança a tota velocitat!` : `${a} se la disputa estic contra estic!`,

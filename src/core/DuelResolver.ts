@@ -27,6 +27,10 @@ const valorStat = (p: any, s: any): number => (Array.isArray(s) ? s.reduce((a: n
  */
 export function avalua(d: Duel) {
   const A = ACT[d.atkAct], base = A.base || d.atkAct, att = d.att, def = d.def;
+  if (A.kind === 'shot' && d.blocat) { // un jugador de camp ha tallat el xut abans que arribi al porter (resolBloqueigXut)
+    d.vatk = d.vdef = 0; d.res = 'blocat'; d.win = false; d.pal = false; d.bully = false; d.reflexos = false; d.alcada = null; d.parada = null;
+    return;
+  }
   // factor de distància: els xuts llunyans costen més, excepte la fuetada des de mitja pista
   let fDist = 1;
   if (A.kind === 'shot' && !d.special) {
@@ -89,6 +93,30 @@ export function avalua(d: Duel) {
     d.interceptor = A.kind === 'pass' && d.intercepta && def && !d.win && !d.foul && d.res !== 'embolicada' ? def : null;
   }
 }
+
+/**
+ * Probabilitat que el jugador de camp `bl`, que és a la línia de xut, talli el xut de `d` (claus `bloc_*` de data/config.json).
+ *   pBloc = clamp(bloc_base + (BLQ·FactorEnergia − StatXut·MultXut) · bloc_per_punt, bloc_min, bloc_max) · [quedar-se-la] bloc_queda_factor
+ * `mode`: 'desvia' (la toca i queda solta) o 'queda' (la controla: més difícil). Ex.: BLQ 70 contra un xut ràpid de 66 → 0,35 + 4·0,008 = 0,38.
+ */
+export function probBloqueigXut(d: Duel, bl: Jugador, mode: 'desvia' | 'queda'): number {
+  const A = ACT[d.atkAct];
+  const p = clamp(tune.bloc_base + (efectiva(bl, 'BLQ') * factorEnergia(bl) - valorStat(d.att, A.stat) * A.mult * factorEnergia(d.att)) * tune.bloc_per_punt, tune.bloc_min, tune.bloc_max);
+  return mode === 'queda' ? p * tune.bloc_queda_factor : p;
+}
+/**
+ * El jugador de camp de la línia de xut (`d.blocador`) intenta tallar-lo: paga `bloc_cost` d'energia i, si li surt, el xut no arriba al porter
+ * (`d.blocat` = 'desvia' | 'queda'); si falla, `d.noArriba` el recorda perquè l'escena el mostri llançant-se sense arribar-hi.
+ */
+export function resolBloqueigXut(d: Duel, mode: 'desvia' | 'queda'): boolean {
+  const bl = d.blocador as Jugador;
+  bl.stamina = Math.max(0, bl.stamina - tune.bloc_cost);
+  const ok = rng() < probBloqueigXut(d, bl, mode);
+  d.blocat = ok ? mode : null; d.blocadorFalla = ok ? null : bl;
+  return ok;
+}
+/** Com intenta tallar el xut un jugador de la IA: si té prou opcions de controlar-la, se la queda; si no, la desvia. */
+export function triaBloqueigIA(d: Duel, bl: Jugador): 'desvia' | 'queda' { return probBloqueigXut(d, bl, 'queda') > 0.3 && rng() < 0.5 ? 'queda' : 'desvia'; }
 
 /**
  * Probabilitat que un xut surti fora (data-driven: claus `fora_*` de data/config.json). Creix amb la distància per

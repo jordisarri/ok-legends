@@ -3,19 +3,19 @@ import { state, tune, rng, setSeed, resetState, CONFIG, seedFrom } from './rt';
 import { T } from '../i18n/ca';
 import { defensaPorteriaY, atacPorteriaY, avant } from './types';
 import { clamp, lerp, dist, pick, emet } from './util';
-import { rivalTallaPassada, jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola } from './consultes';
+import { rivalALiniaDeXut, rivalTallaPassada, jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola } from './consultes';
 export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola }; // compatibilitat
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
-import { POOL_DEF, POOL_PORTER, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, alcadaXut, puntRebotTanca } from './DuelResolver';
+import { POOL_DEF, POOL_PORTER, resolBloqueigXut, triaBloqueigIA, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, alcadaXut, puntRebotTanca } from './DuelResolver';
 import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
 import { TEAMS } from '../data/equips';
 import { EQUIP, kitPropi, kitRival, kitRivalTriat, equipPorterTriat, distanciaColor } from '../data/equipament';
 import { defecte, nomEquip, type Opcions, type EquipCfg } from './ConfigEquip';
-import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota } from './MenuModels';
+import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota, menuBloqueigXut } from './MenuModels';
 
 // Màquina d'estats del partit: PATINATGE (temps real al radar), DUEL (temps congelat, menú JRPG)
 // i CINEMATICA (el visor superior resol la jugada). També gols, parts, faltes i lliures directes.
@@ -408,13 +408,25 @@ export function iniciaDuel(att: Jugador, def: Jugador | null, manual?: boolean, 
 export function atacantDecideix(d: Duel) {
   const A = ACT[d.atkAct], att = d.att;
   att.stamina = Math.max(0, att.stamina - A.cost);
-  if (A.kind === 'shot') d.def = porterDe(1 - att.team);
+  if (A.kind === 'shot') {
+    d.def = porterDe(1 - att.team);
+    // un rival de camp enmig del xutador i la porteria pot desviar el xut o quedar-se la pilota abans que arribi al porter
+    d.blocador = d.special ? null : rivalALiniaDeXut(att, tune.bloc_xut_radi); d.blocat = null; d.blocadorFalla = null;
+    if (d.blocador && d.blocador.team === 0) { empenyMenu(menuBloqueigXut(d)); return; }   // és de l'usuari: tria què intenta
+    if (d.blocador) resolBloqueigXut(d, triaBloqueigIA(d, d.blocador));
+  }
   else if (A.kind === 'pass' && d.target) { // la passada es pot tallar mentre viatja per la pista (com a Tsubasa)
     const tallador = rivalTallaPassada(att, d.target, tune.intercepta_radi);
     d.intercepta = !!tallador;
     d.def = tallador;   // la passada només es pot tallar si hi ha un rival al mig de la trajectòria; si no, és sempre correcta
   }
   else if (!d.def && d.target) { const o = rivalProper(att); d.def = o && dist(o, att) < 4 ? o : null; }
+  continuaDefensa(d);
+}
+/** Després de l'acció de l'atacant (i de l'intent de tallar el xut, si n'hi ha): respon el defensor o el porter, usuari o IA, i es llança la jugada. */
+export function continuaDefensa(d: Duel) {
+  const att = d.att;
+  if (d.blocat) { d.defAct = null; llancaJugada(d); return; }   // xut tallat: el porter no hi intervé
   if (att.team === 1) { // l'usuari defensa: veu què prepara el rival (tira de torns del GDD)
     if (!d.def) { llancaJugada(d); return; }
     empenyMenu(d.kind === 'shot' ? menuPorter(d) : menuDefensa(d));
@@ -425,6 +437,12 @@ export function atacantDecideix(d: Duel) {
     if (d.def && d.defAct) d.def.stamina = Math.max(0, d.def.stamina - ACT[d.defAct].cost); // el rival també paga la seva defensa
     llancaJugada(d);
   }
+}
+/** L'usuari ha triat què fa el seu jugador de la línia de xut: 'desvia', 'queda' o 'deixa' (no s'hi posa i ho deixa al porter). */
+export function blocadorDecideix(d: Duel, mode: 'desvia' | 'queda' | 'deixa') {
+  state.menu.stack = [];
+  if (mode === 'deixa') d.blocador = null; else resolBloqueigXut(d, mode);
+  continuaDefensa(d);
 }
 export function defensorDecideix(d: Duel, did: string) {
   d.defAct = did; d.def.stamina = Math.max(0, d.def.stamina - ACT[did].cost);
@@ -533,6 +551,16 @@ export function aplicaResultat(d: Duel) {
 export function resultatXut(d: Duel) {
   const att = d.att, def = d.def, b = state.ball;
   att.stun = 0.6; state.lastShooter = att;
+  if (d.res === 'blocat') { // tallat per un jugador de camp: se la queda (robada) o la desvia i queda solta al seu costat
+    const bl = d.blocador as Jugador;
+    if (d.blocat === 'queda') { donaBola(bl); state.stats.robades[bl.team]++; emet('ROBADA', { p: bl, intercepta: true, interceptor: bl }); return; }
+    const costat = rng() < 0.5 ? -1 : 1, enrere = -avant(att.team);
+    b.carrier = null; b.recv = null; b.skate = false; b.lastTeam = bl.team;
+    b.x = clamp(bl.x + costat * 0.8, 1, 19); b.y = clamp(bl.y + enrere * 0.5, 1.2, 38.8); b.vx = costat * (2.5 + rng() * 2); b.vy = enrere * (1 + rng() * 2.5);
+    att.noPick = 0.5; bl.noPick = 0.4; att.stun = 0;
+    emet('REBOT_VIU', { x: b.x, y: b.y });
+    return;
+  }
   if (d.res === 'goal' || d.res === 'anul') {
     b.carrier = null; b.x = 10; b.y = atacPorteriaY(att.team) + (att.team === 0 ? -0.4 : 0.4); b.vx = b.vy = 0;
     b.skate = ACT[d.atkAct].skate; golMarcat(att.team, d.res === 'anul');

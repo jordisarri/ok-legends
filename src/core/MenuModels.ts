@@ -2,9 +2,9 @@ import type { Jugador, Duel, MenuModel } from './types';
 import { tune } from './rt';
 import { dist as distancia, emet, dist } from './util';
 import { state } from './rt';
-import { POOL_DEF, POOL_PORTER } from './DuelResolver';
+import { POOL_DEF, POOL_PORTER, probBloqueigXut } from './DuelResolver';
 import { jugadorsPista, rivalProper } from './consultes';
-import { iniciaDuel, atacantDecideix, defensorDecideix, resolPilota } from './MatchEngine';
+import { iniciaDuel, atacantDecideix, defensorDecideix, blocadorDecideix, resolPilota } from './MatchEngine';
 import { ACT } from '../data/accions';
 import { FORM_ORDER } from '../data/equips';
 import { T } from '../i18n/ca';
@@ -116,6 +116,18 @@ export function menuDefensa(d: Duel) {
   const p = d.def;
   return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'DEFENSE', headline: '',
     items: POOL_DEF.filter(id => !(d.intercepta && id === 'd_entrada')).map(id => ({ label: ACT[id].name, sub: `${costTxt(ACT[id].cost)} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
+}
+/** Pronòstic en tres nivells d'una probabilitat d'èxit (per als subtítols dels menús): difícil, igualat o favorable. */
+export const pronostic = (p: number): string => p < 0.3 ? T.pronostic.dificil : p < 0.55 ? T.pronostic.igualat : T.pronostic.favorable;
+/**
+ * Menú del jugador de camp de l'usuari que és a la línia d'un xut rival: desviar-lo (més fàcil, la pilota queda solta),
+ * quedar-se la pilota (més difícil) o deixar-ho al porter. Si falla, el xut continua i tria el porter.
+ */
+export function menuBloqueigXut(d: Duel) {
+  const p = d.blocador as Jugador, B = T.bloqueigXut;
+  const it = (mode: 'desvia' | 'queda') => ({ label: B[mode], sub: `${costTxt(tune.bloc_cost)} · ${pronostic(probBloqueigXut(d, p, mode))}`, enabled: true, accent: 'DEFENSE', on: () => blocadorDecideix(d, mode) });
+  return { title: `${p.name}`, sub: B.titol(ACT[d.atkAct].name), subHot: true, actor: p, accent: 'DEFENSE', headline: '',
+    items: [it('desvia'), it('queda'), { label: B.deixa, sub: B.deixaSub, enabled: true, accent: '', on: () => blocadorDecideix(d, 'deixa') }] };
 }
 export function menuPorter(d: Duel) {
   const p = d.def, ids = POOL_PORTER.concat(p.sig.filter((s: string) => ACT[s].cat === 'GOALKEEPER'));

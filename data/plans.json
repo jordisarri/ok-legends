@@ -13,6 +13,11 @@
         "narra": "fa"
       },
       {
+        "pla": "no_arriba",
+        "dur": 0.9,
+        "narra": "noArriba"
+      },
+      {
         "pla": "porter_cara",
         "dur": 1.0,
         "narra": "porterEspera"
@@ -87,6 +92,38 @@
       {
         "pla": "resultat",
         "dur": 2.4,
+        "narra": "final"
+      }
+    ],
+    "blocat": [
+      {
+        "pla": "cara",
+        "dur": 0.8,
+        "narra": "crit"
+      },
+      {
+        "pla": "cos",
+        "dur": 1.0,
+        "narra": "fa"
+      },
+      {
+        "pla": "insert_bota",
+        "dur": 0.6,
+        "narra": ""
+      },
+      {
+        "pla": "cel",
+        "dur": 0.8,
+        "narra": "bolaVa"
+      },
+      {
+        "pla": "bloca",
+        "dur": 1.1,
+        "narra": "bloca"
+      },
+      {
+        "pla": "resultat",
+        "dur": 1.6,
         "narra": "final"
       }
     ]

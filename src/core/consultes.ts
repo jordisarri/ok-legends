@@ -29,3 +29,19 @@ export function rivalTallaPassada(att: Jugador, target: Jugador, radi: number): 
   }
   return millor;
 }
+
+/**
+ * Rival de camp (no el porter) que és a la línia de xut entre `att` i la porteria que ataca: el més proper a la trajectòria,
+ * a menys de `radi` metres i ni enganxat al xutador ni dins la porteria. `null` si el xut té el camí net.
+ * Ex.: xutador a (10, 14), rival a (10.4, 9) i radi 1.3 → aquest rival.
+ */
+export function rivalALiniaDeXut(att: Jugador, radi: number): Jugador | null {
+  const gol = { x: 10, y: att.team === 0 ? 3 : 37 };
+  let millor: Jugador | null = null, md = radi;
+  for (const q of jugadorsPista(1 - att.team)) {
+    if (q.stun > 0) continue;
+    const s = distSegment(q, att, gol);
+    if (s.t > 0.08 && s.t < 0.92 && s.d < md) { md = s.d; millor = q; }
+  }
+  return millor;
+}

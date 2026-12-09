@@ -738,6 +738,7 @@ export class TopCinematicView {
     if (pl.pla === 'arbitre') return this.plaArbitre(c, p);     // falta: l'àrbitre xiula
     if (c.kind === 'pilota') return this.plaPilota(c, pl, p);   // duel per la pilota solta o per una passada rival en vol
     if (pl.pla === 'camp') return this.plaCamp(c, p);           // passada: vista de dalt amb la graderia inclinada
+    if (c.kind === 'shot' && (pl.pla === 'bloca' || (pl.pla === 'resultat' && c.d.res === 'blocat'))) return this.plaBloca(c, pl.pla === 'bloca' ? p : 1 + p);   // xut tallat per un jugador de camp
     if (c.kind === 'shot' && pl.pla === 'resultat' && c.d.res === 'goal') return this.plaXarxa(c, 1 + p);   // gol: la pilota continua rodant a la xarxa estirada
     if (c.kind === 'shot') {
       if (pl.pla === 'cara') this.plaCara(c, p);
@@ -766,6 +767,7 @@ export class TopCinematicView {
       so(fort ? 'copFort' : xut ? 'cop' : pl.pla === 'cel_passada' ? 'copSuau' : base === 'd_entrada' ? 'tacle' : 'cop');   // cada cop sona segons la jugada: xut potent, xut, toc de passada o entrada
       if (J) { J.congela(fort ? 0.12 : xut ? 0.08 : 0.05); J.tremola(fort ? 6 : xut ? 4 : 2); J.flaixa(0xffffff, fort ? 0.4 : xut ? 0.18 : 0.1); J.vibra(fort ? 45 : xut ? 25 : 15); }
     }
+    else if (pl.pla === 'bloca') { so('tacle'); if (J) { J.congela(0.08); J.tremola(4); } }
     else if (pl.pla === 'defensor') so(base === 'd_entrada' ? 'tacle' : base === 'd_bloqueig' ? 'parada' : 'whoosh');
     else if (pl.pla === 'pilota_disputa') { so(d.opcio === 'arriba' ? 'whoosh' : 'xoc'); if (J) J.tremola(2); }
     else if (pl.pla === 'camp') so('whoosh');
@@ -773,7 +775,7 @@ export class TopCinematicView {
       if (d.foul) so('baix');
       else if (!xut) so(d.win ? 'ding' : 'baix');
       else if (d.res === 'goal') so('estrelles'); else if (d.res === 'anul') so('buzzer');
-      else if (d.pal) so('fusta'); else if (d.res === 'save' || d.res === 'rebound') so('parada'); else if (d.res !== 'fora') so('baix');   // 'fora': el so de fusta el fa l'escena quan la pilota xoca contra la tanca
+      else if (d.pal) so('fusta'); else if (d.res === 'blocat') so(d.blocat === 'queda' ? 'ding' : 'parada'); else if (d.res === 'save' || d.res === 'rebound') so('parada'); else if (d.res !== 'fora') so('baix');   // 'fora': el so de fusta el fa l'escena quan la pilota xoca contra la tanca
     } else if (pl.pla === 'arbitre') so('xiulet');
     else if (pl.pla !== 'porter') so('whoosh');
   }
@@ -842,6 +844,33 @@ export class TopCinematicView {
     this.liniesVerticals(800);
     this.spn('rival', q, cau ? 'cau' : p > 0.25 ? 'entrada' : this.cadencia(4), lerp(30, 200, e), 336, 3.8, 1, { fixa: true });
     this.bolaAnime(this.N(lerp(-30, 390, seg(p, 0.1, 0.55))), 238, 2.8, this.dir === 1 ? 0 : 180, 1.1);
+  }
+  /**
+   * Xut tallat per un jugador de camp. Primera part (p 0..1): es llança sobre línies de velocitat i l'estic troba la pilota (impacte).
+   * Segona part (p 1..2, el resultat): si se la queda, arrenca patinant amb la pilota a l'estic; si la desvia, la pilota surt rebotada cap amunt.
+   */
+  private plaBloca(c: any, p: number): void {
+    const d = c.d, q = d.blocador, queda = d.blocat === 'queda', X = 215, Y = 336;
+    if (p <= 1) {
+      const arriba = seg(p, 0.1, 0.6), toc = p >= 0.6;
+      this.liniesVerticals(toc ? 200 : 800);
+      this.spn('rival', q, p < 0.15 ? this.cadencia(4) : this.anim('intercepta', seg(p, 0.15, 0.6), 'entrada'), lerp(330, X, ease(seg(p, 0, 0.6))), Y, 3.9, -1, { fixa: true });
+      const t = this.punta('intercepta', X, Y, 3.9, -1);
+      if (!toc) this.bolaAnime(this.N(lerp(-30, t.x, arriba)), lerp(238, t.y, arriba), 3, this.dir === 1 ? 0 : 180, 1.1);
+      else { this.bn(t.x, t.y, 3); this.liniesConc(this.N(t.x), t.y - 8, lerp(30, 120, seg(p, 0.6, 1)), 1 - seg(p, 0.6, 1)); this.impacte(c, 'bloca', this.N(t.x), t.y - 8, 1.2); }
+      this.franja(String(queda ? T.bloqueigXut.queda : T.bloqueigXut.desvia).toUpperCase(), PAL.bloqueig, p);
+      return;
+    }
+    const u = p - 1, e = ease(u);
+    if (queda) { // se l'endú patinant cap a l'altra porteria
+      this.pista(-160);
+      const pa = this.cadencia(4), x = lerp(X, 150, e), t = this.punta(pa, x, Y, 3.9, -1);
+      this.spn('rival', q, pa, x, Y, 3.9, -1); this.bn(t.x, t.y, 2.8);
+    } else { // rebotada: la pilota surt cap amunt i enrere, viva
+      this.liniesVerticals(120);
+      this.spn('rival', q, 'defensa', X, Y, 3.9, -1, { fixa: true });
+      this.bolaAnime(this.N(lerp(X - 30, 60, e)), lerp(300, 110, e) + Math.sin(u * Math.PI) * -40, lerp(3, 2.2, e), this.dir === 1 ? 215 : -35, 0.6);
+    }
   }
   /**
    * Pla del defensor que respon a un regat o una passada, amb el nom de l'acció en una franja (entrada = vermella, bloqueig = blava, marcatge = verda):
@@ -1205,7 +1234,7 @@ export class TopCinematicView {
     if (b !== clau && b > 0) so('whoosh');
     if (b === (shot ? 4 : 3)) {
       if (d.foul) so('xiulet'); else if (d.res === 'goal') so('estrelles'); else if (d.res === 'anul') so('buzzer');
-      else if (d.pal) so('fusta'); else if (d.res === 'save' || d.res === 'rebound') so('parada');
+      else if (d.pal) so('fusta'); else if (d.res === 'blocat') so(d.blocat === 'queda' ? 'ding' : 'parada'); else if (d.res === 'save' || d.res === 'rebound') so('parada');
       else if (d.res === 'fora') { /* el so de fusta el fa l'escena quan la pilota xoca contra la tanca (xocTanca) */ } else if (d.win) so('ding'); else so('baix');
     }
   }

@@ -43,9 +43,10 @@ export function guio(d: Duel): string[] {
   const save = ref + (d.parada === 'cos' ? G.saveCos(p) : d.parada === 'estic' ? G.saveEstic(p) : d.parada === 'braç' ? G.saveBrac(p) : d.parada === 'cama' ? G.saveCama(p) : G.save(p));
   const rebot = ref + (d.desvia === 'darrere' ? G.desviaDarrere(p) : d.desvia === 'banda' ? G.desviaBanda(p)
     : d.parada === 'estic' ? G.reboundEstic(p) : d.parada === 'braç' ? G.reboundBrac(p) : d.parada === 'cama' ? G.reboundCama(p) : G.rebound(p));
-  const final = d.res === 'fora' ? G.foraViva() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? (d.bully ? G.saveBully(p) : save) : d.pal ? G.pal() : rebot;
+  const bl = d.blocador ? d.blocador.name : '';
+  const final = d.res === 'blocat' ? (d.blocat === 'queda' ? G.blocaQueda(bl) : G.blocaDesvia(bl)) : d.res === 'fora' ? G.foraViva() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? (d.bully ? G.saveBully(p) : save) : d.pal ? G.pal() : rebot;
   if (d.plans) { // xut per plans: una frase (o cap) per pla, segons la clau de data/plans.json
-    const frases: Record<string, string> = { crit: G.crit(a), fa: G.fa(a, verbAccio(d.atkAct)), bolaVa: G.bolaVa(), porterResp: G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), porterEspera: G.porterEspera(p), noArriba: d.noArriba ? G.noArribaDef(d.noArriba.name) : '', arbitre: arbit, final };
+    const frases: Record<string, string> = { crit: G.crit(a), fa: G.fa(a, verbAccio(d.atkAct)), bolaVa: G.bolaVa(), porterResp: G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), porterEspera: G.porterEspera(p), bloca: G.blocaVa(bl), noArriba: d.noArriba ? G.noArribaDef(d.noArriba.name) : '', arbitre: arbit, final };
     return d.plans.map((q: { narra: ClauNarra }) => frases[q.narra] ?? '');
   }
   return [G.enfila(a), G.fa(a, verbAccio(d.atkAct)), G.bolaVa(), G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final];
