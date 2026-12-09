@@ -13,6 +13,7 @@ import { aspecteJugador } from '../ui/Cares';
 import { FK } from '../ui/Fons';
 import { state } from '../core/rt';
 import { so } from '../ui/Sfx';
+import { Focus, type Item } from '../ui/Focus';
 import { enganxaPunter, taps, pressed, hit } from '../input';
 import { escena } from '../escena';
 import { dins, boto, mostres, filaMostres, textEn, posaInput, amagaInput, BTN_ENRERE, type Rect } from '../ui/Menus';
@@ -27,7 +28,7 @@ const BTN_REST: Rect = { x: 50, y: 600, w: 260, h: 28 };
 
 export class JugadorsScene extends Phaser.Scene {
   private g!: Phaser.GameObjects.Graphics;
-  private eq = 0; private sel = 1; private vista = 0; private input_!: HTMLInputElement; private ultim = ''; private confirma = 0;
+  private foc = new Focus(); private eq = 0; private sel = 1; private vista = 0; private input_!: HTMLInputElement; private ultim = ''; private confirma = 0;
   private spr!: Phaser.GameObjects.Sprite;
   private txt: Record<string, Phaser.GameObjects.Text> = {}; private cartesTxt: Phaser.GameObjects.Text[] = [];
   constructor() { super('jugadors'); }
@@ -75,6 +76,9 @@ export class JugadorsScene extends Phaser.Scene {
     if (this.input_.value !== this.ultim) { this.ultim = this.input_.value; const v = this.ultim.trim(); if (v) { this.cfg().nom = v.slice(0, LIMITS.nomJugador); } else delete this.cfg().nom; this.desa(); }
     const ix = this.indexs(), colors = cares.colors, pells = cares.pells;
     const mc = filaMostres(colors.length, 504), mp = filaMostres(pells.length, 556);
+    const items: Item[] = [{ r: BTN_ENRERE }, ...CARTES.map(r => ({ r })), ...(this.porter() ? [] : [{ r: FLETXA_E }, { r: FLETXA_D }]), { r: INPUT, act: () => this.input_.focus() }, ...Object.values(DORSAL).map(r => ({ r })),
+      ...(this.porter() ? [] : [...SEL.cabell, ...SEL.barba].map(r => ({ r }))), ...mc.map(r => ({ r })), ...mp.map(r => ({ r })), { r: BTN_REST }];
+    this.foc.update(items);   // teclat: fletxes per moure el focus, Enter per triar
     while (taps.length) {
       const p = taps.shift()!;
       if (dins(BTN_ENRERE, p)) { this.torna(); return; }
@@ -108,7 +112,7 @@ export class JugadorsScene extends Phaser.Scene {
     }
     mostres(g, mc, colors, colors[q.color]); mostres(g, mp, pells, pells[q.pell]);   // color de cabell i de pell: també per al porter
     boto(g, BTN_REST, 0x5a6090); this.txt.rest.setText(this.confirma > 0 ? T.segur : T.jugRestablir).setColor(this.confirma > 0 ? COL.roig : COL.gris);
-    posaInput(this.game.canvas, this.input_, INPUT);
+    this.foc.dibuixa(items, g); posaInput(this.game.canvas, this.input_, INPUT);
   }
   private torna(): void { hit.clear(); taps.length = 0; this.scene.start('equips', { equip: this.eq }); }
 }

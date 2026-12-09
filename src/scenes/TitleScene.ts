@@ -6,15 +6,17 @@ import { T } from '../i18n/ca';
 import { OPCIONS, nouPartit } from '../core/MatchEngine';
 import { carrega, assigna } from '../core/ConfigEquip';
 import { so } from '../ui/Sfx';
+import { Focus } from '../ui/Focus';
 import { enganxaPunter, taps, pressed, hit } from '../input';
 import { escena } from '../escena';
 import { dins, amagaInput, textEn, type Rect } from '../ui/Menus';
 
 const BTN_INICI: Rect = { x: 50, y: 440, w: 260, h: 40 }, BTN_EQUIPS: Rect = { x: 50, y: 496, w: 260, h: 34 };
 
+const ITEMS = [{ r: BTN_INICI }, { r: BTN_EQUIPS }];
 export class TitleScene extends Phaser.Scene {
   private g!: Phaser.GameObjects.Graphics;
-  private t = 0;
+  private t = 0; private foc = new Focus();
   constructor() { super('title'); }
 
   create(): void {
@@ -37,16 +39,16 @@ export class TitleScene extends Phaser.Scene {
   }
   private comenca(): void { nouPartit(); so('xiulet'); hit.clear(); taps.length = 0; this.scene.start('match'); }
   update(_t: number, dtMs: number): void {
-    this.t += dtMs / 1000;
+    this.t += dtMs / 1000; this.foc.update(ITEMS);   // teclat: fletxes + Enter
     while (taps.length) {
       const p = taps.shift()!;
       if (dins(BTN_INICI, p)) { this.comenca(); return; }
       if (dins(BTN_EQUIPS, p)) { so('clic'); hit.clear(); taps.length = 0; this.scene.start('equips', { equip: 0 }); return; }
     }
-    if (pressed('Enter')) { this.comenca(); return; }
     hit.clear();
     const g = this.g; g.clear();
     finestra(g, BTN_INICI.x, BTN_INICI.y, BTN_INICI.w, BTN_INICI.h, Math.floor(this.t * 5) % 2 ? 0xffe14a : 0xff5470);
     finestra(g, BTN_EQUIPS.x, BTN_EQUIPS.y, BTN_EQUIPS.w, BTN_EQUIPS.h, 0x7fd1ff);
+    this.foc.dibuixa(ITEMS, g);
   }
 }

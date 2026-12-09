@@ -12,6 +12,7 @@ import { ajustaSprite } from '../ui/Sprites';
 import { FK } from '../ui/Fons';
 import { state } from '../core/rt';
 import { so } from '../ui/Sfx';
+import { Focus, type Item } from '../ui/Focus';
 import { enganxaPunter, taps, pressed, hit } from '../input';
 import { escena } from '../escena';
 import { dins, boto, mostres, filaMostres, textEn, posaInput, amagaInput, BTN_ENRERE, type Rect } from '../ui/Menus';
@@ -27,7 +28,7 @@ const PARTS = ['shirt', 'shorts', 'sock', 'guantsJug'] as const;
 
 export class EquipsScene extends Phaser.Scene {
   private g!: Phaser.GameObjects.Graphics;
-  private tab = 0; private seg = 0; private input_!: HTMLInputElement; private ultim = '';
+  private foc = new Focus(); private tab = 0; private seg = 0; private input_!: HTMLInputElement; private ultim = '';
   private jug: Phaser.GameObjects.Sprite[] = [];
   private etiqs: Phaser.GameObjects.Text[] = []; private auto!: Phaser.GameObjects.Text; private confirma = 0;
   constructor() { super('equips'); }
@@ -79,6 +80,8 @@ export class EquipsScene extends Phaser.Scene {
     if (this.input_.value !== this.ultim) { this.ultim = this.input_.value; this.cfg().name = this.ultim.trim().slice(0, LIMITS.nomEquip) || (this.tab === 0 ? T.nomPerDefecte : ''); if (this.tab === 1 && this.ultim.trim()) OPCIONS.rival.editat = true; this.desa(); }
     const files = 4;
     const mostresDe = (f: number) => filaMostres(PALETA_EQUIP.length, FILES_PORTER_Y[f]);
+    const items: Item[] = [{ r: BTN_ENRERE }, ...TABS.map(r => ({ r })), ...SEGMENTS.map(r => ({ r })), { r: INPUT, act: () => this.input_.focus() }, ...[0, 1, 2, 3].flatMap(f => mostresDe(f).map(r => ({ r }))), { r: BTN_JUG }, { r: BTN_REST }];
+    this.foc.update(items);   // teclat: fletxes per moure el focus, Enter per triar
     while (taps.length) {
       const p = taps.shift()!;
       if (dins(BTN_ENRERE, p)) { this.torna(); return; }
@@ -106,7 +109,7 @@ export class EquipsScene extends Phaser.Scene {
     PARTS.forEach((_p, f) => this.etiqs[2 + f].setVisible(this.seg !== 2)); for (let q = 6; q < 10; q++) this.etiqs[q].setVisible(this.seg === 2);
     this.auto.setVisible(this.tab === 1 && !OPCIONS.rival.editat);
     boto(g, BTN_JUG, 0xffe14a); boto(g, BTN_REST, 0x5a6090);
-    posaInput(this.game.canvas, this.input_, INPUT);
+    this.foc.dibuixa(items, g); posaInput(this.game.canvas, this.input_, INPUT);
   }
   private torna(): void { hit.clear(); taps.length = 0; this.scene.start('title'); }
 }
