@@ -30,6 +30,12 @@ describe('1. patinar uns segons sense haver de fer cap acció', () => {
     state.gracia = 0; comprovaDuel(); expect(state.mode).toBe('DUEL');                     // acabada la gràcia, sí
     expect(state.duel.att).toBe(c); expect(state.duel.def).toBe(r);
   });
+  it("durant la gràcia un rival enganxat al portador es retira: mai es patina al costat d'un rival", () => {
+    const { c, r } = escenari(); state.duelCool = 0; r.x = 10; r.y = 18.5;
+    for (let i = 0; i < 40; i++) comprovaDuel();
+    expect(Math.hypot(r.x - c.x, r.y - c.y)).toBeGreaterThanOrEqual(CONFIG.duel_radius.value);
+    expect(state.mode).toBe('PATINATGE');
+  });
   it('el temps de gràcia es consumeix patinant', () => {
     escenari(); const g0 = state.gracia;
     for (let i = 0; i < 60; i++) pasPartit(1 / 60);
@@ -57,7 +63,7 @@ describe('1. patinar uns segons sense haver de fer cap acció', () => {
   });
   it('durant la gràcia la IA no pressiona el portador de l\'usuari', () => {
     const corre = (gracia: number) => {
-      const { c, r } = escenari(); state.gracia = gracia; state.duelCool = 99;           // duelCool alt: aquí només es mira el moviment
+      const { c, r } = escenari(); state.gracia = gracia; state.duelCool = gracia > 0 ? 99 : 0;           // duelCool alt: aquí només es mira el moviment
       r.x = 10; r.y = 16.5; c.y = 20;
       for (let i = 0; i < 60; i++) { pasPartit(1 / 60); c.x = 10; c.y = 20; c.vx = c.vy = 0; }
       return Math.hypot(r.x - c.x, r.y - c.y);

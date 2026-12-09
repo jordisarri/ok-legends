@@ -230,7 +230,14 @@ export function comprovaDuel() {
     const pt = porterDe(1), gl = atacPorteriaY(0), passada = c.y <= gl + 2.5;   // la franja de la línia de gol (tota l'amplada de la zona de porteria) tampoc es pot travessar sense menú
     if (pt && !pt.out && (Math.hypot(c.x - pt.x, c.y - pt.y) < tune.cara_porter_radi || (passada && Math.abs(c.x - 10) < tune.cara_porter_ample))) { iniciaCaraAPorter(c, pt); return; }
   }
-  if (state.duelCool > 0 || (state.gracia || 0) > 0 || c.stun > 0) return;
+  if (c.stun > 0) return;
+  if (state.duelCool > 0 || (state.gracia || 0) > 0) { // durant la gràcia no hi ha menú, però tampoc es pot patinar al costat d'un rival: els rivals es retiren fins fora del radi de duel
+    for (const p of jugadorsPista(1 - c.team)) {
+      const d = dist(p, c); if (p.keeper || d >= tune.duel_radius + 0.4) continue;
+      const k = 0.09 / Math.max(0.1, d); p.x += (p.x - c.x) * k; p.y += (p.y - c.y) * k;
+    }
+    return;
+  }
   if (c.team === 0 && c === state.ctrl && tune.zona_xut_auto_radi > 0 && Math.hypot(c.x - 10, c.y - atacPorteriaY(0)) < tune.zona_xut_auto_radi) { // a prop de la porteria rival el menú d'acció surt sol, encara que no hi hagi cap rival a la vora
     const o = rivalProper(c); iniciaDuel(c, o && dist(o, c) < tune.duel_radius * 1.5 ? o : null, true); return;
   }
