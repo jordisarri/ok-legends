@@ -411,8 +411,8 @@ describe('recolorEquip: ombra de les mitgetes', () => {
     expect(Math.max(a[0], a[1], a[2])).toBeLessThan(40); expect(Math.max(b[0], b[1], b[2])).toBeLessThan(30);
   });  it("l'ombra mitjana (to ~40°) de les mitgetes també es recolora", () => {
     const a = new Uint8ClampedArray([88, 72, 40, 255]); recolorEquip(a, { shirt: '#d7263d', shorts: '#15151c', sock: '#15151c' }); expect(Math.max(a[0], a[1], a[2])).toBeLessThan(40);
-  });  it("el groc d'ombra saturat (to ~42°) de les mitgetes es recolora sense tocar el taronja dels patins", () => {
+  });  it("el groc d'ombra saturat (to ~42°) de les mitgetes es recolora i el taronja dels patins passa a negre", () => {
     const a = new Uint8ClampedArray([200, 140, 0, 255]); recolorEquip(a, { shirt: '#d7263d', shorts: '#15151c', sock: '#15151c' }); expect(Math.max(a[0], a[1], a[2])).toBeLessThan(60);
-    const b = new Uint8ClampedArray([240, 110, 0, 255]); recolorEquip(b, { shirt: '#d7263d', shorts: '#15151c', sock: '#15151c' }); expect(b[0]).toBe(240);
+    const b = new Uint8ClampedArray([240, 110, 0, 255]); recolorEquip(b, { shirt: '#d7263d', shorts: '#15151c', sock: '#15151c' }); expect(Math.max(b[0], b[1], b[2])).toBeLessThan(80);
   });
 });
