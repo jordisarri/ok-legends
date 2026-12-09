@@ -3,7 +3,7 @@
 // visor superior (quadres de manga), el radar o el menú/narrador a baix i els efectes de juice.
 // També gestiona la pausa, el descans i la pantalla final com a capes damunt del joc.
 import * as Phaser from 'phaser';
-import { W, H, COL, estilText, rebot, seg, clampN, posaCamera } from '../ui/Estil';
+import { W, H, COL, PAL, estilText, estilUI, rebot, seg, clampN, posaCamera, panellTallat, franja, franjaDegradat, barreja, surt } from '../ui/Estil';
 import { state } from '../core/rt';
 import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista, sacadaOficial, canviaControl } from '../core/MatchEngine';
 import { obreMenuAccio, accioPossible, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancelaEleccio } from '../core/MenuModels';
@@ -31,7 +31,7 @@ export class MatchScene extends Phaser.Scene {
   private acc = 0;
   private ovl: '' | 'pause' | 'halftime' | 'results' = '';
   private ovG!: Phaser.GameObjects.Graphics; private ovT: Phaser.GameObjects.Text[] = [];
-  private ovT0 = 0;
+  private ovT0 = 0; private ovTit!: Phaser.GameObjects.Text;
   private joystick!: Joystick;
   private bullyG!: Phaser.GameObjects.Graphics; private bullyT!: Phaser.GameObjects.Text;
   /** Cert si el dit actual ha començat sobre un botó (llavors no és joystick). */
@@ -47,7 +47,8 @@ export class MatchScene extends Phaser.Scene {
     this.juice = new Juice(this); (this.top as any).juice = this.juice;
     this.bottom = new BottomRadarView(this); this.menu = new TacticalMenu(this); this.narr = new Narrator(this);
     this.ovG = this.add.graphics().setDepth(1000);
-    for (let i = 0; i < 9; i++) this.ovT.push(this.add.text(FX0 + W / 2, 0, '', estilText(8)).setOrigin(0.5).setDepth(1010));
+    for (let i = 0; i < 14; i++) this.ovT.push(this.add.text(FX0 + W / 2, 0, '', estilUI(13)).setOrigin(0.5).setDepth(1010));
+    this.ovTit = this.add.text(FX0 + W / 2, 0, '', estilText(20, COL.blanc, { fontSize: '46px', strokeThickness: 6 })).setOrigin(0.5).setDepth(1010);
     this.ovG.setPosition(FX0, 0);
     this.joystick = new Joystick(this);
     this.bullyG = this.add.graphics().setDepth(950); this.bullyT = this.add.text(W / 2, 506, '', estilText(22)).setOrigin(0.5).setDepth(960);
@@ -149,19 +150,52 @@ export class MatchScene extends Phaser.Scene {
   private dibuixaCapa(): void {
     const g = this.ovG; g.clear(); const t = this.ovT;
     for (const x of t) x.setText('');
+    this.ovTit.setText('');
     if (!this.ovl) return;
-    g.fillStyle(0x000000, 0.72); g.fillRect(0, 0, W, H);
-    const k = rebot(seg(state.t - this.ovT0, 0, 0.3)), put = (i: number, s: string, y: number, col: string, esc = 1) => t[i].setText(s).setPosition(FX0 + W / 2, y).setColor(col).setScale(esc);
-    if (this.ovl === 'pause') { put(0, T.paused.toUpperCase(), 280, COL.blanc, 2 * k); put(1, T.resume, 340, COL.groc); }
-    else if (this.ovl === 'halftime') {
-      put(0, T.halftimeTitle, 200, COL.blau, 2 * k); put(1, `${state.teams[0].name.toUpperCase()}  ${state.score[0]}-${state.score[1]}  ${state.teams[1].name.toUpperCase().slice(0, 12)}`, 270, COL.blanc);
-      put(2, T.halftimeTip, 320, COL.groc); put(3, T.halftimeKey, 420, COL.blanc);
+    const tt = state.t - this.ovT0, ent = surt(seg(tt, 0, 0.28)), dy = Math.round((1 - ent) * 26), kit = (i: number) => parseInt(String(state.teams[i].kit.shirt).replace('#', ''), 16);
+    g.fillGradientStyle(0x000000, 0x000000, 0x050818, 0x050818, 0.82 * ent); g.fillRect(0, 0, W, H);
+    const put = (i: number, s: string, x: number, y: number, col: string, px = 13, ox = 0.5) => t[i].setText(s).setFontSize(px).setOrigin(ox, 0.5).setPosition(FX0 + x, y + dy).setColor(col).setAlpha(ent);
+    const titol = (s: string, y: number, col: string) => this.ovTit.setText(s).setPosition(FX0 + W / 2, y + dy).setColor(col).setScale(rebot(seg(tt, 0, 0.3))).setAlpha(ent);
+    // plaqueta del resultat: noms dels equips amb etiqueta del color de la samarreta i el marcador gran al centre
+    const plaqueta = (y: number): void => {
+      franja(g, 38, y + dy, 284, 62, 0xffffff, 0.9 * ent, 12); franja(g, 40, y + 2 + dy, 280, 58, 0x070b20, ent, 12);
+      franja(g, 40, y + 2 + dy, 8, 58, kit(0), ent, 4); franja(g, 312, y + 2 + dy, 8, 58, kit(1), ent, 4);
+      put(0, state.teams[0].name.toUpperCase().slice(0, 12), 62, y + 14, COL.blanc, 14, 0); put(1, state.teams[1].name.toUpperCase().slice(0, 12), 298, y + 14, COL.blau, 14, 1);
+      put(2, `${String(state.score[0]).padStart(2, '0')}  -  ${String(state.score[1]).padStart(2, '0')}`, W / 2, y + 41, COL.blanc, 30);
+    };
+    // pastilla parpellejant amb la instrucció per continuar
+    const pastilla = (txt: string, y: number, idx: number): void => {
+      const pul = 0.75 + 0.25 * Math.sin(tt * 5), w = 230;
+      franja(g, W / 2 - w / 2, y + dy, w, 30, 0x000000, 0.7 * ent, 8); franja(g, W / 2 - w / 2 + 2, y + 2 + dy, w - 4, 26, 0x1a2658, ent * pul, 8);
+      g.lineStyle(2, PAL.groc, ent); g.lineBetween(W / 2 - w / 2 + 8, y + dy, W / 2 + w / 2, y + dy); g.lineBetween(W / 2 - w / 2, y + 30 + dy, W / 2 + w / 2 - 8, y + 30 + dy);
+      put(idx, txt, W / 2, y + 15, COL.groc, 13);
+    };
+    if (this.ovl === 'pause') {
+      panellTallat(g, 40, 240 + dy, 280, 150, { accent: PAL.blau, cut: 12, alfa: ent });
+      titol(T.paused.toUpperCase(), 292, COL.blanc); pastilla(T.resume, 330, 3);
+    } else if (this.ovl === 'halftime') {
+      panellTallat(g, 24, 130 + dy, 312, 360, { accent: PAL.blau, cut: 14, alfa: ent });
+      franjaDegradat(g, 34, 142 + dy, 292, 56, barreja(PAL.blau, 0x000000, 0.55), 0x0a1030, 0.9 * ent, 14);
+      titol(T.halftimeTitle, 172, COL.blau); plaqueta(214);
+      franja(g, 52, 300 + dy, 256, 2, PAL.groc, 0.8 * ent, 2);
+      put(3, T.halftimeTip, W / 2, 348, COL.groc, 15); t[3].setWordWrapWidth(250).setAlign('center');
+      pastilla(T.halftimeKey, 420, 4);
     } else {
-      const gn = state.gained, col = gn === 'victoria' ? COL.verd : gn === 'derrota' ? COL.roig : COL.groc;
-      put(0, T.fin[gn], 150, col, 2 * k); put(1, `${state.teams[0].name.toUpperCase()}  ${state.score[0]}-${state.score[1]}  ${state.teams[1].name.toUpperCase().slice(0, 12)}`, 210, COL.blanc);
+      const gn = state.gained, cc = gn === 'victoria' ? PAL.verd : gn === 'derrota' ? PAL.roig : PAL.groc, col = gn === 'victoria' ? COL.verd : gn === 'derrota' ? COL.roig : COL.groc;
+      panellTallat(g, 24, 70 + dy, 312, 470, { accent: cc, cut: 14, alfa: ent });
+      franjaDegradat(g, 34, 82 + dy, 292, 64, barreja(cc, 0x000000, 0.5), 0x0a1030, 0.9 * ent, 14);
+      titol(T.fin[gn], 116, col); plaqueta(168);
       const e = state.stats;
-      [[T.stats.xuts, e.xuts], [T.stats.duels, e.duelsGuanyats], [T.stats.robades, e.robades]].forEach(([n, v]: any, i: number) => put(2 + i, `${v[0]}   ${String(n).toUpperCase()}   ${v[1]}`, 270 + i * 22, COL.gris));
-      put(5, T.endKey, 400, COL.blanc);
+      [[T.stats.xuts, e.xuts], [T.stats.duels, e.duelsGuanyats], [T.stats.robades, e.robades]].forEach(([n, v]: any, i: number) => {
+        const y = 270 + i * 62, tot = Math.max(1, v[0] + v[1]), fa = v[0] / tot, bx = 52, bw = 256, win0 = v[0] > v[1], win1 = v[1] > v[0];
+        put(3 + i, String(n).toUpperCase(), W / 2, y, COL.gris, 12);
+        put(6 + i * 2, String(v[0]), 52, y + 24, win0 ? COL.blanc : COL.gris, 22, 0); put(7 + i * 2, String(v[1]), 308, y + 24, win1 ? COL.blau : COL.gris, 22, 1);
+        // barra comparativa: el tros de l'usuari (color de samarreta) contra el del rival, amb un tall inclinat al mig
+        const xm = bx + bw * fa, yy = y + 36 + dy;
+        g.fillStyle(0x000000, 0.6 * ent); g.fillRect(bx, yy, bw, 8);
+        franja(g, bx, yy, Math.max(0, xm - bx), 8, kit(0), ent * (win0 ? 1 : 0.55), 4); franja(g, xm + 5, yy, Math.max(0, bx + bw - xm - 5), 8, kit(1), ent * (win1 ? 1 : 0.55), 4);
+      });
+      pastilla(T.endKey, 486, 12);
     }
   }
 
