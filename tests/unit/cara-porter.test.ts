@@ -43,17 +43,13 @@ describe('cara a cara amb el porter', () => {
     const p = plansXut(d).map(q => q.pla); expect(p).toContain('aixeca'); expect(p).not.toContain('cos');
     expect(ACT.d_marcatge.cost).toBe(0);
   });
-  it("regat guanyat al porter: surt un xut automàtic que és gol amb la probabilitat configurada", () => {
-    const prob = (p: number): number => {
-      let gols = 0; const N = 200;
-      for (let i = 0; i < N; i++) {
-        const { c, pt } = davantPorter(2.5); pt.x = 10; pt.y = 0.8; CONFIG.regat_porter_gol.value = p; setSeed(i + 11);
-        const d: any = { kind: 'dribble', att: c, def: pt, atkAct: 'regat', defAct: 'k_bloca', special: 'cara', phase: 1, win: true };
-        aplicaEspecial(d); if (state.cine.d.kind !== 'shot') throw new Error('no és un xut'); if (state.cine.d.res === 'goal') gols++;
-      }
-      return gols / N;
-    };
-    expect(prob(1)).toBe(1); expect(prob(0)).toBeLessThan(0.5);
-    const m = prob(0.7); expect(m).toBeGreaterThan(0.55); expect(m).toBeLessThan(0.85);
+  it("regat guanyat al porter: surt un xut automàtic a porta buida (gol segur, sense plans del porter)", () => {
+    for (let i = 0; i < 50; i++) {
+      const { c, pt } = davantPorter(2.5); pt.x = 10; pt.y = 0.8; setSeed(i + 11);
+      const d: any = { kind: 'dribble', att: c, def: pt, atkAct: 'regat', defAct: 'k_bloca', special: 'cara', phase: 1, win: true };
+      aplicaEspecial(d); const q = state.cine.d;
+      expect(q.kind).toBe('shot'); expect(q.res).toBe('goal'); expect(q.portaBuida).toBe(true);
+      expect(q.plans.some((x: any) => x.pla === 'porter' || x.pla === 'porter_cara')).toBe(false);
+    }
   });
 });

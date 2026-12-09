@@ -714,11 +714,10 @@ export function iniciaEspecial(tipus: string, equip: number) {
  */
 function xutAutoPorter(d: Duel): void {
   const att = d.att;
-  d.kind = 'shot'; d.atkAct = 'x_ras'; d.special = null; d.phase = 2; d.foul = false; d.def = porterDe(1 - att.team); d.defAct = 'k_bloca'; d.win = false;
+  d.kind = 'shot'; d.atkAct = 'x_ras'; d.special = null; d.phase = 2; d.foul = false; d.def = porterDe(1 - att.team); d.defAct = 'k_bloca'; d.win = false; d.portaBuida = true;   // porter superat: el xut va a porta buida
   att.y = clamp(att.y + avant(att.team) * 2, 1.5, 38.5);
   llancaJugada(d, (q: Duel) => {
-    if (rng() < tune.regat_porter_gol) { q.res = 'goal'; q.win = true; q.pal = false; q.bully = false; q.parada = null; q.alcada = null; q.reflexos = false; }
-    else if (q.res === 'goal') { q.res = 'save'; q.win = false; q.bully = false; q.alcada = alcadaXut('x_ras'); q.parada = 'cama'; q.reflexos = true; }
+    q.res = 'goal'; q.win = true; q.pal = false; q.bully = false; q.parada = null; q.alcada = null; q.reflexos = false;   // porta buida: gol segur, el porter no torna a aparèixer
     q.clauRes = clauResultat(q);
   });
 }

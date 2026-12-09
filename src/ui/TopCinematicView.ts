@@ -654,7 +654,7 @@ export class TopCinematicView {
     else if (d.pal) { tx = CX + side * GW / 2; ty = GB - GH * (alt ? 0.75 : 0.35); }
     else { tx = CX + side * GW * 0.36; ty = GB - GH * (alt ? 0.8 : 0.2); }                    // gol: al racó que el porter deixa lliure
     const porter = (u: number): void => {
-      if (!def) return;
+      if (!def || d.portaBuida) return;
       const shuffle = b <= 1 && !davant ? Math.sin(t * 3) * 4 : 0, ue = ease(seg(u, 0.1, 0.75));
       const treu = !fora && u > 0.55, x = lerp(CX, xk, ue) + shuffle, mira = salva ? side : -side;
       const salt = !fora ? Math.sin(Math.PI * seg(u, 0.4, 0.75)) : 0;   // pas intermedi entre ajupit i parada: s'inclina cap al costat i fa un petit salt
@@ -1118,7 +1118,7 @@ export class TopCinematicView {
     // ---- escena de la porteria i el porter (un sol tall): la pilota hi entra des del costat per on ha sortit
     this.pista(0); this.porteriaObliqua();
     const porter = (u: number): void => {
-      if (!def) return;
+      if (!def || d.portaBuida) return;
       const treu = !fora && u > 0.55, x = lerp(kx, xk, ease(seg(u, 0.05, 0.75)));
       const salt = !fora ? Math.sin(Math.PI * seg(u, 0.4, 0.75)) : 0;   // pas intermedi entre ajupit i parada: s'inclina i fa un petit salt
       this.spn('por', def, treu ? poseK : poseB, x, ky - salt * 5, ks, -1, { fixa: true, angle: salt * -8 * (treu ? 0.4 : 1) });

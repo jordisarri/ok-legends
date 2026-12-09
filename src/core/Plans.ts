@@ -45,7 +45,7 @@ function rivalDeCampProper(p: Jugador): Jugador | null {
 function teDefensor(d: Duel): boolean { return !!d.def && !d.def.keeper && !!d.defAct && (ACT[d.defAct]?.kind === 'def' || String(d.defAct).startsWith('d_')); }
 /** Treu de la llista els plans condicionals que aquesta jugada no necessita. */
 function filtra(llista: Pla[], d: Duel): Pla[] {
-  return llista.filter(q => q.pla === 'defensor' || q.pla === 'camp' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : q.pla === 'xarxa' ? d.res === 'goal' : true);
+  return llista.filter(q => q.pla === 'defensor' || q.pla === 'camp' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : q.pla === 'xarxa' ? d.res === 'goal' : (q.pla === 'porter' || q.pla === 'porter_cara') ? !d.portaBuida : true);   // porta buida: el porter ja ha estat superat i no surt
 }
 
 /**
