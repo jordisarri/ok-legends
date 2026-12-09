@@ -16,7 +16,7 @@ import { TacticalMenu } from '../ui/TacticalMenu';
 import { Narrator } from '../ui/Narrator';
 import { Hud } from '../ui/Hud';
 import { Juice } from '../ui/Juice';
-import { so, silenci } from '../ui/Sfx';
+import { so, silenci, musicaEscena, musicaPas } from '../ui/Sfx';
 import { enganxaPunter, suprimeClic, taps, ptr, down, hit, pressed, clics, joy } from '../input';
 import { Joystick } from '../ui/Joystick';
 import { escena } from '../escena';
@@ -147,6 +147,10 @@ export class MatchScene extends Phaser.Scene {
   private dibuixa(dt: number): void {
     const s = state, m = s.mode, cine = m === 'CINEMATICA' ? s.cine : null;
     this.top.actualitza();
+    { // música: tens als últims 15 s, un xut o cara a cara a punt o una cinemàtica de gol; si no, el tema del partit
+      const gol = state.mode === 'CINEMATICA' && state.cine?.kind === 'goal', tens = (!state.golden && state.clock <= 15) || (state.mode === 'DUEL' && (state.duel?.kind === 'shot' || state.duel?.special));
+      musicaEscena(gol ? 'gol' : tens ? 'perill' : 'partit'); musicaPas();
+    }
     this.hud.actualitza(dt);
     this.bottom.mostra((TSUBASA && m === 'CINEMATICA') || m === 'PATINATGE' && !this.ovl || (this.ovl !== '' && m === 'PATINATGE') || !!s.eligeixCompany);
     this.bottom.dibuixa(0);

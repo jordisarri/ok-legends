@@ -324,7 +324,7 @@ export class TopCinematicView {
       const grans: [any, number][] = [[d.def, 262]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
       grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) < this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
     } else if (d.kind === 'shot' && d.def && d.def.keeper && d.att.team === 1) { // el rival xuta i l'usuari decideix com para: primer pla de la cara del porter (el menú porta el seu nom), no del xutador
-      this.bandaCara(d.def, 0.85 + 0.05 * Math.sin(t * 2), PAL.caraPorter, this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]);
+      this.bandaCara(d.def, 0.85 + 0.05 * Math.sin(t * 2), this.colorEquip(d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]);
     } else { // xut: només el xutador, en contrapicat (sense porteria: surt de l'escena)
       this.camN(-7, 1.3, 150, 215 + Math.sin(t * 2) * 2);
       this.spn('att', d.att, 'idle', 120, 326, 3.8, 1); { const t = this.punta('idle', 120, 326, 3.8); this.bn(t.x, t.y, 3); }
@@ -829,9 +829,14 @@ export class TopCinematicView {
     S.text('nom', String(jug.name).toUpperCase(), W / 2, Y1 - 17, 16, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)) });
   }
   /** Pla de la cara del xutador (franja vermella). */
-  private plaCara(c: any, p: number): void { this.bandaCara(c.d.att, p, PAL.caraXutador, this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9); }
+  /** Color de la franja de cara d'un jugador: la samarreta del seu equip una mica fosca (vinyeta amb els colors de l'equip); si no es pot llegir, `reserva`. */
+  private colorEquip(jug: any, reserva: number): number {
+    const h = String(this.kit(jug)?.shirt ?? ''), m = /^#?([0-9a-f]{6})$/i.exec(h); if (!m) return reserva;
+    const n = parseInt(m[1], 16), f = 0.72; return (Math.round(((n >> 16) & 255) * f) << 16) | (Math.round(((n >> 8) & 255) * f) << 8) | Math.round((n & 255) * f);
+  }
+  private plaCara(c: any, p: number): void { this.bandaCara(c.d.att, p, this.colorEquip(c.d.att, PAL.caraXutador), this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9); }
   /** Pla de la cara del porter, abans que es llanci (franja blava): primer pla de cara, ajupit i tens. */
-  private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, PAL.caraPorter, this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]); }
+  private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, this.colorEquip(c.d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]); }
   /**
    * Pla del gol: primer pla de la xarxa i la pilota negra (illustracions manga `xarxa_front`, `xarxa_front2` i `xarxa_lat`); a cada gol en surt una de les tres a l'atzar. La pilota gira
    * (taques i reflexos que rodolen sobre l'esfera) i la imatge vibra amb l'impacte i s'apropa a poc a poc. `p` > 1 (el pla del resultat) manté la imatge i el gir.

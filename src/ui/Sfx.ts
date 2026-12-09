@@ -47,3 +47,39 @@ const SONS: Record<string, () => void> = {
 };
 /** Reprodueix un efecte pel seu nom. */
 export function so(nom: string): void { if (ac && !mut) SONS[nom]?.(); }
+
+// ---------------------------------------------------------------- música (sintetitzada, en bucle)
+/**
+ * Música de fons sintetitzada: baix i arpegi en bucle que canvien segons el moment (`partit` tranquil, `perill` ràpid i tens als últims segons
+ * o amb un xut a punt, `gol` fanfàrria curta). El volum és `musica_volum` (0 la desactiva) i la tecla M la silencia amb la resta de sons.
+ */
+type Escena = 'partit' | 'perill' | 'gol';
+let musica: { escena: Escena; pas: number; prox: number } | null = null;
+const NOTES: Record<Escena, { bpm: number; arp: number[]; baix: number[] }> = {
+  partit: { bpm: 104, arp: [0, 7, 12, 7, 3, 10, 15, 10], baix: [0, 0, 5, 3] },
+  perill: { bpm: 142, arp: [0, 3, 7, 3, 0, 3, 8, 3], baix: [0, 0, -2, -2] },
+  gol:    { bpm: 132, arp: [0, 4, 7, 12, 7, 12, 16, 19], baix: [0, 5, 7, 12] },
+};
+const freq = (semis: number, base = 196): number => base * Math.pow(2, semis / 12);
+function nota(f: number, t: number, dur: number, tipus: OscillatorType, vol: number): void {
+  if (!ac || !out) return;
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = tipus; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.02);
+}
+/** Canvia l'escena musical (`null` l'atura). Cal cridar-ho cada fotograma amb l'escena actual: només reinicia el bucle si canvia. */
+export function musicaEscena(escena: Escena | null): void {
+  if (!escena || tune.musica_volum <= 0) { musica = null; return; }
+  if (!musica || musica.escena !== escena) musica = { escena, pas: 0, prox: ac ? ac.currentTime + 0.05 : 0 };
+}
+/** Programa les notes que toquen (cridar a cada fotograma): fa sonar un pas de 8è cada cop que passa el seu moment, amb un petit marge d'antelació. */
+export function musicaPas(): void {
+  if (!ac || !out || mut || !musica) return;
+  const m = musica, P = NOTES[m.escena], dur = 60 / P.bpm / 2, v = tune.musica_volum * 0.05;
+  while (m.prox < ac.currentTime + 0.25) {
+    const i = m.pas % P.arp.length, b = P.baix[Math.floor(m.pas / 4) % P.baix.length];
+    nota(freq(P.arp[i] + b, 392), m.prox, dur * 0.9, 'triangle', v);
+    if (i % 4 === 0) nota(freq(b, 98), m.prox, dur * 3.6, 'sine', v * 2.2);
+    m.prox += dur; m.pas++;
+  }
+}
