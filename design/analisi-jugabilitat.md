@@ -126,3 +126,19 @@ El que cal canviar abans de créixer més:
 | 5 | Ordres serialitzables i estat per instància (5) | Abans d'afegir història o PvP |
 
 Cada fase s'ha de provar jugant abans de passar a la següent.
+
+---
+
+## Estat d'implementació
+
+| Fase | Estat | On és |
+|---|---|---|
+| Patinatge sol (inèrcia, lliscada, embranzida, sense menús sense rival) | Fet | `MatchEngine.actualitzaRitme`, `config.json` (`ritme_*`, `patina_*`) |
+| Xut tallat per un jugador de camp | Fet | `DuelResolver.resolBloqueigXut`, `MenuModels.menuBloqueigXut`, pla `bloca` |
+| 1. Ritme, lectura del rival, pronòstic, accions situacionals | Fet | `data/plans.json`, `llegeixRival`, `probExit`, `jugadesDe` |
+| 2. Paret, passa i remata, combinacions amb nom | Fet | `data/accions.json` (`paret`, `p_remat`, `combo_*`), `rematadaDePrimera` |
+| 3. Esperit d'equip, 2 tècniques per jugador, arquetips i estils | Fet | `sumaEsperit`, `data/equips.json` |
+| 4. Vinyetes amb colors d'equip, guia d'art, música | Fet (primera passada) | `design/guia-art-vinyetes.md`, `Sfx.musicaEscena` |
+| 5. Comandes serialitzables i equips com a dades | Fet | `src/core/Commands.ts`, `data/equips.json` |
+| 5. Estat per instància (sense `state`/`tune`/`rng` globals) | **Pendent** | cal per a PvP amb dos partits simultanis; la repetició per llavor + comandes ja és determinista |
+| 4. Més vinyetes (panells VS, pan/zoom en imatges fixes) i música pròpia | Pendent | |

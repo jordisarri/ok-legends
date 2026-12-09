@@ -446,7 +446,7 @@ export function atacantDecideix(d: Duel) {
     d.def = porterDe(1 - att.team);
     // un rival de camp enmig del xutador i la porteria pot desviar el xut o quedar-se la pilota abans que arribi al porter
     d.blocador = d.special ? null : rivalALiniaDeXut(att, tune.bloc_xut_radi); d.blocat = null; d.blocadorFalla = null;
-    if (d.blocador && d.blocador.team === 0) { empenyMenu(menuBloqueigXut(d)); return; }   // és de l'usuari: tria què intenta
+    if (d.blocador && d.blocador.team === 0) { d.esperant = 'bloqueig'; empenyMenu(menuBloqueigXut(d)); return; }   // és de l'usuari: tria què intenta
     if (d.blocador) resolBloqueigXut(d, triaBloqueigIA(d, d.blocador));
   }
   else if (A.kind === 'pass' && d.target && !A.wall) { // la passada es pot tallar mentre viatja per la pista (com a Tsubasa); la paret es juga contra qui et marca
@@ -477,7 +477,7 @@ export function continuaDefensa(d: Duel) {
 }
 /** L'usuari ha triat què fa el seu jugador de la línia de xut: 'desvia', 'queda' o 'deixa' (no s'hi posa i ho deixa al porter). */
 export function blocadorDecideix(d: Duel, mode: 'desvia' | 'queda' | 'deixa') {
-  state.menu.stack = [];
+  state.menu.stack = []; d.esperant = null;
   if (mode === 'deixa') d.blocador = null; else resolBloqueigXut(d, mode);
   continuaDefensa(d);
 }
