@@ -8,7 +8,7 @@ import { rng, state, tune } from './rt';
 
 /** Tipus de pla que sap dibuixar el visor superior. */
 export type TipusPla =
-  | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'bloca' | 'insert_bota' | 'sorpresa' | 'cel' | 'porter_cara' | 'porter' | 'xarxa'   // xut (xarxa: només si és gol, la pilota entra a la xarxa en primer pla)
+  | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'bloca' | 'insert_bota' | 'sorpresa' | 'cel' | 'porter_cara' | 'porter' | 'xarxa' | 'cama' | 'ull_porter'   // xut (xarxa: només si és gol, la pilota entra a la xarxa en primer pla; cama: contrapicat de la cama que arma el xut; ull_porter: primer pla dels ulls del porter, només si hi ha porter)
   | 'busca' | 'passa' | 'cel_passada' | 'camp' | 'vol'                // passada (camp = vista de dalt amb la graderia inclinada)
   | 'pilota_busca' | 'pilota_disputa'                                // pilota solta o passada rival en vol
   | 'avanca' | 'troba' | 'estrelles' | 'jugada'                     // regat
@@ -24,8 +24,10 @@ export interface Pla { pla: TipusPla; dur: number; narra: ClauNarra }
 /** Cert si l'acció és especial (colp amb nom o xut potent): el cos va sobre línies de velocitat o estrelles i la jugada dura més. */
 export function xutEspecial(d: Duel): boolean { const A = ACT[d.atkAct]; return !!A && (!!A.sig || (A.base || d.atkAct) === 'x_slap'); }
 
+/** Plans de tall ràpid (talls de 0,3 s: no porten cap frase i només són una imatge); la resta dura com a mínim `plans_min_s`. */
+const PLANS_FLASH: TipusPla[] = ['cama', 'ull_porter'];
 /** Aplica el ritme global (`plans_ritme`, config.json) a un guió; cap pla dura menys de `plans_min_s` (perquè la frase es pugui llegir) i un ritme invàlid (NaN, 0) val 1: una durada NaN deixaria la cinemàtica esperant un clic. */
-function escala(guio: Pla[]): Pla[] { const r = tune.plans_ritme, k = Number.isFinite(r) && r > 0 ? r : 1, min = Number.isFinite(tune.plans_min_s) ? tune.plans_min_s : 0.5; return guio.map(p => ({ pla: p.pla, dur: Math.max(min, p.dur * k), narra: p.narra })); }
+function escala(guio: Pla[]): Pla[] { const r = tune.plans_ritme, k = Number.isFinite(r) && r > 0 ? r : 1, min = Number.isFinite(tune.plans_min_s) ? tune.plans_min_s : 0.5; return guio.map(p => ({ pla: p.pla, dur: Math.max(PLANS_FLASH.includes(p.pla) ? 0.3 : min, p.dur * k), narra: p.narra })); }
 
 /**
  * Cert el primer cop que aquesta tècnica es veu al partit (i l'apunta a `state.vistes`): llavors té la cinemàtica llarga; les repeticions, la curta.
@@ -58,7 +60,9 @@ export function plansXut(d: Duel): Pla[] {
   d.noArriba = d.blocadorFalla || (esp ? rivalDeCampProper(d.att) : null);   // qui ha intentat tallar-lo i ha fallat, o (xut especial) el rival de la vora
   if (d.res === 'goal') d.xarxaVar = (['front', 'front2', 'lat'] as const)[Math.floor(rng() * 3)];   // el pla de la xarxa del gol: una de les dues il·lustracions, a l'atzar (amb la llavor del joc)
   const llista = filtra((esp ? (primerCop(d) ? dades.xut.especial : dades.xut.especial_curt) : dades.xut.normal) as Pla[], d);
-  if (d.atkAct === 'x_aixeca') return escala(llista.map(q => q.pla === 'cos' ? { ...q, pla: 'aixeca' as const, dur: q.dur + 0.9 } : q));   // «aixeca i pica»: el pla del cos és la seva pròpia animació
+  const sensePorter = (q: Pla): boolean => q.pla !== 'ull_porter' || !d.portaBuida;   // els ulls del porter només si el porter hi és
+  for (let i = llista.length - 1; i >= 0; i--) if (!sensePorter(llista[i])) llista.splice(i, 1);
+  if (d.atkAct === 'x_aixeca') return escala(llista.filter(q => q.pla !== 'cama').map(q => q.pla === 'cos' ? { ...q, pla: 'aixeca' as const, dur: q.dur + 0.9 } : q));   // «aixeca i pica»: el pla del cos és la seva pròpia animació
   return escala(llista);
 }
 /** Plans d'una passada: busca el company, passa, (el defensor que respon,) el cel, el vol (on el defensor pot tallar) i el resultat. */

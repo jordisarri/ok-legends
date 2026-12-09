@@ -14,7 +14,7 @@ describe('plans del xut', () => {
   it('un xut normal és curt: el cos, el cop, el cel, el porter i el resultat (menys de 6,5 s amb gol)', () => {
     const g = plansXut(xut('x_ras')), p = g.map(q => q.pla);
     expect(p[p.length - 1]).toBe('resultat'); expect(duradaTotal(g)).toBeLessThan(6.5);
-    expect(p).toEqual(['cos', 'insert_bota', 'sorpresa', 'cel', 'porter', 'xarxa', 'resultat']);
+    expect(p).toEqual(['cos', 'cama', 'ull_porter', 'insert_bota', 'sorpresa', 'cel', 'porter', 'xarxa', 'resultat']);
   });
   it('un xut especial dura més que un de normal i el cos hi dura més', () => {
     setSeed(1); nouPartit(); const n = plansXut(xut('x_ras')), e = plansXut(xut('x_slap'));
@@ -34,7 +34,8 @@ describe('plans del xut', () => {
     setSeed(1); nouPartit(); const d = xut('x_ras', 'goal'); d.plans = plansXut(d);
     const frases = guio(d);
     expect(frases).toHaveLength(d.plans.length); expect(nombreBeats(d)).toBe(d.plans.length);
-    expect(frases[0]).toContain('Arnau'); expect(frases[1]).toBe(''); expect(frases[2]).toBe(''); expect(frases[4]).toContain('Adam');   // porter: «Adam respon…»
+    const ip = d.plans.findIndex((q: any) => q.pla === 'porter');
+    expect(frases[0]).toContain('Arnau'); expect(frases[1]).toBe(''); expect(frases[2]).toBe(''); expect(frases[ip]).toContain('Adam');   // porter: «Adam respon…»
     expect(frases[frases.length - 1]).toContain('GOOOL');
     expect(state.teams).toBeDefined();
   });
@@ -57,7 +58,7 @@ describe('plans de la passada i del regat', () => {
     expect(segon.map(q => q.pla)).toEqual(['troba', 'estrelles', 'jugada', 'resultat']); expect(duradaTotal(segon)).toBeLessThan(duradaTotal(primer));
   });
   it("plansJugada tria el guió pel tipus de jugada i torna null si l'interruptor és a 0", () => {
-    expect(plansJugada(xut('x_ras'))!.length).toBe(7); expect(plansJugada(passada())!.length).toBe(4);
+    expect(plansJugada(xut('x_ras'))!.length).toBe(9); expect(plansJugada(passada())!.length).toBe(4);
     const v = CONFIG.plans_passada.value; CONFIG.plans_passada.value = 0;
     try { expect(plansJugada(passada())).toBeNull(); } finally { CONFIG.plans_passada.value = v; }
   });
@@ -92,7 +93,7 @@ describe("plans del defensor, del xut especial i de l'àrbitre", () => {
   it('un xut especial amb un rival de camp a prop té el pla no_arriba (i el porter no el fa sortir mai com a defensor)', () => {
     const d = jugadaReal('x_slap', 'k_bloca'); d.def = state.players.find((p: any) => p.team === 1 && p.keeper)!; d.att.x = 10; d.att.y = 12; Object.assign(state.players.find((p: any) => p.team === 1 && !p.keeper)!, { x: 12, y: 12 });
     const p = plansXut(d).map(q => q.pla);
-    expect(p).toEqual(['cara', 'cos', 'no_arriba', 'porter_cara', 'insert_bota', 'sorpresa', 'cel', 'porter', 'resultat']);
+    expect(p).toEqual(['cara', 'cos', 'cama', 'no_arriba', 'porter_cara', 'ull_porter', 'insert_bota', 'sorpresa', 'cel', 'porter', 'resultat']);
     expect(d.noArriba).toBeTruthy(); expect(d.noArriba.keeper).toBeFalsy();
     expect(plansXut(jugadaReal('x_ras', 'k_bloca')).map(q => q.pla)).not.toContain('no_arriba');
   });
@@ -138,7 +139,7 @@ describe('plans de la pilota solta i de la vista de dalt', () => {
 describe('robustesa dels plans', () => {
   it('un ritme invàlid (NaN o 0) no deixa durades NaN i cap pla baixa del mínim', () => {
     const v = CONFIG.plans_ritme.value;
-    try { for (const r of [NaN, 0, -1]) { CONFIG.plans_ritme.value = r; for (const q of plansXut(xut('x_ras'))) { expect(Number.isFinite(q.dur)).toBe(true); expect(q.dur).toBeGreaterThanOrEqual(CONFIG.plans_min_s.value); } } }
+    try { for (const r of [NaN, 0, -1]) { CONFIG.plans_ritme.value = r; for (const q of plansXut(xut('x_ras'))) { expect(Number.isFinite(q.dur)).toBe(true); expect(q.dur).toBeGreaterThanOrEqual(['cama', 'ull_porter'].includes(q.pla) ? 0.3 : CONFIG.plans_min_s.value); } } }
     finally { CONFIG.plans_ritme.value = v; }
   });
   it('un xut especial sense cap rival de camp a prop no té el pla no_arriba', () => {

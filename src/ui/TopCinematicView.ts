@@ -28,6 +28,8 @@ import { aspecteJugador } from './Cares';
 import { puntaEstic, PX, BASE, texturaExpressio } from './Sprites';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
+import { Z } from './Estil';
+import { tint, lent, liniesDir, liniesRadials, vinyeta, barresInclinades, escombratge, flaixContrast, estela, copDeZoom, type CamPla } from './CamPlans';
 
 const BOOST_VEL = 2.8;                                  // multiplicador del desplaçament visual del terra i el fons en patinar (sensació de velocitat)
 const S_M = 26;                                        // píxels per metre a la vista lateral
@@ -185,11 +187,30 @@ export class TopCinematicView {
   actualitza(): void {
     const S = this.S, off = this.juice?.off ?? { x: 0, y: 0 };
     this.dt = this.ultT < 0 ? 0 : Math.max(0, Math.min(0.1, state.t - this.ultT)); this.ultT = state.t; this.ofY = 0;
-    S.comenca();
+    S.comenca(); this.camPla = null;
     if (state.mode === 'CINEMATICA' && state.cine) this.cine(state.cine);
     else if (state.mode === 'DUEL' && state.duel && state.duel.att) this.duel();
     else this.patinatge();
     S.mou(off.x, off.y);
+    if (this.camPla) { const c = this.camPla; S.cam.setZoom(Z * c.zoom); S.cam.setRotation(c.roll * Math.PI / 180); S.cam.setScroll(S.ox + S.w / 2 + c.dx + off.x - S.w * Z / 2, S.h / 2 + c.dy + off.y - S.h * Z / 2); }   // càmera de cinema dels plans de xut i de gol (PanelSlot.camera() no fa res a l'aspecte Tsubasa)
+  }
+  /** Càmera de cinema del pla en curs (gir, ampliació i punt de mira), o `null`; s'aplica al final de `actualitza()`. Es reinicia a cada fotograma. */
+  private camPla: CamPla | null = null;
+  /** Posa la càmera de cinema mirant al punt (`fx`,`fy`) del visor amb `zoom` i `roll` (graus); amb `this.dir` el gir s'emmiralla per a l'equip que ataca cap a l'esquerra. */
+  private camCine(zoom: number, roll: number, fx = W / 2, fy = TOP_H / 2): void {
+    const mx = (W / 2) * (1 - 1 / Math.max(1, zoom)), my = (TOP_H / 2) * (1 - 1 / Math.max(1, zoom));   // el punt de mira no pot sortir del que cobreix el zoom
+    this.camPla = { roll: roll * this.dir, zoom, dx: Math.max(-mx, Math.min(mx, fx - W / 2)), dy: Math.max(-my, Math.min(my, fy - TOP_H / 2)) };
+  }
+  /** Fons abstracte de velocitat amb el color de l'equip: base fosca, banda més clara en diagonal, ratlles dirigides (angle `ang`, radians) i, si es vol, línies radials al punt de mira. */
+  private fonsVel(color: number, ang: number, v: number, o: { fx?: number; fy?: number; radials?: boolean; n?: number; a?: number } = {}): void {
+    const S = this.S, g = S.gBack, ox = S.ox, t = state.t, dx = Math.cos(ang), dy = Math.sin(ang), nx = -dy, ny = dx, cx = o.fx ?? W / 2, cy = o.fy ?? TOP_H / 2, R = 700, B = 70;
+    S.fons('color', { color: tint(color, -0.75) });
+    g.fillStyle(tint(color, -0.55), 1); g.fillRect(ox - 260, -260, W + 520, TOP_H + 520);
+    g.fillStyle(tint(color, -0.28), 1);   // banda més clara paral·lela al moviment
+    g.fillTriangle(ox + cx + dx * R + nx * B, cy + dy * R + ny * B, ox + cx - dx * R + nx * B, cy - dy * R + ny * B, ox + cx - dx * R - nx * B, cy - dy * R - ny * B);
+    g.fillTriangle(ox + cx + dx * R + nx * B, cy + dy * R + ny * B, ox + cx - dx * R - nx * B, cy - dy * R - ny * B, ox + cx + dx * R - nx * B, cy + dy * R - ny * B);
+    if (o.radials) liniesRadials(g, ox, cx, cy, t, { n: 28, r0: 70, col: tint(color, 0.3), a: 0.4 });
+    liniesDir(g, ox, ang, t, { n: o.n ?? 46, cols: [tint(color, 0.45), 0xffffff, tint(color, 0.2)], a: o.a ?? 0.55, vel: v, llarg: 170, gruix: 3, cx, cy });
   }
 
   // ---------------------------------------------------------------- patinatge: l'escena del partit
@@ -773,8 +794,11 @@ export class TopCinematicView {
       else if (pl.pla === 'aixeca') this.plaAixeca(c, p);
       else if (pl.pla === 'insert_bota') this.plaInsert(c, p);
       else if (pl.pla === 'sorpresa') this.plaSorpresa(c, p);
-      else if (pl.pla === 'cel') this.plaCel(c, p);
-      else this.cineXut(c, pl.pla === 'porter' ? 3 : 4, p, 'lateral');
+      else if (pl.pla === 'cama') this.plaCama(c, p);
+      else if (pl.pla === 'ull_porter') this.plaUllPorter(c, p);
+      else if (pl.pla === 'cel') this.plaBolaXut(c, p);
+      else if (pl.pla === 'porter') this.plaPorter(c, p);
+      else this.plaResultatXut(c, p);
     } else if (c.kind === 'pass' && pl.pla === 'resultat' && ACT[c.d.atkAct].wall && c.d.def) { this.cineRegat(c, 3, p);   // paret: el portador rep la tornada i deixa enrere el defensor (o el defensor la talla)
     } else if (c.kind === 'pass') { // busca → passa → cel (la pilota ja vola) → vol (el defensor pot tallar) → resultat; reaprofiten els beats 0-3 de la passada
       if (pl.pla === 'cel_passada') this.plaCel(c, p, 'passada');
@@ -829,21 +853,34 @@ export class TopCinematicView {
     const sub: Record<string, string> = { curt_curta: 'curt_3dies', mitja_3dies: 'mitja_curta', desp_sense: 'desp_3dies', desp_curta: 'desp_3dies' };   // combinacions pendents de dibuixar
     return `${sub[`${h}_${b}`] ?? `${h}_${b}`}_${expr}`;
   }
-  private bandaCara(jug: any, p: number, color: number, pose: string, HX: number, HY: number, expr?: string): void {
-    const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, e = ease(p), Y0 = 36, Y1 = 290, CY = (Y0 + Y1) / 2 + 14, t = state.t;
-    S.fons('color', { color: 0x000000 });
-    g.fillStyle(color, 1); g.fillRect(o, Y0, W, Y1 - Y0);
-    for (let i = 0; i < 26; i++) {   // ratlles horitzontals que passen a tota velocitat
-      const l = 60 + hashN(i * 4.1) * 160, v = 500 + hashN(i * 6.7) * 700, T = W + 200, x = ((((hashN(i * 1.3) * T - t * v) % T) + T) % T) - 100;
-      g.fillStyle(i % 2 ? 0xff7a3a : 0xffd0a0, 0.55 + 0.4 * hashN(i * 8.1)); g.fillRect(o + x, Y0 + hashN(i * 2.3) * (Y1 - Y0), l, 1 + (i % 3));
-    }
-    const s = lerp(10, 12.5, e), tremol = Math.sin(t * 70) * 1.4;
+  /**
+   * Primer pla d'una cara a l'estil Tsubasa: franja PANORÀMICA INCLINADA (barres negres en diagonal) amb el color de l'equip, línies radials que
+   * convergeixen a la cara i ratlles de velocitat diagonals; la cara entra «a cop de zoom» (amb sobrepàs), després s'apropa lentament, queda
+   * descentrada cap a un costat (`op.lado`, ±1: composició asimètrica) i té un reflex a l'ull. `op.entrada` tria el tall d'entrada: `flaix` (per defecte),
+   * `whip` (escombratge) o `contrast` (blanc i negre alternats).
+   */
+  private bandaCara(jug: any, p: number, color: number, pose: string, HX: number, HY: number, expr?: string, op: { lado?: number; entrada?: 'flaix' | 'whip' | 'contrast'; ull?: [number, number] } = {}): void {
+    const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, e = ease(p), Y0 = 36, Y1 = 290, CY = (Y0 + Y1) / 2 + 14, t = state.t, lado = op.lado ?? 1, incl = 0.06 * lado;
+    const zk = copDeZoom(p, 0.15), fx = 180 - 26 * lado - 12 * lado * e;   // x del centre de la cara: descentrada, i es desplaça lentament enrere
+    S.fons('color', { color: tint(color, -0.6) });
+    g.fillStyle(color, 1); g.fillRect(o - 40, -40, W + 80, TOP_H + 80);
+    liniesRadials(g, o, fx, CY, t, { n: 30, r0: 80, r1: 460, col: tint(color, 0.4), a: 0.5, gruix: 0.05, seed: lado });   // línies d'impacte que apunten a la cara
+    liniesDir(g, o, 0.2 * lado, t, { n: 30, cols: [tint(color, 0.55), 0xffffff, 0xff9a5a], a: 0.55, vel: 1300, llarg: 190, gruix: 2.6, cy: CY, buit: 70, seed: 3 });   // ratlles de velocitat diagonals que passen per darrere
+    const sc = (Y1 - Y0) / 512 * lerp(0.8, 1.0, zk) * lerp(1, 1.13, e), tremol = Math.sin(t * 70) * 1.4;
     const kx = expr ? texturaExpressio(this.scene, this.nomExpressio(jug, expr), this.kit(jug)) : null;
-    if (kx) { const sc = (Y1 - Y0) / 512 * lerp(0.95, 1.1, e); S.sprite('cara', kx, undefined, 180 - 256 * sc + tremol, CY - 285 * sc, { ox: 0, oy: 0, s: sc, z: 50 }); }   // cara expressiva (AutoSprite)
-    else this.sp('cara', jug, pose, 180 - HX * s + tremol, CY - HY * s, s, false, { fixa: true, z: 50 });
-    gF.fillStyle(0x000000, 1); gF.fillRect(o - 300, -300, W + 600, 300 + Y0); gF.fillRect(o - 300, Y1, W + 600, TOP_H + 300 - Y1);
-    gF.fillStyle(0x000000, 0.7); gF.fillRect(o, Y1 - 34, W, 34);   // franja fosca a baix amb el nom gran sobre la imatge
-    S.text('nom', String(jug.name).toUpperCase(), W / 2, Y1 - 17, 16, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)) });
+    if (kx) {
+      const x0 = fx - 256 * sc + tremol, y0 = CY - 285 * sc;
+      S.sprite('cara', kx, undefined, x0, y0, { ox: 0, oy: 0, s: sc, z: 50 });   // cara expressiva (AutoSprite)
+      const ull = op.ull ?? [0.63, 0.43], pu = seg(p, 0.3, 0.55);
+      if (pu > 0 && pu < 1) S.sprite('lluentor', this.glint(), undefined, x0 + ull[0] * 512 * sc, y0 + ull[1] * 512 * sc, { ox: 0.5, oy: 0.5, s: 3.4 * Math.sin(pu * Math.PI), z: 60, angle: pu * 60 });   // reflex a l'ull
+    } else this.sp('cara', jug, pose, fx - HX * lerp(10, 12.5, e) + tremol, CY - HY * lerp(10, 12.5, e), lerp(10, 12.5, e), false, { fixa: true, z: 50 });
+    vinyeta(gF, o, 0.4);
+    const ent = op.entrada ?? 'flaix';
+    if (ent === 'whip') escombratge(gF, o, p, -lado, color, 0.2); else if (ent === 'contrast') flaixContrast(gF, o, 1 - p / 0.06, this.scene.time.now / 1000); else if (p < 0.1) this.flaix(0.5 * (1 - p / 0.1));
+    barresInclinades(gF, o, Y0, Y1, incl);
+    const f = (y: number, x: number): number => y - incl * (x - W / 2);   // franja fosca a baix, inclinada com la barra
+    gF.fillStyle(0x000000, 0.7); gF.fillTriangle(o, f(Y1 - 34, 0), o + W, f(Y1 - 34, W), o + W, f(Y1, W)); gF.fillTriangle(o, f(Y1 - 34, 0), o + W, f(Y1, W), o, f(Y1, 0));
+    S.text('nom', String(jug.name).toUpperCase(), W / 2, Y1 - 17, 16, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)), angle: -Math.atan(incl) * 180 / Math.PI });
   }
   /** Pla de la cara del xutador (franja vermella). */
   /** Color de la franja de cara d'un jugador: la samarreta del seu equip una mica fosca (vinyeta amb els colors de l'equip); si no es pot llegir, `reserva`. */
@@ -851,17 +888,17 @@ export class TopCinematicView {
     const h = String(this.kit(jug)?.shirt ?? ''), m = /^#?([0-9a-f]{6})$/i.exec(h); if (!m) return reserva;
     const n = parseInt(m[1], 16), f = 0.72; return (Math.round(((n >> 16) & 255) * f) << 16) | (Math.round(((n >> 8) & 255) * f) << 8) | Math.round((n & 255) * f);
   }
-  private plaCara(c: any, p: number): void { this.bandaCara(c.d.att, p, this.colorEquip(c.d.att, PAL.caraXutador), this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9, this.especial(c.d) ? 'esforc' : 'decidida'); }
+  private plaCara(c: any, p: number): void { this.bandaCara(c.d.att, p, this.colorEquip(c.d.att, PAL.caraXutador), this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9, this.especial(c.d) ? 'esforc' : 'decidida', { lado: this.dir, entrada: 'whip' }); }
   /** Pla de la cara del porter, abans que es llanci (franja blava): primer pla de cara, ajupit i tens. */
   /** Pla de sorpresa (com a Tsubasa): primer pla de la cara del rival que veu venir el xut (el defensor que no hi arriba o el porter), amb línies de concentració, flaix i tremolor. */
   private plaSorpresa(c: any, p: number): void {
     const d = c.d, q = d.noArriba && !d.noArriba.keeper ? d.noArriba : d.def; if (!q) return;
     const kp = !!q.keeper, J = this.juice, f = c.fx || (c.fx = {});
-    this.bandaCara(q, Math.min(1, p * 2.2), this.colorEquip(q, PAL.caraPorter), kp ? this.posePorter('base', true) : (this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle'), kp ? PORTER_CARA[0] : 1.7, kp ? PORTER_CARA[1] : -38.9, kp ? 'panic' : 'sorpresa');
-    this.liniesConc(180, 168, 128 - 20 * ease(Math.min(1, p * 3)), 0.9);
+    this.bandaCara(q, Math.min(1, p * 2.2), this.colorEquip(q, PAL.caraPorter), kp ? this.posePorter('base', true) : (this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle'), kp ? PORTER_CARA[0] : 1.7, kp ? PORTER_CARA[1] : -38.9, kp ? 'panic' : 'sorpresa', { lado: -this.dir, entrada: 'contrast', ull: [0.6, 0.43] });
+    this.liniesConc(180, 168, 128 - 20 * ease(Math.min(1, p * 3)), 0.6);
     if (!f.sorpresa) { f.sorpresa = 1; so('sorpresa'); if (J) { J.flaixa(0xffffff, 0.45); J.tremola(5); J.congela(0.06); J.esclat(228, 120, 6, { forma: 'xispa', cols: [0x7fd1ff, 0xffffff], vmin: 30, vmax: 90, g: 220, vida: 0.7, angle: -0.6, obertura: 0.5 }); } }
   }
-  private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, this.colorEquip(c.d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1], 'decidida'); }
+  private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, this.colorEquip(c.d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1], 'decidida', { lado: -this.dir, entrada: 'whip' }); }
   /**
    * Pla del gol: primer pla de la xarxa i la pilota negra (illustracions manga `xarxa_front`, `xarxa_front2` i `xarxa_lat`); a cada gol en surt una de les tres a l'atzar. La pilota gira
    * (taques i reflexos que rodolen sobre l'esfera) i la imatge vibra amb l'impacte i s'apropa a poc a poc. `p` > 1 (el pla del resultat) manté la imatge i el gir.
@@ -889,13 +926,19 @@ export class TopCinematicView {
       const P = punt(-0.45 + i * 0.5, t * w * 1.35 + i * 3.1); if (P.z <= 0.15) continue;
       g.fillStyle(0xffffff, 0.85 * P.z); g.fillEllipse(P.x, P.y, R * 0.42 * P.z, R * 0.15);
     }
+    // l'impacte (ralentí): flaix de contrast, línies radials i ones des de la pilota; el cop de zoom enrere s'assenta lentament
+    flaixContrast(g, o, 1 - q / 0.06, this.scene.time.now / 1000);
+    if (q < 0.4) liniesRadials(g, o, cx - o, cy, t, { n: 30, r0: R * 1.5, r1: R * 1.5 + 330, col: 0xffffff, a: 0.85 * (1 - q / 0.4), gruix: 0.05 });
+    for (let i = 0; i < 3; i++) { const k = q * 1.4 - i * 0.18; if (k > 0 && k < 1) { g.lineStyle(3 * (1 - k) + 1, 0xffffff, 0.7 * (1 - k)); g.strokeCircle(cx, cy, R * (1.2 + k * 3.2)); } }
+    const zk = Math.pow(1 - seg(q, 0, 0.3), 2); this.camCine(1 + 0.18 * zk, 0, lerp(W / 2, cx - o, zk), lerp(TOP_H / 2, cy, zk));
   }
   /** Pla del defensor de camp que intenta tallar un xut especial i no hi arriba: es llança sobre línies de velocitat mentre la pilota passa i acaba a terra. */
   private plaNoArriba(c: any, p: number): void {
     const q = c.d.noArriba, e = ease(p), cau = p > 0.55;
-    this.liniesVerticals(800);
-    this.spn('rival', q, cau ? 'cau' : p > 0.25 ? 'entrada' : this.cadencia(4), lerp(30, 200, e), 336, 3.8, 1, { fixa: true });
+    this.fonsVel(this.colorEquip(c.d.att, PAL.caraXutador), -0.2 * this.dir, 1400);
+    this.spn('rival', q, cau ? 'cau' : p > 0.25 ? 'entrada' : this.cadencia(4), lerp(30, 200, e), 342, 4.8, 1, { fixa: true, angle: cau ? 0 : -8 * this.dir });
     this.bolaAnime(this.N(lerp(-30, 390, seg(p, 0.1, 0.55))), 238, 2.8, this.dir === 1 ? 0 : 180, 1.1);
+    escombratge(this.S.gFront, this.S.ox, p, this.dir, 0xffffff, 0.2); vinyeta(this.S.gFront, this.S.ox, 0.3);
   }
   /**
    * Xut tallat per un jugador de camp. Primera part (p 0..1): es llança sobre línies de velocitat i l'estic troba la pilota (impacte).
@@ -905,7 +948,7 @@ export class TopCinematicView {
     const d = c.d, q = d.blocador, queda = d.blocat === 'queda', X = 215, Y = 336;
     if (p <= 1) {
       const arriba = seg(p, 0.1, 0.6), toc = p >= 0.6;
-      this.liniesVerticals(toc ? 200 : 800);
+      this.fonsVel(this.colorEquip(d.att, PAL.caraXutador), -0.2 * this.dir, toc ? 300 : 1400);
       this.spn('rival', q, p < 0.15 ? this.cadencia(4) : this.anim('intercepta', seg(p, 0.15, 0.6), 'entrada'), lerp(330, X, ease(seg(p, 0, 0.6))), Y, 3.9, -1, { fixa: true });
       const t = this.punta('intercepta', X, Y, 3.9, -1);
       if (!toc) this.bolaAnime(this.N(lerp(-30, t.x, arriba)), lerp(238, t.y, arriba), 3, this.dir === 1 ? 0 : 180, 1.1);
@@ -1019,20 +1062,96 @@ export class TopCinematicView {
     const despres = d.after === 'penal' ? T.banner.penal.t : d.after === 'free' ? T.banner.lliure.t : '';
     if (despres) S.text('despres', despres, W / 2, cy + 90, 14, COL.groc, { z: 4000, s: rebot(seg(p, 0.35, 0.65)) });
   }
-  /** Pla del cos: el xutador sobre línies de velocitat verdes, armant el xut (la primera part de l'animació); la pilota espera on la colpejarà. */
+  /**
+   * Pla del cos: el xutador arma el xut sobre un fons abstracte amb el color de l'equip i ratlles de velocitat diagonals (en la direcció del xut). Entra amb un
+   * escombratge, s'apropa (el cos creix: contrapicat, amb el gir del cos) i la darrera part s'alenteix (temps dilatat just abans del cop) amb una tremolor.
+   * La pilota espera on la colpejarà.
+   */
   private plaCos(c: any, p: number): void {
-    const d = c.d, att = d.att, esp = this.especial(d), davant = this.perspectivaXut(c) === 'davant' && this.tex('anim_xut_front_00'), tg = ease(seg(p, 0, 1));
-    this.liniesVerticals(esp ? 900 : 520);
+    const d = c.d, att = d.att, esp = this.especial(d), davant = this.perspectivaXut(c) === 'davant' && this.tex('anim_xut_front_00'), e = ease(p), S = this.S, gF = S.gFront, o = S.ox, t = state.t;
+    const q = lent(p, 0.7, 1, 0.3), col = this.colorEquip(att, PAL.caraXutador), tr = p > 0.78 ? Math.sin(t * 90) * 1.4 * seg(p, 0.78, 1) : 0, ang = lerp(-6, 0, e) * this.dir;
+    this.fonsVel(col, -0.32 * this.dir, esp ? 1500 : 1000, { fx: this.N(170), fy: 230, radials: esp });
     if (davant) {
-      const s = lerp(3.3, 3.8, tg), q = puntaEstic('anim_xut_front_04', 1);
-      this.sp('att', att, this.anim('xut_front', p * 0.45, 'xut_front_carrega'), 180, 336, s, false, { fixa: true });
-      this.bola(180 + q.x * s, 336 + q.y * s, s * 0.9);
+      const s = lerp(3.3, esp ? 4.9 : 4.3, ease(q)), qp = puntaEstic('anim_xut_front_04', 1);
+      this.sp('att', att, this.anim('xut_front', q * 0.45, 'xut_front_carrega'), 180 + tr, 338, s, false, { fixa: true, angle: ang });
+      this.bola(180 + qp.x * s, 338 + qp.y * s, s * 0.9);
     } else {
-      const s = lerp(3.6, 4.2, tg), q = puntaEstic(this.tex('anim_xut_lat_04') ? 'anim_xut_lat_04' : 'xut_pala_copeja', 1);
-      this.spn('att', att, this.anim('xut_lat', p * 0.45, 'xut_pala_carrega'), 150, 326, s, 1, { fixa: true });
-      this.bn(150 + q.x * s, 326 + q.y * s, 3.2);
+      const s = lerp(4.0, esp ? 5.1 : 4.6, ease(q)), qp = puntaEstic(this.tex('anim_xut_lat_04') ? 'anim_xut_lat_04' : 'xut_pala_copeja', 1);
+      this.spn('att', att, this.anim('xut_lat', q * 0.45, 'xut_pala_carrega'), 150 + tr, 332, s, 1, { fixa: true, angle: ang });
+      this.bn(150 + qp.x * s + tr, 332 + qp.y * s, 3.2);
     }
-    if (esp) this.liniesConc(180, 200, 110, 0.22 * ease(p));
+    if (esp) this.liniesConc(180, 200, 110, 0.22 * e);
+    liniesDir(gF, o, -0.32 * this.dir, t, { n: esp ? 16 : 9, a: 0.22, vel: 2300, llarg: 280, gruix: 2, seed: 11 });   // ratlles ràpides per davant del cos
+    escombratge(gF, o, p, this.dir, col, 0.18); vinyeta(gF, o, 0.35);
+  }
+  /**
+   * Pla de la cama (contrapicat): primer pla dels patins i de la cama que s'estén per armar el xut, vistos des de baix, amb el gir de la càmera (angle holandès),
+   * un fons de ratlles diagonals i línies radials que convergeixen al patí. Curt (0,3-0,5 s) i entre el cos i l'impacte: talls ràpids.
+   */
+  private plaCama(c: any, p: number): void {
+    const att = c.d.att, S = this.S, gF = S.gFront, o = S.ox, t = state.t, e = ease(p), col = this.colorEquip(att, PAL.caraXutador);
+    this.fonsVel(col, -0.85 * this.dir, 1800, { fx: this.N(235), fy: 255, radials: true });
+    this.camCine(lerp(1.0, 1.16, e), lerp(-9, -4, e), this.N(215), 250);
+    const pose = this.anim('xut_lat', lerp(0.13, 0.37, p), 'xut_pala_carrega'), clau = spriteJugador(this.scene, att, this.kit(att), pose);
+    const ax = this.N(236) + Math.sin(t * 80) * 1.2 * seg(p, 0.5, 1), ay = 262;
+    S.sprite('att', clau, undefined, ax, ay, { ox: 0.7, oy: 0.86, s: lerp(9.4, 10.6, e), flip: this.dir < 0, z: 30 });
+    liniesRadials(gF, o, ax, ay - 30, t, { n: 24, r0: 110, r1: 420, col: 0xffffff, a: 0.32, gruix: 0.05, seed: 4 });
+    const gl = seg(p, 0.25, 0.75); if (gl > 0 && gl < 1) S.sprite('lluentor', this.glint(), undefined, ax, ay + 38, { ox: 0.5, oy: 0.5, s: 4.2 * Math.sin(gl * Math.PI), z: 60, angle: gl * 80 });   // llampec a les rodes
+    escombratge(gF, o, p, this.dir, col, 0.3); vinyeta(gF, o, 0.45);
+  }
+  /**
+   * Pla dels ulls del porter: una ranura panoràmica inclinada que només deixa veure els ulls (cara expressiva del porter molt ampliada), amb la ranura que
+   * s'obre com un iris, la cara que s'acosta, reflexos als ulls i ratlles de velocitat que la creuen. És la tensió just abans del cop.
+   */
+  private plaUllPorter(c: any, p: number): void {
+    const q = c.d.def; if (!q) return;
+    const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, e = ease(p), col = this.colorEquip(q, PAL.caraPorter), EY = TOP_H / 2;
+    const kx = texturaExpressio(this.scene, this.nomExpressio(q, 'decidida'), this.kit(q));
+    if (!kx) return this.plaPorterCara(c, p);
+    S.fons('color', { color: tint(col, -0.6) }); g.fillStyle(col, 1); g.fillRect(o - 40, -40, W + 80, TOP_H + 80);
+    liniesRadials(g, o, 180, EY, t, { n: 28, r0: 60, col: tint(col, 0.45), a: 0.5, gruix: 0.05, seed: 9 });
+    const sc = lerp(1.05, 1.3, e), tremol = Math.sin(t * 75) * 1.6, x0 = 180 - 256 * sc + tremol, y0 = EY - 0.41 * 512 * sc;
+    S.sprite('cara', kx, undefined, x0, y0, { ox: 0, oy: 0, s: sc, z: 50 });
+    const gl = seg(p, 0.3, 0.8);
+    if (gl > 0 && gl < 1) for (const ex of [0.36, 0.64]) S.sprite('lluentor' + ex, this.glint(), undefined, x0 + ex * 512 * sc, y0 + 0.4 * 512 * sc, { ox: 0.5, oy: 0.5, s: 4.6 * Math.sin(gl * Math.PI), z: 60, angle: gl * 70 });   // reflexos als ulls
+    const h = Math.max(8, 104 * ease(seg(p, 0, 0.16))), incl = 0.05 * -this.dir;
+    liniesDir(gF, o, 0.04, t, { n: 14, a: 0.3, vel: 2000, llarg: 220, gruix: 2.4, cy: EY, seed: 2 });
+    barresInclinades(gF, o, EY - h / 2, EY + h / 2, incl);
+    gF.lineStyle(3, 0xffffff, 0.9); for (const sg of [-1, 1]) gF.lineBetween(o, EY + sg * h / 2 + incl * 180, o + W, EY + sg * h / 2 - incl * 180);
+    if (p < 0.08) this.flaix(0.4 * (1 - p / 0.08));
+  }
+  /**
+   * Pla de la pilota que creua la pantalla: de baix a l'esquerra a dalt a la dreta (cap a l'atac), cada cop més gran, amb una estela afilada del color de
+   * l'equip, ratlles de velocitat en la direcció del vol, una càmera que l'escombra i un ralentí quan s'apropa a la càmera. Fons abstracte, mai realista.
+   */
+  private plaBolaXut(c: any, p: number): void {
+    const d = c.d, att = d.att, S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, col = this.colorEquip(att, PAL.caraXutador);
+    const u = lent(p, 0.62, 0.92, 0.28), e = ease(u);
+    const pos = (k: number): { x: number; y: number } => ({ x: this.N(lerp(-50, 345, k)), y: lerp(310, 112, k) - 46 * Math.sin(Math.PI * k) });
+    const b = pos(u), b2 = pos(Math.min(1, u + 0.02)), ang = Math.atan2(b2.y - b.y, b2.x - b.x);
+    this.fonsVel(col, ang, 1800, { fx: b.x, fy: b.y });
+    this.camCine(lerp(1.0, 1.25, e), lerp(-5, -1, e), lerp(W / 2, b.x, 0.5), lerp(TOP_H / 2, b.y, 0.5));
+    const s0 = lerp(1.4, 14, e * e), sEf = Math.max(s0, BOLA_VOL_MIN) * BOLA_K, w = 9 * sEf;
+    estela(g, o, pos, u, 0.6, w * 1.6, tint(col, 0.5), 0.55); estela(g, o, pos, u, 0.42, w * 0.7, 0xffffff, 0.85);
+    this.bolaAnime(b.x, b.y + 4.5 * sEf, s0, ang * 180 / Math.PI, 1);
+    liniesDir(gF, o, ang, t, { n: 16, a: 0.4, vel: 2400, llarg: 300, gruix: 2.4, seed: 5 });
+    escombratge(gF, o, p, this.dir, col, 0.18); vinyeta(gF, o, 0.4 + 0.2 * seg(u, 0.6, 1));
+    void d;
+  }
+  /** Pla del porter: la pilota hi arriba i, quan és a prop del guant, el temps s'alenteix; la càmera s'apropa i unes ratlles de velocitat s'esvaeixen amb el ralentí. */
+  private plaPorter(c: any, p: number): void {
+    const pp = lent(p, 0.6, 0.94, 0.3), e = ease(pp), gF = this.S.gFront, o = this.S.ox, t = state.t;
+    this.camCine(lerp(1.0, 1.22, e), lerp(-2.5, 1.5, e), W / 2 + this.dir * lerp(-10, 40, e), 205);
+    this.cineXut(c, 3, pp, 'lateral');
+    liniesDir(gF, o, 0.12 * this.dir, t, { n: 16, a: 0.3 * (1 - seg(pp, 0.55, 0.9)), vel: 2000, llarg: 260, gruix: 2.2, seed: 21 });
+    vinyeta(gF, o, 0.2 + 0.3 * seg(pp, 0.6, 0.95));
+  }
+  /** Pla del resultat d'un xut que no és gol (parada, rebot, pal, fora): cop de zoom enrere i flaix de contrast a l'impacte. */
+  private plaResultatXut(c: any, p: number): void {
+    const gF = this.S.gFront, o = this.S.ox, t = state.t, k = 1 - seg(p, 0, 0.3);
+    this.camCine(1 + 0.2 * k * k, 2.5 * k * Math.sin(t * 30), W / 2, 190);
+    this.cineXut(c, 4, p, 'lateral');
+    flaixContrast(gF, o, 1 - p / 0.06, this.scene.time.now / 1000); vinyeta(gF, o, 0.25);
   }
   /**
    * «Aixeca i pica»: el xutador (de perfil) ensuca la pilota amb l'estic a terra i l'AIXECA amb un gest de cullera (la pilota puja en vertical, gira i
@@ -1050,26 +1169,32 @@ export class TopCinematicView {
     if (p > 0.5 && p < 0.6) this.flaix(0.4 * (1 - (p - 0.5) / 0.1));   // flaix al cop
     if (p < 0.5) this.liniesConc(this.N(x), y + 30, 40 + 30 * pujada, 0.12 * pujada);
   }
-  /** Pla d'inserció: un quadre petit sobre fons fosc amb la bota (la pala) colpejant la pilota, ampliada, i un esclat al contacte. */
+  /**
+   * Pla d'inserció, el moment de l'impacte: un quadre petit inclinat (gir de càmera), amb línies radials del color de l'equip que
+   * apunten al contacte, la bota (la pala) colpejant la pilota ampliada, un flaix de contrast i una sacsejada que s'esvaeix (el temps es congela al cop).
+   */
   private plaInsert(c: any, p: number): void {
-    const S = this.S, gF = S.gFront, g = S.gBack, o = S.ox, d = c.d, att = d.att, FX = 16, FY = 46, FW = 328, FH = 232, CX = FX + FW / 2, CY = FY + FH / 2;
+    const S = this.S, gF = S.gFront, g = S.gBack, o = S.ox, d = c.d, att = d.att, FX = 16, FY = 46, FW = 328, FH = 232, CX = FX + FW / 2, CY = FY + FH / 2, t = state.t, col = this.colorEquip(att, PAL.caraXutador);
     const davant = this.perspectivaXut(c) === 'davant' && this.tex('anim_xut_front_04'), nom = davant ? 'anim_xut_front_04' : this.tex('anim_xut_lat_04') ? 'anim_xut_lat_04' : 'xut_pala_copeja';
     const cara = davant || this.dir === 1 ? 1 : -1, s = lerp(9.5, 11, ease(p)), q = puntaEstic(nom, cara);
+    const h = FH, top = FY, sac = 1 - seg(p, 0, 0.35), tx = Math.sin(t * 90) * 5 * sac, ty = Math.cos(t * 83) * 4 * sac;   // sacsejada del cop (el pla comença ja al cop: el temps es congela just aquí)
+    this.camCine(lerp(1.0, 1.06, ease(p)), -4);
     S.fons('color', { color: 0x0a0f2c });
-    g.fillStyle(0x0d4a1a, 1); g.fillRect(o + FX, FY, FW, FH);
-    for (let i = 0; i < 14; i++) { g.fillStyle(0x4be06a, 0.55); g.fillRect(o + FX + hashN(i * 2.9) * FW, FY, 2 + (i % 3), FH); }
+    g.fillStyle(tint(col, -0.5), 1); g.fillRect(o + FX, top, FW, h);
+    liniesRadials(g, o, CX + tx, CY - 10 + ty, t, { n: 34, r0: 40, r1: 320, col: tint(col, 0.45), a: 0.7, gruix: 0.06, seed: 6 });
+    liniesDir(g, o, -0.5 * this.dir, t, { n: 12, a: 0.4, vel: 1600, llarg: 200, gruix: 2.4, cx: CX, cy: CY, seed: 8 });
     if (this.scene.textures.exists('efecte_cop_estic')) { // primer pla manga (fet amb AutoSprite): la pala colpeja la pilota amb un esclat; entra amb un cop de zoom i tremola al contacte
-      const W0 = this.scene.textures.get('efecte_cop_estic').getSourceImage() as HTMLImageElement, px = lerp(380, 320, ease(Math.min(1, p * 3))) * (1 + 0.04 * Math.sin(p * 40) * (1 - p)), fl = this.dir === -1;
-      S.sprite('ins', 'efecte_cop_estic', undefined, CX + (fl ? 8 : -8) + Math.sin(p * 90) * 3 * (1 - p), CY - 24 + Math.cos(p * 80) * 2 * (1 - p), { ox: 0.5, oy: 0.5, s: px * TEX / W0.width, z: 50, flip: fl, angle: (fl ? 1 : -1) * 3 * (1 - p) });
+      const W0 = this.scene.textures.get('efecte_cop_estic').getSourceImage() as HTMLImageElement, px = lerp(380, 320, ease(Math.min(1, p * 3))) * (1 + 0.04 * Math.sin(p * 40) * (1 - p)) * (1 + 0.1 * sac), fl = this.dir === -1;
+      S.sprite('ins', 'efecte_cop_estic', undefined, CX + (fl ? 8 : -8) + tx, CY - 24 + ty, { ox: 0.5, oy: 0.5, s: px * TEX / W0.width, z: 50, flip: fl, angle: (fl ? 1 : -1) * 3 * (1 - p) });
     } else {
-      this.sp('ins', att, nom, CX - q.x * s, CY - q.y * s, s, !davant && this.dir === -1, { fixa: true, z: 50 });
-      this.bolaAnime(CX, CY + 4.5 * 6 * BOLA_K, 6, 0, 0, 1 - seg(p, 0, 0.5));
+      this.sp('ins', att, nom, CX - q.x * s + tx, CY - q.y * s + ty, s, !davant && this.dir === -1, { fixa: true, z: 50 });
+      this.bolaAnime(CX + tx, CY + ty + 4.5 * 6 * BOLA_K, 6, 0, 0, 1 - seg(p, 0, 0.5));
     }
-    if (p < 0.3) this.flaix(0.35 * (1 - p / 0.3));   // flaix d'impacte
     gF.fillStyle(0x0a0f2c, 1);   // tapa tot el que queda fora del quadre
-    gF.fillRect(o - 300, -300, W + 600, 300 + FY); gF.fillRect(o - 300, FY + FH, W + 600, TOP_H + 300 - FY - FH);
-    gF.fillRect(o - 300, FY, 300 + FX, FH); gF.fillRect(o + FX + FW, FY, W + 300 - FX - FW, FH);
-    gF.lineStyle(3, 0xffffff, 1); gF.strokeRect(o + FX, FY, FW, FH);
+    gF.fillRect(o - 300, -300, W + 600, 300 + top); gF.fillRect(o - 300, top + h, W + 600, TOP_H + 300 - top - h);
+    gF.fillRect(o - 300, top, 300 + FX, h); gF.fillRect(o + FX + FW, top, W + 300 - FX - FW, h);
+    gF.lineStyle(3, 0xffffff, 1); gF.strokeRect(o + FX, top, FW, h);
+    flaixContrast(gF, o, 1 - p / 0.07, this.scene.time.now / 1000);   // flaix de contrast d'impacte
   }
   /** Pla del sostre: contrapicat del pavelló (fosc, amb armadura i focus) i la pilota que hi puja en diagonal i creix cap a la càmera (o creua d'una banda a l'altra en una passada). */
   private plaCel(c: any, p: number, modo: 'xut' | 'passada' = 'xut'): void {
@@ -1192,11 +1317,21 @@ export class TopCinematicView {
     if (!f[q]) { f[q] = 1; if (q === 'grada') so('ovacio'); else if (q !== 'celebra') so('whoosh'); }
     if (q === 'cara_gol') { if (sc) this.plaPuny(c, sc, p); S.text('gola', T.res.goal, W / 2, 40, 18, COL.groc, { z: 4000, s: rebot(seg(p, 0, 0.3)) }); return; }
     if (q === 'grada') { this.plaGrada(c, p); return; }
-    // primer pla del golejador (sol) celebrant: la càmera s'acosta i el jugador salta
-    S.fons('pista', { scroll: 0 }); this.camN(0, lerp(1.3, 1.5, ease(seg(p, 0, 0.8))), 180, 235);
-    const salt = Math.abs(Math.sin(state.t * 6)) * 14;
-    if (sc) this.sp('sc', sc, 'celebra', 180, 350 - salt, 5.0, false, { fixa: true });
+    // el golejador (sol) salta de alegria sobre un fons abstracte amb el color de l'equip: raigs que giren, ratlles que pugen, entrada amb flaix de contrast i el temps dilatat a l'àpex del salt
+    this.plaCelebra(c, sc, p, f);
     this.golText(t);
+  }
+  /** Pla de la celebració: salt amb ralentí a l'àpex, càmera que s'apropa amb un petit gir, raigs giratoris i ratlles que pugen, confeti a l'àpex. */
+  private plaCelebra(c: any, sc: any, p: number, f: any): void {
+    const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, e = ease(p), J = this.juice, col = sc ? this.colorEquip(sc, 0xc4141c) : 0xc4141c;
+    S.fons('color', { color: tint(col, -0.75) }); g.fillStyle(tint(col, -0.5), 1); g.fillRect(o - 260, -260, W + 520, TOP_H + 520);
+    for (let i = 0; i < 18; i++) { const a0 = (i / 18) * Math.PI * 2 + t * 0.35, a1 = a0 + 0.17; g.fillStyle(i % 2 ? tint(col, 0.25) : tint(col, -0.1), 0.42); g.fillTriangle(o + 180, 250, o + 180 + Math.cos(a0) * 620, 250 + Math.sin(a0) * 620, o + 180 + Math.cos(a1) * 620, 250 + Math.sin(a1) * 620); }
+    liniesDir(g, o, -Math.PI / 2 + 0.12 * this.dir, t, { n: 40, cols: [tint(col, 0.5), 0xffffff], a: 0.5, vel: 700, llarg: 170, gruix: 3, cy: 200, seed: 13 });   // ratlles que pugen: l'alegria
+    this.camCine(lerp(1.0, 1.14, e), lerp(4, -3, e), 180, 190);
+    const u = lent(p, 0.38, 0.66, 0.28), lift = 74 * Math.sin(Math.PI * seg(u, 0.08, 0.95)), ajup = p < 0.1 ? 14 * (1 - p / 0.1) : 0;   // el salt: s'ajup, puja, es queda un moment a dalt i baixa
+    if (sc) this.sp('sc', sc, 'celebra', 180, 350 - lift + ajup, lerp(4.8, 5.6, e), false, { fixa: true });
+    if (p > 0.5 && !f.apex) { f.apex = 1; if (J) { J.esclat(W / 2, 90, 40, { forma: 'confeti', cols: [0xd7263d, 0xf2c200, 0x35c4ff, 0x7dff9a, 0xffffff, 0xff9ff3], vmin: 90, vmax: 330, g: 240, vida: 1.8, angle: Math.PI / 2, obertura: 2.2, mida: 3 }); J.anell(W / 2, 170, 0xffffff, 70, 4); } }
+    flaixContrast(gF, o, 1 - p / 0.06, this.scene.time.now / 1000); vinyeta(gF, o, 0.4);
   }
   /**
    * Primer pla del golejador celebrant el gol amb el puny alçat (pose `celebra_puny`, una per combinació de cabell i barba): raigs giratoris, halo que bategui,
@@ -1215,13 +1350,17 @@ export class TopCinematicView {
     const k = lerp(0.5, 0.56, e) + 0.035 * puls, tremol = Math.sin(t * 60) * 0.9 * (1 - e * 0.6);   // el jugador creix en entrar i pulsa a cada «cop»
     this.sp('cara', sc, pose, CX + tremol, Y1 + 8 - 5 * puls, k * PX, false, { fixa: true, z: 50, angle: Math.sin(t * 7) * 1.6 });
     this.liniesConc(CX, CY, 150 + 20 * puls, 0.28);
+    liniesDir(g, o, -Math.PI / 2 - 0.15 * this.dir, t, { n: 24, cols: [0xffffff, 0xffe14a], a: 0.4, vel: 900, llarg: 190, gruix: 3, cy: CY, buit: 90, seed: 17 });   // ratlles que pugen
+    this.camCine(1 + 0.07 * ease(p), 0, CX, CY);
     // joc: entrada (flaix + sacsejada + confeti + anells) i, a cada cop de ritme, estrelles i un anell al puny
     if (!f.puny) { f.puny = 1; if (J) { J.flaixa(0xffffff, 0.5); J.tremola(5); J.congela(0.07); J.vibra(40); J.esclat(CX, 70, 46, { forma: 'confeti', cols: [0xd7263d, 0xf2c200, 0x35c4ff, 0x7dff9a, 0xffffff, 0xff9ff3], vmin: 90, vmax: 340, g: 240, vida: 2.0, angle: Math.PI / 2, obertura: 2.4, mida: 3 }); J.anell(CX, CY, 0xffffff, 40, 4); J.anell(CX, CY, 0xffd23a, 80, 3); } so('estrelles'); }
     if (f.beat !== beat) { f.beat = beat; if (J && beat > 0) { J.esclat(78, 100, 7, { forma: 'estrella', cols: [0xffd23f, 0xffffff], vmin: 40, vmax: 150, g: 0, vida: 0.55, mida: 3 }); J.anell(78, 100, 0xffffff, 30, 3); J.tremola(2); J.vibra(15); } }
     for (let i = 0; i < 14; i++) { const h = hashN(i * 2.7), x = 20 + ((h * 340 + t * 20 * (i % 3)) % 320), y = Y0 + ((hashN(i * 5.1) * (Y1 - Y0) + t * (50 + 30 * h)) % (Y1 - Y0)); g.fillStyle(i % 2 ? 0xffffff : 0xffe14a, 0.85); g.fillRect(o + x, y, 3, 3 + (i % 3)); }   // pols d'estrelles que cau
-    gF.fillStyle(0x000000, 1); gF.fillRect(o - 300, -300, W + 600, 300 + Y0); gF.fillRect(o - 300, Y1, W + 600, TOP_H + 300 - Y1);
-    gF.fillStyle(0x000000, 0.7); gF.fillRect(o, Y1 - 34, W, 34);
-    S.text('nom', String(sc.name).toUpperCase(), W / 2, Y1 - 17, 16, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)) });
+    flaixContrast(gF, o, 1 - p / 0.05, this.scene.time.now / 1000);
+    const incl = -0.05 * this.dir, f2 = (y: number, x: number): number => y - incl * (x - W / 2);   // barres i franja del nom inclinades
+    barresInclinades(gF, o, Y0, Y1, incl);
+    gF.fillStyle(0x000000, 0.7); gF.fillTriangle(o, f2(Y1 - 34, 0), o + W, f2(Y1 - 34, W), o + W, f2(Y1, W)); gF.fillTriangle(o, f2(Y1 - 34, 0), o + W, f2(Y1, W), o, f2(Y1, 0));
+    S.text('nom', String(sc.name).toUpperCase(), W / 2, Y1 - 17, 16, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)), angle: -Math.atan(incl) * 180 / Math.PI });
   }
   /** El cartell GOOOL! i el nom de l'equip que marca. */
   private golText(t: number): void {
@@ -1232,7 +1371,9 @@ export class TopCinematicView {
   private plaGrada(c: any, p: number): void {
     const S = this.S, gF = S.gFront, o = S.ox, t = state.t, cols = [0xff7a9a, 0x7fd1ff, 0xffe14a, 0xffffff, 0x7dffa8];
     S.fons('pista', { scroll: 0, public_ms: 140 });
-    gF.fillStyle(0x0a0f2c, 0.82); gF.fillRect(o, 150, W, TOP_H - 150);   // la pista queda en penombra: tot l'interès és a l'afició
+    this.camCine(lerp(1.0, 1.16, ease(p)), 2.4 * Math.sin(t * 1.3), 180, 195);   // la càmera s'apropa a l'afició i es balanceja
+    gF.fillStyle(0x0a0f2c, 0.82); gF.fillRect(o - 60, 150, W + 120, TOP_H - 150 + 60);   // la pista queda en penombra: tot l'interès és a l'afició
+    for (let i = 0; i < 6; i++) { const x0 = 30 + i * 60, sw = Math.sin(t * 1.6 + i * 1.3) * 40; gF.fillStyle(cols[i % 5], 0.13); gF.fillTriangle(o + x0, -20, o + x0 - 30 + sw, 280, o + x0 + 40 + sw, 280); }   // focus de llum que escombren la graderia
     for (let r = 0; r < 2; r++) { // dues files de fans en silueta (la de davant, més gran), amb braços i bufandes
       const k = 1 + r * 0.7, yb = 262 + r * 70, pas = 40 * k;
       for (let x = -10 + r * 20, i = 0; x < W + 30; x += pas, i++) {
@@ -1247,6 +1388,9 @@ export class TopCinematicView {
       gF.fillStyle(cols[i % 5], 0.95); gF.fillRect(o + x + Math.sin(t * 3 + i) * 6, y, 4, 8);
     }
     if (p < 0.12) this.flaix(0.25 * (1 - p / 0.12));
+    flaixContrast(gF, o, 1 - p / 0.05, this.scene.time.now / 1000);
+    liniesDir(gF, o, -Math.PI / 2, t, { n: 18, cols: [0xffffff, 0xffe14a], a: 0.22, vel: 800, llarg: 220, gruix: 2.4, seed: 19 });   // ratlles que pugen
+    vinyeta(gF, o, 0.35);
     S.text('gol2', T.res.goal, W / 2, 112, 34, COL.groc, { z: 4000, s: rebot(seg(p, 0, 0.25)) * (1 + 0.06 * Math.sin(t * 12)) });
     S.text('eq2', state.teams[c.team].name.toUpperCase().slice(0, 18), W / 2, 150, 10, COL.blanc, { z: 4000 });
   }

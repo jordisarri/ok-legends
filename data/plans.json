@@ -4,13 +4,23 @@
     "normal": [
       {
         "pla": "cos",
-        "dur": 0.9,
+        "dur": 0.8,
         "narra": "fa"
       },
       {
+        "pla": "cama",
+        "dur": 0.3,
+        "narra": ""
+      },
+      {
         "pla": "no_arriba",
-        "dur": 0.7,
+        "dur": 0.6,
         "narra": "noArriba"
+      },
+      {
+        "pla": "ull_porter",
+        "dur": 0.35,
+        "narra": ""
       },
       {
         "pla": "insert_bota",
@@ -24,17 +34,17 @@
       },
       {
         "pla": "cel",
-        "dur": 0.8,
+        "dur": 0.7,
         "narra": "bolaVa"
       },
       {
         "pla": "porter",
-        "dur": 1.0,
+        "dur": 0.9,
         "narra": "porterResp"
       },
       {
         "pla": "xarxa",
-        "dur": 1.0,
+        "dur": 1.1,
         "narra": ""
       },
       {
@@ -51,18 +61,28 @@
       },
       {
         "pla": "cos",
-        "dur": 2.0,
+        "dur": 1.6,
         "narra": "fa"
       },
       {
+        "pla": "cama",
+        "dur": 0.5,
+        "narra": ""
+      },
+      {
         "pla": "no_arriba",
-        "dur": 0.9,
+        "dur": 0.8,
         "narra": "noArriba"
       },
       {
         "pla": "porter_cara",
-        "dur": 1.0,
+        "dur": 0.9,
         "narra": "porterEspera"
+      },
+      {
+        "pla": "ull_porter",
+        "dur": 0.4,
+        "narra": ""
       },
       {
         "pla": "insert_bota",
@@ -71,22 +91,22 @@
       },
       {
         "pla": "sorpresa",
-        "dur": 0.8,
+        "dur": 0.7,
         "narra": ""
       },
       {
         "pla": "cel",
-        "dur": 1.5,
+        "dur": 1.4,
         "narra": "bolaVa"
       },
       {
         "pla": "porter",
-        "dur": 1.4,
+        "dur": 1.3,
         "narra": "porterResp"
       },
       {
         "pla": "xarxa",
-        "dur": 1.6,
+        "dur": 1.9,
         "narra": ""
       },
       {
@@ -98,8 +118,13 @@
     "blocat": [
       {
         "pla": "cos",
-        "dur": 0.9,
+        "dur": 0.8,
         "narra": "fa"
+      },
+      {
+        "pla": "cama",
+        "dur": 0.3,
+        "narra": ""
       },
       {
         "pla": "insert_bota",
@@ -108,7 +133,7 @@
       },
       {
         "pla": "cel",
-        "dur": 0.7,
+        "dur": 0.6,
         "narra": "bolaVa"
       },
       {
@@ -125,22 +150,32 @@
     "especial_curt": [
       {
         "pla": "cara",
-        "dur": 0.7,
+        "dur": 0.6,
         "narra": "crit"
       },
       {
         "pla": "cos",
-        "dur": 1.1,
+        "dur": 0.9,
         "narra": "fa"
       },
       {
+        "pla": "cama",
+        "dur": 0.35,
+        "narra": ""
+      },
+      {
         "pla": "no_arriba",
-        "dur": 0.7,
+        "dur": 0.6,
         "narra": "noArriba"
       },
       {
+        "pla": "ull_porter",
+        "dur": 0.35,
+        "narra": ""
+      },
+      {
         "pla": "insert_bota",
-        "dur": 0.6,
+        "dur": 0.55,
         "narra": ""
       },
       {
@@ -150,17 +185,17 @@
       },
       {
         "pla": "cel",
-        "dur": 0.9,
+        "dur": 0.8,
         "narra": "bolaVa"
       },
       {
         "pla": "porter",
-        "dur": 1.0,
+        "dur": 0.9,
         "narra": "porterResp"
       },
       {
         "pla": "xarxa",
-        "dur": 1.0,
+        "dur": 1.1,
         "narra": ""
       },
       {
@@ -288,12 +323,12 @@
   "gol": [
     {
       "pla": "celebra",
-      "dur": 1.6,
+      "dur": 1.4,
       "narra": ""
     },
     {
       "pla": "cara_gol",
-      "dur": 1.0,
+      "dur": 1.1,
       "narra": ""
     },
     {
