@@ -148,20 +148,10 @@ export class TopCinematicView {
   private bolaRodant(x: number, y: number, s: number, ang = 0, z = 900): void {
     s *= BOLA_K;   // mateixa mida que la pilota portada (coherència)
     const S = this.S, gB = S.gBack, gF = S.gFront, o = S.ox, t = state.t, r0 = 4.5 * s, cy = y - r0, ar = ang * Math.PI / 180, dx = Math.cos(ar), sg = dx >= 0 ? 1 : -1;
-    gB.fillStyle(0x000000, 0.34); gB.fillEllipse(o + x - dx * r0 * 0.6, y + r0 * 0.1, r0 * 4.2, r0 * 0.85);   // ombra allargada cap enrere
-    const dy = Math.sin(ar), nx = -dy, ny = dx;   // direcció del moviment (dx, dy) i la perpendicular
-    for (let i = -1; i <= 1; i++) { // tres estries fines i llargues, alineades amb la direcció del moviment (la central, la més llarga i clara)
-      const l0 = r0 * (1.3 + Math.abs(i) * 0.5), l1 = l0 + r0 * (i === 0 ? 5.2 : 3.4), off = i * r0 * 0.55;
-      const ax = x - dx * l0 + nx * off, ay = cy - dy * l0 + ny * off, bx = x - dx * l1 + nx * off, by = cy - dy * l1 + ny * off;
-      gF.lineStyle(i === 0 ? 2.5 : 1.5, 0xffffff, i === 0 ? 0.7 : 0.4); gF.lineBetween(o + ax, ay, o + bx, by);
-    }
-    for (let i = 0; i < 3; i++) { // una mica de polseguera enrere, que s'esvaeix
-      const k = ((t * 7 + i / 3) % 1), px = x - dx * (r0 * 1.6 + k * r0 * 4.5), py = y - 1 - dy * (r0 * 1.6 + k * r0 * 4.5) * 0.6 - k * r0 * 0.5;
-      gB.fillStyle(0xf3e3c3, 0.35 * (1 - k)); gB.fillCircle(o + px, py, r0 * (0.25 + k * 0.4));
-    }
-    for (let i = 2; i >= 1; i--) S.sprite('bola_r' + i, spriteBola(this.scene), undefined, x - dx * r0 * 1.1 * i, cy - dy * r0 * 1.1 * i, { ox: 0.5, oy: 0.5, s: s * (1 - i * 0.1), z: z - i, alpha: 0.36 - i * 0.1, angle: ((t * 1500 * sg) % 360) - 40 * i });   // imatges fantasma
+    gB.fillStyle(0x000000, 0.34); gB.fillEllipse(o + x, y + r0 * 0.1, r0 * 2.2, r0 * 0.7);   // ombra sota la pilota
+    // sense estries, pols ni imatges residuals darrere la pilota: només gira ràpid pel parquet
     S.sprite('bola_rf', spriteBola(this.scene), undefined, x, y + r0 * 0.95, { ox: 0.5, oy: 0.5, s: s * 0.92, z: z - 6, alpha: 0.18, angle: 180 });   // reflex al parquet
-    S.sprite('bola', spriteBola(this.scene), undefined, x, cy, { ox: 0.5, oy: 0.5, s, z, angle: (t * 1500 * sg) % 360 });   // gira de pressa
+    S.sprite('bola', spriteBola(this.scene), undefined, x, cy, { ox: 0.5, oy: 0.5, s, z, angle: (t * 4800 * sg) % 360 });   // gira molt de pressa
     const sp = (t * 22 * sg) % (Math.PI * 2), gx = x + Math.cos(sp) * r0 * 0.45, gy = cy - r0 * 0.4 + Math.sin(sp) * r0 * 0.15, pols = 0.55 + 0.45 * Math.sin(t * 38);
     S.sprite('bola_gl', this.glint(), undefined, gx, gy, { ox: 0.5, oy: 0.5, s: s * 0.3 * (0.6 + pols), z: z + 2, alpha: 0.55 + 0.4 * pols, angle: t * 90 });   // llampec de llum que rellisca per la bola
   }
@@ -1099,7 +1089,7 @@ export class TopCinematicView {
    */
   private plaAixecaAnim(att: any, p: number): void {
     const s = 4.5, X = 150, YB = 332, ap = (f: number) => { const q = puntaEstic(`anim_xut_lat_0${f}`, 1); return { x: X + q.x * s, y: YB + q.y * s }; };
-    const f = p < 0.1 ? 3 : p < 0.34 ? 4 : p < 0.42 ? 5 : p < 0.5 ? 0 : p < 0.58 ? 1 : p < 0.66 ? 2 : p < 0.78 ? 3 : p < 0.9 ? 4 : 5;
+    const f = p < 0.1 ? 3 : p < 0.34 ? 4 : p < 0.44 ? 0 : p < 0.54 ? 1 : p < 0.78 ? 2 : p < 0.9 ? 4 : 5;   // després d'aixecar, directe al bateig per dalt (sense cap fotograma amb l'estic avall)
     this.liniesVerticals(300);
     this.spn('att', att, `anim_xut_lat_0${f}`, X, YB, s, 1, { fixa: true });
     const P = ap(4), alt = 150, ANG = 6;   // P: la pala a terra, al davant, on la pilota espera i on es colpeja
