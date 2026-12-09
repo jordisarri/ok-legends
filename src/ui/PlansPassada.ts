@@ -12,7 +12,7 @@ import { spriteBola, spriteArbitre, TEX } from './VectorArt';
 import { puntaEstic } from './Sprites';
 import type { PanelSlot } from './PanelSlot';
 import type { Juice } from './Juice';
-import { CamManual, CX, CY, TAU, angEntre, banda, clar, cop, entra3, estela, fin, fosc, lerp, liniesConc, liniesDirigides, omple, poli, sua, surt3, escombra } from './CamPassada';
+import { CamManual, CX, CY, TAU, angEntre, banda, clar, cop, entra3, fin, fosc, lerp, liniesConc, omple, poli, sua, surt3, escombra } from './CamPassada';
 
 /** El que els plans necessiten de TopCinematicView (que és qui té els sprites, les poses i el fons de pista). */
 export interface CtxPas {
@@ -32,11 +32,14 @@ export interface CtxPas {
   pista(v: number): void;
 }
 
+/** Passades rases i contundents: cap estela ni ratlla darrere la pilota; només es nota el cop i la pilota surt disparada. */
+const estela = (..._a: unknown[]): void => {};
+const liniesDirigides = (..._a: unknown[]): void => {};
 const COLS_FOC = [0xffffff, 0xffe14a, 0x7fd1ff];
 /** Angle del món (atac cap a +x) → angle de la pantalla. */
 const aS = (m: number, a: number): number => (m === 1 ? a : 180 - a);
-/** Direcció de la passada al món (graus): en diagonal cap amunt, perquè es llegeixi de qui a qui. */
-const ANG_PAS = -22;
+/** Direcció de la passada al món (graus): rasa, a ran de terra. */
+const ANG_PAS = 0;
 const once = (c: any, k: string, f: () => void): void => { const x = c.fx || (c.fx = {}); if (x[k]) return; x[k] = 1; f(); };
 const ESC = (yb: number): number => 0.0092 * yb;
 
@@ -95,7 +98,6 @@ function passaPas(ctx: CtxPas, c: any, p: number): void {
     const u = p / 0.4, col = ctx.color(G.att, 0xd9701a);
     omple(g, ox, 0x000000); omple(g, ox, fosc(col, 0.8));
     liniesDirigides(g, ox, { ang: aS(m, -8), t, n: 18, vel: 1300, llarg: 190, cols: [0xffffff, 0xffe14a], alpha: 0.6, gruix: 3 });
-    liniesConc(g, ox, CX, CY, { t, r0: 70, r1: 330, col: 0xffffff, alpha: 0.28, gruix: 9 });
     const kx = ctx.cara(G.att, 'decidida'), sc = lerp(1.0, 1.16, surt3(u));
     if (kx) ctx.S.sprite('cara', kx, undefined, CX + Math.sin(t * 70) * 1.5, CY, { ox: 0.5, oy: 0.5, s: sc, z: 50, angle: m * -5 });
     tira(ctx, 104, 248, 22);
@@ -112,7 +114,6 @@ function passaPas(ctx: CtxPas, c: any, p: number): void {
   if (G.tg) spr(ctx, cam, 'tg', G.tg, ctx.cadencia(), RX, RY, sR, -1, { z: 110 });
   const rr = lerp(44, 26, sua(u)) * cam.z;
   g.lineStyle(3, 0xffe14a, 0.95); g.strokeCircle(ox + chS.x, chS.y, rr); g.lineStyle(2, 0xffffff, 0.8); g.strokeCircle(ox + chS.x, chS.y, rr * 0.55);
-  liniesConc(g, ox, chS.x, chS.y, { t, n: 14, r0: rr * 1.05, r1: rr * 1.7, col: 0xffe14a, alpha: 0.85, gruix: 6 });
   for (let k = 0; k < 5; k++) {
     const f = (k / 5 + t * 2.2) % 1, q = lerp(0.12, 0.8, f), x = lerp(tipS.x, chS.x, q), y = lerp(tipS.y, chS.y, q), a = ang * Math.PI / 180, sz = 9 * cam.z * (0.6 + 0.6 * q);
     g.fillStyle(0xffe14a, Math.sin(f * Math.PI) * 0.95);
@@ -127,7 +128,6 @@ function insertPas(ctx: CtxPas, c: any, p: number): void {
   const S = ctx.S, g = S.gBack, gF = S.gFront, ox = S.ox, m = ctx.dir, t = state.t, ang = aS(m, ANG_PAS);
   omple(g, ox, 0x07091c);
   liniesDirigides(g, ox, { ang, t, n: 30, vel: 1700, llarg: 220, cols: COLS_FOC, alpha: 0.7, gruix: 3.2, sem: 5 });
-  liniesConc(g, ox, CX - 12 * m, CY + 10, { t, r0: 110, r1: 340, col: 0xffffff, alpha: 0.5, gruix: 10 });
   const key = 'efecte_cop_estic', fl = m === -1;
   if (ctx.S && ctx.scene.textures.exists(key)) {
     const W0 = ctx.scene.textures.get(key).getSourceImage() as HTMLImageElement, px = lerp(230, 470, cop(fin(p, 0, 0.3))) * (1 + 0.025 * Math.sin(p * 55) * (1 - p)), sh = (1 - p) * 3;
@@ -155,7 +155,7 @@ function volPas(ctx: CtxPas, c: any, p: number): void {
     if (G.A.bank) y -= Math.sin(w * Math.PI) * 78; else if (G.d.atkAct === 'p_aixecada') y -= 36 * Math.sin(w * Math.PI);
     return { x, y };
   };
-  const fi = G.ok ? 0.97 : WI, w = fi * (1 - Math.pow(1 - p, 2.2)), b = bola(w), b0 = bola(Math.max(0, w - 0.3)), r = lerp(12, 6, w);
+  const fi = G.ok ? 0.97 : WI, w = fi * (1 - Math.pow(1 - p, 1.5)), b = bola(w), b0 = bola(Math.max(0, w - 0.3)), r = lerp(12, 6, w);
   const ang = angEntre({ x: N(bola(0).x), y: bola(0).y }, { x: N(bola(1).x), y: bola(1).y });
   liniesDirigides(g, ox, { ang, t, n: 26, vel: 1900, llarg: 240, cols: [0xffffff, 0xcfe8ff], alpha: 0.75, gruix: 3.2, cy: 240, sem: 9 });
   // passador: es queda en la pose de seguiment del cop (peu endavant, estic alçat) i retrocedeix una mica
@@ -176,7 +176,6 @@ function volPas(ctx: CtxPas, c: any, p: number): void {
   estela(gF, ox, q0.x, q0.y, q1.x, q1.y, r * 2.1, 0xffffff, 0.9);
   bolaPx(ctx, q1.x, q1.y, r, (t * 1500) % 360);
   tira(ctx, 28 + 10 * (1 - p), 330 - 8 * (1 - p), 14);   // franges negres inclinades (cinemascope d'anime)
-  if (G.ok) { const k = fin(p, 0.6, 1); if (k > 0) liniesConc(g, ox, N(P1.x), P1.y - 50, { t, n: 22, r0: lerp(150, 40, k), r1: lerp(300, 130, k), col: 0xffffff, alpha: 0.55 * k, gruix: 6 }); }
 }
 
 /** Resultat de la passada que arriba: tall al receptor amb zoom-in; la pilota arriba per l'esquerra amb estela i es queda a la pala (aturada de fotogrames). */
@@ -186,7 +185,6 @@ function recullPas(ctx: CtxPas, c: any, p: number): void {
   const col = fonsEquip(ctx, tg, aS(m, ANG_PAS)), RX = 216, RY = 338, sR = 5.0, tp = punta('idle', RX, RY, sR, -1);
   liniesDirigides(g, ox, { ang: aS(m, ANG_PAS), t, n: 26, vel: 1500, llarg: 190, cols: COLS_FOC, alpha: 0.6 * (1 - fin(p, 0.3, 0.6)), gruix: 3, sem: 11 });
   const hit = fin(p, 0.0, 0.3), imp = cam.p(tp.x, tp.y);
-  liniesConc(g, ox, imp.x, imp.y, { t, n: 30, r0: 90 + 50 * (1 - fin(p, 0.3, 1)), r1: 340, col: clar(col, 0.7), alpha: 0.5 * fin(p, 0.28, 0.5), gruix: 8, sem: 2 });
   spr(ctx, cam, 'tg', tg, 'idle', RX, RY, sR, -1, { z: 300 });
   // la pilota hi arriba per la dreta de l'estic (el receptor mira cap al passador, a l'esquerra) amb la seva estela
   const bx = hit < 1 ? lerp(tp.x - 360, tp.x, hit * hit) : tp.x - Math.abs(Math.sin((p - 0.3) * 24)) * 6 * (1 - fin(p, 0.3, 0.7)), by = tp.y - 2 + (hit >= 1 ? -Math.abs(Math.sin((p - 0.3) * 24)) * 10 * (1 - fin(p, 0.3, 0.7)) : 0);
@@ -278,7 +276,7 @@ export function plaCamp(ctx: CtxPas, c: any, p: number): void {
   for (const ym of [0, 40]) { const a = P(5, ym), b = P(15, ym), k = ym === 0 ? 1 : -1, q0 = Q(a.x, a.y), q1 = Q(a.x + k * 26, a.y), q2 = Q(a.x + k * 26, b.y), q3 = Q(b.x, b.y); g.lineBetween(ox + q0.x, q0.y, ox + q1.x, q1.y); g.lineBetween(ox + q1.x, q1.y, ox + q2.x, q2.y); g.lineBetween(ox + q2.x, q2.y, ox + q3.x, q3.y); }
   const sA = Q(A.x, A.y), sB = Q(B.x, B.y);
   // camí de la pilota: ratlla brillant amb xurrons que hi corren; la pilota hi frena (ralentí) abans d'arribar o d'incidir
-  const w = ok ? 1 - Math.pow(1 - p, 2.2) : Math.min(0.55, 1 - Math.pow(1 - p, 2.2)), bx = lerp(sA.x, sB.x, w), by = lerp(sA.y, sB.y, w), ang = angEntre(sA, sB) * Math.PI / 180;
+  const w = ok ? 1 - Math.pow(1 - p, 1.5) : Math.min(0.55, 1 - Math.pow(1 - p, 1.5)), bx = lerp(sA.x, sB.x, w), by = lerp(sA.y, sB.y, w), ang = angEntre(sA, sB) * Math.PI / 180;
   g.lineStyle(4 * cam.z, 0xffffff, 0.55); g.lineBetween(ox + sA.x, sA.y, ox + bx, by);
   g.lineStyle(1.5 * cam.z, 0xffe14a, 0.9); g.lineBetween(ox + sA.x, sA.y, ox + sB.x, sB.y);
   for (let k = 0; k < 5; k++) { const f = (k / 5 + t * 1.6) % 1, x = lerp(sA.x, sB.x, f), y = lerp(sA.y, sB.y, f), sz = 7 * cam.z; g.fillStyle(0xffe14a, Math.sin(f * Math.PI) * 0.9); g.fillTriangle(ox + x + Math.cos(ang) * sz, y + Math.sin(ang) * sz, ox + x - Math.cos(ang) * sz * 0.5 - Math.sin(ang) * sz * 0.8, y - Math.sin(ang) * sz * 0.5 + Math.cos(ang) * sz * 0.8, ox + x - Math.cos(ang) * sz * 0.5 + Math.sin(ang) * sz * 0.8, y - Math.sin(ang) * sz * 0.5 - Math.cos(ang) * sz * 0.8); }

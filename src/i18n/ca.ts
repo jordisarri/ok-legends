@@ -70,7 +70,7 @@ export const T: any = {
   especial: { SHOOT: 'Xut especial', DRIBBLE: 'Regat especial', PASS: 'Passada especial', GOALKEEPER: 'Parada especial', DEFENSE: 'Defensa especial' },
   menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuDriblar: 'Driblar >', menuPassarPorteria: 'Passar', menuTitolCara: 'Cara a cara amb el porter', energiaGratis: 'sense cost', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
-  menuTitolTecnica: 'Jugades', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
+  menuTitolTecnica: 'Jugades', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
   esperitCrit: 'ESPERIT D’EQUIP!',
   embranzida: (n: number) => `Embranzida +${n} %`, embranzidaCrit: 'EMBRANZIDA!', avisRival: '!',
   tell: (n: string, acc: string) => `${n} prepara: ${acc}?`, passadaTall: (n: string) => `${n} és a la línia de passada!`, menuTecniques: 'Jugades >',

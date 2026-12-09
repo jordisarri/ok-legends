@@ -33,7 +33,7 @@ import { tint, lent, liniesDir, liniesRadials, vinyeta, barresInclinades, escomb
 import { mescla, mesclaColor, angDir, dilata, liniesDir as liniesDirR, radials, panellsDiagonals, vora, tallEntrada, vinyeta as vinyetaR, raigs, espurna, paralelogram } from './CamRegat';
 import { plaPassada, plaCamp as plaCampPas, plaPilota as plaPilotaPas, plaArbitre as plaArbitrePas, type CtxPas } from './PlansPassada';
 
-const BOOST_VEL = 2.8;                                  // multiplicador del desplaçament visual del terra i el fons en patinar (sensació de velocitat)
+const BOOST_VEL_BASE = 2.8;                                  // multiplicador del desplaçament visual del terra i el fons en patinar (sensació de velocitat)
 const S_M = 26;                                        // píxels per metre a la vista lateral
 const ZOOM_PAT = 1.25;                                  // patinant sol, el jugador i la pilota es veuen més grans (primer pla)
 const FOCUS_X = 180;                                   // la bola/portador queda al centre
@@ -258,7 +258,7 @@ export class TopCinematicView {
     const YV = (xm: number) => YB(xm) - this.ofY;
     { // sobredesplaçament: el parquet (llistons) i el fons es mouen BOOST_VEL vegades més de pressa que el moviment real al mapa
       const cc = b.carrier || state.ctrl, vcc = cc ? Math.hypot(cc.vx || 0, cc.vy || 0) : 0;
-      if (this.ultFoco != null && Math.abs(focus - this.ultFoco) < 6) { this.extraScroll += -(focus - this.ultFoco) * S_M * (BOOST_VEL - 1); this.extraFlux += (this.ofY - this.ultOfY) * (BOOST_VEL - 1); }
+      if (this.ultFoco != null && Math.abs(focus - this.ultFoco) < 6) { this.extraScroll += -(focus - this.ultFoco) * S_M * (BOOST_VEL_BASE * tune.parallax_pista / 3.2 * 2 - 1); this.extraFlux += (this.ofY - this.ultOfY) * (BOOST_VEL_BASE * tune.parallax_pista / 3.2 * 2 - 1); }
       this.ultFoco = focus; this.ultOfY = this.ofY;
       this.velT = cc && !cc.keeper && vcc > 1.8 ? this.velT + dt : Math.max(0, this.velT - 2 * dt);
       if (this.rafega > 0) this.rafega -= dt; else if (this.velT > 1.4 && this.cdRafega <= 0) { this.rafega = 1.4; this.cdRafega = 5; }
@@ -373,7 +373,7 @@ export class TopCinematicView {
   /** Càmera normalitzada: gir (positiu = horari cap a l'atac), ampliació i punt de mira. */
   private camN(roll: number, zoom: number, fnx = 180, fy = TOP_H / 2): void { this.S.camera({ roll: roll * this.dir, zoom, dx: this.N(fnx) - W / 2, dy: fy - TOP_H / 2 }); }
   /** Fons de pista que es mou en sentit contrari a l'atac (el jugador «avança» sense moure's de la càmera). */
-  private pista(v: number): void { this.S.fons('pista', { scroll: this.dir * state.t * v }); if (v >= 60) this.S.ratlles(v, this.dir, state.t); }
+  private pista(v0: number): void { const v = v0 * tune.parallax_pista; this.S.fons('pista', { scroll: this.dir * state.t * v }); if (v0 >= 60) this.S.ratlles(v, this.dir, state.t); }   // parallax molt ràpid del parquet (config parallax_pista)
   /** Tall diagonal de manga (cobreix `k`=0..1 des de l'esquerra, o es retira `k`=1..0 si `surt`). Sense flaix blanc. */
   private tall(k: number): void {
     if (k <= 0) return;
@@ -1079,7 +1079,9 @@ export class TopCinematicView {
    * queda penjada a l'aire); llavors la PICA en baixar (pose de cop, aixafada i flaix). Cada part és la meitat del pla.
    */
   private plaAixeca(c: any, p: number): void {
-    const att = c.d.att, s = lerp(3.6, 4.2, ease(p)), X = 150, YB = 326;
+    const att = c.d.att;
+    if (this.tex('anim_xut_lat_00')) return this.plaAixecaAnim(att, p);
+    const s = lerp(3.6, 4.2, ease(p)), X = 150, YB = 326;
     const pujada = seg(p, 0.05, 0.5), baixada = seg(p, 0.5, 0.78), cop = p >= 0.5, q = puntaEstic(cop ? 'xut_pala_copeja' : 'xut_pala_carrega', 1);
     this.liniesVerticals(300);
     this.spn('att', att, cop ? 'xut_pala_copeja' : 'xut_pala_carrega', X, YB, s, 1, { fixa: true });
@@ -1089,6 +1091,25 @@ export class TopCinematicView {
     this.bolaAnime(Math.round(this.N(x)), y, 3.2, 0, 0, p >= 0.5 && p < 0.58 ? 1 : 0);
     if (p > 0.5 && p < 0.6) this.flaix(0.4 * (1 - (p - 0.5) / 0.1));   // flaix al cop
     if (p < 0.5) this.liniesConc(this.N(x), y + 30, 40 + 30 * pujada, 0.12 * pujada);
+  }
+  /**
+   * «Aixeca i pica» amb l'animació de perfil del xut (`anim_xut_lat_0N`): 1) l'estic entra per baix (fotograma 3 → 4) i AIXECA la pilota de terra, que puja amb un arc;
+   * 2) el jugador torna a armar el bateig (fotogrames 0 → 1 → 2, estic per sobre del cap) mentre la pilota és a dalt; 3) la pilota cau i la PICA a l'aire quan és a la pala
+   * (fotograma 4, aturada i flaix). La pilota sempre va a la punta de la pala (`puntaEstic` de cada fotograma) mentre la toca.
+   */
+  private plaAixecaAnim(att: any, p: number): void {
+    const s = 4.5, X = 150, YB = 332, ap = (f: number) => { const q = puntaEstic(`anim_xut_lat_0${f}`, 1); return { x: X + q.x * s, y: YB + q.y * s }; };
+    const f = p < 0.1 ? 3 : p < 0.34 ? 4 : p < 0.42 ? 5 : p < 0.5 ? 0 : p < 0.58 ? 1 : p < 0.66 ? 2 : p < 0.78 ? 3 : p < 0.9 ? 4 : 5;
+    this.liniesVerticals(300);
+    this.spn('att', att, `anim_xut_lat_0${f}`, X, YB, s, 1, { fixa: true });
+    const P = ap(4), alt = 150, ANG = 6;   // P: la pala a terra, al davant, on la pilota espera i on es colpeja
+    let x = P.x, y = P.y, aixafa = 0;
+    if (p >= 0.1 && p < 0.42) { const u = seg(p, 0.1, 0.42), e = Math.sin(u * Math.PI / 2); x = P.x + 8 * e; y = P.y - alt * e; }       // la pala l'aixeca de terra
+    else if (p >= 0.42 && p < 0.62) { x = P.x + 8; y = P.y - alt; }                                                                       // penjada a dalt mentre s'arma el bateig
+    else if (p >= 0.62) { const u = seg(p, 0.62, 0.8), e = u * u; x = lerp(P.x + 8, P.x, e); y = lerp(P.y - alt, P.y - 4, e); if (p >= 0.78) aixafa = p < 0.86 ? 1 : 0; }   // cau i la pala la troba
+    this.bolaAnime(Math.round(this.N(x)), y, 3.2, ANG * p, 0, aixafa);
+    if (p >= 0.78 && p < 0.88) this.flaix(0.45 * (1 - (p - 0.78) / 0.1));   // flaix al cop
+    if (p >= 0.1 && p < 0.42) this.liniesConc(this.N(x), y + 30, 40 + 30 * seg(p, 0.1, 0.42), 0.12);
   }
   /**
    * Pla d'inserció, el moment de l'impacte: un quadre petit inclinat (gir de càmera), amb línies radials del color de l'equip que
