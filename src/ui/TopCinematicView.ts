@@ -883,7 +883,7 @@ export class TopCinematicView {
   /** Pla de la cara del porter, abans que es llanci (franja blava): primer pla de cara, ajupit i tens. */
   /** Pla de sorpresa (com a Tsubasa): primer pla de la cara del rival que veu venir el xut (el defensor que no hi arriba o el porter), amb línies de concentració, flaix i tremolor. */
   private plaSorpresa(c: any, p: number): void {
-    const d = c.d, q = d.noArriba && !d.noArriba.keeper ? d.noArriba : d.def; if (!q) return;
+    const d = c.d, q = d.noArriba && !d.noArriba.keeper ? d.noArriba : d.def && d.def.keeper ? d.def : null; if (!q) return;   // només qui hi intervé: el rival que intenta tallar el xut o el porter
     const kp = !!q.keeper, J = this.juice, f = c.fx || (c.fx = {});
     this.bandaCara(q, Math.min(1, p * 2.2), this.colorEquip(q, PAL.caraPorter), kp ? this.posePorter('base', true) : (this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle'), kp ? PORTER_CARA[0] : 1.7, kp ? PORTER_CARA[1] : -38.9, kp ? 'panic' : 'sorpresa', { lado: -this.dir, entrada: 'contrast', ull: [0.6, 0.43] });
     this.liniesConc(180, 168, 128 - 20 * ease(Math.min(1, p * 3)), 0.6);
@@ -1485,13 +1485,13 @@ export class TopCinematicView {
     const J = this.juice, f = c.fx || (c.fx = {}), pose = 'celebra_puny';
     if (sc.keeper || !String(spriteJugador(this.scene, sc, this.kit(sc), pose)).startsWith('cap_')) { this.bandaCara(sc, p, PAL.caraGol, this.tex('celebra') ? 'celebra' : 'idle', 1.7, -38.9); return; }
     const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, Y0 = 36, Y1 = 290, CX = W / 2, CY = (Y0 + Y1) / 2 + 6, e = ease(seg(p, 0, 0.45));
-    const ritme = (t * 2.4) % 1, puls = Math.max(0, 1 - ritme * 3.4), beat = Math.floor(t * 2.4);
+    const puls = 0, beat = 0;   // sense pulsació: tot és continu i suau
     S.fons('color', { color: 0x000000 });
     g.fillStyle(0xa85a00, 1); g.fillRect(o, Y0, W, Y1 - Y0);
     for (let i = 0; i < 20; i++) { const a0 = (i / 20) * Math.PI * 2 + t * 0.4, a1 = a0 + 0.16; g.fillStyle(i % 2 ? 0xffd23a : 0xff8a1a, 0.5 + 0.2 * puls); g.fillTriangle(o + CX, CY, o + CX + Math.cos(a0) * 560, CY + Math.sin(a0) * 560, o + CX + Math.cos(a1) * 560, CY + Math.sin(a1) * 560); }   // raigs giratoris
     g.fillStyle(0xfff2a8, 0.32 + 0.2 * puls); g.fillCircle(o + CX, CY, 118 + 26 * puls); g.fillStyle(0xffffff, 0.18); g.fillCircle(o + CX, CY, 70 + 16 * puls);   // halo que bategui
-    const k = lerp(0.5, 0.56, e) + 0.035 * puls, tremol = Math.sin(t * 60) * 0.9 * (1 - e * 0.6);   // el jugador creix en entrar i pulsa a cada «cop»
-    this.sp('cara', sc, pose, CX + tremol, Y1 + 8 - 5 * puls, k * PX, false, { fixa: true, z: 50, angle: Math.sin(t * 7) * 1.6 });
+    const k = lerp(0.46, 0.6, ease(p)), tremol = 0, pujada = 1 - ease(seg(p, 0, 0.4));   // el jugador puja a quadre amb força i s'apropa a poc a poc
+    this.sp('cara', sc, pose, CX + tremol, Y1 + 8 + 90 * pujada * pujada, k * PX, false, { fixa: true, z: 50, angle: 0 });
     this.liniesConc(CX, CY, 150 + 20 * puls, 0.28);
     liniesDir(g, o, -Math.PI / 2 - 0.15 * this.dir, t, { n: 24, cols: [0xffffff, 0xffe14a], a: 0.4, vel: 900, llarg: 190, gruix: 3, cy: CY, buit: 90, seed: 17 });   // ratlles que pugen
     this.camCine(1 + 0.07 * ease(p), 0, CX, CY);

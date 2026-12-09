@@ -8,7 +8,7 @@ import { nombreBeats } from '../../src/core/DuelResolver';
 import { setSeed, state } from '../../src/core/rt';
 import { nouPartit, pasPartit } from '../../src/core/MatchEngine';
 
-const xut = (act: string, res = 'goal'): any => ({ atkAct: act, res, att: { name: 'Arnau', id: 2, team: 0 }, def: { name: 'Adam', id: 9, team: 1 }, kind: 'shot' });
+const xut = (act: string, res = 'goal'): any => ({ atkAct: act, res, att: { name: 'Arnau', id: 2, team: 0 }, def: { name: 'Adam', id: 9, team: 1, keeper: true }, kind: 'shot' });
 
 describe('plans del xut', () => {
   it('un xut normal és curt: el cos, el cop, el cel, el porter i el resultat (menys de 6,5 s amb gol)', () => {
