@@ -28,6 +28,7 @@ import { aspecteJugador } from './Cares';
 import { puntaEstic, PX, BASE, texturaExpressio } from './Sprites';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
+import { mescla, mesclaColor, angDir, dilata, liniesDir, radials, panellsDiagonals, vora, tallEntrada, vinyeta, raigs, espurna, paralelogram } from './CamRegat';
 
 const BOOST_VEL = 2.8;                                  // multiplicador del desplaçament visual del terra i el fons en patinar (sensació de velocitat)
 const S_M = 26;                                        // píxels per metre a la vista lateral
@@ -781,7 +782,7 @@ export class TopCinematicView {
       else this.cinePassada(c, pl.pla === 'busca' ? 0 : pl.pla === 'passa' ? 1 : pl.pla === 'vol' ? 2 : 3, p, 0);
     } else { // regat: avança → es troba → (estrelles) → jugada → resultat; reaprofiten els beats 0-3 del regat
       if (pl.pla === 'estrelles') this.plaEstrelles(c, p);
-      else this.cineRegat(c, pl.pla === 'avanca' ? 0 : pl.pla === 'troba' ? 1 : pl.pla === 'jugada' ? 2 : 3, p);
+      else this.regatPla(c, pl, p);   // càmera d'anime (ui/CamRegat.ts)
     }
   }
   /** Sons i efectes d'impacte d'un pla (una sola vegada per pla): el cop surt a la inserció de la bota, al cel de la passada o a la jugada del regat; el resultat té el seu so. */
@@ -923,23 +924,6 @@ export class TopCinematicView {
       this.spn('rival', q, 'defensa', X, Y, 3.9, -1, { fixa: true });
       this.bolaAnime(this.N(lerp(X - 30, 60, e)), lerp(300, 110, e) + Math.sin(u * Math.PI) * -40, lerp(3, 2.2, e), this.dir === 1 ? 215 : -35, 0.6);
     }
-  }
-  /**
-   * Pla del defensor que respon a un regat o una passada, amb el nom de l'acció en una franja (entrada = vermella, bloqueig = blava, marcatge = verda):
-   * l'entrada és una llisca, el bloqueig un salt amb els braços oberts i línies que es tanquen, el marcatge un pas lateral enganxat a l'atacant.
-   */
-  private plaDefensor(c: any, p: number): void {
-    const d = c.d, def = d.def, base = ACT[d.defAct].base || d.defAct, e = ease(p), nom = String(ACT[d.defAct].name).toUpperCase();
-    const col = base === 'd_entrada' ? PAL.entrada : base === 'd_bloqueig' ? PAL.bloqueig : PAL.marcatge;
-    this.pista(base === 'd_marcatge' ? 60 : 150); this.camN(0, 1.1, 190, 215);
-    { const pa = this.cadencia(4), t = this.punta(pa, 90, 326, 3.2); this.spn('att', d.att, pa, 90, 326, 3.2); this.bnEstic(t.x, t.y, 2.6); }   // l'atacant, a l'esquerra, amb la pilota
-    if (base === 'd_entrada') { // arriba patinant i s'hi llança: UN sol moviment continu cap a l'atacant (sense tornar enrere en canviar de pose)
-      const llanca = seg(p, 0.4, 0.8), pd = p < 0.4 ? this.cadencia(3) : this.anim('intercepta', llanca, 'entrada'), x = lerp(345, 205, ease(seg(p, 0, 0.85)));
-      this.spn('def', def, pd, x, 330, 3.8, -1);
-    }
-    else if (base === 'd_bloqueig') { this.spn('def', def, 'defensa', 235, 330 - 14 * Math.sin(Math.PI * p), lerp(3.2, 4.1, e), -1); this.liniesConc(this.N(235), 230, lerp(150, 40, e), 0.45); }
-    else this.spn('def', def, 'defensa', 235 + Math.sin(p * 9) * 12, 330, 3.6, -1);
-    this.franja(nom, col, p);
   }
   /** Franja d'acció (nom de la jugada) a dalt de la pantalla: sempre a la mateixa alçada i amb el color del seu significat (PAL). */
   private franja(nom: string, color: number, p: number): void {
@@ -1088,17 +1072,228 @@ export class TopCinematicView {
     this.bolaAnime(this.N(nx), y, lerp(1.1, 6.5, e * e), this.dir === 1 ? -35 : -145, 0.9);
   }
 
-  /** Pla del regat especial: el jugador gran i quiet sobre un fons negre ple d'estrelles que espurnegen (com la Passió Estampida de Tsubasa 4). */
-  private plaEstrelles(c: any, p: number): void {
-    const S = this.S, g = S.gBack, o = S.ox, att = c.d.att, e = ease(p), t = state.t, tintes = [0xff7a9a, 0x7fd1ff, 0xffe14a, 0xffffff];
-    S.fons('color', { color: PAL.fonsEspecial });
-    for (let i = 0; i < 46; i++) {   // estrelles de quatre puntes que creixen i s'apaguen a ritmes diferents
-      const x = hashN(i * 3.1) * W, y = hashN(i * 7.3) * TOP_H, k = Math.max(0, Math.sin(t * (3 + hashN(i * 1.9) * 5) + i)), r = (3 + hashN(i * 5.5) * 9) * k;
-      g.lineStyle(2, tintes[i % 4], 0.5 + 0.5 * k); g.lineBetween(o + x - r, y, o + x + r, y); g.lineBetween(o + x, y - r, o + x, y + r);
+  // ---------------------------------------------------------------- regat i resposta del defensor: càmera d'anime (ui/CamRegat.ts)
+  // Aquests plans NO fan servir la càmera de Phaser (a l'aspecte Tsubasa és fixa): el zoom, el contrapicat i els girs es fan amb l'escala dels sprites
+  // (`fixa`), els fons de color, les línies dirigides i els panells en diagonal. Tots els sprites van per sota de `gFront` (z < 100): els flaixos, les línies
+  // de velocitat i els talls de transició es dibuixen a sobre de tot. Ritme: curt-curt-llarg; l'impacte s'atura un instant (dilata()).
+  /** Sprite de jugador amb escala lliure, angle, to (silueta) i transparència; torna el sprite. */
+  private spx(id: string, p: any, pose: string, x: number, yb: number, s: number, flip: boolean, o: any = {}): any {
+    if (p.keeper && !/^(porter|k_|kf)/.test(pose) && this.tex('porter_ajupit')) pose = 'porter_ajupit';
+    const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { ox?: number; oy?: number };
+    const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
+    const sp = this.S.sprite(id, clau, undefined, x, yb, { ox: cd.ox ?? (centrat ? 0.5 : 0.42), oy: o.oy ?? cd.oy ?? (pose === 'cau' ? 1 : 0.93), s, flip, z: o.z ?? 50, alpha: o.alpha, angle: o.angle ?? 0 });
+    if (o.tint != null) sp.setTint(o.tint); else sp.clearTint();
+    return sp;
+  }
+  /** Igual que `spx` però en X normalitzada (l'atac cap a +x); `cara` +1 mira cap a l'atac. L'angle també es mirallitza. */
+  private sprN(id: string, p: any, pose: string, nx: number, yb: number, s: number, cara = 1, o: any = {}): any {
+    return this.spx(id, p, pose, this.N(nx), yb, s, cara * this.dir < 0, o.angle != null ? { ...o, angle: o.angle * this.dir } : o);
+  }
+  /** Ombra el·líptica als peus d'un sprite (a `gBack`, sota els sprites). */
+  private ombraPeus(nx: number, yb: number, w: number, a = 0.3): void { this.S.gBack.fillStyle(0x000000, a); this.S.gBack.fillEllipse(this.S.ox + this.N(nx), yb + 2, w, w * 0.18); }
+  /** Durada (s) del pla que es dibuixa ara. */
+  private durPla(c: any): number { return c.d.plans?.[c.beat]?.dur ?? 0.8; }
+  /** Cortina de transició diagonal als primers 0,13 s del pla; el sentit alterna a cada pla perquè els talls no es repeteixin. */
+  private entraTall(c: any, p: number): void { tallEntrada(this.S, 1 - Math.min(1, (p * this.durPla(c)) / 0.13), c.beat % 2 ? -1 : 1); }
+  /** Cara expressiva (AutoSprite) centrada a (`cx`, `cy`) amb escala `sc`; si no hi és, el cos del jugador en gran. */
+  private caraImg(id: string, jug: any, expr: string, cx: number, cy: number, sc: number, z = 50): void {
+    const kx = texturaExpressio(this.scene, this.nomExpressio(jug, expr), this.kit(jug));
+    if (kx) this.S.sprite(id, kx, undefined, cx, cy, { ox: 0.5, oy: 0.5, s: sc, z });
+    else { const s = sc * 22; this.spx(id, jug, 'idle', cx - 1.7 * s, cy + 38.9 * s, s, false, { z }); }
+  }
+  /** Raig de llum que creua l'enquadrament per «picar» l'ull (línia blanca amb halo) a la posició `k` 0..1 del pla. */
+  private llampec(k: number, a: number): void {
+    const g = this.S.gFront, o = this.S.ox, x = lerp(-60, W + 60, k);
+    g.lineStyle(14, 0xffffff, 0.2 * a); g.lineBetween(o + x + 50, -10, o + x - 50, TOP_H + 10); g.lineStyle(4, 0xffffff, a); g.lineBetween(o + x + 50, -10, o + x - 50, TOP_H + 10);
+  }
+
+  /**
+   * Pla del defensor que respon a un regat o una passada, amb el nom de l'acció en una franja (entrada = vermella, bloqueig = blava, marcatge = verda).
+   * Entrada: llisca des de fora a tota velocitat deixant imatges residuals i xoca amb flaix i esclat. Bloqueig: contrapicat, el defensor enorme amb
+   * els braços oberts i les línies que es tanquen. Marcatge: la silueta fosca del defensor s'estreny al voltant de l'atacant (pressió d'ombra).
+   */
+  private plaDefensor(c: any, p: number): void {
+    const d = c.d, base = ACT[d.defAct].base || d.defAct, nom = String(ACT[d.defAct].name).toUpperCase();
+    if (base === 'd_entrada') this.defEntrada(c, p); else if (base === 'd_bloqueig') this.defBloqueig(c, p); else this.defMarcatge(c, p);
+    this.entraTall(c, p);
+    this.franja(nom, base === 'd_entrada' ? PAL.entrada : base === 'd_bloqueig' ? PAL.bloqueig : PAL.marcatge, p);
+  }
+  /** L'atacant de la jugada (regat o passada) al costat esquerre normalitzat, amb la pilota si és un regat. */
+  private atacantEnVista(c: any, nx: number, yb: number, s: number, angle = 0, z = 60): void {
+    const d = c.d, pa = d.att && c.kind === 'pass' ? 'passada' : this.cadencia(4);
+    this.sprN('att', d.att, pa, nx, yb, s, 1, { z, angle }); this.ombraPeus(nx, yb, s * 22);
+    if (c.kind !== 'pass') { const t = this.punta(pa, nx, yb, s); this.bnEstic(t.x, t.y, 2.4 * (s / 3.6)); }
+  }
+  private defEntrada(c: any, p: number): void {
+    const d = c.d, S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, dir = this.dir, ix = 214, iy = 262, vel = 1 - seg(p, 0.46, 0.56);
+    S.fons('color', { color: 0x230507 });
+    radials(g, o, this.N(ix), iy, 36, mescla(170, 40, seg(p, 0, 0.5)), t, 0xff5a4a, 0.4, p < 0.5 ? 1 : 0, 520);   // abans del xoc, s'estrenyen; després, esclaten
+    liniesDir(g, o, angDir(dir, Math.PI + 0.2), 30, t, 0xffb0a0, 0.55 * vel + 0.15, 1500, 240, 2);
+    const xd = lerp(450, 238, ease(seg(p, 0, 0.5))), jit = p > 0.5 && p < 0.72 ? Math.sin(t * 95) * 2.5 : 0;
+    const pose = p < 0.18 ? this.cadencia(3) : this.anim('intercepta', seg(p, 0.18, 0.56), 'entrada');
+    for (let i = 3; i >= 1; i--) if (vel > 0.05) this.sprN('dg' + i, d.def, pose, xd + i * 40 * vel, 322, 4.8, -1, { z: 40 - i, tint: 0xff4a3a, alpha: (0.42 - i * 0.1) * vel });
+    this.ombraPeus(xd, 322, 110);
+    this.sprN('def', d.def, pose, xd + jit, 322, 4.8, -1, { z: 55 });
+    this.atacantEnVista(c, 112 - 12 * seg(p, 0.5, 0.72), 326, 3.9, -9 * seg(p, 0.5, 0.7));
+    if (p >= 0.5) { // el xoc: congelació, flaix blanc i esclat de ratlles al punt de contacte
+      this.impacte(c, 'defE', ix, iy, 1, [0xffffff, 0xff5a4a, 0xffe14a]);
+      const k = seg(p, 0.5, 0.8); radials(gF, o, this.N(ix), iy, 30, mescla(14, 70, k), t, 0xffffff, 0.9 * (1 - k), 0, 330);
+      gF.fillStyle(0xffffff, 0.8 * (1 - seg(p, 0.5, 0.6))); gF.fillRect(o - 300, -300, W + 600, TOP_H + 600);
     }
-    const s = lerp(4.0, 4.6, e), q = puntaEstic('regat', 1);
-    this.spn('att', att, 'regat', 170, 330, s, 1, { fixa: true });
-    this.bn(170 + q.x * s, 330 + q.y * s, 3.2);
+    vinyeta(S, 0.55, 0x200000);
+  }
+  private defBloqueig(c: any, p: number): void {
+    const d = c.d, S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, dir = this.dir, e = ease(p), cx = 205;
+    S.fons('color', { color: 0x050b26 });
+    g.fillStyle(0x0b1a5c, 1); g.fillRect(o, 282, W, TOP_H - 282); g.fillStyle(0x7fb0ff, 0.5); g.fillRect(o, 282, W, 2);   // el parquet, ben baix: càmera a ras de terra
+    radials(g, o, this.N(cx), 150, 36, mescla(170, 70, e), t, 0x9fc4ff, 0.5, 1, 520);   // les línies es tanquen sobre el defensor
+    const s = lerp(7.0, 8.3, e), yb = lerp(446, 468, e);   // contrapicat: el cos surt per baix del quadre i el cap és a dalt
+    this.sprN('def', d.def, 'defensa', cx + Math.sin(t * 40) * (p > 0.5 ? 2 : 0), yb, s, -1, { z: 50, angle: 5 });
+    this.atacantEnVista(c, 74, 338, 2.5, -4, 70);   // l'atacant, petit i a baix a l'esquerra, mirant cap amunt
+    if (p >= 0.5) { this.impacte(c, 'defB', cx - 30, 200, 0.9, [0xffffff, 0x7fb0ff, 0xffe14a]); gF.fillStyle(0xcfe0ff, 0.6 * (1 - seg(p, 0.5, 0.62))); gF.fillRect(o - 300, -300, W + 600, TOP_H + 600); }
+    vinyeta(S, 0.75, 0x00030f);
+  }
+  private defMarcatge(c: any, p: number): void {
+    const d = c.d, S = this.S, g = S.gBack, o = S.ox, t = state.t, dir = this.dir, e = ease(p);
+    S.fons('color', { color: 0x041409 });
+    g.fillStyle(0x07240f, 1); g.fillRect(o, 270, W, TOP_H - 270);
+    liniesDir(g, o, angDir(dir, Math.PI + 0.5), 14, t, 0x6fe58a, 0.22, 160, 200, 5);   // línies lentes i diagonals: pressió, no velocitat
+    const xs = lerp(345, 222, e) + Math.sin(t * 6) * 10, s = lerp(6.2, 7.6, e);   // la silueta s'apropa i es balanceja (passos laterals)
+    const fosc = mesclaColor(0x0b2a14, 0x3a6a46, seg(p, 0.7, 1) * 0.6);
+    this.sprN('def', d.def, 'defensa', xs, 335, s, -1, { z: 40, tint: fosc, alpha: 0.98 });
+    g.fillStyle(0x000000, 0.25 + 0.3 * e); g.fillEllipse(o + this.N(xs), 336, 300, 40);
+    this.atacantEnVista(c, 100 + Math.sin(t * 5) * 5, 330, 4.2, -3, 70);
+    S.gFront.lineStyle(2, 0x6fe58a, 0.55 * e); S.gFront.strokeRect(o + 4, 4, W - 8, TOP_H - 8);   // el marc es tanca sobre l'atacant
+    vinyeta(S, 0.45 + 0.5 * e, 0x000a03);
+  }
+
+  /** Dispatcher dels plans del regat (excepte `estrelles`). */
+  private regatPla(c: any, pl: Pla, p: number): void {
+    const d = c.d;
+    if (pl.pla === 'troba') this.regatTroba(c, p);
+    else if (pl.pla === 'avanca') this.regatAvanca(c, p);
+    else if (pl.pla === 'jugada') this.regatJugada(c, p);
+    else if (!d.foul && d.res !== 'embolicada' && d.def) this.regatResultat(c, p);
+    else this.cineRegat(c, 3, p);   // falta o embolicada: l'escena de sempre
+    this.entraTall(c, p);
+  }
+  /** Primer pla de peus i pilota: el portador avança amb el cap fora del quadre, línies al sentit del moviment i una ombra al fons que s'hi acosta. */
+  private regatAvanca(c: any, p: number): void {
+    const d = c.d, S = this.S, t = state.t, dir = this.dir, e = ease(p);
+    this.pista(170);
+    liniesDir(S.gFront, S.ox, angDir(dir, Math.PI + 0.1), 22, t, 0xffffff, 0.45, 1400, 260, 1);
+    const pa = this.cadencia(4), s = lerp(8.2, 9.4, e), x = 150 + Math.sin(t * 7) * 3, yb = 350, tp = this.punta(pa, x, yb, s);
+    this.sprN('att', d.att, pa, x, yb, s, 1, { z: 50, angle: -3 });
+    this.bnEstic(tp.x, Math.min(tp.y, 322), 2.4 * (s / 3.6));
+    if (d.def) this.sprN('def', d.def, 'defensa', lerp(380, 318, seg(p, 0.35, 1)), 256, 1.9, -1, { z: 20, tint: 0x15151d, alpha: 0.9 * seg(p, 0.3, 0.6) });
+    vinyeta(S, 0.55);
+  }
+  /**
+   * Encontre cara a cara: la pantalla es parteix per una diagonal, a l'esquerra el panell de l'atacant (color de la seva samarreta) i a la dreta el del defensor;
+   * entren des de fora, xoquen amb un llampec a la vora i queden enfrontats amb el nom a sota. Les línies de velocitat segueixen la diagonal.
+   */
+  private regatTroba(c: any, p: number): void {
+    const d = c.d, S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, dir = this.dir, e = ease(seg(p, 0, 0.5)), cb = ACT[d.defAct]?.base || d.defAct;
+    S.fons('color', { color: 0x000000 });
+    const dx = 240 * (1 - e), xl = panellsDiagonals(S, dir, 186, 0.36, -dx, dx, mesclaColor(this.colorEquip(d.att, PAL.atac), 0x000000, 0.2), mesclaColor(this.colorEquip(d.def, PAL.entrada), 0x000000, 0.2));
+    liniesDir(g, o, angDir(dir, 1.915), 22, t, 0xffffff, 0.35, 1300, 200, 3); liniesDir(g, o, angDir(dir, 1.915 + Math.PI), 18, t, 0xffd9a0, 0.3, 1100, 170, 8);
+    const sc = 0.41 * (1 + 0.12 * p), ap = 12 * e;
+    this.caraImg('cara_a', d.att, 'decidida', this.N(96 - dx + ap), 160, sc, 50);
+    this.caraImg('cara_d', d.def, cb === 'd_entrada' ? 'esforc' : 'decidida', this.N(266 + dx - ap), 160, sc, 55);
+    for (const [nx, jug, id] of [[96 - dx, d.att, 'nomA'], [264 + dx, d.def, 'nomD']] as [number, any, string][]) {   // nom a sota de cada cara, sobre una franja fosca
+      gF.fillStyle(0x000000, 0.6); gF.fillRect(o + this.N(nx) - 88, 308, 176, 28);
+      S.text(id, String(jug.name).toUpperCase(), this.N(nx), 322, 14, COL.blanc, { z: 4000, s: rebot(seg(p, 0.15, 0.4)) });
+    }
+    vora(S, xl, seg(p, 0.3, 0.5), seg(p, 0.45, 0.85));
+    vinyeta(S, 0.6);
+    const out = seg(p, 0.86, 1); if (out > 0) { gF.fillStyle(0xffffff, 0.7 * out); gF.fillRect(o - 300, -300, W + 600, TOP_H + 600); }   // tall en blanc cap a la jugada
+  }
+  /**
+   * El moment de la veritat: l'atacant esquiva (o és aturat) en càmera lenta amb imatges residuals; el temps es dilata (ràpid, congelació en negatiu
+   * blanc amb silueta negra i esclat, i després ralentí). Si el regat guanya, les imatges residuals són blaves i l'atacant passa de llarg amb un salt.
+   */
+  private regatJugada(c: any, p: number): void {
+    const d = c.d, S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, dir = this.dir, win = !!d.win && !d.foul, q = dilata(p), frz = p > 0.3 && p < 0.4;
+    const zf = 1 + 0.2 * seg(p, 0.4, 1), PX = 200, PY = 262, zx = (x: number): number => PX + (x - PX) * zf, zy = (y: number): number => PY + (y - PY) * zf;
+    const pos = (qq: number): { x: number; y: number } => ({ x: lerp(105, 292, win ? qq : qq * 0.55), y: 326 - (win ? 30 * Math.sin(Math.PI * seg(qq, 0.3, 0.78)) : 0) });
+    const sil = frz ? 0x000000 : undefined;
+    if (frz) { g.fillStyle(0xffffff, 1); g.fillRect(o - 300, -300, W + 2 * 300, TOP_H + 2 * 300); radials(g, o, this.N(210), 262, 44, 20, t, 0x000000, 0.9, 0, 520); }
+    else { this.pista(frz ? 0 : p < 0.3 ? 70 : 22); if (p < 0.3) liniesDir(gF, o, angDir(dir, 0.04), 20, t, 0xffffff, 0.5, 1600, 230, 4); else radials(gF, o, this.N(210), 262, 30, 110, t, 0xffffff, 0.22, 0, 480); }
+    const A = pos(q), pose = q > 0.22 ? 'regat' : 'driblat', fant = win ? 0x7fd1ff : 0xff7a5a;
+    if (!frz) for (let i = 4; i >= 1; i--) { const qi = dilata(Math.max(0, p - i * 0.05)), Gp = pos(qi), mov = Math.min(1, (q - qi) * 9); if (mov > 0.05) this.sprN('ag' + i, d.att, pose, zx(Gp.x), zy(Gp.y), 3.9 * zf, 1, { z: 40 - i, tint: fant, alpha: (0.55 - i * 0.1) * mov }); }
+    const xd = win ? lerp(240, 150, ease(seg(q, 0.15, 1))) : lerp(240, 205, ease(seg(q, 0.15, 0.7)));
+    this.ombraPeus(zx(xd), zy(322), 120 * zf); this.ombraPeus(zx(A.x), zy(326), 90 * zf);
+    this.sprN('def', d.def, this.anim('intercepta', seg(q, 0.05, 0.7), 'entrada'), zx(xd), zy(322), 3.9 * zf, -1, { z: 50, tint: sil });
+    this.sprN('att', d.att, pose, zx(A.x), zy(A.y), 3.9 * zf, 1, { z: 55, tint: sil, angle: win ? -6 * Math.sin(Math.PI * seg(q, 0.3, 0.8)) : 0 });
+    if (!frz) { const tp = this.punta(pose, A.x, A.y, 3.9), bs = 2.4 * (3.9 * zf / 3.6); this.bnEstic(zx(tp.x), zy(tp.y), bs); }
+    if (p >= 0.3) this.impacte(c, 'jug', 210, 262, win ? 0.9 : 1.1, win ? [0xffffff, 0x7fd1ff, 0xffe14a] : [0xffffff, 0xff7a5a, 0xffe14a]);
+    vinyeta(S, frz ? 0 : 0.5);
+  }
+  /**
+   * Resultat del regat (guanyat o perdut): una panoràmica ràpida (whip pan, línies i fons que passen a tota velocitat) que s'assenta sobre qui se n'ha endut la pilota,
+   * amb l'altre a terra i la seva cara de sorpresa en un requadre en diagonal.
+   */
+  private regatResultat(c: any, p: number): void {
+    const d = c.d, S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, dir = this.dir, win = !!d.win, e = ease(p), pan = 1 - seg(p, 0.05, 0.5);
+    const sg = win ? 1 : -1;   // sentit de la fugida a coordenades normalitzades
+    this.S.fons('pista', { scroll: dir * sg * t * (40 + 190 * pan) });
+    S.ratlles(40 + 190 * pan, dir * sg, t);
+    liniesDir(gF, o, angDir(dir, sg > 0 ? 0.05 : Math.PI + 0.05), 28, t, 0xffffff, 0.55 * pan + 0.1, 1800, 300, 6);
+    const who = win ? d.att : d.def, lost = win ? d.def : d.att, w = seg(p, 0, 0.55);
+    const hx = win ? lerp(110, 238, ease(w)) : lerp(290, 150, ease(w)), pa = this.cadencia(4), s = lerp(4.6, 3.7, e), yb = lerp(338, 324, e);
+    if (pan > 0.2) for (let i = 1; i <= 3; i++) this.sprN('rg' + i, who, pa, hx - sg * i * 36 * pan, yb, s, sg, { z: 40 - i, alpha: 0.3 * pan, tint: win ? 0x7fd1ff : 0xff7a5a });
+    this.ombraPeus(hx, yb, s * 24);
+    this.sprN('att', who, pa, hx, yb, s, sg, { z: 55, angle: -4 * sg });
+    const tp = this.punta(pa, hx, yb, s, sg); this.bnEstic(tp.x, tp.y, 2.4 * (s / 3.6));
+    const lx = win ? lerp(235, 62, ease(seg(p, 0, 0.8))) : lerp(150, 262, ease(seg(p, 0, 0.8))), ls = lerp(3.8, 2.4, e);   // el que perd queda enrere i s'empetiteix
+    this.ombraPeus(lx, 326, ls * 24);
+    this.sprN('def', lost, 'cau', lx, 326, ls, win ? -1 : 1, { z: 45 });
+    const kk = ease(seg(p, 0.3, 0.55)), FXc = win ? 78 : 282;   // requadre en diagonal amb la cara de qui ho ha perdut
+    if (kk > 0) {
+      const fx = this.N(FXc), cc = this.colorEquip(lost, 0x555555), sk = 26 * dir, sl = (fx < W / 2 ? -1 : 1) * (1 - kk) * 220;   // entra des de la vora del seu costat
+      paralelogram(g, o, fx - 62 + sl - (dir < 0 ? 26 : 0), 14, 124, 124, sk, cc, 1, 4);
+      this.caraImg('cara_p', lost, win ? 'panic' : 'sorpresa', fx + sl, 76, 0.22, 60);
+    }
+    if (p < 0.18) { gF.fillStyle(0xffffff, 0.4 * (1 - p / 0.18)); gF.fillRect(o - 300, -300, W + 600, TOP_H + 600); }
+    if (win) { espurna(gF, o, this.N(hx + 40), yb - 178, 18 * seg(p, 0.45, 0.6) * (1 - seg(p, 0.8, 1)), 0xffffff, 1); }
+    vinyeta(S, 0.45);
+  }
+
+  /**
+   * Regat especial (estrelles): càrrega fosca amb línies que s'estrenyen i una silueta amb aura; esclat blanc; i el cos gran sobre un fons de raigs giratoris
+   * i estrelles, amb imatges residuals de colors, anells d'ones expansives i la cara d'esforç en una franja en diagonal.
+   */
+  private plaEstrelles(c: any, p: number): void {
+    const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, att = c.d.att, e = ease(p), t = state.t, dir = this.dir, tintes = [0xff7a9a, 0x7fd1ff, 0xffe14a, 0xffffff], B = 0.22;
+    const car = p < B, cA = this.colorEquip(att, 0x7a3a00);
+    S.fons('color', { color: car ? 0x03020c : 0x08031c });
+    if (car) { // càrrega: tot s'estreny cap a l'atacant, que és una silueta amb aura groga
+      const a = p / B; radials(g, o, this.N(180), 196, 44, mescla(240, 60, a), t, 0xffffff, 0.3 + 0.55 * a, 1, 520);
+      g.fillStyle(0xffe14a, 0.12 + 0.25 * a); g.fillCircle(o + this.N(180), 200, mescla(60, 140, a));
+      this.sprN('rim', att, 'driblat', 180, 332, 4.6 + 0.4 * a, 1, { z: 30, tint: 0xffe14a, alpha: 0.9 });
+      this.sprN('att', att, 'driblat', 180, 332, 4.4 + 0.3 * a, 1, { z: 50, tint: 0x000000 });
+    } else {
+      const k = seg(p, B, 1), ang = t * 0.5;
+      raigs(g, o, this.N(180), 190, 16, ang, [mesclaColor(cA, 0x000000, 0.55), 0x2a0a52, 0x0a2a6a, 0x4a0a3a], 0.55);
+      for (let i = 0; i < 52; i++) {   // estrelles de quatre puntes que creixen i s'apaguen a ritmes diferents
+        const x = hashN(i * 3.1) * W, y = hashN(i * 7.3) * TOP_H, kk = Math.max(0, Math.sin(t * (3 + hashN(i * 1.9) * 5) + i)), r = (3 + hashN(i * 5.5) * 11) * kk;
+        g.lineStyle(2, tintes[i % 4], 0.5 + 0.5 * kk); g.lineBetween(o + x - r, y, o + x + r, y); g.lineBetween(o + x, y - r, o + x, y + r);
+      }
+      for (let j = 0; j < 3; j++) { const r = (k * 360 + j * 110) % 330; g.lineStyle(3, 0xffffff, 0.45 * (1 - r / 330)); g.strokeCircle(o + this.N(180), 200, r); }   // ones expansives
+      const s = lerp(4.8, 5.6, e);
+      for (let i = 4; i >= 1; i--) this.sprN('ag' + i, att, 'regat', 180 - i * 34, 330 + i * 9, s, 1, { z: 40 - i, tint: tintes[i - 1], alpha: 0.5 - i * 0.08, angle: -6 });   // imatges residuals de colors al llarg de la diagonal
+      this.ombraPeus(180, 332, s * 26);
+      this.sprN('att', att, 'regat', 180, 330, s, 1, { z: 50, angle: -6 });
+      const q = puntaEstic('regat', 1); this.bnEstic(180 + q.x * s, 330 + q.y * s, 3.2);
+      const sl = ease(seg(p, 0.28, 0.46));   // franja diagonal de dalt amb la cara d'esforç, que entra des de l'esquerra
+      if (sl > 0) { paralelogram(g, o, -30 - (1 - sl) * 400, 12, 250, 112, 34, mesclaColor(cA, 0x000000, 0.25), 1, 4); this.caraImg('cara_e', att, 'esforc', 98 - (1 - sl) * 400, 68, 0.26, 60); }
+      for (let i = 0; i < 5; i++) espurna(gF, o, hashN(i * 4.1 + Math.floor(t * 8)) * W, hashN(i * 9.7 + Math.floor(t * 8)) * TOP_H, 10 + 10 * hashN(i), tintes[i % 4], 0.9);
+      this.impacte(c, 'estr', 180, 200, 1.3, [0xffffff, 0xff7a9a, 0x7fd1ff, 0xffe14a]);
+      const f = 1 - seg(p, B, B + 0.1); if (f > 0) { gF.fillStyle(0xffffff, 0.95 * f); gF.fillRect(o - 300, -300, W + 600, TOP_H + 600); }   // l'esclat blanc
+      const ra = seg(p, B, B + 0.25); if (ra > 0 && ra < 1) { gF.lineStyle(8 * (1 - ra) + 2, 0xffffff, 1 - ra); gF.strokeCircle(o + this.N(180), 200, ra * 420); }
+    }
+    vinyeta(S, car ? 0.7 : 0.4, 0x05010f);
+    this.entraTall(c, p);
   }
 
   private cineXut(c: any, b: number, p: number, forca?: 'lateral'): void {

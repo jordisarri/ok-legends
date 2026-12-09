@@ -211,12 +211,12 @@
       },
       {
         "pla": "defensor",
-        "dur": 0.7,
+        "dur": 0.6,
         "narra": "defensa"
       },
       {
         "pla": "jugada",
-        "dur": 0.8,
+        "dur": 0.9,
         "narra": "fa"
       },
       {
@@ -233,12 +233,12 @@
       },
       {
         "pla": "troba",
-        "dur": 0.8,
+        "dur": 0.6,
         "narra": "troba"
       },
       {
         "pla": "defensor",
-        "dur": 0.8,
+        "dur": 0.6,
         "narra": "defensa"
       },
       {
@@ -248,24 +248,24 @@
       },
       {
         "pla": "jugada",
-        "dur": 1.0,
+        "dur": 0.8,
         "narra": ""
       },
       {
         "pla": "resultat",
-        "dur": 1.4,
+        "dur": 1.3,
         "narra": "final"
       }
     ],
     "especial_curt": [
       {
         "pla": "troba",
-        "dur": 0.6,
+        "dur": 0.5,
         "narra": "troba"
       },
       {
         "pla": "defensor",
-        "dur": 0.7,
+        "dur": 0.5,
         "narra": "defensa"
       },
       {
@@ -280,7 +280,7 @@
       },
       {
         "pla": "resultat",
-        "dur": 1.0,
+        "dur": 0.95,
         "narra": "final"
       }
     ]
