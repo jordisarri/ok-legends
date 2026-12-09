@@ -178,7 +178,7 @@
     },
     {
       "pla": "insert_bota",
-      "dur": 0.3,
+      "dur": 0.5,
       "narra": ""
     },
     {
@@ -188,17 +188,17 @@
     },
     {
       "pla": "camp",
-      "dur": 0.6,
+      "dur": 0.5,
       "narra": ""
     },
     {
       "pla": "vol",
-      "dur": 0.7,
+      "dur": 0.6,
       "narra": "vaPer"
     },
     {
       "pla": "resultat",
-      "dur": 0.9,
+      "dur": 0.8,
       "narra": "final"
     }
   ],
@@ -304,13 +304,13 @@
   ],
   "arbitre": {
     "pla": "arbitre",
-    "dur": 1.8,
+    "dur": 2.0,
     "narra": "arbitre"
   },
   "pilota": [
     {
       "pla": "pilota_busca",
-      "dur": 0.7,
+      "dur": 0.6,
       "narra": "pilotaBusca"
     },
     {

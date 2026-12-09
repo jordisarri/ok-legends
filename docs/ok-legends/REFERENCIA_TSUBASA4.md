@@ -320,3 +320,9 @@ Cada punt: captura a `production/qa/evidence/` com demana `CLAUDE.md` (UI i Visu
 
 ### 5.5.5 Constructor de cares
 Cos únic sense cap + cap buit vectorial + 10 cabells i 4 barbes per jugador, amb editor (`cares.html`); veure `docs/ok-legends/CAPS.md`. Els moviments especials, lligats a una cara concreta, queden pendents.
+
+### 5.5.6 Passada, duel per la pilota i àrbitre «a l'Captain Tsubasa» (2026-12-09)
+- Codi nou: `src/ui/CamPassada.ts` (càmera manual: l'aspecte Tsubasa no gira ni amplia el visor; ratlles dirigides, línies de concentració, estela, bandes) i `src/ui/PlansPassada.ts` (els plans). `TopCinematicView` només n'hi passa un context (`ctxPas`).
+- Passada (2,4 s sense defensor): `passa` = tall als ulls inclinat + passador baix amb diagonal i cercle de mira sobre el receptor; `insert_bota` = el cop a pantalla gairebé completa amb ratlles cap al receptor i tall de llum; `vol` = pilota amb estela creuant en ralentí final (el defensor entra des de baix); `resultat` = tall al receptor amb zoom-in i aturada de fotogrames, o la tallada del defensor, la falta o la paret; `camp` = vista de dalt inclinada que s'apropa.
+- Duel per la pilota: `pilota_busca` = cara a cara dividit en diagonal; `pilota_disputa` = xoc d'estics amb flaix, carrera en diagonal o intercepció; `resultat` = guanyador gran, perdedor a terra.
+- Àrbitre (2,0 s): cop de zoom al xiulet, pantalla dividida amb la cara sorpresa de qui ha comès la falta, targeta i banda inclinada. Evidència: `production/qa/evidence/cine-passada-*.png`.

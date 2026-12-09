@@ -28,6 +28,7 @@ import { aspecteJugador } from './Cares';
 import { puntaEstic, PX, BASE, texturaExpressio } from './Sprites';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
+import { plaPassada, plaCamp as plaCampPas, plaPilota as plaPilotaPas, plaArbitre as plaArbitrePas, type CtxPas } from './PlansPassada';
 
 const BOOST_VEL = 2.8;                                  // multiplicador del desplaçament visual del terra i el fons en patinar (sensació de velocitat)
 const S_M = 26;                                        // píxels per metre a la vista lateral
@@ -337,7 +338,6 @@ export class TopCinematicView {
   private punta(pose: string, nx: number, yb: number, s: number, cara = 1): { x: number; y: number } { const t = puntaEstic(pose, 1); return { x: nx + cara * t.x * ESC_Y(yb), y: yb + t.y * ESC_Y(yb) }; }
   /** Direcció de l'atac a la pantalla: +1 l'equip de l'usuari (cap a la dreta), -1 el rival (cap a l'esquerra). */
   private dir = 1;
-  private arbitreSo = false;
   /** X normalitzada (l'atac sempre cap a +x) → X de pantalla. */
   private N(x: number): number { return this.dir === 1 ? x : W - x; }
   /** Jugador a X normalitzada; `cara` +1 mira cap a l'atac, -1 cap a la pròpia porteria. */
@@ -759,9 +759,9 @@ export class TopCinematicView {
   /** Dibuixa el pla `pl` (el b-èsim) de la jugada. */
   private cinePla(c: any, b: number, pl: Pla, p: number): void {
     if (pl.pla === 'defensor') return this.plaDefensor(c, p);   // passada i regat: la resposta del defensor (entrada, bloqueig o marcatge)
-    if (pl.pla === 'arbitre') return this.plaArbitre(c, p);     // falta: l'àrbitre xiula
-    if (c.kind === 'pilota') return this.plaPilota(c, pl, p);   // duel per la pilota solta o per una passada rival en vol
-    if (pl.pla === 'camp') return this.plaCamp(c, p);           // passada: vista de dalt amb la graderia inclinada
+    if (pl.pla === 'arbitre') return plaArbitrePas(this.ctxPas(), c, p);     // falta: l'àrbitre xiula (ui/PlansPassada.ts)
+    if (c.kind === 'pilota') return plaPilotaPas(this.ctxPas(), c, pl.pla, p);   // duel per la pilota solta o per una passada rival en vol
+    if (pl.pla === 'camp') return plaCampPas(this.ctxPas(), c, p);           // passada: vista de dalt, inclinada i que s'apropa
     if (c.kind === 'shot' && (pl.pla === 'bloca' || (pl.pla === 'resultat' && c.d.res === 'blocat'))) return this.plaBloca(c, pl.pla === 'bloca' ? p : 1 + p);   // xut tallat per un jugador de camp
     if (c.kind === 'shot' && pl.pla === 'resultat' && c.d.res === 'goal') return this.plaXarxa(c, 1 + p);   // gol: la pilota continua rodant a la xarxa estirada
     if (c.kind === 'shot') {
@@ -775,10 +775,10 @@ export class TopCinematicView {
       else if (pl.pla === 'sorpresa') this.plaSorpresa(c, p);
       else if (pl.pla === 'cel') this.plaCel(c, p);
       else this.cineXut(c, pl.pla === 'porter' ? 3 : 4, p, 'lateral');
-    } else if (c.kind === 'pass' && pl.pla === 'resultat' && ACT[c.d.atkAct].wall && c.d.def) { this.cineRegat(c, 3, p);   // paret: el portador rep la tornada i deixa enrere el defensor (o el defensor la talla)
-    } else if (c.kind === 'pass') { // busca → passa → cel (la pilota ja vola) → vol (el defensor pot tallar) → resultat; reaprofiten els beats 0-3 de la passada
+    } else if (c.kind === 'pass') {   // la paret (el portador rep la tornada i deixa enrere el defensor, o el defensor la talla) també és a ui/PlansPassada.ts
+      // passa → insert_bota → (defensor, camp) → vol (el defensor pot tallar) → resultat
       if (pl.pla === 'cel_passada') this.plaCel(c, p, 'passada');
-      else this.cinePassada(c, pl.pla === 'busca' ? 0 : pl.pla === 'passa' ? 1 : pl.pla === 'vol' ? 2 : 3, p, 0);
+      else plaPassada(this.ctxPas(), c, pl.pla, p);   // passa, insert_bota, vol i resultat: ui/PlansPassada.ts
     } else { // regat: avança → es troba → (estrelles) → jugada → resultat; reaprofiten els beats 0-3 del regat
       if (pl.pla === 'estrelles') this.plaEstrelles(c, p);
       else this.cineRegat(c, pl.pla === 'avanca' ? 0 : pl.pla === 'troba' ? 1 : pl.pla === 'jugada' ? 2 : 3, p);
@@ -946,78 +946,15 @@ export class TopCinematicView {
     this.S.gFront.fillStyle(color, 0.92); this.S.gFront.fillRect(this.S.ox, 30, W, 42);
     this.S.text('accio', nom, W / 2, 51, 13, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)) });
   }
-  /**
-   * Duel per la pilota solta o per una passada rival en vol, en tres plans: els dos hi van patinant (`pilota_busca`), se la disputen segons l'opció
-   * triada (`pilota_disputa`: estic contra estic, carrera o intercepció) i surt qui se l'endú, amb l'altre a terra (`resultat`).
-   */
-  private plaPilota(c: any, pl: Pla, p: number): void {
-    const d = c.d, a = d.att, r = d.def, e = ease(p), op = d.opcio, w = d.guanyador || a, ataca = w === a, yb = 322;
-    if (pl.pla === 'pilota_busca') { // corren l'un cap a l'altre, la pilota quieta al mig
-      this.pista(220); this.camN(-3, 1.1, 190, 200);
-      this.spn('att', a, this.cadencia(4), lerp(40, 130, e), yb, 3.2); this.spn('def', r, this.cadencia(3), lerp(340, 250, e), yb, 3.2, -1); this.bn(190, yb + 4, 2.6);
-    } else if (pl.pla === 'pilota_disputa') {
-      this.camN(-6, 1.5, 200, 260);
-      if (op === 'arriba') { // carrera: tots dos a tota velocitat cap a la pilota
-        this.pista(300); this.spn('att', a, this.cadencia(4), lerp(90, 180, e), yb, 3.6); this.spn('def', r, this.cadencia(3), lerp(330, 240, e), yb, 3.6, -1); this.bn(212, yb + 4, 2.8); this.liniesConc(this.N(212), 250, lerp(170, 30, e), 0.4);
-      } else if (op === 'intercepta') { // salta a tallar la passada que creua l'escena
-        this.pista(0); this.spn('att', a, this.tex('intercepta') ? 'intercepta' : 'entrada', lerp(110, 190, e), yb, 3.8); this.spn('def', r, this.cadencia(3), 300, yb, 3.0, -1);
-        this.bolaRodant(this.N(lerp(-20, 380, e)), 270, 2.6, this.dir === 1 ? 0 : 180);
-      } else { // estic contra estic: el mateix xoc que el regat, amb l'esclat al contacte
-        this.pista(0); this.spn('att', a, p > 0.12 ? 'regat' : 'driblat', 172, yb, 3.8); this.spn('def', r, p > 0.08 ? 'entrada' : 'defensa', 262, yb, 3.8, -1);
-        if (p < 0.25) this.bolaAnime(this.N(224), yb - 2, 3.4, 0, 0, 1 - p / 0.25); else this.bn(224 + Math.sin(p * 11) * 9, yb - 6, 3.4);
-      }
-    } else { // resultat: qui guanya és dret amb la pilota; l'altre, a terra
-      this.pista(0); this.camN(0, 1.25, 200, 240);
-      const pw = this.punta('idle', ataca ? 150 : 250, yb, 3.4, ataca ? 1 : -1), rival = ataca ? r : w;   // el rival que s'ho endú pot ser el receptor de la passada
-      this.spn('att', a, ataca ? 'idle' : 'cau', ataca ? 150 : 130, yb, 3.4); this.spn('def', rival, ataca ? 'cau' : 'idle', ataca ? 280 : 250, yb, 3.4, -1);
-      this.bnEstic(pw.x, pw.y, 2.6);
-    }
-  }
-  /**
-   * Vista de dalt de la passada: la pista en planta amb la graderia inclinada als dos costats, els jugadors com a punts (vermell = usuari, blau = rival)
-   * i la pilota recorrent el camí fins al receptor (o fins on la talla el defensor). Els equips ataquen sempre cap a la dreta de la pantalla.
-   */
-  private plaCamp(c: any, p: number): void {
-    const d = c.d, S = this.S, g = S.gBack, o = S.ox, e = ease(p), t = state.t, X0 = 22, X1 = W - 22, Y0 = 122, Y1 = 262;
-    const P = (xm: number, ym: number): { x: number; y: number } => ({ x: o + X0 + ((this.dir === 1 ? 40 - ym : ym) / 40) * (X1 - X0), y: Y0 + (xm / 20) * (Y1 - Y0) });
-    S.fons('color', { color: 0x0c1030 });
-    for (const [alt, sg] of [[0, 1], [TOP_H, -1]] as [number, number][]) { // graderies inclinades: una banda en diagonal amb files de públic
-      const y0 = alt + sg * 0, y1 = alt + sg * 96;
-      g.fillStyle(0x1b2150, 1); g.fillTriangle(o - 10, y0, o + W + 10, y0, o + W + 10, y1 - sg * 30); g.fillTriangle(o - 10, y0, o + W + 10, y1 - sg * 30, o - 10, y1 + sg * 30);
-      for (let f = 0; f < 5; f++) for (let i = 0; i < 26; i++) {
-        const fx = i * 15 + (f % 2) * 7, fy = y0 + sg * (10 + f * 15) + sg * (fx / W) * (-30 + f * 6) + sg * ((fx / W) * 30), h = hashN(f * 31 + i * 1.7), salt = Math.abs(Math.sin(t * 6 + i + f)) * 3;
-        g.fillStyle([0xc4141c, 0x1a4fc4, 0xe0a800, 0xe8e8e8, 0x7dffa8][(i + f) % 5], 0.55 + h * 0.4); g.fillCircle(o + fx, fy - sg * salt, 3.2);
-      }
-    }
-    g.fillStyle(0xd9a45a, 1); g.fillRect(o + X0, Y0, X1 - X0, Y1 - Y0); g.lineStyle(2, 0xffffff, 0.9); g.strokeRect(o + X0, Y0, X1 - X0, Y1 - Y0);   // la pista
-    const mig = P(10, 20); g.lineBetween(mig.x, Y0, mig.x, Y1); g.strokeCircle(mig.x, mig.y, 22);
-    for (const ym of [0, 40]) { const a = P(5, ym), b = P(15, ym), k = ym === 0 ? 1 : -1; g.strokeRect(Math.min(a.x, a.x + k * 26), a.y, 26, b.y - a.y); }   // àrees
-    for (const q of state.players) {
-      if (q.out || q.bench) continue; const pt = P(q.x, q.y), mine = q.team === 0, esp = q === d.att || q === d.target || q === d.interceptor || q === d.def;
-      g.fillStyle(mine ? 0xc4141c : 0x1a4fc4, 1); g.fillCircle(pt.x, pt.y, esp ? 6 : 4.5); if (esp) { g.lineStyle(2, q === d.att || q === d.target ? 0xffffff : 0xffb020, 1); g.strokeCircle(pt.x, pt.y, 9); }
-    }
-    const A = P(d.att.x, d.att.y), B = d.target ? P(d.target.x, d.target.y) : A, ok = !d.foul && (d.win || !d.def), w = ok ? e : Math.min(e, 0.55) * 0.9, bx = lerp(A.x, B.x, w), by = lerp(A.y, B.y, w);
-    g.lineStyle(3, 0xffffff, 0.5); g.lineBetween(A.x, A.y, bx, by);
-    g.fillStyle(0xffffff, 1); g.fillCircle(bx, by, 4.5); g.lineStyle(1.5, 0x101010, 1); g.strokeCircle(bx, by, 4.5);
-  }
-  /** Pla de l'àrbitre: l'àrbitre (xiulet a la boca) sobre raigs grocs, la franja amb FALTA!, qui l'ha comesa i què passa després (penal o lliure directe). */
-  private plaArbitre(c: any, p: number): void {
-    const d = c.d, S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, cx = 222, cy = TOP_H / 2;
-    S.fons('color', { color: 0x14101c });
-    for (let i = 0; i < 14; i++) { const a0 = (i / 14) * Math.PI * 2 + t * 0.5, a1 = a0 + 0.12; g.fillStyle(0xffe14a, 0.14); g.fillTriangle(o + W / 2, cy, o + W / 2 + Math.cos(a0) * 520, cy + Math.sin(a0) * 520, o + W / 2 + Math.cos(a1) * 520, cy + Math.sin(a1) * 520); }
-    gF.fillStyle(PAL.arbitre, 0.96); gF.fillRect(o, cy - 52, W, 84); gF.fillStyle(0xffe14a, 1); gF.fillRect(o, cy - 52, W, 4); gF.fillRect(o, cy + 28, W, 4);
-    const kA = 'arbitre_xiula_a';   // UNA sola pose fixa (alternar-ne dues feia parpellejar l'àrbitre)
-    if (this.scene.textures.exists('arbitre_xiula_a')) { // primer pla de l'àrbitre xiulant amb la mà alçada: alterna dues poses i tremola; surt gran, per davant de la franja
-      const e = ease(seg(p, 0, 0.25)), D = lerp(345, 378, e), W0 = this.scene.textures.get(kA).getSourceImage() as HTMLImageElement;   // D: alçada a pantalla (px); l'àrbitre ocupa tot el quadre, cara en primer pla
-      if (p < 0.03) this.arbitreSo = false;
-      S.sprite('arbitre', kA, undefined, D / 2 - 14, TOP_H + 40, { ox: 0.5, oy: 1, s: D * TEX / W0.width, z: 4100 });
-      if (!this.arbitreSo) { this.arbitreSo = true; const J = this.juice; if (J) { J.tremola(3); J.vibra([40, 30, 40]); } }
-    } else S.sprite('arbitre', spriteArbitre(this.scene, Math.floor(t * 6) % 2 === 0), undefined, 78, cy + 76, { ox: 0.5, oy: 1, s: 5.6 + 0.3 * Math.sin(t * 14), z: 4100 });   // retrat vectorial de reserva
-    const tx = this.scene.textures.exists('arbitre_xiula_a') ? 304 : cx;   // amb el primer pla gran, el text va a la dreta (la cara i la mà ocupen l'esquerra)
-    S.text('falta', T.res.falta, tx, cy - 24, 20, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)) });
-    S.text('culpable', String(d.def.name).toUpperCase() + (d.card ? '\n' + T.cartes[d.card as 'blue' | 'red'] : ''), tx, cy + 12, 12, COL.blanc, { z: 4000, estil: { align: 'center', wordWrap: { width: 110 } } });
-    const despres = d.after === 'penal' ? T.banner.penal.t : d.after === 'free' ? T.banner.lliure.t : '';
-    if (despres) S.text('despres', despres, W / 2, cy + 90, 14, COL.groc, { z: 4000, s: rebot(seg(p, 0.35, 0.65)) });
+  /** Context que els plans de la passada, del duel per la pilota i de l'àrbitre (ui/PlansPassada.ts) necessiten d'aquesta vista. */
+  private ctxPas(): CtxPas {
+    return {
+      S: this.S, juice: this.juice ?? null, scene: this.scene, dir: this.dir,
+      sp: (id, p, pose, x, yb, s, flip, o) => this.sp(id, p, pose, x, yb, s, flip, o),
+      tex: n => this.tex(n), anim: (n, p, r) => this.anim(n, p, r), cadencia: () => this.cadencia(),
+      cara: (jug, expr) => texturaExpressio(this.scene, this.nomExpressio(jug, expr), this.kit(jug)),
+      color: (jug, r) => this.colorEquip(jug, r), pista: v => this.pista(v),
+    };
   }
   /** Pla del cos: el xutador sobre línies de velocitat verdes, armant el xut (la primera part de l'animació); la pilota espera on la colpejarà. */
   private plaCos(c: any, p: number): void {
