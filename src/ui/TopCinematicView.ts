@@ -24,7 +24,7 @@ import { PanelSlot } from './PanelSlot';
 import { Juice } from './Juice';
 import { spriteJugador, spriteBola, spriteArbitre, TEX } from './VectorArt';
 import { so } from './Sfx';
-import { puntaEstic, PX, BASE } from './Sprites';
+import { puntaEstic, PX, BASE, texturaExpressio } from './Sprites';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
 
@@ -821,7 +821,7 @@ export class TopCinematicView {
    * Franja panoràmica de color amb barres negres i ratlles de velocitat; el jugador `jug` es veu de cara, molt ampliat (el cap a `HX`,`HY` unitats
    * dels peus de la pose), amb el seu nom a sota. Es fa servir a la cara del xutador, a la del porter i a la del golejador.
    */
-  private bandaCara(jug: any, p: number, color: number, pose: string, HX: number, HY: number): void {
+  private bandaCara(jug: any, p: number, color: number, pose: string, HX: number, HY: number, expr?: string): void {
     const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, e = ease(p), Y0 = 36, Y1 = 290, CY = (Y0 + Y1) / 2 + 14, t = state.t;
     S.fons('color', { color: 0x000000 });
     g.fillStyle(color, 1); g.fillRect(o, Y0, W, Y1 - Y0);
@@ -830,7 +830,9 @@ export class TopCinematicView {
       g.fillStyle(i % 2 ? 0xff7a3a : 0xffd0a0, 0.55 + 0.4 * hashN(i * 8.1)); g.fillRect(o + x, Y0 + hashN(i * 2.3) * (Y1 - Y0), l, 1 + (i % 3));
     }
     const s = lerp(10, 12.5, e), tremol = Math.sin(t * 70) * 1.4;
-    this.sp('cara', jug, pose, 180 - HX * s + tremol, CY - HY * s, s, false, { fixa: true, z: 50 });
+    const kx = expr ? texturaExpressio(this.scene, expr, this.kit(jug)) : null;
+    if (kx) { const sc = (Y1 - Y0) / 512 * lerp(0.95, 1.1, e); S.sprite('cara', kx, undefined, 180 - 256 * sc + tremol, CY - 285 * sc, { ox: 0, oy: 0, s: sc, z: 50 }); }   // cara expressiva (AutoSprite)
+    else this.sp('cara', jug, pose, 180 - HX * s + tremol, CY - HY * s, s, false, { fixa: true, z: 50 });
     gF.fillStyle(0x000000, 1); gF.fillRect(o - 300, -300, W + 600, 300 + Y0); gF.fillRect(o - 300, Y1, W + 600, TOP_H + 300 - Y1);
     gF.fillStyle(0x000000, 0.7); gF.fillRect(o, Y1 - 34, W, 34);   // franja fosca a baix amb el nom gran sobre la imatge
     S.text('nom', String(jug.name).toUpperCase(), W / 2, Y1 - 17, 16, COL.blanc, { z: 4000, s: rebot(seg(p, 0, 0.3)) });
@@ -841,14 +843,14 @@ export class TopCinematicView {
     const h = String(this.kit(jug)?.shirt ?? ''), m = /^#?([0-9a-f]{6})$/i.exec(h); if (!m) return reserva;
     const n = parseInt(m[1], 16), f = 0.72; return (Math.round(((n >> 16) & 255) * f) << 16) | (Math.round(((n >> 8) & 255) * f) << 8) | Math.round((n & 255) * f);
   }
-  private plaCara(c: any, p: number): void { this.bandaCara(c.d.att, p, this.colorEquip(c.d.att, PAL.caraXutador), this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9); }
+  private plaCara(c: any, p: number): void { this.bandaCara(c.d.att, p, this.colorEquip(c.d.att, PAL.caraXutador), this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9, this.especial(c.d) ? 'esforc' : 'decidida'); }
   /** Pla de la cara del porter, abans que es llanci (franja blava): primer pla de cara, ajupit i tens. */
   /** Pla de sorpresa (com a Tsubasa): primer pla de la cara del rival que veu venir el xut (el defensor que no hi arriba o el porter), amb línies de concentració, flaix i tremolor. */
   private plaSorpresa(c: any, p: number): void {
     const d = c.d, q = d.noArriba && !d.noArriba.keeper ? d.noArriba : d.def; if (!q) return;
     const kp = !!q.keeper, J = this.juice, f = c.fx || (c.fx = {});
-    this.bandaCara(q, Math.min(1, p * 2.2), this.colorEquip(q, PAL.caraPorter), kp ? this.posePorter('base', true) : (this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle'), kp ? PORTER_CARA[0] : 1.7, kp ? PORTER_CARA[1] : -38.9);
-    this.liniesConc(180, 168, 70 - 26 * ease(Math.min(1, p * 3)), 0.9);
+    this.bandaCara(q, Math.min(1, p * 2.2), this.colorEquip(q, PAL.caraPorter), kp ? this.posePorter('base', true) : (this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle'), kp ? PORTER_CARA[0] : 1.7, kp ? PORTER_CARA[1] : -38.9, kp ? 'panic' : 'sorpresa');
+    this.liniesConc(180, 168, 128 - 20 * ease(Math.min(1, p * 3)), 0.9);
     if (!f.sorpresa) { f.sorpresa = 1; so('sorpresa'); if (J) { J.flaixa(0xffffff, 0.45); J.tremola(5); J.congela(0.06); J.esclat(228, 120, 6, { forma: 'xispa', cols: [0x7fd1ff, 0xffffff], vmin: 30, vmax: 90, g: 220, vida: 0.7, angle: -0.6, obertura: 0.5 }); } }
   }
   private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, this.colorEquip(c.d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]); }

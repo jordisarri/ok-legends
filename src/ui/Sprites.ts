@@ -141,7 +141,17 @@ const FULLS_PARLA = import.meta.glob('../../assets/art/narrador/*_parla.png', { 
 const FITXERS_ARBITRE = import.meta.glob('../../assets/art/arbitre/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 /** Efectes de primer pla (assets/art/efectes/<nom>.png): `efecte_<nom>`. */
 const FITXERS_EFECTES = import.meta.glob('../../assets/art/efectes/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [cami, url] of Object.entries(FITXERS_EFECTES)) loader.image('efecte_' + (cami.split('/').pop() as string).replace('.png', ''), url); for (const [cami, url] of Object.entries(FITXERS_ARBITRE)) loader.image('arbitre_' + (cami.split('/').pop() as string).replace('.png', ''), url); for (const [cami, url] of Object.entries(FULLS_PARLA)) loader.spritesheet('parla_' + (cami.split('/').pop() as string).replace('_parla.png', ''), url, { frameWidth: 128, frameHeight: 128 }); for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); for (const [k, url] of Object.entries(URLS_CAPES)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_CAP)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_PELL)) loader.image(k, url); }
+const FITXERS_EXPR = import.meta.glob('../../assets/art/expressions/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+/** Cares expressives (sorpresa, esforç, decidida, pànic) generades amb AutoSprite; la samarreta és magenta clau i es recolora amb l'equip. */
+export function texturaExpressio(scene: Phaser.Scene, nom: string, kit: Kit): string | null {
+  const base = 'expr_' + nom; if (!scene.textures.exists(base)) return null;
+  const clau = `${base}_${kit.shirt}`.replace(/#/g, ''); if (scene.textures.exists(clau)) return clau;
+  const font = scene.textures.get(base).getSourceImage() as HTMLImageElement, cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;
+  const c = cv.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D; c.drawImage(font, 0, 0);
+  const d = c.getImageData(0, 0, cv.width, cv.height); recolorEquip(d.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper }); c.putImageData(d, 0, 0);
+  (scene.textures.addCanvas(clau, cv) as any).customData = { u: 1 }; return clau;
+}
+export function carregaImatges(loader: Phaser.Loader.LoaderPlugin): void { for (const [cami, url] of Object.entries(FITXERS_EXPR)) loader.image('expr_' + (cami.split('/').pop() as string).replace('.png', ''), url); for (const [cami, url] of Object.entries(FITXERS_EFECTES)) loader.image('efecte_' + (cami.split('/').pop() as string).replace('.png', ''), url); for (const [cami, url] of Object.entries(FITXERS_ARBITRE)) loader.image('arbitre_' + (cami.split('/').pop() as string).replace('.png', ''), url); for (const [cami, url] of Object.entries(FULLS_PARLA)) loader.spritesheet('parla_' + (cami.split('/').pop() as string).replace('_parla.png', ''), url, { frameWidth: 128, frameHeight: 128 }); for (const [nom, url] of Object.entries(IMATGES)) loader.image('png_' + nom, url); for (const [k, url] of Object.entries(URLS_CAPES)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_CAP)) loader.image(k, url); for (const [k, url] of Object.entries(URLS_PELL)) loader.image(k, url); }
 export const teImatges = (): boolean => Object.keys(IMATGES).length > 0;
 
 type Kit = { shirt: string; shorts: string; sock: string; keeper: string; hair?: string; skin?: string; casc?: string; guardes?: string; guants?: string; guantsJug?: string };
