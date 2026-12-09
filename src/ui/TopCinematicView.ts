@@ -321,8 +321,8 @@ export class TopCinematicView {
       this.camN(0, 1, 180, TOP_H / 2);
       const ax = 140, ay = 268 + Math.sin(t * 3) * 1.5;
       this.spn('att', d.att, 'idle', ax, ay, 0, 1); { const q = this.punta('idle', ax, ay, 0); this.bnEstic(q.x, q.y, 2.6); }
-      const grans: [any, number][] = [[d.def, 262]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
-      grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) > this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
+      const grans: [any, number][] = d.def2 ? [[d.def, 228], [d.def2, 330]] : [[d.def, 262]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
+      grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, d.def2 ? 5.2 : 6.4, this.N(nx) > this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
     } else if (d.kind === 'shot' && d.def && d.def.keeper && d.att.team === 1) { // el rival xuta i l'usuari decideix com para: primer pla de la cara del porter (el menú porta el seu nom), no del xutador
       this.bandaCara(d.def, 0.85 + 0.05 * Math.sin(t * 2), this.colorEquip(d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]);
     } else { // xut: només el xutador, en contrapicat (sense porteria: surt de l'escena)

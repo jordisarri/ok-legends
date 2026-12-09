@@ -22,24 +22,14 @@ function escenari() {
 }
 
 describe('1. patinar uns segons sense haver de fer cap acció', () => {
-  it("en rebre la pilota l'usuari té un temps de gràcia sense duel automàtic, encara que el rival sigui de cara", () => {
-    const { c, r } = escenari();
-    expect(state.gracia).toBeGreaterThanOrEqual(CONFIG.gracia_possessio_s.value);
-    state.duelCool = 0; r.x = 10; r.y = 18.5;                                              // de cara, a 1,5 m
-    comprovaDuel(); expect(state.mode).toBe('PATINATGE');
-    state.gracia = 0; comprovaDuel(); expect(state.mode).toBe('DUEL');                     // acabada la gràcia, sí
-    expect(state.duel.att).toBe(c); expect(state.duel.def).toBe(r);
+  it("sense gràcia: en rebre la pilota amb un rival a 1,5 m el menú s'obre a l'instant", () => {
+    const { c, r } = escenari(); state.duelCool = 0; state.gracia = 0; r.x = 10; r.y = 18.5;
+    comprovaDuel(); expect(state.mode).toBe('DUEL'); expect(state.duel.att).toBe(c); expect(state.duel.def).toBe(r);
   });
-  it("durant la gràcia un rival enganxat al portador es retira: mai es patina al costat d'un rival", () => {
-    const { c, r } = escenari(); state.duelCool = 0; r.x = 10; r.y = 18.5;
-    for (let i = 0; i < 40; i++) comprovaDuel();
-    expect(Math.hypot(r.x - c.x, r.y - c.y)).toBeGreaterThanOrEqual(CONFIG.duel_radius.value);
-    expect(state.mode).toBe('PATINATGE');
-  });
-  it('el temps de gràcia es consumeix patinant', () => {
-    escenari(); const g0 = state.gracia;
-    for (let i = 0; i < 60; i++) pasPartit(1 / 60);
-    expect(state.gracia).toBeLessThan(g0); expect(state.gracia).toBeCloseTo(g0 - 1, 1);
+  it("amb dos rivals a l'abast el duel és amb el de l'esquerra (menys avançat) i el segon surt a la cinemàtica (def2)", () => {
+    const { c, r } = escenari(); state.duelCool = 0; state.gracia = 0;
+    const r2 = state.teams[1].players[1]; r.x = 10; r.y = c.y + 1.5; r2.x = 10; r2.y = c.y - 1.5;   // l'usuari ataca cap a y petites: r és el menys avançat
+    comprovaDuel(); expect(state.mode).toBe('DUEL'); expect(state.duel.def).toBe(r); expect(state.duel.def2).toBe(r2);
   });
   it("un rival a prop obre el duel automàtic vingui d'on vingui (davant, costat o darrere); un de lluny, no", () => {
     const { r } = escenari(); state.gracia = 0; state.duelCool = 0;
@@ -174,21 +164,6 @@ describe('4. aturada del porter: superfície (estic, guarda, guant o cos)', () =
       const a = xut('x_ras', s, 'k_bloca'); if (a.res !== 'goal' && a.res !== 'fora') { expect(a.res).toBe('rebound'); expect(a.desvia).toBeUndefined(); }
       const b = xut('x_ras', s, 'k_desvia'); if (b.res !== 'goal' && b.res !== 'fora') { expect(b.res).toBe('rebound'); expect(['banda', 'darrere']).toContain(b.desvia); }
     }
-  });
-});
-
-describe('gràcia del rival', () => {
-  it('quan el rival recupera la pilota té una gràcia més curta que la de l\'usuari (gracia_rival_s)', () => {
-    nou(1); state.mode = 'PATINATGE'; state.gracia = 0; state.graciaRival = 0;
-    donaBola(state.teams[1].players[2]);
-    expect(state.graciaRival).toBeCloseTo(CONFIG.gracia_rival_s.value);
-    expect(CONFIG.gracia_rival_s.value).toBeLessThan(CONFIG.gracia_jugada_s.value);
-  });
-  it('després d\'una jugada la gràcia del rival s\'acaba abans que la de l\'usuari', () => {
-    nou(1); state.mode = 'PATINATGE'; state.gracia = 0; state.graciaRival = 0;
-    tancaMenu();
-    for (let i = 0; i < Math.ceil((CONFIG.gracia_rival_s.value + 0.1) * 60); i++) pasPartit(1 / 60);
-    expect(state.graciaRival || 0).toBe(0); expect(state.gracia).toBeGreaterThan(0);
   });
 });
 

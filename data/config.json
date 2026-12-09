@@ -37,7 +37,7 @@
     "step": 0.1
   },
   "duel_cooldown": {
-    "value": 3,
+    "value": 0,
     "min": 0,
     "max": 12,
     "step": 0.1
@@ -193,9 +193,9 @@
     "step": 0.05
   },
   "calma_sacada_s": {
-    "value": 3.5,
+    "value": 0,
     "min": 0,
-    "max": 10,
+    "max": 6,
     "step": 0.5
   },
   "beat_auto_s": {
@@ -483,11 +483,10 @@
     "step": 0.1
   },
   "gracia_possessio_s": {
-    "value": 3,
+    "value": 0,
     "min": 0,
     "max": 8,
-    "step": 0.5,
-    "desc": "Segons de gràcia després que l'usuari rep o recupera la pilota: sense duel automàtic i sense pressió de la IA (es pot patinar sol)"
+    "step": 0.5
   },
   "falta_factor": {
     "value": 0.4,
@@ -497,18 +496,16 @@
     "desc": "Multiplicador global de la probabilitat de falta de les accions defensives (1 = valors de data/accions.ts). 0,4: una entrada que guanya fa falta ~17 % de les vegades en lloc de ~42 %"
   },
   "gracia_rival_s": {
-    "value": 1.5,
+    "value": 0,
     "min": 0,
     "max": 6,
-    "step": 0.5,
-    "desc": "Segons després de recuperar la pilota o d'una jugada en què el rival amb pilota avança però no xuta ni passa (més curta que la gràcia de l'usuari)"
+    "step": 0.5
   },
   "gracia_jugada_s": {
-    "value": 3.5,
+    "value": 0,
     "min": 0,
     "max": 8,
-    "step": 0.5,
-    "desc": "Segons de gràcia després de cada jugada resolta (o de tancar el menú): sense duel automàtic, sense pressió ni jugades de la IA"
+    "step": 0.5
   },
   "duel_angle_frontal": {
     "value": 55,

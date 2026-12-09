@@ -241,13 +241,10 @@ export function comprovaDuel() {
   if (c.team === 0 && c === state.ctrl && tune.zona_xut_auto_radi > 0 && Math.hypot(c.x - 10, c.y - atacPorteriaY(0)) < tune.zona_xut_auto_radi) { // a prop de la porteria rival el menú d'acció surt sol, encara que no hi hagi cap rival a la vora
     const o = rivalProper(c); iniciaDuel(c, o && dist(o, c) < tune.duel_radius * 1.5 ? o : null, true); return;
   }
-  let o = null, od = 1e9;
-  for (const p of jugadorsPista(1 - c.team)) {
-    if (p.stun > 0) continue;
-    const d = dist(p, c); if (d >= tune.duel_radius || d >= od) continue;
-    od = d; o = p;
-  }
-  if (o) iniciaDuel(c, o, false);
+  // rivals a l'abast: si n'hi ha dos, es veuen tots dos a la cinemàtica i es decideix primer pel de l'esquerra (el menys avançat cap a l'atac); si el primer et talla la jugada, el segon s'ignora
+  const prop = jugadorsPista(1 - c.team).filter((p: Jugador) => !p.keeper && p.stun <= 0 && dist(p, c) < tune.duel_radius)
+    .sort((x: Jugador, y: Jugador) => (x.y - c.y) * avant(c.team) - (y.y - c.y) * avant(c.team));
+  if (prop.length) { iniciaDuel(c, prop[0], false); if (prop[1] && state.duel) state.duel.def2 = prop[1]; }
 }
 /** El portador de l'usuari és davant del porter: s'obre el menú cara a cara (xutar, driblar, passar, aixeca i pica) i la pilota es juga contra ell. */
 export function iniciaCaraAPorter(att: Jugador, porter: Jugador): void {
