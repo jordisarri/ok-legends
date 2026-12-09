@@ -24,8 +24,8 @@ export const CABELL_NATURAL = PALETA_CABELL[0];
 export const PORTER_BLANC = '#f4f1ea', GUANTS_ORIGINAL = '#ff6a00';
 export const PALETA_GUANTS = [GUANTS_ORIGINAL, '#d7263d', '#2d6cdf', '#f4f1ea', '#15151c', '#f2c200', '#24b070', '#1c2a5c'];
 /** Colors de l'equipament del porter (casc, guardes de les cames i guants). */
-/** Guants dels jugadors de camp: blaus de sèrie (el blau de l'art manga: sense recolorar) i triables a l'editor d'equips. */
-export const GUANTS_JUG = '#2d6cdf';
+/** Guants dels jugadors de camp: negres de sèrie (tots els equips) i triables a l'editor d'equips. */
+export const GUANTS_JUG = '#15151c';
 export const EQUIP_PORTER = { casc: PORTER_BLANC, guardes: PORTER_BLANC, guants: GUANTS_ORIGINAL };
 export const COLORS_PER_DEFECTE = { shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, keeper: KITS.home.keeper, hair: CABELL_NATURAL, ...EQUIP_PORTER, guantsJug: GUANTS_JUG };
 /** Colors per defecte de l'equip rival (editables a la portada). */

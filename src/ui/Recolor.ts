@@ -68,8 +68,8 @@ export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
       if (gloves) { const f = Math.min(1.25, Math.max(0.45, v / GUANT_VAL_BASE)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(gloves[k] * f)); continue; }   // guants del color triat, amb les ombres
       const g = Math.round(v * 255 * GUANT_FOSCOR); px[i] = px[i + 1] = px[i + 2] = g; continue;
     }
-    if (gloves && h >= 220 && h <= 260 && s >= 0.8 && v >= 0.3) { // guants de l'art manga: blau pur (to ~240°, saturació ~1) → color triat, conservant les ombres
-      const f = Math.min(1.1, Math.max(0.35, v / 0.9)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(gloves[k] * f)); continue;
+    if (h >= 220 && h <= 260 && s >= 0.8 && v >= 0.3) { // guants de l'art manga: blau pur (to ~240°, saturació ~1) → color triat, conservant les ombres
+      const gl = gloves || rgb('#15151c'), f = Math.min(1.1, Math.max(0.35, v / 0.9)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(gl[k] * f)); continue;
     }
     if (cabell && i < cabellFins && h >= CABELL.toMin && h <= CABELL.toMax && s >= CABELL.satMin && s <= CABELL.satMax && v >= CABELL.valMin && v <= CABELL.valMax) { // cabell de l'equip, amb les seves ombres
       const f = Math.min(1.1, Math.max(0.4, v / CABELL.valBase)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(cabell[k] * f)); continue;

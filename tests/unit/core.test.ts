@@ -392,8 +392,8 @@ describe('pilota solta i orientació', () => {
 });
 
 describe('recolorEquip: guants dels jugadors de camp', () => {
-  it('els guants de blau pur de l\'art manga agafen el color triat i sense color queden com són', () => {
-    const a = new Uint8ClampedArray([0, 0, 255, 255]); recolorEquip(a, { shirt: '#d7263d', shorts: '#15151c', sock: '#15151c' }); expect([a[0], a[1], a[2]]).toEqual([0, 0, 255]);
+  it('els guants de blau pur de l\'art manga agafen el color triat i sense color queden negres', () => {
+    const a = new Uint8ClampedArray([0, 0, 255, 255]); recolorEquip(a, { shirt: '#d7263d', shorts: '#15151c', sock: '#15151c' }); expect(Math.max(a[0], a[1], a[2])).toBeLessThan(80);
     const b = new Uint8ClampedArray([0, 0, 255, 255]); recolorEquip(b, { shirt: '#d7263d', shorts: '#15151c', sock: '#15151c', gloves: '#f2c200' }); expect(b[0]).toBeGreaterThan(200); expect(b[2]).toBeLessThan(10);
   });
   const blau = (): Uint8ClampedArray => new Uint8ClampedArray([30, 50, 120, 255]);   // blau marí dels guants (to ~222°, sat ~0,75, valor ~0,47)

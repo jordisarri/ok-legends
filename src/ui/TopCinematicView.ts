@@ -141,7 +141,7 @@ export class TopCinematicView {
    * Mai s'aixeca: per al vol (xuts) hi ha `bolaAnime`.
    */
   private bolaRodant(x: number, y: number, s: number, ang = 0, z = 900): void {
-    s = Math.max(s, 3.0) * BOLA_K * 1.15;
+    s *= BOLA_K;   // mateixa mida que la pilota portada (coherència)
     const S = this.S, gB = S.gBack, gF = S.gFront, o = S.ox, t = state.t, r0 = 4.5 * s, cy = y - r0, ar = ang * Math.PI / 180, dx = Math.cos(ar), sg = dx >= 0 ? 1 : -1;
     gB.fillStyle(0x000000, 0.34); gB.fillEllipse(o + x - dx * r0 * 0.6, y + r0 * 0.1, r0 * 4.2, r0 * 0.85);   // ombra allargada cap enrere
     const dy = Math.sin(ar), nx = -dy, ny = dx;   // direcció del moviment (dx, dy) i la perpendicular
@@ -245,9 +245,13 @@ export class TopCinematicView {
     this.liniaMig(X);   // la porteria (i el porter) no es veuen mai en joc: només a les escenes de xut
     // com a Captain Tsubasa: patines sol; només surten rivals o companys quan hi has d'interactuar
     const visibles = new Set<any>();
-    if (c && !c.keeper) for (const q of state.players) { // un rival que s'acosta entra a la vista abans del duel (avís), perquè no surti del no-res
-      if (q.out || q.bench || q.keeper || q.team === c.team || q.stun > 0) continue;
-      if (Math.hypot(q.x - c.x, q.y - c.y) < tune.avis_rival_radi) visibles.add(q);
+    if (c && !c.keeper) { // el rival més proper que s'acosta entra a la vista abans del duel (avís): UN sol rival, mai piles de jugadors
+      let rv: any = null, dm = tune.avis_rival_radi;
+      for (const q of state.players) {
+        if (q.out || q.bench || q.keeper || q.team === c.team || q.stun > 0) continue;
+        const dq = Math.hypot(q.x - c.x, q.y - c.y); if (dq < dm) { dm = dq; rv = q; }
+      }
+      if (rv) visibles.add(rv);
     }
     if (c) visibles.add(c);   // només el portador (o qui té la pilota més a prop): ni companys ni rivals surten a la vista si no hi ha un menú d'acció amb ells; el porter mai
     let bolaPortador: { x: number; y: number } | null = null;
@@ -318,7 +322,7 @@ export class TopCinematicView {
       const ax = 140, ay = 268 + Math.sin(t * 3) * 1.5;
       this.spn('att', d.att, 'idle', ax, ay, 0, 1); { const q = this.punta('idle', ax, ay, 0); this.bnEstic(q.x, q.y, 2.6); }
       const grans: [any, number][] = [[d.def, 262]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
-      grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) < this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
+      grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, 6.4, this.N(nx) > this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
     } else if (d.kind === 'shot' && d.def && d.def.keeper && d.att.team === 1) { // el rival xuta i l'usuari decideix com para: primer pla de la cara del porter (el menú porta el seu nom), no del xutador
       this.bandaCara(d.def, 0.85 + 0.05 * Math.sin(t * 2), this.colorEquip(d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]);
     } else { // xut: només el xutador, en contrapicat (sense porteria: surt de l'escena)
@@ -459,7 +463,7 @@ export class TopCinematicView {
       let x = lerp(b0.x, b1.x, w), y = lerp(b0.y, b1.y, w);
       if (A.bank) { const m = Math.sin(w * Math.PI); y = lerp(b0.y, b1.y, w) - m * 118; x = lerp(b0.x, b1.x, w); }
       else if (d.atkAct === 'p_aixecada') y -= 40 * Math.sin(w * Math.PI);
-      return { x, y, s: lerp(2.9, 1.7, w) };
+      return { x, y, s: lerp(2.5, 1.5, w) };
     };
     const wi = bola(WI), sDef = lerp(3.5, 2.2, WI);
     const tdef = puntaEstic('defensa', 1), posInterc = { x: wi.x + tdef.x * sDef, y: wi.y - tdef.y * sDef, s: sDef };       // el seu estic toca la pilota: és al carril
