@@ -151,14 +151,28 @@ export function velocitat(p: Jugador) {
   if (p.team === 1) s *= velocitatIA();
   if (state.ball.carrier === p) s *= tune.carry_penalty;
   if (p.stun > 0) s *= 0.35;
-  return s;
+  return s * (1 + tune.ritme_bonus * (p.ritme || 0));   // embranzida: patinar seguit i recte dona velocitat extra
+}
+/**
+ * Embranzida del jugador que porta l'usuari (`p.ritme`, 0..1): puja en `ritme_puja_s` segons mentre patina seguit cap on apunta el dit,
+ * cau de cop si gira en rodó i baixa en `ritme_baixa_s` quan deixa d'empènyer. Dona velocitat (`ritme_bonus`) i avantatge al regat
+ * (`ritme_bonus_regat`): patinar bé té premi. Ex.: 1,8 s patinant recte → ritme 1 → +35 % de velocitat.
+ */
+export function actualitzaRitme(c: Jugador, dt: number): void {
+  const t = state.target, v = Math.hypot(c.vx, c.vy), r = c.ritme || 0;
+  let alineat = 0, lluny = false;
+  if (t) { const dx = t.x - c.x, dy = t.y - c.y, d = Math.hypot(dx, dy); lluny = d > 1.2; if (d > 0.01 && v > 0.3) alineat = (dx * c.vx + dy * c.vy) / (d * v); }
+  if (c.stun > 0) c.ritme = 0;
+  else if (lluny && alineat > 0.6 && v > 1) c.ritme = Math.min(1, r + dt / tune.ritme_puja_s);
+  else if (lluny && alineat < -0.2) c.ritme = r * Math.exp(-dt * 8);   // mitja volta: perd l'embranzida
+  else if (!lluny) c.ritme = Math.max(0, r - dt / tune.ritme_baixa_s);
 }
 /** Mou un jugador cap a un punt amb acceleració suau, dins dels límits de la pista. */
-export function mouA(p: Jugador, tx: number, ty: number, dt: number, vel: number) {
+export function mouA(p: Jugador, tx: number, ty: number, dt: number, vel: number, accel = 0) {
   const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy);
   let dvx = 0, dvy = 0;
   if (d > 0.2) { const s = Math.min(vel, d * 4); dvx = dx / d * s; dvy = dy / d * s; }
-  const k = Math.min(1, 9 * (1 / 60));
+  const k = accel > 0 ? 1 - Math.exp(-accel * dt) : Math.min(1, 9 * (1 / 60));   // amb `accel` (1/s): inèrcia de patins, independent dels fotogrames
   p.vx += (dvx - p.vx) * k; p.vy += (dvy - p.vy) * k;
   p.x = clamp(p.x + p.vx * dt, 1, 19); p.y = clamp(p.y + p.vy * dt, 1.2, 38.8);
   if (Math.hypot(p.vx, p.vy) > 0.4 && state.ball.carrier !== p) p.hd = Math.atan2(p.vy, p.vx); // el portador sempre mira cap a la porteria rival, amb la pilota davant
@@ -176,12 +190,17 @@ export function pasPartit(dt: number) {
   s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt); s.gracia = Math.max(0, (s.gracia || 0) - dt); s.graciaRival = Math.max(0, (s.graciaRival || 0) - dt);
   actualitzaControl();
   const c = s.ctrl;
-  if (c && s.target) mouA(c, s.target.x, s.target.y, dt, velocitat(c));
-  else if (c) { c.vx *= 0.88; c.vy *= 0.88; }
+  if (c) actualitzaRitme(c, dt);
+  if (c && s.target) mouA(c, s.target.x, s.target.y, dt, velocitat(c), tune.patina_accel);
+  else if (c) { // sense empènyer: llisca sobre els patins i es va frenant a poc a poc
+    const f = Math.exp(-tune.patina_lliscada * dt); c.vx *= f; c.vy *= f;
+    c.x = clamp(c.x + c.vx * dt, 1, 19); c.y = clamp(c.y + c.vy * dt, 1.2, 38.8);
+  }
   movimentIA(dt);
   for (const p of s.players) {
     if (p.out || p.bench) continue;
     p.stun = Math.max(0, p.stun - dt); p.noPick = Math.max(0, p.noPick - dt);
+    if (p !== c && p.ritme) p.ritme = Math.max(0, p.ritme - dt / tune.ritme_baixa_s);
     const patina = Math.hypot(p.vx, p.vy) > 1; // la FRZ baixa lentament en patinar i es recupera quan s'atura
     p.stamina = clamp(p.stamina + (patina ? -tune.frz_patinar : tune.frz_recupera) * dt, 0, p.maxStamina);
   }
@@ -397,7 +416,7 @@ export function acabaPartit() {
 // ---------------------------------------------------------------- duels
 /** Obre un duel. `forcat` ('shot'|'pass') força el tipus quan el rival juga sense defensor a prop. */
 export function iniciaDuel(att: Jugador, def: Jugador | null, manual?: boolean, forcat?: boolean | string) {
-  const d: Duel = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat };
+  const d: Duel = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat, embranzida: att.ritme || 0 };
   state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.45;
   emet('DUEL', { att, def, manual });
   if (att.team === 0) { empenyMenu(menuAtac(d)); return; }

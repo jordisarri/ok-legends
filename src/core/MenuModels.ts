@@ -76,7 +76,10 @@ export function menuLlista(d: Duel, ids: string[], titol: string, accent: string
 export function menuAtac(d: Duel) {
   const a = d.att, o = d.def, marcat = !!o && (!d.manual || distancia(o, a) < tune.duel_radius * 1.5), on = alTriarAtac(d);
   const items: any[] = [], tecniques = a.sig.map((id: string) => botoAccio(d, id, on));
-  if (marcat) { for (const id of ['regat', 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on)); items.push(...tecniques); }
+  if (marcat) {
+    for (const id of ['regat', 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on)); items.push(...tecniques);
+    if ((d.embranzida || 0) > 0.5) items[0].sub += ` · ${T.embranzida(Math.round(tune.ritme_bonus_regat * d.embranzida * 100))}`;   // hi arriba llançat: el regat té premi
+  }
   else {
     const davant = a.team === 0 ? a.y < 20 : a.y > 20;
     items.push(botoAccio(d, 'p_rasa', on));

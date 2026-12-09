@@ -202,6 +202,8 @@ export class TopCinematicView {
   private fasePat = new Map<number, number>(); private capCam = new Map<number, boolean>();
   /** Distància acumulada de les ratlles de velocitat (px), perquè no salten quan canvia la velocitat. */
   private dRatlles = 0;
+  /** Embranzida: si ja era plena al fotograma anterior i temps que queda del crit «EMBRANZIDA!». */
+  private ritmePle = false; private tEmbranzida = 0;
   /** Sensació de velocitat en patinar: el terra i el fons es mouen més que el moviment real (ULT_* = darrera posició per acumular el sobredesplaçament), i de tant en tant el jugador ve de cara a la càmera (ràfega). */
   private extraScroll = 0; private extraFlux = 0; private ultFoco: number | null = null; private ultOfY = 0; private velT = 0; private rafega = 0; private cdRafega = 0;
   private tex(nom: string): boolean { return this.scene.textures.exists('png_' + nom); }
@@ -247,6 +249,10 @@ export class TopCinematicView {
     this.liniaMig(X);   // la porteria (i el porter) no es veuen mai en joc: només a les escenes de xut
     // com a Captain Tsubasa: patines sol; només surten rivals o companys quan hi has d'interactuar
     const visibles = new Set<any>();
+    if (c && !c.keeper) for (const q of state.players) { // un rival que s'acosta entra a la vista abans del duel (avís), perquè no surti del no-res
+      if (q.out || q.bench || q.keeper || q.team === c.team || q.stun > 0) continue;
+      if (Math.hypot(q.x - c.x, q.y - c.y) < tune.avis_rival_radi) visibles.add(q);
+    }
     if (c) visibles.add(c);   // només el portador (o qui té la pilota més a prop): ni companys ni rivals surten a la vista si no hi ha un menú d'acció amb ells; el porter mai
     let bolaPortador: { x: number; y: number } | null = null;
     for (const p of state.players) {
@@ -260,6 +266,13 @@ export class TopCinematicView {
       const pose = p.keeper ? (this.tex('porter_ajupit') ? 'porter_ajupit' : 'k_idle') : p.stun > 0 ? 'cau'
         : patina ? this.cicle(cam ? 'patina_cam' : 'patinac', p, vel) : (p.team === b.lastTeam || p === b.carrier ? 'idle' : 'defensa');   // quiet: l'equip amb la pilota 'idle', l'altre en posició de defensa
       const yb = YV(p.x), flip = p.keeper ? p.team === 1 : !dreta;
+      if (c && p !== c && p.team !== c.team && p.stun <= 0) { // avís sobre el rival que ve: un «!» que batega, més fort com més a prop
+        const prop = 1 - Math.min(1, Math.hypot(p.x - c.x, p.y - c.y) / tune.avis_rival_radi), sz = ESC_Y(yb) * ZOOM_PAT;
+        S.text('avis' + p.id, T.avisRival, Math.round(x), yb - 60 * sz, 20, '#ffe14a', { z: 3000, s: (0.8 + prop * 0.6) * (1 + 0.15 * Math.sin(state.t * 12)) });
+      }
+      const rit = p === c ? (p.ritme || 0) : 0;
+      if (rit > 0.45 && patina && !cam) for (const [i, a] of [[2, 0.13], [1, 0.26]] as [number, number][]) // embranzida: deixa una estela d'imatges darrere
+        this.sp('j' + p.id + '_e' + i, p, pose, Math.round(x) - (flip ? -1 : 1) * i * 16 * rit, yb, 0, flip, { vel, zoom: ZOOM_PAT, alpha: a * rit, z: yb - i });
       this.sp('j' + p.id, p, pose, Math.round(x), yb, 0, flip, { vel, zoom: ZOOM_PAT * (ràfega ? 1 + 0.22 * Math.sin(Math.PI * Math.min(1, (1.4 - this.rafega) / 1.4)) : 1) });
       if (p === b.carrier) { // la pilota, a la fulla de l'estic de la pose (de cara a la càmera: davant dels patins)
         const s = ESC_Y(yb) * ZOOM_PAT, t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaEstic('patinac_00', flip ? -1 : 1);   // desplaçament FIX: la pilota va enganxada a l'estic i no salta amb els fotogrames
@@ -269,7 +282,11 @@ export class TopCinematicView {
     if (c && !c.keeper) { // ratlles de velocitat proporcionals a la velocitat real (també en diagonal), quan va ràpid
       const vc = Math.hypot(c.vx, c.vy), sg = c.vy < -0.2 ? 1 : c.vy > 0.2 ? -1 : (c.team === 0 ? 1 : -1), v = vc * S_M * 1.2;
       this.dRatlles += sg * v * dt;
-      if (vc > 0.8) S.ratlles(v * 2.2, 1, this.dRatlles / v);   // ratlles de velocitat des de velocitats baixes (més intenses com més corre)
+      const rit = c.ritme || 0;
+      if (rit >= 1 && !this.ritmePle) this.tEmbranzida = 0.9;   // el moment que agafa tota l'embranzida: crit breu
+      this.ritmePle = rit >= 1; this.tEmbranzida = Math.max(0, this.tEmbranzida - dt);
+      if (this.tEmbranzida > 0 && c.team === 0) { const u = 1 - this.tEmbranzida / 0.9; S.text('embranzida', T.embranzidaCrit, FOCUS_X, 96 - 10 * u, 15, '#ffe14a', { z: 3500, s: rebot(Math.min(1, u * 3)), alpha: Math.min(1, (1 - u) * 3) }); }
+      if (vc > 0.8) S.ratlles(v * (2.2 + 1.6 * rit), 1, this.dRatlles / v);   // ratlles de velocitat des de velocitats baixes (més intenses com més corre)
       if (this.rafega > 0) this.liniesConc(FOCUS_X, 255, 70, 0.55 * Math.sin(Math.PI * Math.min(1, (1.4 - this.rafega) / 1.4)));
     }
     if (bolaPortador) { // portada: enganxada a l'estic i rodant (gira segons la velocitat i el sentit de la marxa)

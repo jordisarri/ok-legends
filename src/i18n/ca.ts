@@ -71,6 +71,7 @@ export const T: any = {
   menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuDriblar: 'Driblar >', menuPassarPorteria: 'Passar', menuTitolCara: 'Cara a cara amb el porter', energiaGratis: 'sense cost', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
   menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
+  embranzida: (n: number) => `Embranzida +${n} %`, embranzidaCrit: 'EMBRANZIDA!', avisRival: '!',
   /** Pronòstic en tres nivells de les opcions dels menús. */
   pronostic: { dificil: '▲ Difícil', igualat: '◆ Igualat', favorable: '● Favorable' },
   /** Menú del jugador de camp que és a la línia d'un xut rival. */

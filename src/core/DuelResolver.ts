@@ -45,6 +45,7 @@ export function avalua(d: Duel) {
     if (A.effect === 'AIXECADA_IMPARABLE' && d.defAct === 'd_bloqueig') bonus = Math.max(bonus, 50);
   }
   let vatk = valorStat(att, A.stat) * A.mult * factorEnergia(att) * (1 + bonus / 100) * (att.team === 1 ? forcaAtacIA() : 1);
+  if (A.kind === 'dribble' && !d.special && d.embranzida) vatk *= 1 + tune.ritme_bonus_regat * d.embranzida;   // arriba llançat al duel: el regat surt millor
   if (d.phase === 2) vatk *= tune.bonus_segon_torn; // segon torn del lliure directe: porter ja superat
   if (A.kind === 'shot' && !d.special) { const o = rivalProper(att); if (o && dist(o, att) < 3) vatk *= tune.penal_xut_marcat; }
   let vdef = 0;
