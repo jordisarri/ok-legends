@@ -207,6 +207,7 @@ function paretPas(ctx: CtxPas, c: any, p: number): void {
   // el defensor, a terra i petit, al fons de l'altra banda de la diagonal; un anell marca on l'ha deixat
   spr(ctx, cam, 'def', def, p < 0.2 ? 'defensa' : 'cau', 150, 292, p < 0.2 ? 4.4 : 3.4, -1, { z: 150 });
   if (p > 0.2) { const k = fin(p, 0.2, 0.55); g.lineStyle(Math.max(1, 4 * (1 - k)), 0xffffff, 1 - k); g.strokeCircle(ox + qd.x, qd.y, 20 + 80 * surt3(k)); }
+  if (G.tg) spr(ctx, cam, 'tg', G.tg, 'idle', 112, 336, 3.0, 1, { z: 200 });   // el company triat, que ha tornat la pilota: al fons de la diagonal
   spr(ctx, cam, 'att', G.att, pa, X, Y, 4.4, 1, { z: 330 });
   const q = cam.p(tp.x, tp.y), q0 = cam.p(tp.x - 90, tp.y + 4);
   estela(gF, ox, q0.x, q0.y, q.x, q.y, 18 * cam.z, 0xffffff, 0.85); bolaPx(ctx, q.x, q.y - 6 * cam.z, 11 * cam.z, (t * 900) % 360);

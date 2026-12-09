@@ -6,7 +6,8 @@ import { TSUBASA } from '../look';
 import { COL, MARGE, BAIX_Y, estilText, finestra, barra } from './Estil';
 import { state, tune } from '../core/rt';
 import { rivalProper, dist, jugadorsPista } from '../core/MatchEngine';
-import { rivalTallaPassada } from '../core/consultes';
+import { rivalTallaPassada, companysEleccio } from '../core/consultes';
+import { ACT } from '../data/accions';
 import { accioPossible } from '../core/MenuModels';
 import { T } from '../i18n/ca';
 import { SUPERFICIES, PISTA_ACTUAL } from '../data/pistes';
@@ -105,9 +106,8 @@ export class BottomRadarView {
     const el = state.eligeixCompany;
     if (el) { // elecció del company de la passada: els companys s'il·luminen al mapa i es trien tocant-los
       this.amagaTextos(false); // en triar el company els números es veuen
-      for (const p of jugadorsPista(el.d.att.team)) {
-        if (p === el.d.att) continue;
-        const q = ptRadar(p.x, p.y), marcat = !!rivalTallaPassada(el.d.att, p, tune.intercepta_radi), r = 15 + (Math.floor(state.t * 6) % 2) * 2;   // taronja: un rival és a la línia de passada i la pot tallar; verd: camí net
+      for (const p of companysEleccio(el.d.att, !!ACT[el.id].wall)) {
+        const q = ptRadar(p.x, p.y), marcat = !ACT[el.id].wall && !!rivalTallaPassada(el.d.att, p, tune.intercepta_radi), r = 15 + (Math.floor(state.t * 6) % 2) * 2;   // taronja: un rival és a la línia de passada i la pot tallar; verd: camí net
         { const a0 = ptRadar(el.d.att.x, el.d.att.y); g.lineStyle(2, marcat ? 0xffb43b : 0x5ee08a, 0.55); g.lineBetween(a0.x, a0.y, q.x, q.y); }
         g.lineStyle(3, marcat ? 0xffb43b : 0x5ee08a, 1); g.strokeCircle(q.x, q.y, r); g.fillStyle(marcat ? 0xffb43b : 0x5ee08a, 0.25); g.fillCircle(q.x, q.y, r);
         if (p === el.sel) { g.lineStyle(4, 0xffffff, 1); g.strokeCircle(q.x, q.y, r + 6); }   // el company triat amb el teclat

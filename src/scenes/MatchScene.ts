@@ -7,6 +7,8 @@ import { W, H, COL, estilText, rebot, seg, clampN, posaCamera } from '../ui/Esti
 import { state } from '../core/rt';
 import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista, sacadaOficial, canviaControl } from '../core/MatchEngine';
 import { obreMenuAccio, accioPossible, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancelaEleccio } from '../core/MenuModels';
+import { companysEleccio } from '../core/consultes';
+import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
 import { BARRA_Y } from '../ui/Estil';
@@ -112,7 +114,7 @@ export class MatchScene extends Phaser.Scene {
   /** Elecció del company de la passada amb el teclat: les fletxes salten al company més a prop en aquella direcció del mapa; Enter/Espai el confirma. */
   private teclatCompany(): void {
     const e = state.eligeixCompany; if (!e) return;
-    const cands = jugadorsPista(e.d.att.team).filter((c: any) => c !== e.d.att);
+    const cands = companysEleccio(e.d.att, !!ACT[e.id].wall);
     if (!cands.length) return;
     if (!cands.includes(e.sel)) e.sel = cands.reduce((m: any, c: any) => (Math.hypot(c.x - e.d.att.x, c.y - e.d.att.y) < Math.hypot(m.x - e.d.att.x, m.y - e.d.att.y) ? c : m), cands[0]);
     const dir: [number, number] | null = pressed('ArrowLeft') ? [-1, 0] : pressed('ArrowRight') ? [1, 0] : pressed('ArrowUp') ? [0, -1] : pressed('ArrowDown') ? [0, 1] : null;
@@ -131,7 +133,7 @@ export class MatchScene extends Phaser.Scene {
   private trobaCompany(p: { x: number; y: number }): void {
     if (dinsBoto(BOTO_ENRERE, p.x, p.y)) { cancelaEleccio(); return; }
     const e = state.eligeixCompany; let millor: any = null, md = 34;
-    for (const c of jugadorsPista(e.d.att.team)) { if (c === e.d.att) continue; const q = ptRadar(c.x, c.y), d = Math.hypot(q.x - p.x, q.y - p.y); if (d < md) { md = d; millor = c; } }
+    for (const c of companysEleccio(e.d.att, !!ACT[e.id].wall)) { const q = ptRadar(c.x, c.y), d = Math.hypot(q.x - p.x, q.y - p.y); if (d < md) { md = d; millor = c; } }
     if (millor) triaCompany(millor);
   }
 

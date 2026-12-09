@@ -55,6 +55,13 @@ export function companyRemat(att: Jugador, dMax: number): Jugador | null {
   for (const q of jugadorsPista(att.team)) { if (q === att || q.stun > 0) continue; const d = Math.hypot(q.x - 10, q.y - gy); if (d < md) { md = d; m = q; } }
   return m;
 }
+/**
+ * Companys que l'usuari pot triar com a receptor de la jugada de `att`: companys de pista que no són el portador i, a la paret (`wall`),
+ * que no estan atordits (han de poder tornar la pilota). Ex.: amb Pol amb la bola i Arnau atordit, la paret només ofereix els altres companys.
+ */
+export function companysEleccio(att: Jugador, wall = false): Jugador[] {
+  return jugadorsPista(att.team).filter((q: Jugador) => q !== att && !(wall && q.stun > 0));
+}
 /** Company de camp més proper a `att` (per a la paret), o `null`. */
 export function companyProper(att: Jugador): Jugador | null {
   let m: Jugador | null = null, md = 1e9;

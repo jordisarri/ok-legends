@@ -3,7 +3,7 @@
 // haurà d'enviar aquestes comandes per la xarxa i cridar `executa` a les dues bandes (amb la mateixa llavor, el resultat és idèntic).
 import { state, tune } from './rt';
 import { ACT } from '../data/accions';
-import { jugadorsPista } from './consultes';
+import { jugadorsPista, companysEleccio } from './consultes';
 import { triaAtac, potUsar, jugadesDe, XUTS } from './MenuModels';
 import { atacantDecideix, defensorDecideix, blocadorDecideix } from './MatchEngine';
 import { POOL_DEF, POOL_PORTER } from './DuelResolver';
@@ -52,8 +52,15 @@ export function executa(c: Comanda): ResultatComanda {
       const t = c.objectiu != null ? jug(c.objectiu) : undefined;
       if (!A.combo && !A.wall && !A.remat) { if (!t || t === p || t.team !== p.team || !jugadorsPista(p.team).includes(t)) return no('company invàlid'); d.target = t; }
       else { // paret, passa i remata i combinacions: el company el fixa el joc (es pot suggerir, però ha de ser un company de pista)
-        const t2 = t && jugadorsPista(p.team).includes(t) && t !== p ? t : null;
-        d.target = A.combo ? null : (t2 || jugadorsPista(p.team).find((q: Jugador) => q !== p) || null);
+        if (A.wall) { // paret: el company triat ha de ser un company de pista disponible; sense `objectiu` es juga amb el més proper
+          const cands = companysEleccio(p, true);
+          if (c.objectiu != null && !(t && cands.includes(t))) return no('company invàlid');
+          if (!cands.length) return no('cap company disponible per a la paret');
+          d.target = t || cands.slice().sort((x: Jugador, y: Jugador) => Math.hypot(x.x - p.x, x.y - p.y) - Math.hypot(y.x - p.x, y.y - p.y))[0];
+        } else {
+          const t2 = t && jugadorsPista(p.team).includes(t) && t !== p ? t : null;
+          d.target = A.combo ? null : (t2 || jugadorsPista(p.team).find((q: Jugador) => q !== p) || null);
+        }
       }
       if (A.combo) { const f = jugadorsPista(p.team).find((q: Jugador) => q !== p && A.combo.includes(q.nomBase)); if (!f) return no('falta la parella de la combinació'); d.target = f; }
     }

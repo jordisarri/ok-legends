@@ -3,7 +3,7 @@ import { tune } from './rt';
 import { dist as distancia, emet, dist } from './util';
 import { state } from './rt';
 import { POOL_DEF, POOL_PORTER, probBloqueigXut, probExit } from './DuelResolver';
-import { jugadorsPista, rivalProper, rivalTallaPassada, porterDe, companyRemat, companyProper, parellaCombo } from './consultes';
+import { jugadorsPista, companysEleccio, rivalProper, rivalTallaPassada, porterDe, companyRemat, companyProper, parellaCombo } from './consultes';
 import { iniciaDuel, atacantDecideix, defensorDecideix, blocadorDecideix, resolPilota } from './MatchEngine';
 import { ACT } from '../data/accions';
 import { FORM_ORDER } from '../data/equips';
@@ -76,7 +76,12 @@ export function alTriarAtac(d: Duel) {
       const comp = jugadorsPista(d.att.team).filter((p: Jugador) => p !== d.att).sort((x: Jugador, y: Jugador) => distancia(x, d.att) - distancia(y, d.att));
       if (A.combo) { d.target = parellaCombo(d.att, A.combo); triaAtac(d, id); }                       // combinació amb nom: la parella és fixa
       else if (A.remat) { d.target = companyRemat(d.att, tune.remat_dist) || comp[0]; triaAtac(d, id); }   // passa i remata: al company més ben col·locat davant de la porteria
-      else if (A.wall || comp.length === 1) { d.target = comp[0]; triaAtac(d, id); } // amb un sol company no cal triar
+      else if (A.wall) { // paret: l'usuari tria el company (només els disponibles); amb un de sol no cal triar
+        const ok = companysEleccio(d.att, true);
+        if (!ok.length) { emet('MENU_NO'); return; }
+        if (ok.length === 1) { d.target = ok[0]; triaAtac(d, id); } else { state.eligeixCompany = { d, id }; emet('MENU_OBRE'); }
+      }
+      else if (comp.length === 1) { d.target = comp[0]; triaAtac(d, id); } // amb un sol company no cal triar
       else { state.eligeixCompany = { d, id }; emet('MENU_OBRE'); } // el company es tria tocant-lo al mapa
     } else triaAtac(d, id);
   };
@@ -110,7 +115,7 @@ export function menuAtac(d: Duel) {
   const items: any[] = [], jug = jugadesDe(d), tecniques = jug.map((id: string) => botoAccio(d, id, on));
   const mate = companyProper(a), paret = !!mate && distancia(mate, a) < tune.paret_dist;
   if (marcat) {
-    for (const id of ['regat', 'ganxo', ...(paret ? ['paret'] : []), 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on));   // regat i ganxo: cada un guanya una resposta diferent del defensor; paret si hi ha un company a prop
+    for (const id of ['regat', 'ganxo', ...(paret ? ['paret'] : []), 'passada_forcada', 'xut_forcat']) { const b = botoAccio(d, id, on); if (ACT[id].wall && !companysEleccio(a, true).length) b.enabled = false; items.push(b); }   // regat i ganxo: cada un guanya una resposta diferent del defensor; paret si hi ha un company a prop
     items.push(...(tecniques.length > 1 ? [submenuTecniques(d, on)] : tecniques));
     if ((d.embranzida || 0) > 0.5) items[0].sub += ` · ${T.embranzida(Math.round(tune.ritme_bonus_regat * d.embranzida * 100))}`;   // hi arriba llançat: el regat té premi
   }
@@ -208,7 +213,7 @@ export function obreMenuAccio() {
 export function triaCompany(p: Jugador) {
   const e = state.eligeixCompany; if (!e) return;
   state.eligeixCompany = null; e.d.target = p;
-  const tall = ACT[e.id].sig ? null : rivalTallaPassada(e.d.att, p, tune.intercepta_radi);
+  const tall = ACT[e.id].sig || ACT[e.id].wall ? null : rivalTallaPassada(e.d.att, p, tune.intercepta_radi);
   if (tall) empenyMenu(menuTipusPassada(e.d, e.id, tall)); else triaAtac(e.d, e.id);
 }
 /**

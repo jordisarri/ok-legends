@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { nouPartit, donaBola, iniciaDuel, porterDe } from '../../src/core/MatchEngine';
 import { valorsDuel } from '../../src/core/DuelResolver';
-import { menuActual, botonsMenu, jugadesDe, alTriarAtac } from '../../src/core/MenuModels';
+import { menuActual, botonsMenu, jugadesDe, alTriarAtac, triaCompany } from '../../src/core/MenuModels';
 import { ACT } from '../../src/data/accions';
 import { guio } from '../../src/ui/Guio';
 
@@ -26,12 +26,12 @@ describe('paret', () => {
   it('surt al menú quan et marquen i tens un company a prop, i es juga contra qui et marca', () => {
     const { d, def } = escena(true);
     expect(botonsMenu(menuActual()).map((b: any) => b.label)).toContain(ACT.paret.name);
-    tria(d, 'paret'); expect(state.mode).toBe('CINEMATICA'); expect(d.def).toBe(def); expect(d.defAct).toBeTruthy();
+    tria(d, 'paret'); expect(state.mode).toBe('DUEL'); expect(state.eligeixCompany).toBeTruthy(); triaCompany(jug('Arnau')); expect(state.mode).toBe('CINEMATICA'); expect(d.target).toBe(jug('Arnau')); expect(d.def).toBe(def); expect(d.defAct).toBeTruthy();
   });
   it('si surt bé el portador guanya metres i conserva la pilota; si no, la perd', () => {
     const vist = new Set<string>();
     for (let i = 1; i <= 40 && vist.size < 2; i++) {
-      const { d, pol, def } = escena(true, i), y0 = pol.y; tria(d, 'paret');
+      const { d, pol, def } = escena(true, i), y0 = pol.y; tria(d, 'paret'); triaCompany(jug('Arnau'));
       const f = guio(d); expect(f[f.length - 1].length).toBeGreaterThan(0);
       if (d.foul || d.res === 'embolicada') continue;
       acaba();
