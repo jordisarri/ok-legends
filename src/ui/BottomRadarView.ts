@@ -110,10 +110,11 @@ export class BottomRadarView {
         const q = ptRadar(p.x, p.y), marcat = !!rivalTallaPassada(el.d.att, p, tune.intercepta_radi), r = 15 + (Math.floor(state.t * 6) % 2) * 2;   // taronja: un rival és a la línia de passada i la pot tallar; verd: camí net
         { const a0 = ptRadar(el.d.att.x, el.d.att.y); g.lineStyle(2, marcat ? 0xffb43b : 0x5ee08a, 0.55); g.lineBetween(a0.x, a0.y, q.x, q.y); }
         g.lineStyle(3, marcat ? 0xffb43b : 0x5ee08a, 1); g.strokeCircle(q.x, q.y, r); g.fillStyle(marcat ? 0xffb43b : 0x5ee08a, 0.25); g.fillCircle(q.x, q.y, r);
+        if (p === el.sel) { g.lineStyle(4, 0xffffff, 1); g.strokeCircle(q.x, q.y, r + 6); }   // el company triat amb el teclat
       }
       const a = ptRadar(el.d.att.x, el.d.att.y); g.lineStyle(2, 0xffffff, 0.9); g.strokeCircle(a.x, a.y, 13);
       finestra(g, 6, 546, 348, 88, 0x5ee08a);
-      this.t('hint', 138, 570, T.triaCompany, 9, COL.verd, 0.5); this.t('hintC', 138, 598, 'verd = lliure · taronja = marcat', 7, COL.gris, 0.5);
+      this.t('hint', 138, 570, T.triaCompany, 9, COL.verd, 0.5); this.t('hintC', 138, 598, 'fletxes + Enter · verd = lliure · taronja = marcat', 7, COL.gris, 0.5);
       finestra(g, BOTO_ENRERE.x, BOTO_ENRERE.y, BOTO_ENRERE.w, BOTO_ENRERE.h, 0x8890c0); this.t('enrere', BOTO_ENRERE.x + BOTO_ENRERE.w / 2, BOTO_ENRERE.y + 15, 'ENRERE', 7, COL.blanc, 0.5);
       return;
     }

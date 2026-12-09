@@ -99,12 +99,31 @@ export class MatchScene extends Phaser.Scene {
       if (pressed('Space') || pressed('Enter')) avancaCinematica();
     } else if (s.mode === 'DUEL' && s.eligeixCompany) {
       if (pressed('Escape') || pressed('Backspace')) cancelaEleccio();
+      this.teclatCompany();
     } else if (s.mode === 'DUEL') {
       if (pressed('ArrowUp')) this.menu.mou(-1); if (pressed('ArrowDown')) this.menu.mou(1);
       if (pressed('Enter') || pressed('Space')) this.menu.confirma();
       for (let i = 0; i < 9; i++) if (pressed('Digit' + (i + 1))) teclaMenu(i);
       if (pressed('Escape') || pressed('Backspace')) tornaEnrere();
     }
+  }
+
+  /** Elecció del company de la passada amb el teclat: les fletxes salten al company més a prop en aquella direcció del mapa; Enter/Espai el confirma. */
+  private teclatCompany(): void {
+    const e = state.eligeixCompany; if (!e) return;
+    const cands = jugadorsPista(e.d.att.team).filter((c: any) => c !== e.d.att);
+    if (!cands.length) return;
+    if (!cands.includes(e.sel)) e.sel = cands.reduce((m: any, c: any) => (Math.hypot(c.x - e.d.att.x, c.y - e.d.att.y) < Math.hypot(m.x - e.d.att.x, m.y - e.d.att.y) ? c : m), cands[0]);
+    const dir: [number, number] | null = pressed('ArrowLeft') ? [-1, 0] : pressed('ArrowRight') ? [1, 0] : pressed('ArrowUp') ? [0, -1] : pressed('ArrowDown') ? [0, 1] : null;
+    if (dir) {
+      const q0 = ptRadar(e.sel.x, e.sel.y); let millor: any = null, md = 1e9;
+      for (const c of cands) {
+        if (c === e.sel) continue; const q = ptRadar(c.x, c.y), dx = q.x - q0.x, dy = q.y - q0.y, d = Math.hypot(dx, dy) || 1e-3, cosA = (dx * dir[0] + dy * dir[1]) / d;
+        if (cosA < 0.35) continue; const cost = d * (2 - cosA); if (cost < md) { md = cost; millor = c; }   // prefereix el que és més a prop i més alineat
+      }
+      if (millor) e.sel = millor;
+    }
+    if (pressed('Enter') || pressed('Space')) triaCompany(e.sel);
   }
 
   /** Elecció del company de la passada: toc a «Enrere» o al company més proper al toc (dins d'un marge generós). */

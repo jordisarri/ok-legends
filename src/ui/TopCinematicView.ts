@@ -847,7 +847,7 @@ export class TopCinematicView {
     const S = this.S, g = S.gFront, o = S.ox, t = state.t, d = c.d, v: keyof typeof XARXA_IMG = d.xarxaVar in XARXA_IMG ? d.xarxaVar : 'front';
     const I = XARXA_IMG[v], key = `png_${I.key}`; if (!this.scene.textures.exists(key)) return;
     const fr = this.scene.textures.get(key).getSourceImage() as HTMLImageElement, iw = fr.width, ih = fr.height;
-    const flip = d.att.team === 1, bx = flip ? 1 - I.bx : I.bx, fx = flip ? 1 - I.cx : I.cx;   // l'equip rival ataca cap a l'esquerra: la il·lustració s'emmiralla perquè la pilota entri per on toca
+    const flip = d.att.team === 0, bx = flip ? 1 - I.bx : I.bx, fx = flip ? 1 - I.cx : I.cx;   // les il·lustracions són dibuixades amb la pilota anant de dreta a esquerra: quan el xut va d'esquerra a dreta (equip de l'usuari) s'emmiralla, perquè correspongui a la direcció del xut
     const q = Math.min(1, p), impacte = 1 - seg(q, 0, 0.35), sc = Math.max(W / iw, TOP_H / ih) * (1 + 0.1 * ease(q));
     const tremol = (impacte * 7 + 0.8) * Math.sin(t * 55), tx = fx * W + tremol, ty = TOP_H / 2 + tremol * 0.6;   // on volem que quedi el centre de la pilota
     const left = Math.min(0, Math.max(W - iw * sc, tx - bx * iw * sc)), top = Math.min(0, Math.max(TOP_H - ih * sc, ty - I.by * ih * sc));

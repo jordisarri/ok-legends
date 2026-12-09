@@ -239,11 +239,11 @@ describe("pilota en vol: la narració no atura l'escena", () => {
     const res = state.cine.d.plans.findIndex((q: any) => q.pla === 'resultat');
     avancaCinematica(); expect(state.cine.beat).toBe(res); avancaCinematica(); expect(state.mode).not.toBe('CINEMATICA');
   });
-  it("la celebració del gol espera el clic: el primer continua, el segon la salta", () => {
+  it("la celebració del gol avança sola fins al nom del golejador i només espera el clic per reprendre el joc", () => {
     nou(1); golMarcat(0, false); expect(state.cine.kind).toBe('goal');
-    for (let i = 0; i < 60 * 30; i++) pasPartit(1 / 60);   // 30 s sense clic: segueix celebrant
+    avancaCinematica(); expect(state.cine.clicat).toBeFalsy();   // massa d'hora: el clic no salta la celebració
+    for (let i = 0; i < 60 * 30; i++) pasPartit(1 / 60);   // 30 s sense clic: es queda mostrant el nom
     expect(state.cine && state.cine.kind).toBe('goal'); expect(state.cine.clicat).toBeFalsy();
-    avancaCinematica(); expect(state.cine.clicat).toBe(true); expect(state.cine.kind).toBe('goal');
     avancaCinematica(); pasPartit(1 / 60);
     expect(state.cine === null || state.cine.kind !== 'goal').toBe(true);
   });

@@ -507,6 +507,8 @@ export function llancaJugada(d: Duel, ajusta?: (d: Duel) => void) {
   if (ACT[d.atkAct].kind === 'shot') state.stats.xuts[d.att.team]++;
   emet('JUGADA', { d });
 }
+/** Instant on la celebració del gol s'atura esperant el clic: acabat el pla de la celebració i el de la cara amb el nom del golejador. */
+const esperaGol = (c: any): number => (c.plans ? c.plans.slice(0, 2).reduce((a: number, q: { dur: number }) => a + q.dur, 0) : c.dur) - 0.001;
 export function pasCinematica(dt: number) {
   const c = state.cine; if (!c) { state.mode = 'PATINATGE'; return; }
   if (c.d) { // una jugada: els beats quiets esperen un clic; els de pilota en vol avancen sols (core/Beats.ts)
@@ -517,7 +519,7 @@ export function pasCinematica(dt: number) {
   }
   if (c.kind === 'bully') return pasBully(dt);
   c.t += dt;
-  if (c.kind === 'goal' && !c.clicat) { const espera = c.plans ? c.plans[0].dur : c.dur - 0.001; if (c.t >= espera) c.t = espera; return; }   // el gol es queda celebrant fins que el jugador fa clic
+  if (c.kind === 'goal' && !c.clicat) { const espera = esperaGol(c); if (c.t >= espera) c.t = espera; return; }   // la celebració avança sola (pose de celebració i nom del golejador) i s'espera el clic només per reprendre el joc
   if (c.t >= c.dur) { const f = c.despres; state.cine = null; f && f(); }
 }
 /**
@@ -528,8 +530,8 @@ export function avancaCinematica() {
   const c = state.cine; if (!c) return;
   if (c.kind === 'bully') { bullyToc(); return; }
   if (c.kind === 'goal') { // la celebració espera el clic del jugador: el primer surt de la celebració (segueixen la cara i la graderia), el segon la salta
-    if (!c.clicat) { if (c.t >= tune.gol_clic_min_s) c.clicat = true; return; }
-    c.t = c.dur; return;
+    if (c.t >= esperaGol(c) - 0.01) { c.clicat = true; c.t = c.dur; }   // només es pot reprendre quan ja s'ha vist la celebració i el nom
+    return;
   }
   if (!c.d) return;
   if (c.d.plans) { // jugada per plans: un clic salta al pla del resultat; allà, un altre clic salta el que quedi (el resultat i l'àrbitre)
