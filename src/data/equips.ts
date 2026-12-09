@@ -14,3 +14,5 @@ export const FORM_ORDER = ['QUADRAT_2_2', 'ROMBE_1_2_1', 'PRESSIO_ALTA', 'CONTRA
 export const TEAMS: Record<string, { name: string; formation: string; estil?: string; players: any[] }> = dades.equips;
 /** Arquetips defensius: pes de cada resposta (entrada, bloqueig, aguantar; porter: rebutjar, desviar, fer-se gran). */
 export const ARQUETIPS: Record<string, Record<string, number>> = dades.arquetips;
+/** Estils de joc de la IA (multiplicadors: pressió, passada, xut, paret). */
+export const ESTILS: Record<string, Record<string, number>> = dades.estils;

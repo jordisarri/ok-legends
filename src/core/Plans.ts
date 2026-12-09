@@ -42,7 +42,7 @@ function rivalDeCampProper(p: Jugador): Jugador | null {
   return m;
 }
 /** Cert si la jugada té un defensor de camp amb una acció de defensa de camp (entrada, bloqueig o marcatge): llavors té el pla `defensor`. */
-function teDefensor(d: Duel): boolean { return !!d.def && !d.def.keeper && String(d.defAct || '').startsWith('d_'); }
+function teDefensor(d: Duel): boolean { return !!d.def && !d.def.keeper && !!d.defAct && (ACT[d.defAct]?.kind === 'def' || String(d.defAct).startsWith('d_')); }
 /** Treu de la llista els plans condicionals que aquesta jugada no necessita. */
 function filtra(llista: Pla[], d: Duel): Pla[] {
   return llista.filter(q => q.pla === 'defensor' || q.pla === 'camp' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : q.pla === 'xarxa' ? d.res === 'goal' : true);

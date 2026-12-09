@@ -747,6 +747,10 @@ export class TopCinematicView {
   private cinePlans(c: any, b: number, p: number): void {
     const pl = c.d.plans[b] as Pla; this.sonsPlans(c, b, pl);
     this.cinePla(c, b, pl, p);
+    if (b === 0 && (c.d.esperitAtt || c.d.esperitDef)) { // esperit d'equip encès: marc daurat i crit al primer pla de la jugada
+      const g = this.S.gFront, a = 0.5 + 0.4 * Math.sin(state.t * 14); g.lineStyle(6, 0xffe14a, a); g.strokeRect(this.S.ox + 3, 3, W - 6, TOP_H - 6);
+      this.S.text('esperit', T.esperitCrit, W / 2, 96, 13, '#ffe14a', { z: 4200, s: rebot(seg(p, 0, 0.35)) });
+    }
     if (['cos', 'passa', 'jugada'].includes(pl.pla) && ACT[c.d.atkAct]) this.franja(String(ACT[c.d.atkAct].name).toUpperCase(), PAL.atac, p);   // el nom de la jugada de l'atacant, a la mateixa franja que el del defensor
   }
   /** Dibuixa el pla `pl` (el b-èsim) de la jugada. */

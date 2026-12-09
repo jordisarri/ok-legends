@@ -657,19 +657,19 @@
     "desc": "Metres al centre de la porteria rival a partir dels quals el portador de l'usuari obre sol el menú d'acció (xutar, passar...), encara que no hi hagi rival ni porter a prop. 0 = desactivat"
   },
   "bloc_xut_radi": {
-    "value": 1.3,
+    "value": 2.2,
     "min": 0,
     "max": 3,
     "step": 0.1
   },
   "bloc_base": {
-    "value": 0.35,
+    "value": 0.5,
     "min": 0,
     "max": 1,
     "step": 0.01
   },
   "bloc_per_punt": {
-    "value": 0.008,
+    "value": 0.006,
     "min": 0,
     "max": 0.03,
     "step": 0.001
@@ -799,5 +799,59 @@
     "min": 0,
     "max": 1,
     "step": 0.05
+  },
+  "esperit_duel": {
+    "value": 8,
+    "min": 0,
+    "max": 50,
+    "step": 1
+  },
+  "esperit_robada": {
+    "value": 10,
+    "min": 0,
+    "max": 50,
+    "step": 1
+  },
+  "esperit_aturada": {
+    "value": 12,
+    "min": 0,
+    "max": 50,
+    "step": 1
+  },
+  "esperit_gol": {
+    "value": 25,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "esperit_gol_rebut": {
+    "value": 12,
+    "min": 0,
+    "max": 100,
+    "step": 1
+  },
+  "esperit_bonus": {
+    "value": 0.2,
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+  },
+  "esperit_jugades": {
+    "value": 2,
+    "min": 1,
+    "max": 10,
+    "step": 1
+  },
+  "bloc_alt_factor": {
+    "value": 0.5,
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+  },
+  "cobertura_dist": {
+    "value": 4.5,
+    "min": 1,
+    "max": 12,
+    "step": 0.5
   }
 }

@@ -34,11 +34,12 @@ export function valorsDuel(d: Duel): { vatk: number; vdef: number } {
   // bonus tàctic: pedra-paper-tisora entre la jugada i la resposta
   let bonus = 0;
   if (d.defAct) {
-    bonus = (COUNTER[base] || {})[d.defAct] || 0;
-    if (A.effect === 'AIXECADA_IMPARABLE' && d.defAct === 'd_bloqueig') bonus = Math.max(bonus, 50);
+    bonus = (COUNTER[base] || {})[ACT[d.defAct].base || d.defAct] || 0;   // les tècniques amb nom hereten la taula de la seva acció base
+    if (A.effect === 'AIXECADA_IMPARABLE' && (ACT[d.defAct].base || d.defAct) === 'd_bloqueig') bonus = Math.max(bonus, 50);
   }
   let vatk = valorStat(att, A.stat) * A.mult * factorEnergia(att) * (1 + bonus / 100) * (att.team === 1 ? forcaAtacIA() : 1);
   if (A.kind === 'dribble' && !d.special && d.embranzida) vatk *= 1 + tune.ritme_bonus_regat * d.embranzida;   // arriba llançat al duel: el regat surt millor
+  if (state.teams?.[att.team]?.esperitJugades > 0) vatk *= 1 + tune.esperit_bonus;   // esperit d'equip encès
   if (d.primera) vatk *= tune.remat_bonus;   // rematada de primera: el porter no ha tingut temps de col·locar-se
   if (d.phase === 2) vatk *= tune.bonus_segon_torn; // segon torn del lliure directe: porter ja superat
   if (A.kind === 'shot' && !d.special) { const o = rivalProper(att); if (o && dist(o, att) < 3) vatk *= tune.penal_xut_marcat; }
@@ -46,6 +47,7 @@ export function valorsDuel(d: Duel): { vatk: number; vdef: number } {
   if (def && d.defAct) {
     const D = ACT[d.defAct];
     vdef = valorStat(def, D.stat) * D.mult * factorEnergia(def) * fDist * (def.team === 1 ? lerp(0.9, 1, nivellIA()) : 1);
+    if (state.teams?.[def.team]?.esperitJugades > 0) vdef *= 1 + tune.esperit_bonus;
     if (d.special && A.kind === 'dribble') vdef *= 0.85;
     if ((D.base || d.defAct) === 'k_gran' && A.kind === 'shot') { // fer-se gran: el millor a boca de canó, el pitjor contra un xut llunyà col·locat
       const dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));
@@ -123,13 +125,14 @@ export function avalua(d: Duel) {
 
 /**
  * Probabilitat que el jugador de camp `bl`, que és a la línia de xut, talli el xut de `d` (claus `bloc_*` de data/config.json).
- *   pBloc = clamp(bloc_base + (BLQ·FactorEnergia − StatXut·MultXut) · bloc_per_punt, bloc_min, bloc_max) · [quedar-se-la] bloc_queda_factor
+ *   pBloc = clamp(bloc_base + (BLQ·FactorEnergia − StatXut·MultXut) · bloc_per_punt, bloc_min, bloc_max) · [quedar-se-la] bloc_queda_factor · [xut aixecat] bloc_alt_factor
  * `mode`: 'desvia' (la toca i queda solta) o 'queda' (la controla: més difícil). Ex.: BLQ 70 contra un xut ràpid de 66 → 0,35 + 4·0,008 = 0,38.
  */
 export function probBloqueigXut(d: Duel, bl: Jugador, mode: 'desvia' | 'queda'): number {
   const A = ACT[d.atkAct];
   const p = clamp(tune.bloc_base + (efectiva(bl, 'BLQ') * factorEnergia(bl) - valorStat(d.att, A.stat) * A.mult * factorEnergia(d.att)) * tune.bloc_per_punt, tune.bloc_min, tune.bloc_max);
-  return mode === 'queda' ? p * tune.bloc_queda_factor : p;
+  const alt = ['x_cullera', 'x_aixeca'].includes(A.base || d.atkAct) ? tune.bloc_alt_factor : 1;   // un xut aixecat passa per sobre de l'estic: costa més de tallar
+  return (mode === 'queda' ? p * tune.bloc_queda_factor : p) * alt;
 }
 /**
  * El jugador de camp de la línia de xut (`d.blocador`) intenta tallar-lo: paga `bloc_cost` d'energia i, si li surt, el xut no arriba al porter

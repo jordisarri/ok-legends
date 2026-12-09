@@ -42,7 +42,7 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: 
     blue: 0, susp: 0, out: false, red: false, bench: i === 5 || i > tune.jugadors_pista, stun: 0, noPick: 0, act: 0, hold: 0,
     skin: '#d9a273', // tots els jugadors tenen la mateixa cara i pell; només l'estrella (ala esquerra) es distingeix pel cabell
   }));
-  return { idx, name: nom, kit, formation: dades.formation, estil: dades.estil || 'equilibrat', players, fouls: 0, subTimer: 0 };
+  return { idx, name: nom, kit, formation: dades.formation, estil: dades.estil || 'equilibrat', players, fouls: 0, subTimer: 0, esperit: 0, esperitJugades: 0 };
 }
 /**
  * Equipacions del partit. L'equip propi juga amb la 1a. El rival, si no s'ha editat, tria sol la que contrasta més (`kitRival`); si s'ha editat,
@@ -469,7 +469,7 @@ export function continuaDefensa(d: Duel) {
     else if (d.kind === 'shot') d.defAct = d.porterPrevist || triaDefensaIA(d.def, d.atkAct, POOL_PORTER);   // el porter fa el que ja tenia pensat (i que l'usuari ha pogut llegir)
     else if (d.def) {
       const pool = d.intercepta ? POOL_DEF.filter(a => a !== 'd_entrada') : POOL_DEF;
-      d.defAct = d.defPrevista && d.def === d.defPrevistaDe && pool.includes(d.defPrevista) ? d.defPrevista : triaDefensaIA(d.def, d.atkAct, pool);
+      d.defAct = d.defPrevista && d.def === d.defPrevistaDe && pool.includes(ACT[d.defPrevista].base || d.defPrevista) ? d.defPrevista : triaDefensaIA(d.def, d.atkAct, pool);
     }
     if (d.def && d.defAct) d.def.stamina = Math.max(0, d.def.stamina - ACT[d.defAct].cost); // el rival també paga la seva defensa
     llancaJugada(d);
@@ -487,7 +487,13 @@ export function defensorDecideix(d: Duel, did: string) {
 }
 /** Resol el duel i obre la cinemàtica (la capa visual dibuixa la seqüència). */
 export function llancaJugada(d: Duel, ajusta?: (d: Duel) => void) {
-  avalua(d); if (ajusta) ajusta(d);
+  { // esperit d'equip: l'equip que el té encès juga aquesta jugada amb bonus (valorsDuel el llegeix de l'equip) i en gasta una
+    const ta = state.teams[d.att.team], td = d.def ? state.teams[d.def.team] : null;
+    d.esperitAtt = ta.esperitJugades > 0; d.esperitDef = !!td && td.esperitJugades > 0;
+    avalua(d);
+    if (d.esperitAtt) ta.esperitJugades--; if (d.esperitDef && td) td.esperitJugades--;
+  }
+  if (ajusta) ajusta(d);
   if (d.foul) decideixFalta(d);
   d.clauRes = clauResultat(d);
   d.plans = plansJugada(d);   // xut, passada i regat es compten amb plans curts (data/plans.json); amb l'interruptor a 0 (plans_xut, plans_passada, plans_regat), amb els beats antics
@@ -561,6 +567,7 @@ export function aplicaResultat(d: Duel) {
   state.duel = null; state.cine = null; state.mode = 'PATINATGE'; state.duelCool = tune.duel_cooldown;
   donaGracia(tune.gracia_jugada_s); // després de cada jugada: uns segons de patinatge sense duels automàtics ni pressió
   const A = ACT[d.atkAct], att = d.att, def = d.def;
+  sumaEsperitJugada(d);
   if (d.card) expulsa(def, d.card);
   if (d.foul) {
     att.stun = 0; if (def && !def.out) def.stun = 1.4;
@@ -587,6 +594,25 @@ export function aplicaResultat(d: Duel) {
     }
     else { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def, intercepta: !!d.interceptor, interceptor: d.interceptor || null }); }
   } else resultatXut(d);
+}
+/**
+ * Esperit d'equip (0..100): puja amb les jugades guanyades (`esperit_duel`), les robades i xuts tallats (`esperit_robada`), les aturades
+ * (`esperit_aturada`), els gols (`esperit_gol`) i també, una mica, quan te'n fan un (`esperit_gol_rebut`: la remuntada). En arribar a 100 s'encén:
+ * les `esperit_jugades` jugades següents de l'equip tenen +`esperit_bonus` i la barra torna a zero.
+ */
+export function sumaEsperit(equip: number, n: number): void {
+  const t = state.teams[equip]; if (!t || n <= 0) return;
+  t.esperit = Math.min(100, (t.esperit || 0) + n);
+  if (t.esperit >= 100) { t.esperit = 0; t.esperitJugades = tune.esperit_jugades; emet('ESPERIT', { equip }); }
+}
+function sumaEsperitJugada(d: Duel): void {
+  const A = ACT[d.atkAct], a = d.att.team, def = d.def;
+  if (d.foul || d.res === 'embolicada') return;
+  if (A.kind === 'shot') {
+    if (d.res === 'goal') { sumaEsperit(a, tune.esperit_gol); sumaEsperit(1 - a, tune.esperit_gol_rebut); }
+    else if (d.res === 'blocat') sumaEsperit(1 - a, tune.esperit_robada);
+    else if (d.res === 'save' || d.res === 'rebound') sumaEsperit(1 - a, tune.esperit_aturada);
+  } else if (def && d.defAct) sumaEsperit(d.win ? a : def.team, d.win ? tune.esperit_duel : tune.esperit_robada);
 }
 /**
  * Rematada de primera: `p` acaba de rebre la passada de `de` i xuta sense parar la pilota amb l'acció `act` (`x_primera` o la rematada d'una combinació).

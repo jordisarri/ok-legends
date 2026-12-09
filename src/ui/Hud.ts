@@ -38,5 +38,11 @@ export class Hud {
     const [t0, t1] = state.teams; this.f0.setText(`${T.fouls.toLowerCase()} ${t0.fouls}/${proximaFalta(t0.fouls)}`); this.f1.setText(`${T.fouls.toLowerCase()} ${t1.fouls}/${proximaFalta(t1.fouls)}`);
     this.pp.setText(equipPowerPlay() >= 0 && Math.floor(state.t * 4) % 2 ? T.powerPlay : '');
     this.g.clear(); this.g.fillStyle(TSUBASA ? 0x000000 : 0x070a1c, 1); this.g.fillRect(0, 0, W, BAIX_Y - BARRA_Y); this.g.fillStyle(0xffffff, 0.18); this.g.fillRect(0, 0, W, 1);
+    // esperit d'equip: una barra fina sota cada nom; encesa (les jugades amb bonus) batega en groc
+    for (const [i, tm] of [t0, t1].entries()) {
+      const w = 64, x = i === 0 ? MARGE : W - MARGE - w, y = 13, ences = (tm.esperitJugades || 0) > 0, f = ences ? 1 : (tm.esperit || 0) / 100;
+      this.g.fillStyle(0xffffff, 0.16); this.g.fillRect(x, y, w, 3);
+      this.g.fillStyle(ences ? (Math.floor(state.t * 8) % 2 ? 0xffe14a : 0xff8a1f) : 0xff8a1f, 1); this.g.fillRect(i === 0 ? x : x + w * (1 - f), y, w * f, 3);
+    }
   }
 }

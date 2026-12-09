@@ -86,7 +86,7 @@ export function alTriarAtac(d: Duel) {
  * davant de la porteria rival, «Passa i remata». Ex.: Pol amb Arnau a 7 m de la porteria → ['p_remat', 'combo_llamp'].
  */
 export function jugadesDe(d: Duel): string[] {
-  const a = d.att, ids: string[] = a.sig.slice();
+  const a = d.att, ids: string[] = a.sig.filter((id: string) => ['dribble', 'pass', 'shot'].includes(ACT[id].kind));   // les tècniques de defensa surten al menú de defensa
   if (!d.special && companyRemat(a, tune.remat_dist)) ids.unshift('p_remat');
   if (!d.special) for (const id of Object.keys(ACT)) { const A = ACT[id]; if (A.combo && A.combo[0] === a.nomBase && parellaCombo(a, A.combo)) ids.push(id); }
   return ids;
@@ -152,7 +152,7 @@ export function menuPorteria(d: Duel) {
 export function menuDefensa(d: Duel) {
   const p = d.def;
   return { title: `${p.name}`, sub: `${ACT[d.atkAct].name}!`, subHot: true, actor: p, accent: 'DEFENSE', headline: '',
-    items: POOL_DEF.filter(id => !(d.intercepta && id === 'd_entrada')).map(id => ({ label: ACT[id].name, sub: `${costTxt(ACT[id].cost)} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
+    items: POOL_DEF.filter(id => !(d.intercepta && id === 'd_entrada')).concat(p.sig.filter((s: string) => ACT[s].cat === 'DEFENSE' && !(d.intercepta && ACT[s].base === 'd_entrada'))).map(id => ({ label: ACT[id].name, sub: `${costTxt(ACT[id].cost)} · ${ACT[id].hint}`, enabled: potUsar(p, id), accent: 'DEFENSE', on: () => defensorDecideix(d, id) })) };
 }
 /** Pronòstic en tres nivells d'una probabilitat d'èxit (per als subtítols dels menús): difícil, igualat o favorable. */
 export const pronostic = (p: number): string => p < 0.3 ? T.pronostic.dificil : p < 0.55 ? T.pronostic.igualat : T.pronostic.favorable;

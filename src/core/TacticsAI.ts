@@ -5,7 +5,7 @@ import { clamp, lerp, dist, pick } from './util';
 import { jugadorsPista, porterDe, teBola, rivalProper, fondariaBola, companyRemat, companyProper, parellaCombo } from './consultes';
 import { sacada, velocitat, mouA, iniciaDuel } from './MatchEngine';
 import { ACT, COUNTER } from '../data/accions';
-import { FORM, ARQUETIPS } from '../data/equips';
+import { FORM, ARQUETIPS, ESTILS } from '../data/equips';
 
 // IA tàctica: moviment autònom dels jugadors sense bola (formacions), pressió, i decisions del
 // rival (quina jugada fa, com defensa). Dificultat SUAU: el rival creix amb el temps de partit.
@@ -16,6 +16,9 @@ export const nivellIA = () => (state.half >= 2 ? 1 : clamp((state.playT - tune.a
 export const velocitatIA = () => lerp(tune.ai_speed_min, tune.ai_speed_max, nivellIA());
 export const forcaAtacIA = () => lerp(tune.ai_atk_min, tune.ai_atk_max, nivellIA());
 export const probLecturaIA = () => lerp(tune.ai_read_min, tune.ai_read_max, nivellIA());
+
+/** Multiplicador `clau` (press, passa, xut, paret) de l'estil de joc de l'equip `t` (data/equips.json); 1 si no en té. */
+export const estilIA = (t: number, clau: string): number => (ESTILS[state.teams[t]?.estil] || {})[clau] ?? 1;
 
 /** Posició base d'un jugador segons la formació, on és la bola i si el seu equip té possessió. */
 export function posicioBase(p: Jugador, sacada?: boolean) {
@@ -54,9 +57,15 @@ export function movimentIA(dt: number) {
         let prop = null, pd = 1e9;
         for (const q of fs) { if (t === 0 && q === state.ctrl) continue; const d = dist(q, c); if (d < pd) { pd = d; prop = q; } }
         const gracia = t === 1 && (state.gracia || 0) > 0; // temps de gràcia de l'usuari: el rival no el pressiona encara
-        if (prop === p && !gracia && (t === 0 || pd < tune.ai_press_radius * (0.6 + 0.4 * nivellIA()))) {
+        if (prop === p && !gracia && (t === 0 || pd < tune.ai_press_radius * estilIA(t, 'press') * (0.6 + 0.4 * nivellIA()))) {
           const gy = defensaPorteriaY(t);
           objectiu = { x: c.x + (10 - c.x) * 0.15, y: c.y + (gy - c.y) * 0.12 };
+        }
+        else { // cobertura: el jugador més endarrerit (que no pressiona) es posa a la línia de xut, a `cobertura_dist` metres de la seva porteria, per poder tallar-lo
+          let cob = null, cd = 1e9; const gy = defensaPorteriaY(t);
+          for (const q of fs) { if ((t === 0 && q === state.ctrl) || q === prop) continue; const d = Math.abs(q.y - gy); if (d < cd) { cd = d; cob = q; } }
+          const dg = Math.hypot(c.x - 10, c.y - gy);
+          if (cob === p && dg > 2.5) { const k = Math.min(0.7, tune.cobertura_dist / dg); objectiu = { x: 10 + (c.x - 10) * k, y: gy + (c.y - gy) * k }; }
         }
       }
       mouA(p, objectiu.x, objectiu.y, dt, vel * 0.9);
@@ -87,7 +96,7 @@ export function portadorIA(c: Jugador, dt: number) {
 /** Jugada del rival sense defensor a prop: xuta si és a distància, o passa. Si no, no fa res. */
 export function jugadaLliureIA(c: Jugador) {
   const dg = Math.abs(c.y - atacPorteriaY(c.team));
-  if (dg <= tune.ai_shot_dist && state.playT > tune.ai_ramp_start * 0.5) iniciaDuel(c, null, false, 'shot');
+  if (dg <= tune.ai_shot_dist * estilIA(c.team, 'xut') && state.playT > tune.ai_ramp_start * 0.5) iniciaDuel(c, null, false, 'shot');
   else if (rng() < tune.ai_prob_passada && objectiuPassada(c)) iniciaDuel(c, null, false, 'pass');
 }
 
@@ -106,7 +115,7 @@ export function planificaAtacIA(d: Duel) {
     act = marcat ? 'xut_forcat' : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
     const sg = signatura('SHOOT'); if (sg && rng() < tune.ai_prob_signatura) act = sg;
   }
-  if (!act && !d.forcat && rng() < tune.ai_prob_xut_lluny) {
+  if (!act && !d.forcat && rng() < tune.ai_prob_xut_lluny * estilIA(c.team, 'passa')) {
     const tg = objectiuPassada(c);
     if (tg) { act = marcat ? 'passada_forcada' : triaPassadaIA(); d.target = tg; }
   }
@@ -115,7 +124,7 @@ export function planificaAtacIA(d: Duel) {
     if (rem && rng() < tune.ai_prob_remat) {
       const combo = Object.keys(ACT).find(id => ACT[id].combo && ACT[id].combo[0] === c.nomBase && parellaCombo(c, ACT[id].combo) && potPagar(id));
       if (combo && rng() < tune.ai_prob_signatura) { act = combo; d.target = parellaCombo(c, ACT[combo].combo); } else { act = 'p_remat'; d.target = rem; }
-    } else if (marcat && mate && dist(mate, c) < tune.paret_dist && rng() < tune.ai_prob_paret) { act = 'paret'; d.target = mate; }
+    } else if (marcat && mate && dist(mate, c) < tune.paret_dist && rng() < tune.ai_prob_paret * estilIA(c.team, 'paret')) { act = 'paret'; d.target = mate; }
   }
   if (!act) { act = pick(['regat', 'ganxo', 'regat']); const sg = signatura('DRIBBLE'); if (sg && rng() < tune.ai_prob_signatura) act = sg; }
   if (!potPagar(act)) act = 'conduir'; // sense energia: protegeix la bola (no costa FRZ)

@@ -1,5 +1,5 @@
 {
- "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). El mode història hi afegirà més equips.",
+ "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). El mode història hi afegirà més equips. `estils`: multiplicadors de la IA de cada estil d'equip (radi de pressió, ganes de passar, distància de xut, parets).",
  "arquetips": {
   "agressiu": {
    "d_entrada": 0.6,
@@ -54,7 +54,8 @@
      "skates": "tova88",
      "maxStamina": 500,
      "sig": [
-      "sig_adam"
+      "sig_adam",
+      "sig_adam2"
      ],
      "arq": "gat"
     },
@@ -78,7 +79,8 @@
      "skates": "dura95",
      "maxStamina": 500,
      "sig": [
-      "sig_teo"
+      "sig_teo",
+      "sig_teo2"
      ],
      "arq": "mur"
     },
@@ -102,7 +104,8 @@
      "skates": "tova88",
      "maxStamina": 500,
      "sig": [
-      "sig_arnau"
+      "sig_arnau",
+      "sig_arnau2"
      ],
      "arq": "agressiu"
     },
@@ -125,7 +128,10 @@
      "stick": "fibra",
      "skates": "mixta92",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_pol",
+      "sig_pol2"
+     ],
      "arq": "ombra"
     },
     {
@@ -148,7 +154,8 @@
      "skates": "mixta92",
      "maxStamina": 500,
      "sig": [
-      "sig_kenneth"
+      "sig_kenneth",
+      "sig_kenneth2"
      ],
      "arq": "agressiu"
     }
@@ -177,7 +184,10 @@
      "stick": "fibra",
      "skates": "tova88",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_zeno",
+      "sig_zeno2"
+     ],
      "arq": "mur"
     },
     {
@@ -200,7 +210,8 @@
      "skates": "dura95",
      "maxStamina": 500,
      "sig": [
-      "sig_ragnar"
+      "sig_ragnar",
+      "sig_ragnar2"
      ],
      "arq": "agressiu"
     },
@@ -224,7 +235,8 @@
      "skates": "mixta92",
      "maxStamina": 500,
      "sig": [
-      "sig_dante"
+      "sig_dante",
+      "sig_dante2"
      ],
      "arq": "ombra"
     },
@@ -247,7 +259,10 @@
      "stick": "freixe",
      "skates": "dura95",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_orion",
+      "sig_orion2"
+     ],
      "arq": "ombra"
     },
     {
@@ -269,11 +284,40 @@
      "stick": "freixe",
      "skates": "mixta92",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_lucian",
+      "sig_lucian2"
+     ],
      "arq": "mur"
     }
    ],
    "estil": "pressio"
+  }
+ },
+ "estils": {
+  "equilibrat": {
+   "press": 1,
+   "passa": 1,
+   "xut": 1,
+   "paret": 1
+  },
+  "pressio": {
+   "press": 1.3,
+   "passa": 0.9,
+   "xut": 1,
+   "paret": 1
+  },
+  "toc": {
+   "press": 0.9,
+   "passa": 1.6,
+   "xut": 0.9,
+   "paret": 2
+  },
+  "contraatac": {
+   "press": 0.8,
+   "passa": 0.8,
+   "xut": 1.4,
+   "paret": 0.6
   }
  }
 }
