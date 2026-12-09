@@ -24,6 +24,7 @@ import { PanelSlot } from './PanelSlot';
 import { Juice } from './Juice';
 import { spriteJugador, spriteBola, spriteArbitre, TEX } from './VectorArt';
 import { so } from './Sfx';
+import { aspecteJugador } from './Cares';
 import { puntaEstic, PX, BASE, texturaExpressio } from './Sprites';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
@@ -821,6 +822,13 @@ export class TopCinematicView {
    * Franja panoràmica de color amb barres negres i ratlles de velocitat; el jugador `jug` es veu de cara, molt ampliat (el cap a `HX`,`HY` unitats
    * dels peus de la pose), amb el seu nom a sota. Es fa servir a la cara del xutador, a la del porter i a la del golejador.
    */
+  /** Cara expressiva (AutoSprite) que correspon al cabell i la barba del jugador; les combinacions que encara no s'han dibuixat porten la més semblant. El porter porta la seva (casc amb gàbia). */
+  private nomExpressio(jug: any, expr: string): string {
+    if (jug.keeper) return 'porter_' + (expr === 'esforc' || expr === 'decidida' ? 'decidit' : expr);
+    const a = aspecteJugador(jug).aspecte as any, h = String(a.cabell?.cap ?? 'calb').replace('despentinat', 'desp'), b = String(a.barba?.cap ?? 'sense');
+    const sub: Record<string, string> = { curt_curta: 'curt_3dies', mitja_3dies: 'mitja_curta', desp_sense: 'desp_3dies', desp_curta: 'desp_3dies' };   // combinacions pendents de dibuixar
+    return `${sub[`${h}_${b}`] ?? `${h}_${b}`}_${expr}`;
+  }
   private bandaCara(jug: any, p: number, color: number, pose: string, HX: number, HY: number, expr?: string): void {
     const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, e = ease(p), Y0 = 36, Y1 = 290, CY = (Y0 + Y1) / 2 + 14, t = state.t;
     S.fons('color', { color: 0x000000 });
@@ -830,7 +838,7 @@ export class TopCinematicView {
       g.fillStyle(i % 2 ? 0xff7a3a : 0xffd0a0, 0.55 + 0.4 * hashN(i * 8.1)); g.fillRect(o + x, Y0 + hashN(i * 2.3) * (Y1 - Y0), l, 1 + (i % 3));
     }
     const s = lerp(10, 12.5, e), tremol = Math.sin(t * 70) * 1.4;
-    const kx = expr ? texturaExpressio(this.scene, expr, this.kit(jug)) : null;
+    const kx = expr ? texturaExpressio(this.scene, this.nomExpressio(jug, expr), this.kit(jug)) : null;
     if (kx) { const sc = (Y1 - Y0) / 512 * lerp(0.95, 1.1, e); S.sprite('cara', kx, undefined, 180 - 256 * sc + tremol, CY - 285 * sc, { ox: 0, oy: 0, s: sc, z: 50 }); }   // cara expressiva (AutoSprite)
     else this.sp('cara', jug, pose, 180 - HX * s + tremol, CY - HY * s, s, false, { fixa: true, z: 50 });
     gF.fillStyle(0x000000, 1); gF.fillRect(o - 300, -300, W + 600, 300 + Y0); gF.fillRect(o - 300, Y1, W + 600, TOP_H + 300 - Y1);
@@ -853,7 +861,7 @@ export class TopCinematicView {
     this.liniesConc(180, 168, 128 - 20 * ease(Math.min(1, p * 3)), 0.9);
     if (!f.sorpresa) { f.sorpresa = 1; so('sorpresa'); if (J) { J.flaixa(0xffffff, 0.45); J.tremola(5); J.congela(0.06); J.esclat(228, 120, 6, { forma: 'xispa', cols: [0x7fd1ff, 0xffffff], vmin: 30, vmax: 90, g: 220, vida: 0.7, angle: -0.6, obertura: 0.5 }); } }
   }
-  private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, this.colorEquip(c.d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]); }
+  private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, this.colorEquip(c.d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1], 'decidida'); }
   /**
    * Pla del gol: primer pla de la xarxa i la pilota negra (illustracions manga `xarxa_front`, `xarxa_front2` i `xarxa_lat`); a cada gol en surt una de les tres a l'atzar. La pilota gira
    * (taques i reflexos que rodolen sobre l'esfera) i la imatge vibra amb l'impacte i s'apropa a poc a poc. `p` > 1 (el pla del resultat) manté la imatge i el gir.
