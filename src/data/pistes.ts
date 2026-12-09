@@ -32,8 +32,8 @@ export const SUPERFICIES: Record<string, Superficie> = {
 };
 
 export const PAVELLONS: Record<string, Pavello> = {
-  municipal: { id: 'municipal', nom: 'Pavelló municipal', paret: '#1c2a58', retols: ['#d7263d', '#2d6cdf', '#f2c200', '#24b070', '#ff8a3d', '#8a4bff'] },
+  arena: { id: 'arena', nom: 'Pavelló', paret: '#1c2a58', retols: ['#d7263d', '#2d6cdf', '#f2c200', '#24b070', '#ff8a3d', '#8a4bff'] },
 };
 
 /** Superfície i pavelló en ús. Se'n podrà triar per partit, per equip local o per competició. */
-export const PISTA_ACTUAL = { superficie: 'parquet', pavello: 'municipal' };
+export const PISTA_ACTUAL = { superficie: 'parquet', pavello: 'arena' };

@@ -7,6 +7,7 @@ import { EQUIP } from '../data/equipament';
 export const T: any = {
   title: 'OK LEGENDS', subtitle: 'Hoquei patins tàctic',
   teamName: "Nom de l'equip", kit: 'Equipació', kitHome: 'Titular', kitAway: 'Suplent',
+  menuHistoria: 'MODE HISTÒRIA', menuAmistos: 'PARTIT AMISTÓS', menuPersonalitza: 'PERSONALITZAR', menuContinuar: 'CONTINUAR', menuNovaPartida: 'NOVA PARTIDA', menuVsCpu: 'VS CPU', menuVsJugador: 'VS UN ALTRE JUGADOR', menuAviat: 'AVIAT',
   start: 'COMENÇA EL PARTIT', startKey: 'Enter: comença',
   menuEditaEquips: 'EDITAR EQUIPS', eqTitol: 'EQUIPS', eqTitular: 'TITULAR', eqSuplent: 'SUPLENT', eqPorter: 'PORTER',
   eqAuto: 'Equipació automàtica: la que contrasta més', eqEditaJug: 'EDITAR JUGADORS', eqRestablir: 'RESTABLEIX L’EQUIP',

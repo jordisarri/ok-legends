@@ -11,7 +11,7 @@ export const CARES = { rival: { hair: '#d9a441', skin: '#f7c9a0' } };
 export const KITS = {
   home: { shirt: '#d7263d', shorts: '#15151c', trim: '#ffffff', sock: '#15151c', keeper: '#f2c200', name: 'titular' },
   away: { shirt: '#f4f1ea', shorts: '#15151c', trim: '#15151c', sock: '#15151c', keeper: '#f2c200', name: 'suplent' },
-  rival: { shirt: '#2d6cdf', shorts: '#f4f1ea', trim: '#0d2a66', sock: '#2d6cdf', keeper: '#24b070', name: 'rival', ...CARES.rival },
+  rival: { shirt: '#1a1a21', shorts: '#1a1a21', trim: '#9aa0b4', sock: '#1a1a21', keeper: '#24b070', name: 'rival', ...CARES.rival },
 };
 
 /** Colors triables a la pantalla del títol per a la samarreta, els pantalons i les mitgetes (el primer de cada part és el de l'HC Alpicat titular). */
@@ -49,7 +49,7 @@ export function kitPropi(c: { shirt: string; shorts: string; sock: string; keepe
 }
 /** Equipació del rival triada a mà: els mateixos colors que l'equip propi més la pell clara de l'equip rival. */
 export function kitRivalTriat(c: { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string; casc?: string; guardes?: string; guants?: string; guantsJug?: string }) { return { ...kitPropi(c), name: 'rival', skin: CARES.rival.skin }; }
-/** Equipació del rival: la blava de sempre, o la més diferent de la samarreta de l'usuari si s'hi assemblés (que no es confonguin). */
+/** Equipació del rival: la negra de la Llista Negra, o la més diferent de la samarreta de l'usuari si s'hi assemblés (que no es confonguin). */
 export function kitRival(shirtUsuari: string, porterUsuari: string = KITS.home.keeper) {
   // el porter rival evita el color del porter de l'usuari
   const porter = ['#24b070', '#ff7a2a', '#8a3fd1', '#f2c200'].find(c => distanciaColor(c, porterUsuari) >= 120) || '#24b070';

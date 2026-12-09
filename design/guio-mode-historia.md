@@ -6,7 +6,7 @@ Esborrany de treball (v2). To: shonen esportiu, èpic, amb misteri. Partits: 8, 
 
 ## 1. Premissa
 
-Cada quatre anys se celebra el **Torneig de l'Estic de Foc**, la competició d'hoquei patins més antiga i més temuda del món. Hi juguen clubs de tots els continents, cadascun amb el seu pavelló municipal i la seva afició, i només n'hi ha un que s'endu l'**Estic de Foc**: un estic de fusta cremada, negre per la punta, que el campió encén a la final davant de tothom.
+Cada quatre anys se celebra el **Torneig de l'Estic de Foc**, la competició d'hoquei patins més antiga i més temuda del món. Hi juguen clubs de tots els continents, cadascun amb el seu pavelló i la seva afició, i només n'hi ha un que s'endu l'**Estic de Foc**: un estic de fusta cremada, negre per la punta, que el campió encén a la final davant de tothom.
 
 Fa trenta anys, un jove **Albert** el va guanyar amb un equip de sis jugadors que ningú no esperava: **La Sisena**. Després de la final, La Sisena va desaparèixer: no va tornar a jugar mai més, ni va fer cap entrevista, ni es va tornar a reunir.
 
@@ -16,7 +16,7 @@ Ara l'Albert entrena l'**Alpicat**, un equip de poble, i una nit arriba al club 
 
 ## 2. El món
 
-- **El Torneig.** Quatre fases (Qualificació, Grup, Semifinals, Final) que viatgen de pavelló en pavelló: ciutats portuàries, pavellons de muntanya, arenes enormes. Cada pavelló és municipal i té la seva afició, els seus cants i el seu parquet.
+- **El Torneig.** Quatre fases (Qualificació, Grup, Semifinals, Final) que viatgen de pavelló en pavelló: ciutats portuàries, pavellons de muntanya, arenes enormes. Cada pavelló té la seva afició, els seus cants i el seu parquet.
 - **Els clubs.** Equips de tot arreu, amb estils de joc molt diferents. No són «cap a casa»: l'Alpicat és el petit de la competició.
 - **L'Estic de Foc.** Tothom en parla, ningú no l'ha vist de prop. Diuen que no crema qui el porta, sinó qui el vol.
 - **La Llista.** Un registre secret dels jugadors «destinats». Qui hi és, rep invitacions, patrocinis i oportunitats. Qui n'és esborrat, simplement deixa d'existir al món de l'hoquei.
@@ -113,6 +113,54 @@ Cada capítol té: **escena d'abans** (un objectiu i una decisió), **el partit*
 
 ---
 
+## 5b. Entre partits: com es desenvolupa la història
+
+Cada capítol segueix el mateix cicle de cinc moments. Tot es juga amb escenes curtes il·lustrades (retrats d'AutoSprite sobre fons de pavelló, caixa de diàleg a la part de baix) i cap no passa de 2-3 minuts.
+
+1. **El camí.** Una escena de viatge: l'autocar, el tren o l'avió cap al pavelló següent. Dos jugadors parlen, el que toqui del capítol. Sempre acaba amb una frase que deixa una pregunta oberta.
+2. **El vestidor (abans).** L'Albert reuneix l'equip i planteja el rival amb una frase i un consell. Aquí es veu el repte del partit i quin jugador l'ha de portar.
+3. **El partit.** Es juga com ara. Si el perds, torna a començar el partit sense cap escena nova: només l'Albert diu «un altre cop» i ja està.
+4. **El vestidor (després).** Reacció dels jugadors a la victòria, la revelació del capítol i l'escena d'un jugador sol amb l'Albert.
+5. **La nit.** Una escena molt curta al hotel o a la pista buida, amb una pista del misteri i un petit moment d'amistat. Tanca el capítol.
+
+**Converses opcionals de vestidor.** Entre partits pots parlar amb cada jugador, una vegada per capítol. No canvien la història, però donen context i un petit extra (una línia de cançó, una foto, una broma). Així se sent la vida de l'equip.
+
+**Decisions.** Hi ha petites decisions de diàleg (per exemple, què respon Arnau), però només canvien el to de la conversa. La trama és sempre la mateixa.
+
+### Què es parla a cada capítol
+
+| Cap. | El camí | Vestidor abans | Vestidor després | La nit |
+|---|---|---|---|---|
+| 1 | Arriben al primer pavelló en autocar. Pol llegeix a veu alta la invitació; Teo la mira amb desconfiança. | L'Albert no dóna instruccions tàctiques, només una: «Aguanteu». | Arnau llença el casc. «Què fas aquí, Albert? Sembla que ja saps com acaba.» | Albert, sol, troba un paper escrit a mà: «A. Tenas». |
+| 2 | Un tren llarg. Teo no parla; Kenneth li ofereix un entrepà. | Albert diu a Teo: «Aquí ets el que més hi ha de veure». | Un jugador dels Dragons li diu «el teu pare jugava igual». Teo es queda gelat. | Teo escriu una carta que mai no envia. |
+| 3 | Pol no dorm i parla amb Adam sobre la por de fallar. | L'Albert li posa el braçalet de capità aquest cop. | Pol troba la foto de sis jugadors. | La foto té una banda tallada, i Pol no la tanca al calaix. |
+| 4 | Kenneth fa broma i tothom riu, fins que ningú no el veu cojejar. | L'Albert avisa: «Aquí el joc serà brut. Heu de saber caure». | Kenneth, lesionat, rep la visita del seu oncle. | L'oncle li dóna un estic amb el número 6 gravat. |
+| 5 | Adam i Marc Ònix es troben a l'hotel, en un moment de calma. | «Pare i fill», diu Albert, sense explicar-ho. | Adam para el decisiu i veu a la grada algú que l'aplaudeix. | Surt la pàgina de la Llista amb els cinc noms de l'Alpicat. |
+| 6 | Tothom discuteix a l'autocar; l'Albert para el vehicle i els fa baixar. | L'Albert els fa jugar sense pilota. «Mireu-vos.» | Per primera vegada riuen junts. | Albert deixa caure la caixa: la foto sencera de La Sisena. |
+| 7 | Silenci. L'Albert, per primera vegada, explica una història. | L'equip rival porta màscares de fusta i no es presenta. | Les màscares cauen. L'Albert explica la veritat de fa trenta anys. | Arnau es queda sol amb la foto del seu pare. |
+| 8 | Dante troba Arnau a la nit i li parla de cara. | L'Albert deixa la pissarra: «Avui no dibuixo res. Jugueu com sabeu». | L'Albert encén l'Estic de Foc i parla davant de tothom. | Arnau retroba el seu pare. |
+
+### Exemples de converses
+
+**Capítol 1, el vestidor (després)**
+> **Arnau:** Ens han passat per sobre. I tu, tan tranquil.
+> **Albert:** Ho he vist abans. Només que ells no ho saben.
+> **Arnau:** Qui són «ells»?
+> **Albert:** (somriu) Ja t'ho diré quan toqui.
+
+**Capítol 4, la nit (hotel)**
+> **Kenneth:** Aquest estic... d'on ho has tret?
+> **Oncle:** Del 6. El número que ningú no va gosar a tornar a portar.
+> **Kenneth:** El 6 era de qui?
+> **Oncle:** De qui va desaparèixer.
+
+**Capítol 7, el vestidor (després)**
+> **Albert:** Vam guanyar l'Estic de Foc, i aquella mateixa nit vam perdre tot el que teníem.
+> **Teo:** I el meu pare...?
+> **Albert:** Va fer el que va poder. Tots el vam fer.
+
+---
+
 ## 6. Mecàniques lligades a la història
 
 - **Tècniques.** Cada capítol desbloqueja una tècnica pròpia del jugador protagonista (Teo al 2, Pol al 3, Kenneth al 4, Adam al 5, tots al 6, Arnau al 8). Això ja existeix a `data/accions.json` (`sig_*`).
@@ -125,7 +173,7 @@ Cada capítol té: **escena d'abans** (un objectiu i una decisió), **el partit*
 
 ## 7. Epíleg
 
-Un any després, l'Alpicat obre un nou pavelló municipal que porta el nom de **La Sisena**. L'Albert segueix entrenant, el Llamp ensenya a Arnau tot el que no li va poder ensenyar. Al vestidor, la foto de sis jugadors penja a la paret, ara completa, i al costat n'hi ha una altra: la dels cinc joves, amb l'Estic de Foc al mig.
+Un any després, l'Alpicat obre un nou pavelló que porta el nom de **La Sisena**. L'Albert segueix entrenant, el Llamp ensenya a Arnau tot el que no li va poder ensenyar. Al vestidor, la foto de sis jugadors penja a la paret, ara completa, i al costat n'hi ha una altra: la dels cinc joves, amb l'Estic de Foc al mig.
 
 ---
 

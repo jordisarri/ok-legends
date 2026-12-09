@@ -11,12 +11,14 @@ import { enganxaPunter, taps, pressed, hit } from '../input';
 import { escena } from '../escena';
 import { dins, amagaInput, textEn, type Rect } from '../ui/Menus';
 
-const BTN_INICI: Rect = { x: 50, y: 440, w: 260, h: 40 }, BTN_EQUIPS: Rect = { x: 50, y: 496, w: 260, h: 34 };
+/** Pantalles del menú: principal, mode història (continuar / nova partida) i partit amistós (vs CPU / vs un altre jugador). Els modes que encara no existeixen es veuen apagats amb «AVIAT». */
+type Pant = 'principal' | 'historia' | 'amistos';
+interface Op { text: string; color: number; accio?: () => void; off?: boolean }
+const fila = (i: number, h = 40): Rect => ({ x: 50, y: 424 + i * (h + 14), w: 260, h });
 
-const ITEMS = [{ r: BTN_INICI }, { r: BTN_EQUIPS }];
 export class TitleScene extends Phaser.Scene {
   private g!: Phaser.GameObjects.Graphics;
-  private t = 0; private foc = new Focus();
+  private t = 0; private foc = new Focus(); private pant: Pant = 'principal'; private ops: Op[] = []; private items: { r: Rect }[] = []; private etiq: Phaser.GameObjects.Text[] = [];
   constructor() { super('title'); }
 
   create(): void {
@@ -31,24 +33,41 @@ export class TitleScene extends Phaser.Scene {
       for (let i = 0; i < 40; i++) { v.fillStyle(0x05060f, 0.55 * (1 - i / 40)); v.fillRect(0, i * 4, W, 4); }          // ombra suau a dalt per al logo
       for (let i = 0; i < 60; i++) { v.fillStyle(0x05060f, 0.78 * (i / 60) ** 1.5); v.fillRect(0, 400 + i * 4, W, 4); }   // i més forta a baix per al menú
     }
-    this.g = this.add.graphics();
+    this.g = this.add.graphics().setDepth(2);
     if (this.textures.exists('png_fons_logo')) { const l = this.add.image(W / 2, 96, 'png_fons_logo'); l.setScale(250 / l.width).setDepth(1); }   // el logo va darrere els jugadors
     else this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);
-    textEn(this, BTN_INICI, T.start, COL.blanc, 9); textEn(this, BTN_EQUIPS, T.menuEditaEquips, COL.blau, 8);
+    this.pant = 'principal'; this.etiq = []; this.mostra('principal');
     enganxaPunter(this); taps.length = 0;
+  }
+  /** Canvia de pantalla del menú: refà els botons i les etiquetes. */
+  private mostra(p: Pant): void {
+    this.pant = p; this.etiq.forEach(x => x.destroy()); this.etiq = [];
+    const aviat = (text: string): Op => ({ text, color: 0x5a6078, off: true });
+    this.ops = p === 'principal'
+      ? [{ text: T.menuHistoria, color: 0xffe14a, accio: () => this.mostra('historia') }, { text: T.menuAmistos, color: 0xff5470, accio: () => this.mostra('amistos') }, { text: T.menuPersonalitza, color: 0x7fd1ff, accio: () => { so('clic'); hit.clear(); taps.length = 0; this.scene.start('equips', { equip: 0 }); } }]
+      : p === 'historia'
+        ? [aviat(T.menuContinuar), { ...aviat(T.menuNovaPartida) }, { text: T.back, color: 0x7fd1ff, accio: () => this.mostra('principal') }]
+        : [{ text: T.menuVsCpu, color: 0xff5470, accio: () => this.comenca() }, aviat(T.menuVsJugador), { text: T.back, color: 0x7fd1ff, accio: () => this.mostra('principal') }];
+    const rs = this.ops.map((_, i) => fila(i, i === 0 ? 40 : 40)); this.items = rs.map(r => ({ r }));
+    this.ops.forEach((o, i) => {
+      this.etiq.push(textEn(this, rs[i], o.text, o.off ? COL.gris : COL.blanc, i === 0 && p === 'principal' ? 9 : 8).setDepth(3));
+      if (o.off) this.etiq.push(this.add.text(rs[i].x + rs[i].w - 10, rs[i].y + rs[i].h / 2, T.menuAviat, estilText(6, COL.gris)).setOrigin(1, 0.5).setDepth(3));
+    });
+    this.foc = new Focus();
   }
   private comenca(): void { nouPartit(); so('xiulet'); hit.clear(); taps.length = 0; this.scene.start('match'); }
   update(_t: number, dtMs: number): void {
-    this.t += dtMs / 1000; this.foc.update(ITEMS);   // teclat: fletxes + Enter
+    this.t += dtMs / 1000; this.foc.update(this.items);   // teclat: fletxes + Enter
+    if (this.pant !== 'principal' && pressed('Escape')) { so('clic'); this.mostra('principal'); return; }
     while (taps.length) {
       const p = taps.shift()!;
-      if (dins(BTN_INICI, p)) { this.comenca(); return; }
-      if (dins(BTN_EQUIPS, p)) { so('clic'); hit.clear(); taps.length = 0; this.scene.start('equips', { equip: 0 }); return; }
+      const k = this.items.findIndex(it => dins(it.r, p)); if (k < 0) continue;
+      const o = this.ops[k]; if (o.off) { so('clic'); continue; }
+      so('clic'); o.accio?.(); taps.length = 0; return;
     }
     hit.clear();
     const g = this.g; g.clear();
-    finestra(g, BTN_INICI.x, BTN_INICI.y, BTN_INICI.w, BTN_INICI.h, Math.floor(this.t * 5) % 2 ? 0xffe14a : 0xff5470);
-    finestra(g, BTN_EQUIPS.x, BTN_EQUIPS.y, BTN_EQUIPS.w, BTN_EQUIPS.h, 0x7fd1ff);
-    this.foc.dibuixa(ITEMS, g);
+    this.ops.forEach((o, i) => finestra(g, this.items[i].r.x, this.items[i].r.y, this.items[i].r.w, this.items[i].r.h, o.off ? 0x5a6078 : i === 0 && Math.floor(this.t * 5) % 2 ? 0xffe14a : o.color));
+    this.foc.dibuixa(this.items, g);
   }
 }
