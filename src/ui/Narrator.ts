@@ -19,6 +19,7 @@ export class Narrator {
   private marca: Phaser.GameObjects.Text;
   private spr: Phaser.GameObjects.Sprite;
   private visible = false;
+  private entra = 1;   // 0..1: entrada suau (fosa) dels quadres del narrador
   private ultimLletres = 0;
   private med: Phaser.GameObjects.Text;                                     // mesura l'alçada de la frase sencera perquè el text s'ancori a baix
 
@@ -30,7 +31,7 @@ export class Narrator {
     this.spr = scene.add.sprite(62, 624, spriteNarrador(scene, false), 0).setOrigin(0.5, 1).setScale(3.4 / TEX).setDepth(90);
     this.mostra(false);
   }
-  mostra(v: boolean): void { this.visible = v; this.g.setVisible(v); this.tx.setVisible(v); this.spr.setVisible(v); this.marca.setVisible(v); }
+  mostra(v: boolean): void { if (v && !this.visible) this.entra = 0; this.visible = v; this.g.setVisible(v); this.tx.setVisible(v); this.spr.setVisible(v); this.marca.setVisible(v); }
 
   /** Frase del beat actual de la jugada (o del gol / bàner). */
   private frase(c: any): string {
@@ -74,6 +75,7 @@ export class Narrator {
     else if (this.scene.textures.exists(clauPng)) { this.spr.setTexture(clauPng, parla || (arb && complet) ? 1 + Math.floor(state.t * 8) % 7 : 0); this.spr.setScale((TSUBASA ? 70 : 108) / 128); if (!TSUBASA) this.spr.setPosition(62, 624); }   // retrat manga amb animació de parlar
     else this.spr.setTexture(arb ? spriteArbitre(this.scene, parla || complet) : spriteNarrador(this.scene, parla, this.emocio(c)));
     this.marca.setVisible(false);
+    this.entra = Math.min(1, this.entra + 0.1); this.g.setAlpha(this.entra); this.tx.setAlpha(this.entra); this.spr.setAlpha(this.entra);
     if (n > this.ultimLletres && n % 3 === 0) so('text');
     this.ultimLletres = temps < 0.1 ? 0 : n;
   }
