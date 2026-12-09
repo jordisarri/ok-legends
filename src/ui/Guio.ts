@@ -28,7 +28,7 @@ export function guio(d: Duel): string[] {
   const arbit = d.foul ? (d.after === 'penal' ? G.arbPenal() : d.after === 'free' ? G.arbLliure() : G.arbFalta()) : '';   // frase del pla de l'àrbitre (només hi és si hi ha falta)
   const defensa = d.defAct ? (({ d_entrada: G.defensaEntrada, d_bloqueig: G.defensaBloqueig, d_marcatge: G.defensaMarcatge } as Record<string, (n: string) => string>)[d.defAct] ?? G.defensaMarcatge)(def || 'El defensa') : '';   // una acció de defensa sense frase pròpia usa la del marcatge: el pla mai queda mut
   if (d.plans && k !== 'shot') { // regat i passada per plans: una frase (o cap) per pla
-    const ok = !d.foul && (d.win || !d.def), fin = k === 'pass' ? (ok ? G.recull(tg) : d.foul ? falta(a, def) : G.talla(def)) : (d.foul ? falta(a, def) : d.res === 'embolicada' ? G.embolica(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def));
+    const ok = !d.foul && (d.win || !d.def), wall = !!ACT[d.atkAct].wall, fin = wall && !d.foul ? (ok ? G.paretOk(a, tg, def || 'el defensa') : G.paretKo(def)) : k === 'pass' ? (ok ? G.recull(tg) : d.foul ? falta(a, def) : G.talla(def)) : (d.foul ? falta(a, def) : d.res === 'embolicada' ? G.embolica(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def));
     const frases: Record<string, string> = { mira: G.mira(a, tg), passa: G.passa(a, verbAccio(d.atkAct)), vaPer: ok ? G.vaPer(tg) : G.noArriba(tg), avanca: G.avanca(a), troba: G.troba(def || 'el defensa'), fa: G.fa(a, verbAccio(d.atkAct)), defensa, arbitre: arbit, final: fin };
     return d.plans.map((q: { narra: ClauNarra }) => frases[q.narra] ?? '');
   }
@@ -46,7 +46,7 @@ export function guio(d: Duel): string[] {
   const bl = d.blocador ? d.blocador.name : '';
   const final = d.res === 'blocat' ? (d.blocat === 'queda' ? G.blocaQueda(bl) : G.blocaDesvia(bl)) : d.res === 'fora' ? G.foraViva() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? (d.bully ? G.saveBully(p) : save) : d.pal ? G.pal() : rebot;
   if (d.plans) { // xut per plans: una frase (o cap) per pla, segons la clau de data/plans.json
-    const frases: Record<string, string> = { crit: G.crit(a), fa: G.fa(a, verbAccio(d.atkAct)), bolaVa: G.bolaVa(), porterResp: G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), porterEspera: G.porterEspera(p), bloca: G.blocaVa(bl), noArriba: d.noArriba ? G.noArribaDef(d.noArriba.name) : '', arbitre: arbit, final };
+    const frases: Record<string, string> = { crit: G.crit(a), fa: d.primera && !ACT[d.atkAct].sig ? G.rematPrimera(a) : G.fa(a, verbAccio(d.atkAct)), bolaVa: G.bolaVa(), porterResp: G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), porterEspera: G.porterEspera(p), bloca: G.blocaVa(bl), noArriba: d.noArriba ? G.noArribaDef(d.noArriba.name) : '', arbitre: arbit, final };
     return d.plans.map((q: { narra: ClauNarra }) => frases[q.narra] ?? '');
   }
   return [G.enfila(a), G.fa(a, verbAccio(d.atkAct)), G.bolaVa(), G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final];

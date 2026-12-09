@@ -1,5 +1,5 @@
 {
-  "_desc": "Catàleg d'accions (cost en punts d'energia FRZ sobre 500, mult, probabilitat de falta) i taula pedra-paper-tisora COUNTER (bonus en %). El codi el llegeix a src/data/accions.ts.",
+  "_desc": "Catàleg d'accions (cost en punts d'energia FRZ sobre 500, mult, probabilitat de falta) i taula pedra-paper-tisora COUNTER (bonus en %). El codi el llegeix a src/data/accions.ts. `wall`: paret (el company la torna i el portador guanya metres; es juga contra qui el marca). `remat`: passada que, si arriba, el receptor remata de primera amb l'acció indicada. `combo`: [qui passa, qui remata] (noms base de data/equips.json): combinació amb nom que només poden fer aquests dos jugadors.",
   "accions": {
     "regat": {
       "cat": "DRIBBLE",
@@ -324,6 +324,137 @@
       "foul": 0,
       "verb": "aixeca la pilota amb l’estic i la pica a l’aire",
       "hint": "Aixeca la pilota i la pica a l’aire: supera el porter"
+    },
+    "paret": {
+      "cat": "PASS",
+      "kind": "pass",
+      "name": "Paret",
+      "stat": "PAS",
+      "cost": 50,
+      "mult": 1.1,
+      "foul": 0,
+      "verb": "fa la paret",
+      "hint": "Passa i te la tornen: bona contra una entrada",
+      "wall": true
+    },
+    "p_remat": {
+      "cat": "PASS",
+      "kind": "pass",
+      "name": "Passa i remata",
+      "stat": "PAS",
+      "cost": 40,
+      "mult": 1.05,
+      "foul": 0,
+      "verb": "fa la passada de gol",
+      "hint": "El company remata de primera, sense deixar col·locar el porter",
+      "remat": "x_primera"
+    },
+    "x_primera": {
+      "cat": "SHOOT",
+      "kind": "shot",
+      "name": "Rematada de primera",
+      "stat": "XUT",
+      "cost": 60,
+      "mult": 1.1,
+      "foul": 0,
+      "verb": "remata de primera",
+      "hint": "Xut sense parar la pilota"
+    },
+    "combo_llamp": {
+      "base": "p_rasa",
+      "sig": true,
+      "cat": "PASS",
+      "kind": "pass",
+      "name": "Doble Llamp",
+      "stat": "PAS",
+      "cost": 110,
+      "mult": 1.3,
+      "foul": 0,
+      "verb": "comença el Doble Llamp",
+      "hint": "Pol i Arnau: passada i canonada de primera",
+      "remat": "x_combo_llamp",
+      "combo": [
+        "Pol",
+        "Arnau"
+      ]
+    },
+    "x_combo_llamp": {
+      "base": "x_slap",
+      "sig": true,
+      "cat": "SHOOT",
+      "kind": "shot",
+      "name": "Doble Llamp",
+      "stat": "XUT",
+      "cost": 90,
+      "mult": 1.4,
+      "foul": 0,
+      "verb": "acaba el Doble Llamp",
+      "hint": "La rematada de la combinació",
+      "effect": "XUT_ATURADOR"
+    },
+    "combo_martell": {
+      "base": "p_rasa",
+      "sig": true,
+      "cat": "PASS",
+      "kind": "pass",
+      "name": "Mur i Martell",
+      "stat": "PAS",
+      "cost": 110,
+      "mult": 1.3,
+      "foul": 0,
+      "verb": "prepara el Mur i Martell",
+      "hint": "Kenneth i Teo: la deixa morta i Teo la rebenta",
+      "remat": "x_combo_martell",
+      "combo": [
+        "Kenneth",
+        "Teo"
+      ]
+    },
+    "x_combo_martell": {
+      "base": "x_slap",
+      "sig": true,
+      "cat": "SHOOT",
+      "kind": "shot",
+      "name": "Mur i Martell",
+      "stat": "XUT",
+      "cost": 90,
+      "mult": 1.42,
+      "foul": 0,
+      "verb": "descarrega el Martell",
+      "hint": "La rematada de la combinació",
+      "effect": "XUT_ATURADOR"
+    },
+    "combo_pinca": {
+      "base": "p_rasa",
+      "sig": true,
+      "cat": "PASS",
+      "kind": "pass",
+      "name": "Pinça Olímpica",
+      "stat": "PAS",
+      "cost": 110,
+      "mult": 1.3,
+      "foul": 0,
+      "verb": "obre la Pinça Olímpica",
+      "hint": "Orion i Dante: passada i rematada",
+      "remat": "x_combo_pinca",
+      "combo": [
+        "Orion",
+        "Dante"
+      ]
+    },
+    "x_combo_pinca": {
+      "base": "x_slap",
+      "sig": true,
+      "cat": "SHOOT",
+      "kind": "shot",
+      "name": "Pinça Olímpica",
+      "stat": "XUT",
+      "cost": 90,
+      "mult": 1.38,
+      "foul": 0,
+      "verb": "tanca la Pinça Olímpica",
+      "hint": "La rematada de la combinació",
+      "effect": "XUT_ATURADOR"
     }
   },
   "counter": {
@@ -396,6 +527,21 @@
       "k_bloca": 10,
       "k_desvia": 5,
       "k_gran": -15
+    },
+    "paret": {
+      "d_entrada": 20,
+      "d_bloqueig": -20,
+      "d_marcatge": 0
+    },
+    "p_remat": {
+      "d_entrada": 10,
+      "d_bloqueig": -25,
+      "d_marcatge": 0
+    },
+    "x_primera": {
+      "k_bloca": 5,
+      "k_desvia": 0,
+      "k_gran": -10
     }
   }
 }

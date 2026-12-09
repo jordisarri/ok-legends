@@ -45,3 +45,25 @@ export function rivalALiniaDeXut(att: Jugador, radi: number): Jugador | null {
   }
   return millor;
 }
+
+/**
+ * Company de camp de `att` ben col·locat per rematar de primera: el més proper a la porteria rival, a menys de `dMax` metres d'ella
+ * (i que no sigui el mateix `att`). `null` si no n'hi ha cap. Ex.: Pol a 6 m de la porteria i `dMax` 10 → Pol.
+ */
+export function companyRemat(att: Jugador, dMax: number): Jugador | null {
+  const gy = att.team === 0 ? 3 : 37; let m: Jugador | null = null, md = dMax;
+  for (const q of jugadorsPista(att.team)) { if (q === att || q.stun > 0) continue; const d = Math.hypot(q.x - 10, q.y - gy); if (d < md) { md = d; m = q; } }
+  return m;
+}
+/** Company de camp més proper a `att` (per a la paret), o `null`. */
+export function companyProper(att: Jugador): Jugador | null {
+  let m: Jugador | null = null, md = 1e9;
+  for (const q of jugadorsPista(att.team)) { if (q === att) continue; const d = Math.hypot(q.x - att.x, q.y - att.y); if (d < md) { md = d; m = q; } }
+  return m;
+}
+/** Parella de la combinació `combo` ([qui passa, qui remata], noms base) per a `att`: l'altre jugador si és a la pista i `att` n'és un; si no, `null`. */
+export function parellaCombo(att: Jugador, combo: string[]): Jugador | null {
+  if (!combo.includes(att.nomBase)) return null;
+  const altre = combo.find(n => n !== att.nomBase);
+  return jugadorsPista(att.team).find((q: Jugador) => q.nomBase === altre && q.stun <= 0) || null;
+}

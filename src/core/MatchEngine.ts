@@ -449,7 +449,7 @@ export function atacantDecideix(d: Duel) {
     if (d.blocador && d.blocador.team === 0) { empenyMenu(menuBloqueigXut(d)); return; }   // és de l'usuari: tria què intenta
     if (d.blocador) resolBloqueigXut(d, triaBloqueigIA(d, d.blocador));
   }
-  else if (A.kind === 'pass' && d.target) { // la passada es pot tallar mentre viatja per la pista (com a Tsubasa)
+  else if (A.kind === 'pass' && d.target && !A.wall) { // la passada es pot tallar mentre viatja per la pista (com a Tsubasa); la paret es juga contra qui et marca
     const tallador = rivalTallaPassada(att, d.target, tune.intercepta_radi);
     d.intercepta = !!tallador;
     d.def = tallador;   // la passada només es pot tallar si hi ha un rival al mig de la trajectòria; si no, és sempre correcta
@@ -581,9 +581,23 @@ export function aplicaResultat(d: Duel) {
     if (A.wall) { // paret: el company torna la bola i el portador guanya metres
       if (d.win) { att.y = clamp(att.y + avant(att.team) * 4.2, 1.5, 38.5); avancaSol(att); if (def) def.stun = 1.6; }
       else if (def) { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def }); }
-    } else if (d.win || !def) { donaBola(d.target); miraAtac(att); emet('PASSADA', { from: att, to: d.target, bank: !!A.bank, skate: !!A.skate }); } // la passada arriba: la pilota és al receptor (on l'ha vist la cinemàtica)
+    } else if (d.win || !def) { // la passada arriba: la pilota és al receptor (on l'ha vist la cinemàtica)
+      donaBola(d.target); miraAtac(att); emet('PASSADA', { from: att, to: d.target, bank: !!A.bank, skate: !!A.skate });
+      if (A.remat) rematadaDePrimera(d.target, A.remat, att);   // passa i remata: el receptor xuta sense parar la pilota
+    }
     else { donaBola(def); att.stun = 1.2; state.stats.robades[def.team]++; emet('ROBADA', { p: def, intercepta: !!d.interceptor, interceptor: d.interceptor || null }); }
   } else resultatXut(d);
+}
+/**
+ * Rematada de primera: `p` acaba de rebre la passada de `de` i xuta sense parar la pilota amb l'acció `act` (`x_primera` o la rematada d'una combinació).
+ * El porter no té temps de col·locar-se (`remat_bonus` a V_atk) i l'usuari no tria res entremig; si defensa, sí que tria amb el seu porter (o amb el jugador que és a la línia de xut).
+ */
+export function rematadaDePrimera(p: Jugador, act: string, de: Jugador): void {
+  const d: Duel = { kind: 'shot', att: p, def: null, atkAct: act, defAct: null, target: null, special: null, phase: 1, primera: true, assistent: de };
+  state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.3; state.gracia = 0;
+  if (p.team === 0) state.ctrl = p;
+  emet('DUEL', { att: p, def: null, manual: false });
+  atacantDecideix(d);
 }
 export function resultatXut(d: Duel) {
   const att = d.att, def = d.def, b = state.ball;

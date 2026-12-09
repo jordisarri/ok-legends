@@ -2,7 +2,7 @@ import type { Jugador, Duel } from './types';
 import { state, tune, rng } from './rt';
 import { defensaPorteriaY, atacPorteriaY } from './types';
 import { clamp, lerp, dist, pick } from './util';
-import { jugadorsPista, porterDe, teBola, rivalProper, fondariaBola } from './consultes';
+import { jugadorsPista, porterDe, teBola, rivalProper, fondariaBola, companyRemat, companyProper, parellaCombo } from './consultes';
 import { sacada, velocitat, mouA, iniciaDuel } from './MatchEngine';
 import { ACT, COUNTER } from '../data/accions';
 import { FORM, ARQUETIPS } from '../data/equips';
@@ -109,6 +109,13 @@ export function planificaAtacIA(d: Duel) {
   if (!act && !d.forcat && rng() < tune.ai_prob_xut_lluny) {
     const tg = objectiuPassada(c);
     if (tg) { act = marcat ? 'passada_forcada' : triaPassadaIA(); d.target = tg; }
+  }
+  if (!act && !d.forcat && !d.special) { // joc d'equip de la IA: passa i remata (o la seva combinació amb nom) si té un company davant de la porteria; paret si el marquen
+    const rem = companyRemat(c, tune.remat_dist), mate = companyProper(c);
+    if (rem && rng() < tune.ai_prob_remat) {
+      const combo = Object.keys(ACT).find(id => ACT[id].combo && ACT[id].combo[0] === c.nomBase && parellaCombo(c, ACT[id].combo) && potPagar(id));
+      if (combo && rng() < tune.ai_prob_signatura) { act = combo; d.target = parellaCombo(c, ACT[combo].combo); } else { act = 'p_remat'; d.target = rem; }
+    } else if (marcat && mate && dist(mate, c) < tune.paret_dist && rng() < tune.ai_prob_paret) { act = 'paret'; d.target = mate; }
   }
   if (!act) { act = pick(['regat', 'ganxo', 'regat']); const sg = signatura('DRIBBLE'); if (sg && rng() < tune.ai_prob_signatura) act = sg; }
   if (!potPagar(act)) act = 'conduir'; // sense energia: protegeix la bola (no costa FRZ)

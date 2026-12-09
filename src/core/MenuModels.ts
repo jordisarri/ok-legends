@@ -3,7 +3,7 @@ import { tune } from './rt';
 import { dist as distancia, emet, dist } from './util';
 import { state } from './rt';
 import { POOL_DEF, POOL_PORTER, probBloqueigXut, probExit } from './DuelResolver';
-import { jugadorsPista, rivalProper, rivalTallaPassada, porterDe } from './consultes';
+import { jugadorsPista, rivalProper, rivalTallaPassada, porterDe, companyRemat, companyProper, parellaCombo } from './consultes';
 import { iniciaDuel, atacantDecideix, defensorDecideix, blocadorDecideix, resolPilota } from './MatchEngine';
 import { ACT } from '../data/accions';
 import { FORM_ORDER } from '../data/equips';
@@ -74,16 +74,28 @@ export function alTriarAtac(d: Duel) {
     const A = ACT[id];
     if (A.kind === 'pass') {
       const comp = jugadorsPista(d.att.team).filter((p: Jugador) => p !== d.att).sort((x: Jugador, y: Jugador) => distancia(x, d.att) - distancia(y, d.att));
-      if (A.wall || comp.length === 1) { d.target = comp[0]; triaAtac(d, id); } // amb un sol company no cal triar
+      if (A.combo) { d.target = parellaCombo(d.att, A.combo); triaAtac(d, id); }                       // combinació amb nom: la parella és fixa
+      else if (A.remat) { d.target = companyRemat(d.att, tune.remat_dist) || comp[0]; triaAtac(d, id); }   // passa i remata: al company més ben col·locat davant de la porteria
+      else if (A.wall || comp.length === 1) { d.target = comp[0]; triaAtac(d, id); } // amb un sol company no cal triar
       else { state.eligeixCompany = { d, id }; emet('MENU_OBRE'); } // el company es tria tocant-lo al mapa
     } else triaAtac(d, id);
   };
+}
+/**
+ * Jugades amb nom que `d.att` pot triar ara: les seves tècniques, les combinacions amb un company que sigui a la pista i, si hi ha un company
+ * davant de la porteria rival, «Passa i remata». Ex.: Pol amb Arnau a 7 m de la porteria → ['p_remat', 'combo_llamp'].
+ */
+export function jugadesDe(d: Duel): string[] {
+  const a = d.att, ids: string[] = a.sig.slice();
+  if (!d.special && companyRemat(a, tune.remat_dist)) ids.unshift('p_remat');
+  if (!d.special) for (const id of Object.keys(ACT)) { const A = ACT[id]; if (A.combo && A.combo[0] === a.nomBase && parellaCombo(a, A.combo)) ids.push(id); }
+  return ids;
 }
 /** Xuts del menú: ràpid (precís), potent (lluny) i de cullera (aixecat: castiga el porter que es fa gran). */
 export const XUTS = ['x_ras', 'x_slap', 'x_cullera'];
 /** Submenú «Tècniques» quan el jugador en té més d'una (si no, la tècnica surt directament al menú). */
 export function submenuTecniques(d: Duel, on: (id: string) => void) {
-  return { label: T.menuTecniques, sub: '', enabled: d.att.sig.some((id: string) => potUsar(d.att, id)), accent: 'SHOOT', on: () => empenyMenu({ title: T.menuTitolTecnica, sub: d.att.name, actor: d.att, accent: 'SHOOT', items: d.att.sig.map((id: string) => botoAccio(d, id, on)) }) };
+  return { label: T.menuTecniques, sub: '', enabled: jugadesDe(d).some((id: string) => potUsar(d.att, id)), accent: 'SHOOT', on: () => empenyMenu({ title: T.menuTitolTecnica, sub: d.att.name, actor: d.att, accent: 'SHOOT', items: jugadesDe(d).map((id: string) => ({ ...botoAccio(d, id, on), label: ACT[id].name })) }) };
 }
 export function menuLlista(d: Duel, ids: string[], titol: string, accent: string) {
   const xut = ids.some(id => ACT[id].kind === 'shot'), k = porterDe(1 - d.att.team);
@@ -95,9 +107,10 @@ export function menuLlista(d: Duel, ids: string[], titol: string, accent: string
  */
 export function menuAtac(d: Duel) {
   const a = d.att, o = d.def, marcat = !!o && (!d.manual || distancia(o, a) < tune.duel_radius * 1.5), on = alTriarAtac(d);
-  const items: any[] = [], tecniques = a.sig.map((id: string) => botoAccio(d, id, on));
+  const items: any[] = [], jug = jugadesDe(d), tecniques = jug.map((id: string) => botoAccio(d, id, on));
+  const mate = companyProper(a), paret = !!mate && distancia(mate, a) < tune.paret_dist;
   if (marcat) {
-    for (const id of ['regat', 'ganxo', 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on));   // regat i ganxo: cada un guanya una resposta diferent del defensor
+    for (const id of ['regat', 'ganxo', ...(paret ? ['paret'] : []), 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on));   // regat i ganxo: cada un guanya una resposta diferent del defensor; paret si hi ha un company a prop
     items.push(...(tecniques.length > 1 ? [submenuTecniques(d, on)] : tecniques));
     if ((d.embranzida || 0) > 0.5) items[0].sub += ` · ${T.embranzida(Math.round(tune.ritme_bonus_regat * d.embranzida * 100))}`;   // hi arriba llançat: el regat té premi
   }

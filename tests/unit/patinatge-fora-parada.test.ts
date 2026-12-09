@@ -44,7 +44,9 @@ describe('1. patinar uns segons sense haver de fer cap acció', () => {
   });
   it("quan el portador és el rival i un jugador de l'usuari li toca, s'obre el duel (menú de defensa) sense esperar que miri cap a ell", () => {
     const { c, r } = escenari(); state.gracia = 0; state.duelCool = 0;
-    donaBola(r); state.gracia = 0; state.duelCool = 0; r.stun = c.stun = 0; r.x = 10; r.y = 20; c.x = 10; c.y = 21.5; r.vx = r.vy = 0; comprovaDuel();
+    donaBola(r); state.gracia = 0; state.duelCool = 0; r.stun = c.stun = 0; r.x = 10; r.y = 20; c.x = 10; c.y = 21.5; r.vx = r.vy = 0;
+    const v = CONFIG.ai_prob_remat.value; CONFIG.ai_prob_remat.value = 0;   // sense «passa i remata» de la IA: aquí es prova el duel amb qui el marca
+    try { comprovaDuel(); } finally { CONFIG.ai_prob_remat.value = v; }
     expect(state.mode).toBe('DUEL'); expect(state.duel.att).toBe(r);
   });
   it('després de cada jugada hi ha temps de gràcia (sense duels automàtics)', () => {

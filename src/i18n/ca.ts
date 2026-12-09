@@ -70,9 +70,9 @@ export const T: any = {
   especial: { SHOOT: 'Xut especial', DRIBBLE: 'Regat especial', PASS: 'Passada especial', GOALKEEPER: 'Parada especial', DEFENSE: 'Defensa especial' },
   menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuDriblar: 'Driblar >', menuPassarPorteria: 'Passar', menuTitolCara: 'Cara a cara amb el porter', energiaGratis: 'sense cost', menuXutarSub: 'Ras, de pala o de cullera',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
-  menuTitolTecnica: 'Tècnica especial', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
+  menuTitolTecnica: 'Jugades', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'HC Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
   embranzida: (n: number) => `Embranzida +${n} %`, embranzidaCrit: 'EMBRANZIDA!', avisRival: '!',
-  tell: (n: string, acc: string) => `${n} prepara: ${acc}?`, passadaTall: (n: string) => `${n} és a la línia de passada!`, menuTecniques: 'Tècniques >',
+  tell: (n: string, acc: string) => `${n} prepara: ${acc}?`, passadaTall: (n: string) => `${n} és a la línia de passada!`, menuTecniques: 'Jugades >',
   /** Pronòstic en tres nivells de les opcions dels menús. */
   pronostic: { dificil: '▲ Difícil', igualat: '◆ Igualat', favorable: '● Favorable' },
   /** Menú del jugador de camp que és a la línia d'un xut rival. */
@@ -138,6 +138,9 @@ export const T: any = {
     defensaEntrada: (d: string) => `${d} surt a fer-li una entrada!`,
     defensaBloqueig: (d: string) => `${d} es llança a bloquejar-la!`,
     defensaMarcatge: (d: string) => `${d} el marca de ben a prop.`,
+    paretOk: (a: string, t: string, d: string) => `${t} li torna la pilota! ${a} deixa enrere ${d}!`,
+    paretKo: (d: string) => `${d} llegeix la paret i la talla!`,
+    rematPrimera: (a: string) => `${a} l'empalma de primera!`,
     blocaVa: (d: string) => `${d} es posa a la línia de xut!`,
     blocaQueda: (d: string) => `${d} talla el xut i es queda la pilota!`,
     blocaDesvia: (d: string) => `${d} desvia el xut! Pilota solta!`,

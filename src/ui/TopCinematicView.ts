@@ -767,6 +767,7 @@ export class TopCinematicView {
       else if (pl.pla === 'insert_bota') this.plaInsert(c, p);
       else if (pl.pla === 'cel') this.plaCel(c, p);
       else this.cineXut(c, pl.pla === 'porter' ? 3 : 4, p, 'lateral');
+    } else if (c.kind === 'pass' && pl.pla === 'resultat' && ACT[c.d.atkAct].wall && c.d.def) { this.cineRegat(c, 3, p);   // paret: el portador rep la tornada i deixa enrere el defensor (o el defensor la talla)
     } else if (c.kind === 'pass') { // busca → passa → cel (la pilota ja vola) → vol (el defensor pot tallar) → resultat; reaprofiten els beats 0-3 de la passada
       if (pl.pla === 'cel_passada') this.plaCel(c, p, 'passada');
       else this.cinePassada(c, pl.pla === 'busca' ? 0 : pl.pla === 'passa' ? 1 : pl.pla === 'vol' ? 2 : 3, p, 0);

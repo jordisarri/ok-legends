@@ -15,7 +15,7 @@ import { ajustaSprite } from './Sprites';
 /** Disposició dins la zona segura (MARGE a cada costat, a 22 px del baix): panell del jugador a l'esquerra i llista d'opcions a la dreta. */
 /** Distància dels quadres a les vores de la pantalla (el text segueix a MARGE) i allargament cap avall. */
 const EXT = 6, EXT_B = 16;
-const FILA = 36, XL = MARGE, WL = 110, X0 = XL + WL + 4, Y0 = BAIX_Y, WF = 360 - MARGE - X0, HF = 230, YF = 50;
+const XL = MARGE, WL = 110, X0 = XL + WL + 4, Y0 = BAIX_Y, WF = 360 - MARGE - X0, HF = 230, YF = 50;
 
 export class TacticalMenu {
   private g: Phaser.GameObjects.Graphics;
@@ -31,6 +31,8 @@ export class TacticalMenu {
   private sel = 0;
   private t = 0;
   private visible = false;
+  /** Alçada de cada fila: 36 px fins a 5 opcions; amb 6, 32 px perquè hi càpiguen. */
+  private fh = 36;
 
   constructor(private scene: Phaser.Scene) {
     this.g = scene.add.graphics().setDepth(80);
@@ -49,7 +51,7 @@ export class TacticalMenu {
   private reconstrueix(m: any): void {
     for (const t of [...this.fila, ...this.cost, ...this.cap]) t.destroy();
     this.fila = []; this.cost = []; this.cap = [];
-    const items = botonsMenu(m);
+    const items = botonsMenu(m); this.fh = items.length > 5 ? 32 : 36; const FILA = this.fh;
     this.cap.push(this.scene.add.text(X0 + 14, Y0 + 12, (m.title || '').toUpperCase(), estilText(16, COL.blanc, { fontFamily: FONT_UI, fontStyle: 'bold', fontSize: '24px', strokeThickness: 4 })).setDepth(90));
     this.cap.push(this.scene.add.text(X0 + 14, Y0 + 38, m.sub || '', estilText(8, COL.groc)).setDepth(90));
     items.forEach((it: any, i: number) => {
@@ -70,7 +72,7 @@ export class TacticalMenu {
     if (!this.visible) this.mostra(true);
     if (this.actual !== m) { this.actual = m; this.reconstrueix(m); }
     this.t += dt;
-    const items = botonsMenu(m), g = this.g, col = COLOR_CAT[m.accent || ''], desl = Math.round((1 - Math.min(1, this.t / 0.18)) * 90);
+    const FILA = this.fh, items = botonsMenu(m), g = this.g, col = COLOR_CAT[m.accent || ''], desl = Math.round((1 - Math.min(1, this.t / 0.18)) * 90);
     g.clear(); g.setPosition(0, desl);
     finestra(g, EXT, Y0, WL + XL - EXT, HF + EXT_B, col); finestra(g, X0, Y0, WF + MARGE - EXT, HF + EXT_B, col); // els quadres arriben a EXT px de les vores; el text queda dins la zona segura
     // fila seleccionada a l'estil Tsubasa: cursor ▶ blanc que batega davant del text (groc) i una línia fina a sota, sense barra de color
@@ -136,7 +138,7 @@ export class TacticalMenu {
   /** Tocar una fila la tria i la confirma d'un sol toc. */
   toc(x: number, y: number): boolean {
     const m = menuActual(); if (!m || state.introT > 0) return false;
-    const items = botonsMenu(m);
+    const items = botonsMenu(m), FILA = this.fh;
     for (let i = 0; i < items.length; i++) { const yy = Y0 + YF + i * FILA; if (x >= X0 && x <= X0 + WF && y >= yy - 1 && y <= yy + FILA) { this.sel = i; escullBoto(items[i], i); return true; } }
     return false;
   }
