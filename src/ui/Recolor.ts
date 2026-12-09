@@ -68,6 +68,12 @@ export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
       if (gloves) { const f = Math.min(1.25, Math.max(0.45, v / GUANT_VAL_BASE)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(gloves[k] * f)); continue; }   // guants del color triat, amb les ombres
       const g = Math.round(v * 255 * GUANT_FOSCOR); px[i] = px[i + 1] = px[i + 2] = g; continue;
     }
+    if (v >= 0.4 && s >= 0.72 && (h >= 345 || h <= 10)) { // genolleres vermelles de l'art manga_cap → negres (conservant les ombres)
+      const g = Math.round(v * 255 * 0.3); px[i] = px[i + 1] = px[i + 2] = g; continue;
+    }
+    if (v >= 0.3 && s >= 0.9 && h >= 14 && h <= 28) { // patins taronges de l'art manga_cap → negres (la pell i l'estic són menys saturats)
+      const g = Math.round(v * 255 * 0.26); px[i] = px[i + 1] = px[i + 2] = g; continue;
+    }
     if (h >= 220 && h <= 260 && s >= 0.8 && v >= 0.3) { // guants de l'art manga: blau pur (to ~240°, saturació ~1) → color triat, conservant les ombres
       const gl = gloves || rgb('#15151c'), f = Math.min(1.1, Math.max(0.35, v / 0.9)); for (let k = 0; k < 3; k++) px[i + k] = Math.min(255, Math.round(gl[k] * f)); continue;
     }
