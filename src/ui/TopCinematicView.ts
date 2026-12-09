@@ -771,6 +771,7 @@ export class TopCinematicView {
       else if (pl.pla === 'cos') this.plaCos(c, p);
       else if (pl.pla === 'aixeca') this.plaAixeca(c, p);
       else if (pl.pla === 'insert_bota') this.plaInsert(c, p);
+      else if (pl.pla === 'sorpresa') this.plaSorpresa(c, p);
       else if (pl.pla === 'cel') this.plaCel(c, p);
       else this.cineXut(c, pl.pla === 'porter' ? 3 : 4, p, 'lateral');
     } else if (c.kind === 'pass' && pl.pla === 'resultat' && ACT[c.d.atkAct].wall && c.d.def) { this.cineRegat(c, 3, p);   // paret: el portador rep la tornada i deixa enrere el defensor (o el defensor la talla)
@@ -789,7 +790,13 @@ export class TopCinematicView {
     const base = d.defAct && ACT[d.defAct] ? (ACT[d.defAct].base || d.defAct) : '';
     if (pl.pla === 'insert_bota' || pl.pla === 'cel_passada' || pl.pla === 'jugada') {
       so(fort ? 'copFort' : xut ? 'cop' : pl.pla === 'cel_passada' ? 'copSuau' : base === 'd_entrada' ? 'tacle' : 'cop');   // cada cop sona segons la jugada: xut potent, xut, toc de passada o entrada
-      if (J) { J.congela(fort ? 0.12 : xut ? 0.08 : 0.05); J.tremola(fort ? 6 : xut ? 4 : 2); J.flaixa(0xffffff, fort ? 0.4 : xut ? 0.18 : 0.1); J.vibra(fort ? 45 : xut ? 25 : 15); }
+      if (J) {
+        J.congela(fort ? 0.2 : xut ? 0.13 : 0.08); J.tremola(fort ? 9 : xut ? 6 : 3.5); J.flaixa(0xffffff, fort ? 0.55 : xut ? 0.3 : 0.18); J.vibra(fort ? 60 : xut ? 35 : 20);
+        if (fort) J.fotogramaImpacte();
+        const ono = fort ? 'BOOM!' : xut ? 'PAM!' : c.kind === 'pass' ? 'CLAC!' : base === 'd_entrada' ? 'XOC!' : 'CLAC!';
+        J.textFlotant(ono, 105, 96, fort ? '#ff5470' : '#ffe14a', fort ? 26 : 20, 0.8);
+        J.esclat(180, 170, fort ? 30 : 16, { forma: 'estrella', cols: [0xffffff, 0xffe14a, 0x7fd1ff], vmin: 90, vmax: fort ? 300 : 220, g: 30, vida: 0.4, mida: 3 }); J.anell(180, 170, 0xffffff, fort ? 90 : 60, 4);
+      }
     }
     else if (pl.pla === 'bloca') { so('tacle'); if (J) { J.congela(0.08); J.tremola(4); } }
     else if (pl.pla === 'defensor') so(base === 'd_entrada' ? 'tacle' : base === 'd_bloqueig' ? 'parada' : 'whoosh');
@@ -838,6 +845,15 @@ export class TopCinematicView {
   }
   private plaCara(c: any, p: number): void { this.bandaCara(c.d.att, p, this.colorEquip(c.d.att, PAL.caraXutador), this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle', 1.7, -38.9); }
   /** Pla de la cara del porter, abans que es llanci (franja blava): primer pla de cara, ajupit i tens. */
+  /** Pla de sorpresa (com a Tsubasa): primer pla de la cara del rival que veu venir el xut (el defensor que no hi arriba o el porter), amb línies de concentració, «!!», gotes de suor, flaix i tremolor. */
+  private plaSorpresa(c: any, p: number): void {
+    const d = c.d, q = d.noArriba && !d.noArriba.keeper ? d.noArriba : d.def; if (!q) return;
+    const kp = !!q.keeper, J = this.juice, f = c.fx || (c.fx = {});
+    this.bandaCara(q, Math.min(1, p * 2.2), this.colorEquip(q, PAL.caraPorter), kp ? this.posePorter('base', true) : (this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle'), kp ? PORTER_CARA[0] : 1.7, kp ? PORTER_CARA[1] : -38.9);
+    this.liniesConc(180, 168, 70 - 26 * ease(Math.min(1, p * 3)), 0.9);
+    if (!f.sorpresa) { f.sorpresa = 1; so('sorpresa'); if (J) { J.flaixa(0xffffff, 0.45); J.tremola(5); J.congela(0.06); J.esclat(228, 120, 6, { forma: 'xispa', cols: [0x7fd1ff, 0xffffff], vmin: 30, vmax: 90, g: 220, vida: 0.7, angle: -0.6, obertura: 0.5 }); } }
+    this.S.text('sorp', '!!', 262, 92 - 6 * Math.sin(p * 30), 30, '#ffe14a', { z: 4000, s: rebot(seg(p, 0, 0.25)) * (1 + 0.08 * Math.sin(p * 40)) });
+  }
   private plaPorterCara(c: any, p: number): void { this.bandaCara(c.d.def, p, this.colorEquip(c.d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]); }
   /**
    * Pla del gol: primer pla de la xarxa i la pilota negra (illustracions manga `xarxa_front`, `xarxa_front2` i `xarxa_lat`); a cada gol en surt una de les tres a l'atzar. La pilota gira

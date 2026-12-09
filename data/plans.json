@@ -18,6 +18,11 @@
         "narra": ""
       },
       {
+        "pla": "sorpresa",
+        "dur": 0.5,
+        "narra": ""
+      },
+      {
         "pla": "cel",
         "dur": 0.8,
         "narra": "bolaVa"
@@ -61,6 +66,11 @@
       },
       {
         "pla": "insert_bota",
+        "dur": 0.8,
+        "narra": ""
+      },
+      {
+        "pla": "sorpresa",
         "dur": 0.8,
         "narra": ""
       },
@@ -134,6 +144,11 @@
         "narra": ""
       },
       {
+        "pla": "sorpresa",
+        "dur": 0.5,
+        "narra": ""
+      },
+      {
         "pla": "cel",
         "dur": 0.9,
         "narra": "bolaVa"
@@ -160,6 +175,11 @@
       "pla": "passa",
       "dur": 0.5,
       "narra": "passa"
+    },
+    {
+      "pla": "insert_bota",
+      "dur": 0.3,
+      "narra": ""
     },
     {
       "pla": "defensor",
