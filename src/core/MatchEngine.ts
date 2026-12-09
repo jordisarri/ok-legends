@@ -225,11 +225,12 @@ export function pasPartit(dt: number) {
  */
 export function comprovaDuel() {
   const c = state.ball.carrier;
-  if (!c || c.keeper || state.duelCool > 0 || (state.gracia || 0) > 0 || c.stun > 0) return;
-  if (c.team === 0) { // arribar al porter rival (o travessar la línia de porteria): menú cara a cara
+  if (!c || c.keeper) return;
+  if (c.team === 0 && state.mode === 'PATINATGE') { // arribar al porter rival (o travessar la línia de porteria): menú cara a cara; el porter no es pot traspassar mai, ni durant el temps de gràcia o l'enfriament
     const pt = porterDe(1), gl = atacPorteriaY(0), passada = c.y <= gl + 0.3;
     if (pt && !pt.out && (Math.hypot(c.x - pt.x, c.y - pt.y) < tune.cara_porter_radi || (passada && Math.abs(c.x - 10) < 4))) { iniciaCaraAPorter(c, pt); return; }
   }
+  if (state.duelCool > 0 || (state.gracia || 0) > 0 || c.stun > 0) return;
   if (c.team === 0 && c === state.ctrl && tune.zona_xut_auto_radi > 0 && Math.hypot(c.x - 10, c.y - atacPorteriaY(0)) < tune.zona_xut_auto_radi) { // a prop de la porteria rival el menú d'acció surt sol, encara que no hi hagi cap rival a la vora
     const o = rivalProper(c); iniciaDuel(c, o && dist(o, c) < tune.duel_radius * 1.5 ? o : null, true); return;
   }

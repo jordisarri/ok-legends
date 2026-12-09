@@ -22,6 +22,10 @@ describe('cara a cara amb el porter', () => {
     const m = menuActual(), noms = botonsMenu(m).map((b: any) => b.label);
     expect(noms).toHaveLength(4); expect(noms).toContain(ACT.x_aixeca.name); expect(state.duel.special).toBe('cara');
   });
+  it("el porter no es pot traspassar: el menú cara a cara surt encara que hi hagi temps de gràcia o d'enfriament", () => {
+    const { pt } = davantPorter(2.5); pt.x = 10; pt.y = 0.8; state.gracia = 5; state.duelCool = 5; state.ctrl.stun = 0.5;
+    comprovaDuel(); expect(state.mode).toBe('DUEL'); expect(state.duel.special).toBe('cara');
+  });
   it("travessar la línia de porteria també l'obre; lluny del porter no", () => {
     const { pt } = davantPorter(-0.5); pt.x = 10; pt.y = 0.8; comprovaDuel(); expect(state.mode).toBe('DUEL');
     davantPorter(12); comprovaDuel(); expect(state.mode).toBe('PATINATGE');
