@@ -26,6 +26,9 @@ describe('cara a cara amb el porter', () => {
     const { pt } = davantPorter(2.5); pt.x = 10; pt.y = 0.8; state.gracia = 5; state.duelCool = 5; state.ctrl.stun = 0.5;
     comprovaDuel(); expect(state.mode).toBe('DUEL'); expect(state.duel.special).toBe('cara');
   });
+  it("tampoc es pot passar pel costat del porter: arribar a la línia de gol pels laterals de la zona obre el menú", () => {
+    for (const x of [3, 5, 15, 17]) { const { c, pt } = davantPorter(2.8); pt.x = 10; pt.y = 0.8; c.x = x; comprovaDuel(); expect(state.mode, `x=${x}`).toBe('DUEL'); }
+  });
   it("travessar la línia de porteria també l'obre; lluny del porter no", () => {
     const { pt } = davantPorter(-0.5); pt.x = 10; pt.y = 0.8; comprovaDuel(); expect(state.mode).toBe('DUEL');
     davantPorter(12); comprovaDuel(); expect(state.mode).toBe('PATINATGE');
