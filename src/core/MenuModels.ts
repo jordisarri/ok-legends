@@ -119,7 +119,7 @@ export function menuAtac(d: Duel) {
     items.push(botoAccio(d, 'p_rasa', on));
     if (davant) items.push({ label: T.menuXutar, sub: '', enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, XUTS, T.menuTitolXutar, 'SHOOT')) });
     items.push(...(tecniques.length > 1 ? [submenuTecniques(d, on)] : tecniques));
-    if (d.manual) items.push({ label: T.menuAvancar, sub: '', enabled: true, accent: '', on: tancaMenu });
+    if (d.manual && !d.def) items.push({ label: T.menuAvancar, sub: '', enabled: true, accent: '', on: tancaMenu });
   }
   return { title: a.name, sub: marcat && o && d.tell ? T.tell(o.name, ACT[d.tell].name) : '', actor: a, accent: marcat ? 'DEFENSE' : 'DRIBBLE', headline: '', items };
 }
