@@ -55,6 +55,7 @@ export class TacticalMenu {
     items.forEach((it: any, i: number) => {
       const y = Y0 + YF + i * FILA;
       this.fila.push(this.scene.add.text(X0 + 28, y + 7, String(it.label), estilText(10, it.enabled === false ? '#6f77a0' : COL.blanc)).setDepth(90));
+      if (it.pron) { const n = it.pron.nivell; this.cap.push(this.scene.add.text(X0 + WF - 50, y + 8, ['▲', '◆', '●'][n], estilText(8, [COL.roig, COL.groc, COL.verd][n])).setOrigin(1, 0).setDepth(90).setData('fila', i)); }   // pronòstic: vermell difícil, groc igualat, verd favorable
       const c = /Energia (\d+)/.exec(it.sub || '');
       this.cost.push(this.scene.add.text(X0 + WF - 14, y + 8, c ? c[1] : '', estilText(8, it.enabled === false ? '#a0485a' : COL.groc)).setOrigin(1, 0).setDepth(90));
     });
@@ -85,7 +86,7 @@ export class TacticalMenu {
         c?.setColor(sel ? '#ffffff' : (en ? '#ffe14a' : '#a0485a')).setStroke('#0a0f24', 3);
       }
     });
-    this.cap.forEach((t, i) => t.setPosition(X0 + 14, Y0 + [12, 38][i] + desl));
+    this.cap.forEach((t, i) => { const f = t.getData('fila'); if (f != null) t.setPosition(X0 + WF - 50, Y0 + YF + f * FILA + 8 + desl); else t.setPosition(X0 + 14, Y0 + [12, 38][i] + desl); });
     // panell esquerre: el jugador que actua, de cos sencer (mai la cara), amb nom, rol i energia
     const p = m.actor;
     if (p) {

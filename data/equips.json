@@ -1,0 +1,279 @@
+{
+ "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). El mode història hi afegirà més equips.",
+ "arquetips": {
+  "agressiu": {
+   "d_entrada": 0.6,
+   "d_bloqueig": 0.2,
+   "d_marcatge": 0.2
+  },
+  "mur": {
+   "d_entrada": 0.2,
+   "d_bloqueig": 0.6,
+   "d_marcatge": 0.2,
+   "k_bloca": 0.6,
+   "k_desvia": 0.2,
+   "k_gran": 0.2
+  },
+  "ombra": {
+   "d_entrada": 0.15,
+   "d_bloqueig": 0.25,
+   "d_marcatge": 0.6
+  },
+  "gat": {
+   "k_bloca": 0.25,
+   "k_desvia": 0.55,
+   "k_gran": 0.2
+  },
+  "sortidor": {
+   "k_bloca": 0.25,
+   "k_desvia": 0.15,
+   "k_gran": 0.6
+  }
+ },
+ "equips": {
+  "alpicat": {
+   "name": "HC Alpicat",
+   "formation": "QUADRAT_2_2",
+   "players": [
+    {
+     "name": "Adam",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Fred i calculador",
+     "stats": {
+      "PAT": 50,
+      "REG": 50,
+      "PAS": 55,
+      "XUT": 55,
+      "BLQ": 65,
+      "ENT": 60,
+      "BLC": 78,
+      "DES": 74
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [
+      "sig_adam"
+     ],
+     "arq": "gat"
+    },
+    {
+     "cara": 3,
+     "name": "Teo",
+     "number": 4,
+     "role": "TANCA",
+     "personality": "Contundent",
+     "stats": {
+      "PAT": 62,
+      "REG": 60,
+      "PAS": 66,
+      "XUT": 76,
+      "BLQ": 72,
+      "ENT": 74,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [
+      "sig_teo"
+     ],
+     "arq": "mur"
+    },
+    {
+     "cara": 0,
+     "name": "Arnau",
+     "number": 2,
+     "role": "ALA_ESQUERRE",
+     "personality": "L’estrella",
+     "stats": {
+      "PAT": 76,
+      "REG": 78,
+      "PAS": 66,
+      "XUT": 80,
+      "BLQ": 55,
+      "ENT": 55,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [
+      "sig_arnau"
+     ],
+     "arq": "agressiu"
+    },
+    {
+     "cara": 4,
+     "name": "Pol",
+     "number": 10,
+     "role": "ALA_DRET",
+     "personality": "Tècnic",
+     "stats": {
+      "PAT": 70,
+      "REG": 72,
+      "PAS": 76,
+      "XUT": 60,
+      "BLQ": 58,
+      "ENT": 56,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "fibra",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra"
+    },
+    {
+     "cara": 2,
+     "name": "Kenneth",
+     "number": 9,
+     "role": "PIVOT",
+     "personality": "Fred i calculador",
+     "stats": {
+      "PAT": 60,
+      "REG": 68,
+      "PAS": 70,
+      "XUT": 70,
+      "BLQ": 60,
+      "ENT": 78,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [
+      "sig_kenneth"
+     ],
+     "arq": "agressiu"
+    }
+   ],
+   "estil": "equilibrat"
+  },
+  "olimpic": {
+   "name": "Rival Olímpic",
+   "formation": "ROMBE_1_2_1",
+   "players": [
+    {
+     "name": "Zeno",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Mur",
+     "stats": {
+      "PAT": 50,
+      "REG": 48,
+      "PAS": 52,
+      "XUT": 52,
+      "BLQ": 62,
+      "ENT": 60,
+      "BLC": 72,
+      "DES": 68
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "mur"
+    },
+    {
+     "cara": 2,
+     "name": "Ragnar",
+     "number": 5,
+     "role": "TANCA",
+     "personality": "Dur",
+     "stats": {
+      "PAT": 60,
+      "REG": 62,
+      "PAS": 62,
+      "XUT": 70,
+      "BLQ": 70,
+      "ENT": 72,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [
+      "sig_ragnar"
+     ],
+     "arq": "agressiu"
+    },
+    {
+     "cara": 0,
+     "name": "Dante",
+     "number": 8,
+     "role": "ALA_ESQUERRE",
+     "personality": "L’estrella",
+     "stats": {
+      "PAT": 70,
+      "REG": 68,
+      "PAS": 62,
+      "XUT": 74,
+      "BLQ": 54,
+      "ENT": 55,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [
+      "sig_dante"
+     ],
+     "arq": "ombra"
+    },
+    {
+     "cara": 3,
+     "name": "Orion",
+     "number": 11,
+     "role": "ALA_DRET",
+     "personality": "Ràpid",
+     "stats": {
+      "PAT": 72,
+      "REG": 66,
+      "PAS": 64,
+      "XUT": 58,
+      "BLQ": 56,
+      "ENT": 54,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra"
+    },
+    {
+     "cara": 4,
+     "name": "Lucian",
+     "number": 6,
+     "role": "PIVOT",
+     "personality": "Físic",
+     "stats": {
+      "PAT": 58,
+      "REG": 62,
+      "PAS": 64,
+      "XUT": 66,
+      "BLQ": 62,
+      "ENT": 76,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "mur"
+    }
+   ],
+   "estil": "pressio"
+  }
+ }
+}

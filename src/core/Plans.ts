@@ -27,6 +27,14 @@ export function xutEspecial(d: Duel): boolean { const A = ACT[d.atkAct]; return 
 /** Aplica el ritme global (`plans_ritme`, config.json) a un guió; cap pla dura menys de `plans_min_s` (perquè la frase es pugui llegir) i un ritme invàlid (NaN, 0) val 1: una durada NaN deixaria la cinemàtica esperant un clic. */
 function escala(guio: Pla[]): Pla[] { const r = tune.plans_ritme, k = Number.isFinite(r) && r > 0 ? r : 1, min = Number.isFinite(tune.plans_min_s) ? tune.plans_min_s : 0.5; return guio.map(p => ({ pla: p.pla, dur: Math.max(min, p.dur * k), narra: p.narra })); }
 
+/**
+ * Cert el primer cop que aquesta tècnica es veu al partit (i l'apunta a `state.vistes`): llavors té la cinemàtica llarga; les repeticions, la curta.
+ * Ex.: la primera Fuetada de Mitja Pista dura ~11 s; la segona, ~6 s.
+ */
+function primerCop(d: Duel): boolean {
+  const v = (state.vistes ||= {}), k = `${d.att.team}:${d.atkAct}`;
+  if (v[k]) return false; v[k] = true; return true;
+}
 /** El rival de camp (no porter) més a prop de `p`, o `null`. */
 function rivalDeCampProper(p: Jugador): Jugador | null {
   let m: Jugador | null = null, md = tune.plans_noarriba_radi;   // només si és a prop: si no, el narrador diria que talla un xut des de lluny
@@ -37,7 +45,7 @@ function rivalDeCampProper(p: Jugador): Jugador | null {
 function teDefensor(d: Duel): boolean { return !!d.def && !d.def.keeper && String(d.defAct || '').startsWith('d_'); }
 /** Treu de la llista els plans condicionals que aquesta jugada no necessita. */
 function filtra(llista: Pla[], d: Duel): Pla[] {
-  return llista.filter(q => q.pla === 'defensor' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : q.pla === 'xarxa' ? d.res === 'goal' : true);
+  return llista.filter(q => q.pla === 'defensor' || q.pla === 'camp' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : q.pla === 'xarxa' ? d.res === 'goal' : true);
 }
 
 /**
@@ -49,14 +57,14 @@ export function plansXut(d: Duel): Pla[] {
   if (d.res === 'blocat') return escala(dades.xut.blocat as Pla[]);   // tallat per un jugador de camp: el xut, el vol i el defensor que hi arriba
   d.noArriba = d.blocadorFalla || (esp ? rivalDeCampProper(d.att) : null);   // qui ha intentat tallar-lo i ha fallat, o (xut especial) el rival de la vora
   if (d.res === 'goal') d.xarxaVar = (['front', 'front2', 'lat'] as const)[Math.floor(rng() * 3)];   // el pla de la xarxa del gol: una de les dues il·lustracions, a l'atzar (amb la llavor del joc)
-  const llista = filtra((esp ? dades.xut.especial : dades.xut.normal) as Pla[], d);
+  const llista = filtra((esp ? (primerCop(d) ? dades.xut.especial : dades.xut.especial_curt) : dades.xut.normal) as Pla[], d);
   if (d.atkAct === 'x_aixeca') return escala(llista.map(q => q.pla === 'cos' ? { ...q, pla: 'aixeca' as const, dur: q.dur + 0.9 } : q));   // «aixeca i pica»: el pla del cos és la seva pròpia animació
   return escala(llista);
 }
 /** Plans d'una passada: busca el company, passa, (el defensor que respon,) el cel, el vol (on el defensor pot tallar) i el resultat. */
 export function plansPassada(d: Duel): Pla[] { return escala(filtra(dades.passada as Pla[], d)); }
 /** Plans d'un regat: avança, es troba el defensor, (la seva resposta,) (estrelles si és especial,) la jugada i el resultat. */
-export function plansRegat(d: Duel): Pla[] { return escala(filtra((xutEspecial(d) ? dades.regat.especial : dades.regat.normal) as Pla[], d)); }
+export function plansRegat(d: Duel): Pla[] { return escala(filtra((xutEspecial(d) ? (primerCop(d) ? dades.regat.especial : dades.regat.especial_curt) : dades.regat.normal) as Pla[], d)); }
 
 /**
  * Plans de la jugada `d` segons el seu tipus, o `null` si no en té (sacada) o si el seu interruptor (`plans_xut`, `plans_passada`, `plans_regat`

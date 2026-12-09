@@ -3,7 +3,7 @@ import { state, tune, rng } from './rt';
 import { defensaPorteriaY, atacPorteriaY } from './types';
 import { nivellIA, forcaAtacIA } from './TacticsAI';
 import { lerp, dist, emet, clamp } from './util';
-import { efectiva, factorEnergia, rivalProper } from './consultes';
+import { efectiva, factorEnergia, rivalProper, rivalALiniaDeXut } from './consultes';
 import { ACT, COUNTER } from '../data/accions';
 
 // Resolució matemàtica dels duels atac contra defensa (fórmules del GDD, apartat 4.3), faltes i
@@ -18,19 +18,12 @@ const GOL_BIAS = 0, GOL_ESCALA = 9;
 const valorStat = (p: any, s: any): number => (Array.isArray(s) ? s.reduce((a: number, k: string) => a + efectiva(p, k), 0) / s.length : efectiva(p, s));
 
 /**
- * Calcula V_atk i V_def amb variància, i decideix el resultat del duel. Escriu a `d`:
- * vatk, vdef, win, res ('goal'|'anul'|'save'|'rebound'|'fora') per als xuts, foul (bool).
- * Per a l'escena també: `tanca` (punt de rebot si 'fora'), `parada` ('estic'|'cama'|'braç'|'cos'|null), `desvia` ('banda'|'darrere'), `reflexos` i `alcada` (si el porter la
- * toca), `interceptor` (Jugador que talla la passada a la línia, o null).
- *   V_atk = ((StatAtac + BonusEquip) * MultAcció) * FactorEnergia * BonusTàctic
- *   V_def = ((StatDef + BonusEquip) * MultDef) * FactorEnergia * FactorDistància
+ * Valors d'atac i de defensa d'una jugada ABANS de la variància (deterministes): els fa servir `avalua` i el pronòstic dels menús.
+ *   V_atk = StatAtac · MultAcció · FactorEnergia · (1 + BonusTàctic) · [embranzida, esperit, segon torn, xut marcat]
+ *   V_def = StatDef · MultDef · FactorEnergia · FactorDistància · [fer-se gran]
  */
-export function avalua(d: Duel) {
+export function valorsDuel(d: Duel): { vatk: number; vdef: number } {
   const A = ACT[d.atkAct], base = A.base || d.atkAct, att = d.att, def = d.def;
-  if (A.kind === 'shot' && d.blocat) { // un jugador de camp ha tallat el xut abans que arribi al porter (resolBloqueigXut)
-    d.vatk = d.vdef = 0; d.res = 'blocat'; d.win = false; d.pal = false; d.bully = false; d.reflexos = false; d.alcada = null; d.parada = null;
-    return;
-  }
   // factor de distància: els xuts llunyans costen més, excepte la fuetada des de mitja pista
   let fDist = 1;
   if (A.kind === 'shot' && !d.special) {
@@ -58,6 +51,38 @@ export function avalua(d: Duel) {
       if (dg < tune.porter_gran_dist) vdef *= 1 + tune.porter_gran_bonus; else if (dg > 9) vdef *= 1 - tune.porter_gran_penal_lluny;
     }
   }
+  return { vatk, vdef };
+}
+/**
+ * Pronòstic d'èxit (0..1) de l'acció `atkAct` de l'atacant de `d` si el rival respon amb `defAct` (el que l'usuari li ha llegit), sense tirar cap dau.
+ * Xut: probabilitat de gol (no el tallen · no surt fora · supera el porter). Regat i passada: probabilitat que V_atk superi V_def amb la variància.
+ * Ex.: `probExit(d, 'regat', 'd_entrada', ragnar)` → 0,31.
+ */
+export function probExit(d: Duel, atkAct: string, defAct: string | null, def: Jugador | null): number {
+  const q: Duel = { ...d, atkAct, defAct, def }, A = ACT[atkAct], { vatk, vdef } = valorsDuel(q);
+  if (A.kind === 'shot') {
+    const bl = q.special ? null : rivalALiniaDeXut(q.att, tune.bloc_xut_radi), pb = bl ? probBloqueigXut(q, bl, 'desvia') : 0;
+    return (1 - pb) * (1 - probFora(q)) / (1 + Math.exp(-(vatk - vdef + GOL_BIAS) / GOL_ESCALA));
+  }
+  if (!def || !defAct) return 1;
+  const sd = tune.variance * Math.sqrt((vatk * vatk + vdef * vdef) / 3);
+  return sd > 0 ? 1 / (1 + Math.exp(-1.7 * (vatk - vdef) / sd)) : (vatk > vdef ? 1 : 0);
+}
+/**
+ * Calcula V_atk i V_def amb variància, i decideix el resultat del duel. Escriu a `d`:
+ * vatk, vdef, win, res ('goal'|'anul'|'save'|'rebound'|'fora') per als xuts, foul (bool).
+ * Per a l'escena també: `tanca` (punt de rebot si 'fora'), `parada` ('estic'|'cama'|'braç'|'cos'|null), `desvia` ('banda'|'darrere'), `reflexos` i `alcada` (si el porter la
+ * toca), `interceptor` (Jugador que talla la passada a la línia, o null).
+ *   V_atk = ((StatAtac + BonusEquip) * MultAcció) * FactorEnergia * BonusTàctic
+ *   V_def = ((StatDef + BonusEquip) * MultDef) * FactorEnergia * FactorDistància
+ */
+export function avalua(d: Duel) {
+  const A = ACT[d.atkAct], base = A.base || d.atkAct, att = d.att, def = d.def;
+  if (A.kind === 'shot' && d.blocat) { // un jugador de camp ha tallat el xut abans que arribi al porter (resolBloqueigXut)
+    d.vatk = d.vdef = 0; d.res = 'blocat'; d.win = false; d.pal = false; d.bully = false; d.reflexos = false; d.alcada = null; d.parada = null;
+    return;
+  }
+  let { vatk, vdef } = valorsDuel(d);
   const v = tune.variance; // variància controlada
   vatk *= 1 + (rng() * 2 - 1) * v; vdef *= 1 + (rng() * 2 - 1) * v;
   d.vatk = vatk; d.vdef = vdef;

@@ -10,12 +10,12 @@
       "mult": 1.1,
       "foul": 0,
       "verb": "fa un regat",
-      "hint": "REG contra ENT: esquiva amb l’estic"
+      "hint": "REG contra ENT: esquiva amb l’estic; bo contra un bloqueig"
     },
     "ganxo": {
       "cat": "DRIBBLE",
       "kind": "dribble",
-      "name": "Ganxo / Protecció amb el cos",
+      "name": "Ganxo",
       "stat": [
         "PAT",
         "REG"
@@ -24,7 +24,7 @@
       "mult": 1.05,
       "foul": 0,
       "verb": "fa un ganxo",
-      "hint": "PAT + REG contra ENT: cobreix la bola"
+      "hint": "PAT + REG: cobreix la bola amb el cos; bo contra una entrada"
     },
     "passada_forcada": {
       "cat": "PASS",

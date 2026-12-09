@@ -1,110 +1,132 @@
 {
-  "_desc": "Guions de plans de les cinemàtiques (estil Captain Tsubasa 4). Cada jugada és una llista de plans curts, sense clics entre ells. `pla` és el tipus de pla que dibuixa ui/TopCinematicView; `dur` són els segons (es multipliquen per `plans_ritme` de config.json); `narra` és la clau de la frase del narrador (ui/Guio.ts): xut → crit, fa, bolaVa, porterResp, final; passada → mira, passa, vaPer, final; regat → avanca, troba, fa, final; o buida (cap frase nova). Plans condicionals (Plans.ts): `defensor` només si hi ha defensor de camp amb una acció de defensa, `no_arriba` només als xuts especials amb un rival a prop, `arbitre` s'afegeix al final si hi ha falta. `gol` són els plans de la celebració del gol (flag plans_gol). El darrer pla és sempre `resultat`. Referència: docs/ok-legends/REFERENCIA_TSUBASA4.md `pilota` són els plans del duel per la pilota solta o per una passada rival en vol (flag plans_pilota); `camp` és la vista de dalt de la passada amb la graderia inclinada. `factor_vol` multiplica la durada del vol de la pilota als beats antics (plans_xut a 0): xut potent = molt ràpid, cullera = lent.",
+  "_desc": "Guions de plans de les cinemàtiques (estil Captain Tsubasa 4). Cada jugada és una llista de plans curts, sense clics entre ells. `pla` és el tipus de pla que dibuixa ui/TopCinematicView; `dur` són els segons (es multipliquen per `plans_ritme` de config.json); `narra` és la clau de la frase del narrador (ui/Guio.ts): xut → crit, fa, bolaVa, porterResp, final; passada → mira, passa, vaPer, final; regat → avanca, troba, fa, final; o buida (cap frase nova). Plans condicionals (Plans.ts): `defensor` només si hi ha defensor de camp amb una acció de defensa, `no_arriba` només als xuts especials amb un rival a prop, `arbitre` s'afegeix al final si hi ha falta. `gol` són els plans de la celebració del gol (flag plans_gol). El darrer pla és sempre `resultat`. Referència: docs/ok-legends/REFERENCIA_TSUBASA4.md `pilota` són els plans del duel per la pilota solta o per una passada rival en vol (flag plans_pilota); `camp` és la vista de dalt de la passada amb la graderia inclinada. `factor_vol` multiplica la durada del vol de la pilota als beats antics (plans_xut a 0): xut potent = molt ràpid, cullera = lent. Ritme (design/analisi-jugabilitat.md, fase 1): les jugades rutinàries són curtes (passada ~2 s, regat ~3 s, xut ~4,5 s); les tècniques amb nom i el xut potent tenen la versió llarga (`especial`) només el primer cop de cada partit i després la curta (`especial_curt`). `camp` i `defensor` només surten si un rival pot tallar la passada.",
   "xut": {
     "normal": [
       {
-        "pla": "cara",
-        "dur": 1.1,
-        "narra": "crit"
-      },
-      {
         "pla": "cos",
-        "dur": 1.2,
+        "dur": 0.9,
         "narra": "fa"
       },
       {
         "pla": "no_arriba",
-        "dur": 0.9,
+        "dur": 0.7,
         "narra": "noArriba"
       },
       {
-        "pla": "porter_cara",
-        "dur": 1.0,
-        "narra": "porterEspera"
-      },
-      {
         "pla": "insert_bota",
-        "dur": 0.7,
+        "dur": 0.5,
         "narra": ""
       },
       {
         "pla": "cel",
-        "dur": 1.4,
+        "dur": 0.8,
         "narra": "bolaVa"
       },
       {
         "pla": "porter",
-        "dur": 1.4,
+        "dur": 1.0,
         "narra": "porterResp"
       },
       {
         "pla": "xarxa",
-        "dur": 2.2,
+        "dur": 1.0,
         "narra": ""
       },
       {
         "pla": "resultat",
-        "dur": 2.1,
+        "dur": 1.3,
         "narra": "final"
       }
     ],
     "especial": [
       {
         "pla": "cara",
-        "dur": 1.5,
+        "dur": 1.2,
         "narra": "crit"
       },
       {
         "pla": "cos",
-        "dur": 2.4,
+        "dur": 2.0,
         "narra": "fa"
       },
       {
         "pla": "no_arriba",
-        "dur": 1.0,
+        "dur": 0.9,
         "narra": "noArriba"
       },
       {
         "pla": "porter_cara",
-        "dur": 1.2,
+        "dur": 1.0,
         "narra": "porterEspera"
       },
       {
         "pla": "insert_bota",
-        "dur": 0.9,
+        "dur": 0.8,
         "narra": ""
       },
       {
         "pla": "cel",
-        "dur": 1.8,
+        "dur": 1.5,
         "narra": "bolaVa"
       },
       {
         "pla": "porter",
-        "dur": 1.6,
+        "dur": 1.4,
         "narra": "porterResp"
       },
       {
         "pla": "xarxa",
-        "dur": 2.2,
+        "dur": 1.6,
         "narra": ""
       },
       {
         "pla": "resultat",
-        "dur": 2.4,
+        "dur": 1.8,
         "narra": "final"
       }
     ],
     "blocat": [
       {
+        "pla": "cos",
+        "dur": 0.9,
+        "narra": "fa"
+      },
+      {
+        "pla": "insert_bota",
+        "dur": 0.5,
+        "narra": ""
+      },
+      {
+        "pla": "cel",
+        "dur": 0.7,
+        "narra": "bolaVa"
+      },
+      {
+        "pla": "bloca",
+        "dur": 1.0,
+        "narra": "bloca"
+      },
+      {
+        "pla": "resultat",
+        "dur": 1.2,
+        "narra": "final"
+      }
+    ],
+    "especial_curt": [
+      {
         "pla": "cara",
-        "dur": 0.8,
+        "dur": 0.7,
         "narra": "crit"
       },
       {
         "pla": "cos",
-        "dur": 1.0,
+        "dur": 1.1,
         "narra": "fa"
+      },
+      {
+        "pla": "no_arriba",
+        "dur": 0.7,
+        "narra": "noArriba"
       },
       {
         "pla": "insert_bota",
@@ -113,85 +135,80 @@
       },
       {
         "pla": "cel",
-        "dur": 0.8,
+        "dur": 0.9,
         "narra": "bolaVa"
       },
       {
-        "pla": "bloca",
-        "dur": 1.1,
-        "narra": "bloca"
+        "pla": "porter",
+        "dur": 1.0,
+        "narra": "porterResp"
+      },
+      {
+        "pla": "xarxa",
+        "dur": 1.0,
+        "narra": ""
       },
       {
         "pla": "resultat",
-        "dur": 1.6,
+        "dur": 1.3,
         "narra": "final"
       }
     ]
   },
   "passada": [
     {
-      "pla": "busca",
-      "dur": 0.8,
-      "narra": "mira"
-    },
-    {
       "pla": "passa",
-      "dur": 0.8,
+      "dur": 0.5,
       "narra": "passa"
     },
     {
       "pla": "defensor",
-      "dur": 0.9,
+      "dur": 0.7,
       "narra": "defensa"
     },
     {
       "pla": "camp",
-      "dur": 0.9,
+      "dur": 0.6,
       "narra": ""
     },
     {
       "pla": "vol",
-      "dur": 1.1,
+      "dur": 0.7,
       "narra": "vaPer"
     },
     {
       "pla": "resultat",
-      "dur": 1.8,
+      "dur": 0.9,
       "narra": "final"
     }
   ],
   "regat": {
     "normal": [
       {
-        "pla": "avanca",
-        "dur": 0.9,
-        "narra": "avanca"
-      },
-      {
         "pla": "troba",
-        "dur": 0.9,
+        "dur": 0.6,
         "narra": "troba"
       },
       {
         "pla": "defensor",
-        "dur": 0.9,
+        "dur": 0.7,
         "narra": "defensa"
       },
       {
         "pla": "jugada",
-        "dur": 1.1,
+        "dur": 0.8,
         "narra": "fa"
       },
       {
         "pla": "resultat",
-        "dur": 1.8,
+        "dur": 1.0,
         "narra": "final"
       }
     ],
     "especial": [
       {
         "pla": "avanca",
-        "dur": 0.8,
+        "dur": 0.7,
         "narra": "avanca"
       },
       {
@@ -201,7 +218,7 @@
       },
       {
         "pla": "defensor",
-        "dur": 0.9,
+        "dur": 0.8,
         "narra": "defensa"
       },
       {
@@ -216,7 +233,34 @@
       },
       {
         "pla": "resultat",
-        "dur": 1.8,
+        "dur": 1.4,
+        "narra": "final"
+      }
+    ],
+    "especial_curt": [
+      {
+        "pla": "troba",
+        "dur": 0.6,
+        "narra": "troba"
+      },
+      {
+        "pla": "defensor",
+        "dur": 0.7,
+        "narra": "defensa"
+      },
+      {
+        "pla": "estrelles",
+        "dur": 0.8,
+        "narra": "fa"
+      },
+      {
+        "pla": "jugada",
+        "dur": 0.8,
+        "narra": ""
+      },
+      {
+        "pla": "resultat",
+        "dur": 1.0,
         "narra": "final"
       }
     ]
@@ -224,17 +268,17 @@
   "gol": [
     {
       "pla": "celebra",
-      "dur": 2.0,
+      "dur": 1.6,
       "narra": ""
     },
     {
       "pla": "cara_gol",
-      "dur": 1.4,
+      "dur": 1.0,
       "narra": ""
     },
     {
       "pla": "grada",
-      "dur": 1.8,
+      "dur": 1.3,
       "narra": ""
     }
   ],
@@ -246,17 +290,17 @@
   "pilota": [
     {
       "pla": "pilota_busca",
-      "dur": 0.9,
+      "dur": 0.7,
       "narra": "pilotaBusca"
     },
     {
       "pla": "pilota_disputa",
-      "dur": 1.0,
+      "dur": 0.8,
       "narra": "pilotaDisputa"
     },
     {
       "pla": "resultat",
-      "dur": 1.6,
+      "dur": 1.0,
       "narra": "final"
     }
   ],

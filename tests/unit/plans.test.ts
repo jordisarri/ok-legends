@@ -11,10 +11,10 @@ import { nouPartit, pasPartit } from '../../src/core/MatchEngine';
 const xut = (act: string, res = 'goal'): any => ({ atkAct: act, res, att: { name: 'Arnau', id: 2, team: 0 }, def: { name: 'Adam', id: 9, team: 1 }, kind: 'shot' });
 
 describe('plans del xut', () => {
-  it('un xut normal comença per la cara, passa pel cel i el porter i acaba al resultat', () => {
-    const p = plansXut(xut('x_ras')).map(q => q.pla);
-    expect(p[0]).toBe('cara'); expect(p[p.length - 1]).toBe('resultat');
-    expect(p).toEqual(['cara', 'cos', 'porter_cara', 'insert_bota', 'cel', 'porter', 'xarxa', 'resultat']);
+  it('un xut normal és curt: el cos, el cop, el cel, el porter i el resultat (menys de 6 s amb gol)', () => {
+    const g = plansXut(xut('x_ras')), p = g.map(q => q.pla);
+    expect(p[p.length - 1]).toBe('resultat'); expect(duradaTotal(g)).toBeLessThan(6);
+    expect(p).toEqual(['cos', 'insert_bota', 'cel', 'porter', 'xarxa', 'resultat']);
   });
   it('un xut especial dura més que un de normal i el cos hi dura més', () => {
     setSeed(1); nouPartit(); const n = plansXut(xut('x_ras')), e = plansXut(xut('x_slap'));
@@ -34,7 +34,7 @@ describe('plans del xut', () => {
     setSeed(1); nouPartit(); const d = xut('x_ras', 'goal'); d.plans = plansXut(d);
     const frases = guio(d);
     expect(frases).toHaveLength(d.plans.length); expect(nombreBeats(d)).toBe(d.plans.length);
-    expect(frases[0]).toContain('Arnau'); expect(frases[3]).toBe(''); expect(frases[2]).toContain('Adam');   // porter_cara: «Adam es prepara…»
+    expect(frases[0]).toContain('Arnau'); expect(frases[1]).toBe(''); expect(frases[3]).toContain('Adam');   // porter: «Adam respon…»
     expect(frases[frases.length - 1]).toContain('GOOOL');
     expect(state.teams).toBeDefined();
   });
@@ -44,17 +44,20 @@ const passada = (res: any = {}): any => ({ atkAct: 'passada_forcada', att: { nam
 const regat = (act = 'regat', res: any = {}): any => ({ atkAct: act, att: { name: 'Arnau', id: 2, team: 0 }, def: { name: 'Adam', id: 9, team: 1 }, kind: 'dribble', ...res });
 
 describe('plans de la passada i del regat', () => {
-  it('una passada té busca, passa, cel, vol i resultat, i acaba al resultat', () => {
-    expect(plansPassada(passada()).map(q => q.pla)).toEqual(['busca', 'passa', 'camp', 'vol', 'resultat']);
+  it('una passada sense ningú que la pugui tallar és curta: passa, vol i resultat (uns 2 s)', () => {
+    const g = plansPassada(passada()); expect(g.map(q => q.pla)).toEqual(['passa', 'vol', 'resultat']); expect(duradaTotal(g)).toBeLessThanOrEqual(2.2);
   });
-  it("un regat normal té 4 plans i un d'especial hi afegeix les estrelles abans de la jugada", () => {
+  it("un regat normal té 3 plans i un d'especial (el primer cop) hi afegeix l'arrencada i les estrelles; repetit, és més curt", () => {
+    setSeed(1); nouPartit();
     const acts = Object.keys(ACT).filter(k => ACT[k].kind === 'dribble'), esp = acts.find(k => ACT[k].sig), nor = acts.find(k => !ACT[k].sig && !ACT[k].base);
     expect(esp).toBeDefined(); expect(nor).toBeDefined();
-    expect(plansRegat(regat(nor)).map(q => q.pla)).toEqual(['avanca', 'troba', 'jugada', 'resultat']);
-    expect(plansRegat(regat(esp)).map(q => q.pla)).toEqual(['avanca', 'troba', 'estrelles', 'jugada', 'resultat']);
+    expect(plansRegat(regat(nor)).map(q => q.pla)).toEqual(['troba', 'jugada', 'resultat']);
+    const primer = plansRegat(regat(esp)), segon = plansRegat(regat(esp));
+    expect(primer.map(q => q.pla)).toEqual(['avanca', 'troba', 'estrelles', 'jugada', 'resultat']);
+    expect(segon.map(q => q.pla)).toEqual(['troba', 'estrelles', 'jugada', 'resultat']); expect(duradaTotal(segon)).toBeLessThan(duradaTotal(primer));
   });
   it("plansJugada tria el guió pel tipus de jugada i torna null si l'interruptor és a 0", () => {
-    expect(plansJugada(xut('x_ras'))!.length).toBe(8); expect(plansJugada(passada())!.length).toBe(5);
+    expect(plansJugada(xut('x_ras'))!.length).toBe(6); expect(plansJugada(passada())!.length).toBe(3);
     const v = CONFIG.plans_passada.value; CONFIG.plans_passada.value = 0;
     try { expect(plansJugada(passada())).toBeNull(); } finally { CONFIG.plans_passada.value = v; }
   });
@@ -79,11 +82,11 @@ describe("plans del defensor, del xut especial i de l'àrbitre", () => {
   it('un regat contra una entrada, un bloqueig o un marcatge afegeix el pla del defensor després de troba', () => {
     for (const da of ['d_entrada', 'd_bloqueig', 'd_marcatge']) {
       const p = plansRegat(jugadaReal('regat', da)).map(q => q.pla);
-      expect(p).toEqual(['avanca', 'troba', 'defensor', 'jugada', 'resultat']);
+      expect(p).toEqual(['troba', 'defensor', 'jugada', 'resultat']);
     }
   });
   it("una passada amb defensor de camp afegeix el pla del defensor després de passa; sense acció de defensa no n'hi ha", () => {
-    expect(plansPassada(jugadaReal('passada_forcada', 'd_bloqueig')).map(q => q.pla)).toEqual(['busca', 'passa', 'defensor', 'camp', 'vol', 'resultat']);
+    expect(plansPassada(jugadaReal('passada_forcada', 'd_bloqueig')).map(q => q.pla)).toEqual(['passa', 'defensor', 'camp', 'vol', 'resultat']);
     expect(plansPassada(jugadaReal('passada_forcada', null)).map(q => q.pla)).not.toContain('defensor');
   });
   it('un xut especial amb un rival de camp a prop té el pla no_arriba (i el porter no el fa sortir mai com a defensor)', () => {
@@ -127,8 +130,8 @@ describe('plans de la pilota solta i de la vista de dalt', () => {
     const d: any = { kind: 'pilota', att: a, def: r, opcio: 'lluita', guanyador: r, pas: false, plans: plansPilota() };
     const f = guio(d); expect(f).toHaveLength(3); expect(f[2]).toContain(r.name); expect(nombreBeats(d)).toBe(3);
   });
-  it('la passada té la vista de dalt (camp) entre el cel i el vol', () => {
-    const p = plansPassada(passada()).map(q => q.pla); expect(p.indexOf('vol')).toBe(p.indexOf('camp') + 1);
+  it('la passada que es pot tallar té la vista de dalt (camp) just abans del vol', () => {
+    const p = plansPassada(jugadaReal('passada_forcada', 'd_bloqueig')).map(q => q.pla); expect(p.indexOf('vol')).toBe(p.indexOf('camp') + 1);
   });
 });
 

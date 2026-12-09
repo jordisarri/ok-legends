@@ -2,8 +2,8 @@ import type { Jugador, Duel, MenuModel } from './types';
 import { tune } from './rt';
 import { dist as distancia, emet, dist } from './util';
 import { state } from './rt';
-import { POOL_DEF, POOL_PORTER, probBloqueigXut } from './DuelResolver';
-import { jugadorsPista, rivalProper } from './consultes';
+import { POOL_DEF, POOL_PORTER, probBloqueigXut, probExit } from './DuelResolver';
+import { jugadorsPista, rivalProper, rivalTallaPassada, porterDe } from './consultes';
 import { iniciaDuel, atacantDecideix, defensorDecideix, blocadorDecideix, resolPilota } from './MatchEngine';
 import { ACT } from '../data/accions';
 import { FORM_ORDER } from '../data/equips';
@@ -38,9 +38,22 @@ export function teclaMenu(i: number) { const m = menuActual(); if (!m || state.i
 export const potUsar = (p: Jugador, id: string) => !ACT[id].sig || p.stamina >= ACT[id].cost;
 /** Text del cost d'una acció: «Energia 90», o «Energia: sense cost» si és gratuïta (Marcar). */
 export const costTxt = (cost: number): string => cost > 0 ? `${T.energy} ${cost}` : `${T.energy}: ${T.energiaGratis}`;
+/**
+ * Pronòstic (0..1) de l'acció `id` contra el que l'usuari ha llegit del rival (`d.tell`, `d.tellPorter`), o `null` si no en té (passades: depèn del company triat).
+ * Nivell de color per al menú: 0 difícil, 1 igualat, 2 favorable (els xuts tenen llindars més baixos: un 35 % de gol ja és una bona ocasió).
+ */
+export function pronosticAccio(d: Duel, id: string): { p: number; nivell: number } | null {
+  const A = ACT[id];
+  if (d.att.team !== 0 || A.kind === 'pass') return null;
+  let p: number;
+  if (A.kind === 'shot') { const k = porterDe(1 - d.att.team); if (!k || !d.tellPorter) return null; p = probExit(d, id, d.tellPorter, k); return { p, nivell: p < 0.15 ? 0 : p < 0.35 ? 1 : 2 }; }
+  if (d.special) { p = probExit(d, id, 'k_bloca', d.def); }   // driblar el porter
+  else { if (!d.def || !d.tell) return null; p = probExit(d, id, d.tell, d.def); }
+  return { p, nivell: p < 0.35 ? 0 : p < 0.6 ? 1 : 2 };
+}
 export const botoAccio = (d: Duel, id: string, on: (id: string) => void) => {
   const A = ACT[id];
-  return { label: A.sig ? (T.especial[A.cat] ?? A.name) : A.name, sub: `${costTxt(A.cost)} · ${A.hint}`, enabled: potUsar(d.att, id) && !(A.kind === 'pass' && jugadorsPista(d.att.team).length < 2), accent: A.cat, on: () => on(id) };
+  return { pron: pronosticAccio(d, id), label: A.sig ? (T.especial[A.cat] ?? A.name) : A.name, sub: `${costTxt(A.cost)} · ${A.hint}`, enabled: potUsar(d.att, id) && !(A.kind === 'pass' && jugadorsPista(d.att.team).length < 2), accent: A.cat, on: () => on(id) };
 };
 export function triaAtac(d: Duel, id: string) {
   d.atkAct = id; d.kind = ACT[id].kind;
@@ -66,8 +79,15 @@ export function alTriarAtac(d: Duel) {
     } else triaAtac(d, id);
   };
 }
+/** Xuts del menú: ràpid (precís), potent (lluny) i de cullera (aixecat: castiga el porter que es fa gran). */
+export const XUTS = ['x_ras', 'x_slap', 'x_cullera'];
+/** Submenú «Tècniques» quan el jugador en té més d'una (si no, la tècnica surt directament al menú). */
+export function submenuTecniques(d: Duel, on: (id: string) => void) {
+  return { label: T.menuTecniques, sub: '', enabled: d.att.sig.some((id: string) => potUsar(d.att, id)), accent: 'SHOOT', on: () => empenyMenu({ title: T.menuTitolTecnica, sub: d.att.name, actor: d.att, accent: 'SHOOT', items: d.att.sig.map((id: string) => botoAccio(d, id, on)) }) };
+}
 export function menuLlista(d: Duel, ids: string[], titol: string, accent: string) {
-  return { title: titol, sub: `${d.att.name} #${d.att.number}`, actor: d.att, accent, items: ids.map((id: string) => botoAccio(d, id, alTriarAtac(d))) };
+  const xut = ids.some(id => ACT[id].kind === 'shot'), k = porterDe(1 - d.att.team);
+  return { title: titol, sub: xut && k && d.tellPorter ? T.tell(k.name, ACT[d.tellPorter].name) : `${d.att.name} #${d.att.number}`, actor: d.att, accent, items: ids.map((id: string) => botoAccio(d, id, alTriarAtac(d))) };
 }
 /**
  * Menú d'atac, mínim. Lliure: Passar · Xutar (des de mitja pista cap endavant: ràpid o potent) · tècnica especial · Avançar.
@@ -77,20 +97,21 @@ export function menuAtac(d: Duel) {
   const a = d.att, o = d.def, marcat = !!o && (!d.manual || distancia(o, a) < tune.duel_radius * 1.5), on = alTriarAtac(d);
   const items: any[] = [], tecniques = a.sig.map((id: string) => botoAccio(d, id, on));
   if (marcat) {
-    for (const id of ['regat', 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on)); items.push(...tecniques);
+    for (const id of ['regat', 'ganxo', 'passada_forcada', 'xut_forcat']) items.push(botoAccio(d, id, on));   // regat i ganxo: cada un guanya una resposta diferent del defensor
+    items.push(...(tecniques.length > 1 ? [submenuTecniques(d, on)] : tecniques));
     if ((d.embranzida || 0) > 0.5) items[0].sub += ` · ${T.embranzida(Math.round(tune.ritme_bonus_regat * d.embranzida * 100))}`;   // hi arriba llançat: el regat té premi
   }
   else {
     const davant = a.team === 0 ? a.y < 20 : a.y > 20;
     items.push(botoAccio(d, 'p_rasa', on));
-    if (davant) items.push({ label: T.menuXutar, sub: '', enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, ['x_ras', 'x_slap'], T.menuTitolXutar, 'SHOOT')) });
-    items.push(...tecniques);
+    if (davant) items.push({ label: T.menuXutar, sub: '', enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, XUTS, T.menuTitolXutar, 'SHOOT')) });
+    items.push(...(tecniques.length > 1 ? [submenuTecniques(d, on)] : tecniques));
     if (d.manual) items.push({ label: T.menuAvancar, sub: '', enabled: true, accent: '', on: tancaMenu });
   }
-  return { title: a.name, sub: '', actor: a, accent: marcat ? 'DEFENSE' : 'DRIBBLE', headline: '', items };
+  return { title: a.name, sub: marcat && o && d.tell ? T.tell(o.name, ACT[d.tell].name) : '', actor: a, accent: marcat ? 'DEFENSE' : 'DRIBBLE', headline: '', items };
 }
 export function menuXuts(d: Duel, bonus?: boolean) {
-  const ids = ['x_ras', 'x_slap'].concat(d.att.sig.filter((s: string) => ACT[s].cat === 'SHOOT'));
+  const ids = XUTS.concat(d.att.sig.filter((s: string) => ACT[s].cat === 'SHOOT'));
   return { title: `${d.att.name} #${d.att.number}`, sub: bonus ? T.res.free2 : (d.special === 'penal' ? T.penal : T.free), actor: d.att, accent: 'SHOOT', headline: '', items: ids.map(id => botoAccio(d, id, triaAtac.bind(null, d))) };
 }
 export function menuEspecial(d: Duel) {
@@ -106,7 +127,7 @@ export function menuEspecial(d: Duel) {
  * Tot passa amb `d.special = 'cara'`: el xut i el regat es resolen contra el porter (regat guanyat → xut de bonus); la passada surt del cara a cara.
  */
 export function menuPorteria(d: Duel) {
-  const a = d.att, on = alTriarAtac(d), xuts = ['x_ras', 'x_slap'].concat(a.sig.filter((s: string) => ACT[s].cat === 'SHOOT')), dr = ['regat'].concat(a.sig.filter((s: string) => ACT[s].cat === 'DRIBBLE'));
+  const a = d.att, on = alTriarAtac(d), xuts = XUTS.concat(a.sig.filter((s: string) => ACT[s].cat === 'SHOOT')), dr = ['regat'].concat(a.sig.filter((s: string) => ACT[s].cat === 'DRIBBLE'));
   const passa = (id: string) => { d.special = null; on(id); };   // la passada és una passada normal: surt del cara a cara
   return { title: a.name, sub: T.menuTitolCara, actor: a, accent: 'SHOOT', headline: '', items: [
     { label: T.menuXutar, sub: '', enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuLlista(d, xuts, T.menuTitolXutar, 'SHOOT')) },
@@ -173,7 +194,18 @@ export function obreMenuAccio() {
 /** L'usuari ha tocat un company al mapa: es llança la passada cap a ell. */
 export function triaCompany(p: Jugador) {
   const e = state.eligeixCompany; if (!e) return;
-  state.eligeixCompany = null; e.d.target = p; triaAtac(e.d, e.id);
+  state.eligeixCompany = null; e.d.target = p;
+  const tall = ACT[e.id].sig ? null : rivalTallaPassada(e.d.att, p, tune.intercepta_radi);
+  if (tall) empenyMenu(menuTipusPassada(e.d, e.id, tall)); else triaAtac(e.d, e.id);
+}
+/**
+ * Un rival és a la línia de la passada: l'usuari tria com la fa. Rasa (la que anava a fer), aixecada (supera l'estic del qui bloqueja) o a la tanca
+ * (rebot que l'esquiva), cada una amb el seu pronòstic contra el que es pot esperar del rival (bloqueig).
+ */
+export function menuTipusPassada(d: Duel, id: string, tall: Jugador) {
+  const ids = [id, 'p_aixecada', 'p_tanca'];
+  const items = ids.map(x => { const p = probExit(d, x, 'd_bloqueig', tall); return { label: ACT[x].name, pron: { p, nivell: p < 0.35 ? 0 : p < 0.6 ? 1 : 2 }, sub: `${costTxt(ACT[x].cost)} · ${ACT[x].hint}`, enabled: true, accent: 'PASS', on: () => triaAtac(d, x) }; });
+  return { title: T.menuTitolPassar, sub: T.passadaTall(tall.name), subHot: true, actor: d.att, accent: 'PASS', items };
 }
 /** Cancel·la l'elecció del company i torna al menú. */
 export function cancelaEleccio() { state.eligeixCompany = null; emet('MENU_ENRERE'); }

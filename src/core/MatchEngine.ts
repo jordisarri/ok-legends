@@ -7,7 +7,7 @@ import { rivalALiniaDeXut, rivalTallaPassada, jugadorsPista, porterDe, efectiva,
 export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola }; // compatibilitat
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
-import { velocitatIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA } from './TacticsAI';
+import { velocitatIA, nivellIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA, preveuDefensaIA } from './TacticsAI';
 import { POOL_DEF, POOL_PORTER, resolBloqueigXut, triaBloqueigIA, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, alcadaXut, puntRebotTanca } from './DuelResolver';
 import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
@@ -36,13 +36,13 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: 
   const players = dades.players.map((d: any, i: number) => ({
     id: idx * 10 + i, team: idx, i, role: d.role, name: cfg?.jugadors[i]?.nom || d.name, nomBase: d.name, number: cfg?.jugadors[i]?.dorsal ?? d.number, look: cfg?.jugadors[i], cara: (d as any).cara ?? 0, personality: d.personality,
     stats: { ...d.stats }, stick: (EQUIP.sticks as any)[d.stick], skates: (EQUIP.skates as any)[d.skates],
-    maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(),
+    maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(), arq: d.arq || '', ritme: 0,
     x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,
     keeper: d.role === 'PORTER', slot: i >= 1 && i <= tune.jugadors_pista ? i - 1 : null,
     blue: 0, susp: 0, out: false, red: false, bench: i === 5 || i > tune.jugadors_pista, stun: 0, noPick: 0, act: 0, hold: 0,
     skin: '#d9a273', // tots els jugadors tenen la mateixa cara i pell; només l'estrella (ala esquerra) es distingeix pel cabell
   }));
-  return { idx, name: nom, kit, formation: dades.formation, players, fouls: 0, subTimer: 0 };
+  return { idx, name: nom, kit, formation: dades.formation, estil: dades.estil || 'equilibrat', players, fouls: 0, subTimer: 0 };
 }
 /**
  * Equipacions del partit. L'equip propi juga amb la 1a. El rival, si no s'ha editat, tria sol la que contrasta més (`kitRival`); si s'ha editat,
@@ -72,6 +72,7 @@ export function nouPartit() {
     ctrl: null, target: null, duel: null, cine: null, menu: null, duelCool: 0, introT: 0, cineSpeed: 1,
     scroll: 0, gained: '', winner: null, sceneReq: null, lastShooter: null, fxq: [],
     stats: { xuts: [0, 0], duelsGuanyats: [0, 0], robades: [0, 0] },
+    vistes: {},   // tècniques ja vistes en aquest partit (la cinemàtica llarga només surt el primer cop)
   });
   sacada(0);
 }
@@ -245,6 +246,7 @@ export function iniciaCaraAPorter(att: Jugador, porter: Jugador): void {
   const d: Duel = { kind: 'dribble', att, def: porter, atkAct: null, defAct: null, target: null, manual: false, special: 'cara', phase: 1 };
   state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.45;
   emet('DUEL', { att, def: porter, manual: false });
+  llegeixRival(d);
   empenyMenu(menuPorteria(d));
 }
 /**
@@ -419,9 +421,22 @@ export function iniciaDuel(att: Jugador, def: Jugador | null, manual?: boolean, 
   const d: Duel = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat, embranzida: att.ritme || 0 };
   state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.45;
   emet('DUEL', { att, def, manual });
-  if (att.team === 0) { empenyMenu(menuAtac(d)); return; }
+  if (att.team === 0) { llegeixRival(d); empenyMenu(menuAtac(d)); return; }
   planificaAtacIA(d);
   atacantDecideix(d);
+}
+/**
+ * Lectura del rival («tell»): quan l'usuari ataca, el defensor i el porter rivals ja han decidit com respondran (segons el seu arquetip) i
+ * l'usuari en veu la postura. La lectura és certa amb probabilitat `tell_base` + (millor de REG/PAS − 65)·`tell_per_punt` − `tell_ia`·nivell de la IA,
+ * entre `tell_min` i `tell_max`; si no, veu una altra resposta. Escriu a `d`: defPrevista/defPrevistaDe/tell i porterPrevist/tellPorter.
+ */
+export function llegeixRival(d: Duel): void {
+  const att = d.att, pOk = clamp(tune.tell_base + (Math.max(efectiva(att, 'REG'), efectiva(att, 'PAS')) - 65) * tune.tell_per_punt - tune.tell_ia * nivellIA(), tune.tell_min, tune.tell_max);
+  const veu = (real: string, pool: string[]): string => { if (rng() < pOk) return real; const altres = pool.filter(a => a !== real); return altres[Math.floor(rng() * altres.length)] || real; };
+  d.defPrevista = null; d.defPrevistaDe = null; d.tell = null;
+  if (d.def && !d.def.keeper) { d.defPrevistaDe = d.def; d.defPrevista = preveuDefensaIA(d.def, POOL_DEF); d.tell = veu(d.defPrevista, POOL_DEF); }
+  const k = porterDe(1 - att.team);
+  d.porterPrevist = k && !k.out ? preveuDefensaIA(k, POOL_PORTER) : null; d.tellPorter = d.porterPrevist ? veu(d.porterPrevist, POOL_PORTER) : null;
 }
 /** L'atacant ha triat: paga l'energia i fixa el defensor. El rival respon sol o li toca a l'usuari. */
 export function atacantDecideix(d: Duel) {
@@ -451,8 +466,11 @@ export function continuaDefensa(d: Duel) {
     empenyMenu(d.kind === 'shot' ? menuPorter(d) : menuDefensa(d));
   } else {
     if (d.special && d.kind === 'dribble') d.defAct = 'k_bloca';
-    else if (d.kind === 'shot') d.defAct = triaDefensaIA(d.def, d.atkAct, POOL_PORTER);
-    else if (d.def) d.defAct = triaDefensaIA(d.def, d.atkAct, d.intercepta ? POOL_DEF.filter(a => a !== 'd_entrada') : POOL_DEF);
+    else if (d.kind === 'shot') d.defAct = d.porterPrevist || triaDefensaIA(d.def, d.atkAct, POOL_PORTER);   // el porter fa el que ja tenia pensat (i que l'usuari ha pogut llegir)
+    else if (d.def) {
+      const pool = d.intercepta ? POOL_DEF.filter(a => a !== 'd_entrada') : POOL_DEF;
+      d.defAct = d.defPrevista && d.def === d.defPrevistaDe && pool.includes(d.defPrevista) ? d.defPrevista : triaDefensaIA(d.def, d.atkAct, pool);
+    }
     if (d.def && d.defAct) d.def.stamina = Math.max(0, d.def.stamina - ACT[d.defAct].cost); // el rival també paga la seva defensa
     llancaJugada(d);
   }

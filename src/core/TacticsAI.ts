@@ -5,7 +5,7 @@ import { clamp, lerp, dist, pick } from './util';
 import { jugadorsPista, porterDe, teBola, rivalProper, fondariaBola } from './consultes';
 import { sacada, velocitat, mouA, iniciaDuel } from './MatchEngine';
 import { ACT, COUNTER } from '../data/accions';
-import { FORM } from '../data/equips';
+import { FORM, ARQUETIPS } from '../data/equips';
 
 // IA tàctica: moviment autònom dels jugadors sense bola (formacions), pressió, i decisions del
 // rival (quina jugada fa, com defensa). Dificultat SUAU: el rival creix amb el temps de partit.
@@ -127,6 +127,19 @@ export function objectiuPassada(c: Jugador) {
   return ms > 0 ? millor : null;
 }
 
+/**
+ * Resposta que un jugador de la IA té pensada ABANS de saber què farà l'atacant, segons el seu arquetip (data/equips.json: agressiu entra,
+ * mur bloqueja, ombra aguanta; porter: mur rebutja, gat desvia, sortidor es fa gran). De tant en tant hi posa la seva tècnica amb nom si la pot pagar.
+ * Ex.: `preveuDefensaIA(ragnar, POOL_DEF)` → 'd_entrada' el 60 % de les vegades.
+ */
+export function preveuDefensaIA(def: Jugador, pool: string[]): string {
+  const sg = def.sig.find((s: string) => ACT[s].kind === ACT[pool[0]].kind && def.stamina >= ACT[s].cost);
+  if (sg && rng() < tune.ai_prob_signatura) return sg;
+  const pesos = ARQUETIPS[def.arq] || {}, w = pool.map(a => pesos[a] ?? 1 / pool.length), tot = w.reduce((x, y) => x + y, 0);
+  let r = rng() * tot;
+  for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i]; }
+  return pool[pool.length - 1];
+}
 /** El rival tria com defensa: amb una probabilitat creixent encerta la contra, si no, a l'atzar. */
 export function triaDefensaIA(def: Jugador | null, atkId: string, pool: string[]) {
   const base = ACT[atkId].base || atkId;
