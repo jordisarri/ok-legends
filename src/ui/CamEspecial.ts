@@ -5,6 +5,7 @@
 // Referència: docs/ok-legends/REFERENCIA_TSUBASA4.md i design/guia-art-vinyetes.md.
 import type * as Phaser from 'phaser';
 import { W, TOP_H, hashN, seg } from './Estil';
+import { tune } from '../core/rt';
 import { tint, lent, liniesDir, liniesRadials, vinyeta, escombratge, estela } from './CamPlans';
 import { puntaEstic } from './Sprites';
 import { spriteBola } from './VectorArt';
@@ -15,9 +16,9 @@ const ease = (t: number): number => t * t * (3 - 2 * t);
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 /** Colors de la pilota incandescent i de l'aura (de fora cap a dins: vermell, taronja, groc, blanc). */
 export const FOC = [0xff2a10, 0xff8a1e, 0xffe14a, 0xffffff];
-/** Durada (s) de cada fotograma d'impacte invertit i nombre de fotogrames. */
-export const FOTOGRAMA_S = 0.06;
-export const FOTOGRAMES = 3;
+/** Fotogrames de l'impacte invertit (tune.impacte_inv_fotogrames: 2 o 3) i la seva durada total en ms (tune.impacte_inv_ms). */
+export const fotogramesInvers = (): number => (tune.impacte_inv_fotogrames >= 3 ? 3 : 2);
+export const FOTOGRAMA_S = (): number => tune.impacte_inv_ms / 1000 / fotogramesInvers();
 
 /** Context que la vista passa als plans especials (així aquest mòdul no depèn de la classe, que és gran). */
 export interface CtxEsp {
@@ -99,7 +100,7 @@ export function calitja(g: G, ox: number, t: number, k: number, col = 0xffffff):
 
 /**
  * Fotograma d'impacte invertit: cobreix el pla de blanc i negre PURS (fotograma 0: blanc; 1: negre amb línies radials blanques i la pilota ovalada blanca;
- * 2: blanc amb línies negres i la pilota negra), a (`cx`,`cy`) i amb l'eix de la pilota a `ang` (radians). Cal dibuixar-lo a `gFront`.
+ * 2: blanc amb línies negres i la pilota negra), a (`cx`,`cy`) i amb l'eix de la pilota a `ang` (radians). Cal dibuixar-lo a `gTop` (per sobre de sprites i textos).
  */
 export function fotogramaInvers(g: G, ox: number, f: number, cx: number, cy: number, ang: number): void {
   const blanc = f !== 1;
@@ -190,12 +191,16 @@ export function plaCarrega(cx: CtxEsp, c: any, p: number): void {
   if (p > 0.9) { gF.fillStyle(0xffffff, 0.5 * seg(p, 0.9, 1)); gF.fillRect(o - 300, -300, W + 600, TOP_H + 600); }   // l'energia esclata just abans del cop
 }
 
-/** Els fotogrames d'impacte invertits d'un especial: `t0` és el moment (ms de la `scene.time`) en què comença el pla; torna cert si s'ha dibuixat un fotograma. */
-export function impacteInvers(cx: CtxEsp, c: any, x: number, y: number, ang: number): boolean {
-  const f = c.fx || (c.fx = {}); if (f.t0Inv == null) f.t0Inv = cx.scene.time.now;
-  const k = Math.floor((cx.scene.time.now - f.t0Inv) / 1000 / FOTOGRAMA_S);
-  if (k >= FOTOGRAMES) return false;
-  fotogramaInvers(cx.S.gFront, cx.S.ox, k, x, y, ang); return true;
+/**
+ * Fotogrames d'impacte invertits (blanc i negre purs) d'un moment clau: gol, parada, entrada o bloqueig guanyats amb contundència i xut especial.
+ * `clau` identifica el moment dins la jugada (cada un es dispara una sola vegada); `t0` és el primer cop que es crida. Dura `tune.impacte_inv_ms` ms
+ * en total (2 o 3 fotogrames). Torna cert si ha dibuixat un fotograma. Es dibuixa a `gTop`, per sobre de tot el quadre.
+ */
+export function impacteInvers(cx: CtxEsp, c: any, x: number, y: number, ang: number, clau = 'ins'): boolean {
+  const f = c.fx || (c.fx = {}), kt = 't0Inv_' + clau; if (f[kt] == null) f[kt] = cx.scene.time.now;
+  const n = fotogramesInvers(), k = Math.floor((cx.scene.time.now - f[kt]) / 1000 / FOTOGRAMA_S());
+  if (k >= n) return false;
+  fotogramaInvers(cx.S.gTop, cx.S.ox, n === 3 ? k : k + 1, x, y, ang); return true;   // 2 fotogrames: negre amb espigues i blanc amb espigues
 }
 
 /**
@@ -249,5 +254,5 @@ export function plaPorterEsp(cx: CtxEsp, c: any, p: number): void {
   vinyeta(gF, o, 0.3 + 0.35 * seg(p, 0.4, 0.9)); escombratge(gF, o, p, -dr, 0xffffff, 0.16);
 }
 
-/** Per a les proves: la fracció de la durada d'un pla d'impacte invertit i el nombre de fotogrames. */
-export const duradaInvers = (): number => FOTOGRAMA_S * FOTOGRAMES;
+/** Per a les proves: durada total (s) d'un impacte invertit. */
+export const duradaInvers = (): number => FOTOGRAMA_S() * fotogramesInvers();

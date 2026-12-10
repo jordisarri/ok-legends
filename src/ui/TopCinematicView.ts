@@ -99,9 +99,21 @@ export class TopCinematicView {
   }
 
   private kit(p: any): any { return p.kit || state.teams[p.team].kit; }
+  /** Animació «no fluida» d'anime: a les cinemàtiques la pose de cada personatge només canvia a `tune.fps_cinema` fps (0 = fluid); càmera i fons segueixen fluids. */
+  private posesCine = new Map<string, { pose: string; tick: number }>(); private cineRef: any = null; private beatCine = -1;
+  private poseCine(id: string, pose: string): string {
+    const fps = tune.fps_cinema; if (!(fps > 0) || state.mode !== 'CINEMATICA') return pose;
+    const tick = Math.floor(state.t * fps), u = this.posesCine.get(id);
+    if (!u) { this.posesCine.set(id, { pose, tick }); return pose; }
+    if (u.tick !== tick) { u.tick = tick; u.pose = pose; }
+    return u.pose;
+  }
+  /** Fotogrames d'impacte invertits en un moment clau (gol, parada, entrada guanyada): `clau` el fa disparar una sola vegada per jugada. */
+  private invers(c: any, clau: string, nx: number, y: number): void { impacteInvers(this.ctxEsp(), c, this.N(nx), y, this.dir === 1 ? -0.35 : Math.PI + 0.35, clau); }
   /** Dibuixa un jugador a la vista (x i terra en píxels de la pantalla). */
   private sp(id: string, p: any, pose: string, x: number, yb: number, s: number, flip = false, o: any = {}): void {
     if (!o.fixa) s = ESC_Y(yb) * (o.zoom ?? 1);                                    // proporció uniforme amb l'entorn (o.fixa: porters a la porteria i vistes especials)
+    pose = this.poseCine(id, pose);
     if (p.keeper && !/^(porter|k_|kf)/.test(pose) && this.tex('porter_ajupit')) pose = 'porter_ajupit';   // el porter surt sempre com a porter (ajupit), mai amb les poses de camp
     const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { u?: number; ox?: number; oy?: number };
     const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
@@ -393,6 +405,7 @@ export class TopCinematicView {
     if (c.kind === 'guio') return this.cineGuio(c);   // esdeveniments de guió (ui/EscenesGuio.ts)
     if (c.kind === 'banner' || c.kind === 'bully') return this.cineBanner(c);
     this.dir = c.d.att.team === 0 ? 1 : -1;
+    if (this.cineRef !== c || this.beatCine !== c.beat) { this.cineRef = c; this.beatCine = c.beat; this.posesCine.clear(); }   // pla nou: les poses es mostren de seguida
     const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b, finalAuto(c), c.d), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
     if (c.d.plans) return this.cinePlans(c, b, p);   // jugada per plans (estil Captain Tsubasa 4)
     this.sons(c, b);
@@ -950,6 +963,7 @@ export class TopCinematicView {
     if (q < 0.4) liniesRadials(g, o, cx - o, cy, t, { n: 30, r0: R * 1.5, r1: R * 1.5 + 330, col: 0xffffff, a: 0.85 * (1 - q / 0.4), gruix: 0.05 });
     for (let i = 0; i < 3; i++) { const k = q * 1.4 - i * 0.18; if (k > 0 && k < 1) { g.lineStyle(3 * (1 - k) + 1, 0xffffff, 0.7 * (1 - k)); g.strokeCircle(cx, cy, R * (1.2 + k * 3.2)); } }
     const zk = Math.pow(1 - seg(q, 0, 0.3), 2); this.camCine(1 + 0.18 * zk, 0, lerp(W / 2, cx - o, zk), lerp(TOP_H / 2, cy, zk));
+    impacteInvers(this.ctxEsp(), c, cx - o, cy, flip ? -0.35 : Math.PI + 0.35, 'gol');   // gol: fotograma d'impacte invers (blanc i negre) en entrar la pilota a la xarxa
   }
   /** Pla del defensor de camp que intenta tallar un xut especial i no hi arriba: es llança sobre línies de velocitat mentre la pilota passa i acaba a terra. */
   private plaNoArriba(c: any, p: number): void {
@@ -1041,7 +1055,7 @@ export class TopCinematicView {
     const att = c.d.att, S = this.S, gF = S.gFront, o = S.ox, t = state.t, e = ease(p), col = this.colorEquip(att, PAL.caraXutador);
     this.fonsVel(col, -0.85 * this.dir, 1800, { fx: this.N(235), fy: 255, radials: true });
     this.camCine(lerp(1.0, 1.16, e), lerp(-9, -4, e), this.N(215), 250);
-    const pose = this.anim('xut_lat', lerp(0.13, 0.37, p), 'xut_pala_carrega'), clau = spriteJugador(this.scene, att, this.kit(att), pose);
+    const pose = this.poseCine('att', this.anim('xut_lat', lerp(0.13, 0.37, p), 'xut_pala_carrega')), clau = spriteJugador(this.scene, att, this.kit(att), pose);
     const ax = this.N(236) + Math.sin(t * 80) * 1.2 * seg(p, 0.5, 1), ay = 262;
     S.sprite('att', clau, undefined, ax, ay, { ox: 0.7, oy: 0.86, s: lerp(9.4, 10.6, e), flip: this.dir < 0, z: 30 });
     liniesRadials(gF, o, ax, ay - 30, t, { n: 24, r0: 110, r1: 420, col: 0xffffff, a: 0.32, gruix: 0.05, seed: 4 });
@@ -1108,6 +1122,7 @@ export class TopCinematicView {
     this.cineXut(c, 4, p, 'lateral');
     flaixContrast(gF, o, 1 - p / 0.06, this.scene.time.now / 1000); vinyeta(gF, o, 0.25);
     if (this.especial(c.d) && (c.d.res === 'save' || c.d.res === 'rebound') && p < 0.4) { const k = 1 - p / 0.4; liniesRadials(gF, o, W / 2, 200, t, { n: 30, r0: 50, r1: 430, col: 0xffffff, a: 0.85 * k, gruix: 0.06 }); gF.lineStyle(5, 0xffe14a, k); gF.strokeCircle(o + W / 2, 200, 30 + 110 * p); }   // bloqueig ferm
+    if (c.d.res === 'save' || c.d.res === 'rebound') this.invers(c, 'parada', W / 2, 200);   // parada del porter: fotograma d'impacte invers
   }
   /**
    * «Aixeca i pica»: el xutador (de perfil) ensuca la pilota amb l'estic a terra i l'AIXECA amb un gest de cullera (la pilota puja en vertical, gira i
@@ -1171,7 +1186,7 @@ export class TopCinematicView {
     gF.fillRect(o - 300, -300, W + 600, 300 + top); gF.fillRect(o - 300, top + h, W + 600, TOP_H + 300 - top - h);
     gF.fillRect(o - 300, top, 300 + FX, h); gF.fillRect(o + FX + FW, top, W + 300 - FX - FW, h);
     gF.lineStyle(3, 0xffffff, 1); gF.strokeRect(o + FX, top, FW, h);
-    if (this.especial(d)) impacteInvers(this.ctxEsp(), c, CX, CY - 10, (this.dir === 1 ? -0.35 : Math.PI + 0.35));   // especial: 3 fotogrames de blanc i negre purs, entre el cop i la sortida de la pilota
+    if (this.especial(d)) impacteInvers(this.ctxEsp(), c, CX, CY - 10, (this.dir === 1 ? -0.35 : Math.PI + 0.35), 'ins');   // especial: 3 fotogrames de blanc i negre purs, entre el cop i la sortida de la pilota
     else flaixContrast(gF, o, 1 - p / 0.07, this.scene.time.now / 1000);   // flaix de contrast d'impacte
   }
   /** Pla del sostre: contrapicat del pavelló (fosc, amb armadura i focus) i la pilota que hi puja en diagonal i creix cap a la càmera (o creua d'una banda a l'altra en una passada). */
@@ -1197,6 +1212,7 @@ export class TopCinematicView {
   // de velocitat i els talls de transició es dibuixen a sobre de tot. Ritme: curt-curt-llarg; l'impacte s'atura un instant (dilata()).
   /** Sprite de jugador amb escala lliure, angle, to (silueta) i transparència; torna el sprite. */
   private spx(id: string, p: any, pose: string, x: number, yb: number, s: number, flip: boolean, o: any = {}): any {
+    pose = this.poseCine(id, pose);
     if (p.keeper && !/^(porter|k_|kf)/.test(pose) && this.tex('porter_ajupit')) pose = 'porter_ajupit';
     const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { ox?: number; oy?: number };
     const centrat = pose === 'cau' || pose === 'esquena' || pose.startsWith('esq_xut') || pose.startsWith('kf');
@@ -1260,6 +1276,7 @@ export class TopCinematicView {
       this.impacte(c, 'defE', ix, iy, 1, [0xffffff, 0xff5a4a, 0xffe14a]);
       const k = seg(p, 0.5, 0.8); radials(gF, o, this.N(ix), iy, 30, mescla(14, 70, k), t, 0xffffff, 0.9 * (1 - k), 0, 330);
       gF.fillStyle(0xffffff, 0.8 * (1 - seg(p, 0.5, 0.6))); gF.fillRect(o - 300, -300, W + 600, TOP_H + 600);
+      if (!d.win && !d.foul) this.invers(c, 'defE', ix, iy);   // entrada guanyada pel defensor: fotograma d'impacte invers
     }
     vinyetaR(S, 0.55, 0x200000);
   }

@@ -23,6 +23,8 @@ export class PanelSlot {
   w = W; h = TOP_H;
   readonly gBack: Phaser.GameObjects.Graphics;
   readonly gFront: Phaser.GameObjects.Graphics;
+  /** Capa per sobre de tot (sprites i textos): els fotogrames d'impacte invertits, que han de cobrir el quadre sencer. */
+  readonly gTop: Phaser.GameObjects.Graphics;
   private objs = new Map<string, any>();
   private fonsObj: Record<string, any>;
   /** Terra en perspectiva: franges d'alçada creixent (la fusta s'ensanxa cap a la càmera) i que es desplacen més de pressa com més a prop. */
@@ -40,6 +42,7 @@ export class PanelSlot {
     this.cam.setBackgroundColor(0x000000);
     this.gBack = scene.add.graphics().setDepth(-40);
     this.gFront = scene.add.graphics().setDepth(100);
+    this.gTop = scene.add.graphics().setDepth(5000);
     const o = this.ox, mk = (clau: string, y: number, h: number, z: number) => scene.add.tileSprite(o - PAD, y, W + 2 * PAD, h, clau).setOrigin(0).setDepth(z).setTileScale(1 / FK, 1 / FK);
     // els fons s'estenen PAD píxels a cada costat (i amunt/avall) per poder girar i ampliar la càmera
     this.fonsObj = { linies: mk('fons_linies', -PAD, TOP_H + 2 * PAD, -95), paret: mk('fons_paret', -PAD, 130 + PAD, -90), tanca: mk('fons_tanca', 130, 56, -89), };
@@ -85,7 +88,7 @@ export class PanelSlot {
     for (const k in this.fonsObj) this.fonsObj[k].setVisible(false);
     for (const b of this.bandes) b.setVisible(false);
     this.gTerra?.clear().setVisible(false);
-    this.gBack.clear(); this.gFront.clear();
+    this.gBack.clear(); this.gFront.clear(); this.gTop.clear();
   }
 
   /** Fons: pavelló amb pista (per defecte), línies de velocitat (només xuts especials) o color pla. */
