@@ -934,5 +934,23 @@
     "min": 0,
     "max": 1,
     "step": 1
+  },
+  "fps_cinema": {
+    "value": 10,
+    "min": 0,
+    "max": 30,
+    "step": 1
+  },
+  "impacte_inv_ms": {
+    "value": 80,
+    "min": 30,
+    "max": 200,
+    "step": 10
+  },
+  "impacte_inv_fotogrames": {
+    "value": 2,
+    "min": 2,
+    "max": 3,
+    "step": 1
   }
 }
