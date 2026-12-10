@@ -6,6 +6,7 @@ import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { canviaControl, actualitzaControl, nouPartit, pasPartit, donaBola, aplicaResultat, resultatXut, comprovaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { avalua } from '../../src/core/DuelResolver';
 import { tancaMenu } from '../../src/core/MenuModels';
+import './sense-guio';
 
 const VARIANCE0 = CONFIG.variance.value;
 const nou = (llavor = 1): void => { CONFIG.variance.value = VARIANCE0; setSeed(llavor); nouPartit(); };

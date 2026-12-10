@@ -89,6 +89,36 @@ export const T: any = {
   },
   duelMarcat: (n: string) => `${n} et tanca el pas`, headlineDuel: 'DUEL! TRIA LA TEVA JUGADA',
   narrador: 'NARRADOR',
+  /** Esdeveniments de guió supervisats pel nucli (core/EsdevenimentsGuio.ts): talls i diàlegs breus durant el partit. */
+  esdGuio: {
+    cansament: {
+      etiqueta: 'AL LÍMIT',
+      frases: [
+        (n: string) => `${n} va just d'energia. Les cames ja no responen com abans.`,
+        (n: string) => `${n} respira amb dificultat: s'ha deixat tot a la pista.`,
+        (n: string) => `Compte amb ${n}: gairebé no li queda gas.`,
+      ] as Array<(n: string) => string>,
+    },
+    xoc: {
+      etiqueta: 'CARA A CARA',
+      /** Una línia de l'estrella i una del porter rival (`r` = nom del rival, `a` = nom de l'estrella, `eq` = equip rival). */
+      porter: {
+        estrella: (r: string) => `${r}, avui la pilota entrarà. Ho tinc decidit.`,
+        rival: (a: string, eq: string) => `Prova-ho, ${a}. Amb ${eq} aquesta porteria no té forats.`,
+      },
+      defensa: {
+        estrella: (r: string) => `Aparta, ${r}. Avui no m'aturaràs.`,
+        rival: (a: string, eq: string) => `Primer hauràs de passar per mi, ${a}. ${eq} no es rendeix.`,
+      },
+    },
+    tecnica: {
+      etiqueta: 'TÈCNICA DESBLOQUEJADA',
+      frases: [
+        (n: string, t: string) => `Anem per sota, però ${n} no s'ha rendit: ha desbloquejat ${t}.`,
+        (n: string, t: string) => `${n} ho ha vist clar. Quan més falta fa, apareix ${t}.`,
+      ] as Array<(n: string, t: string) => string>,
+    },
+  },
   // frases del narrador (locutor estil Captain Tsubasa)
   narra: {
     gol: (n: string, eq: string) => `GOOOL! ${n} fa saltar el pavelló per a ${eq}! Increïble!`,

@@ -493,7 +493,8 @@
       "mult": 1.4,
       "foul": 0,
       "verb": "fa la Cullera de Seda",
-      "hint": "Arnau: aixecada a l’escaire"
+      "hint": "Arnau: aixecada a l’escaire",
+      "desbloqueig": "guio"
     },
     "sig_pol": {
       "base": "p_aixecada",

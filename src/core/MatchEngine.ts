@@ -3,6 +3,7 @@ import { state, tune, rng, setSeed, resetState, CONFIG, seedFrom } from './rt';
 import { T } from '../i18n/ca';
 import { defensaPorteriaY, atacPorteriaY, avant } from './types';
 import { clamp, lerp, dist, pick, emet } from './util';
+import { comprovaGuio, comprovaXoc, pasGuio, saltaGuio } from './EsdevenimentsGuio';
 import { rivalALiniaDeXut, rivalTallaPassada, jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola } from './consultes';
 export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola }; // compatibilitat
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
@@ -229,6 +230,7 @@ export function pasPartit(dt: number) {
   // el menú d'acció surt sol quan hi ha un rival a prop (comprovaDuel); sense rivals només s'obre amb el botó ACCIÓ
   temporitzadorsTargetes(dt);
   if (s.mode !== 'PATINATGE') return;
+  comprovaGuio(); if (s.mode !== 'PATINATGE') return;   // esdeveniments de guió (core/EsdevenimentsGuio.ts)
   // rellotge continu: baixa segon a segon mentre es patina (queda aturat durant duels, cinemàtiques i menús)
   if (s.golden) { s.goldenT += dt; if (s.goldenT >= tune.golden_cap) acabaPartit(); }
   else { s.clock = Math.max(0, s.clock - dt * tune.minuts_part * 60 / tune.durada_part_s); if (s.clock <= 0) acabaPart(); }
@@ -268,6 +270,7 @@ export function iniciaCaraAPorter(att: Jugador, porter: Jugador): void {
   emet('DUEL', { att, def: porter, manual: false });
   llegeixRival(d);
   empenyMenu(menuPorteria(d));
+  comprovaXoc(att, porter);   // primer duel de l'estrella contra el porter: diàleg abans de triar
 }
 /**
  * Pilota solta (rebot, fora) o passada del rival en vol: quan el jugador que controla l'usuari i un rival són a menys de
@@ -441,7 +444,7 @@ export function iniciaDuel(att: Jugador, def: Jugador | null, manual?: boolean, 
   const d: Duel = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat, embranzida: att.ritme || 0 };
   state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.45;
   emet('DUEL', { att, def, manual });
-  if (att.team === 0) { llegeixRival(d); empenyMenu(menuAtac(d)); return; }
+  if (att.team === 0) { llegeixRival(d); empenyMenu(menuAtac(d)); comprovaXoc(att, def); return; }
   planificaAtacIA(d);
   atacantDecideix(d);
 }
@@ -526,6 +529,7 @@ export function llancaJugada(d: Duel, ajusta?: (d: Duel) => void) {
 const esperaGol = (c: any): number => (c.plans ? c.plans.slice(0, 2).reduce((a: number, q: { dur: number }) => a + q.dur, 0) : c.dur) - 0.001;
 export function pasCinematica(dt: number) {
   const c = state.cine; if (!c) { state.mode = 'PATINATGE'; return; }
+  if (c.kind === 'guio') return pasGuio(c, dt);
   if (c.d) { // una jugada: els beats quiets esperen un clic; els de pilota en vol avancen sols (core/Beats.ts)
     c.bt += dt; const pl = beatPla(c.kind, c.beat, finalAuto(c), c.d);
     if (pl.auto && c.bt >= pl.dur) passaBeat(c);
@@ -544,6 +548,7 @@ export function pasCinematica(dt: number) {
 export function avancaCinematica() {
   const c = state.cine; if (!c) return;
   if (c.kind === 'bully') { bullyToc(); return; }
+  if (c.kind === 'guio') { saltaGuio(c); return; }
   if (c.kind === 'goal') { // la celebració espera el clic del jugador: el primer surt de la celebració (segueixen la cara i la graderia), el segon la salta
     if (c.t >= esperaGol(c) - 0.01) { c.clicat = true; c.t = c.dur; }   // només es pot reprendre quan ja s'ha vist la celebració i el nom
     return;

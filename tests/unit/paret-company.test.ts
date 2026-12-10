@@ -6,6 +6,7 @@ import { nouPartit, iniciaDuel } from '../../src/core/MatchEngine';
 import { alTriarAtac, triaCompany, menuAtac, botonsMenu, cancelaEleccio } from '../../src/core/MenuModels';
 import { companysEleccio } from '../../src/core/consultes';
 import { executa } from '../../src/core/Commands';
+import './sense-guio';
 
 const VARIANCE0 = CONFIG.variance.value;
 const nou = (): void => { CONFIG.variance.value = VARIANCE0; setSeed(1); nouPartit(); };
