@@ -92,8 +92,11 @@ describe("plans del defensor, del xut especial i de l'àrbitre", () => {
   });
   it('un xut especial amb un rival de camp a prop té el pla no_arriba (i el porter no el fa sortir mai com a defensor)', () => {
     const d = jugadaReal('x_slap', 'k_bloca'); d.def = state.players.find((p: any) => p.team === 1 && p.keeper)!; d.att.x = 10; d.att.y = 12; Object.assign(state.players.find((p: any) => p.team === 1 && !p.keeper)!, { x: 12, y: 12 });
-    const p = plansXut(d).map(q => q.pla);
-    expect(p).toEqual(['cara', 'cos', 'cama', 'no_arriba', 'porter_cara', 'ull_porter', 'insert_bota', 'sorpresa', 'cel', 'porter', 'resultat']);
+    const llarga = plansXut(d), p = llarga.map(q => q.pla);
+    expect(p).toEqual(['cara', 'cos', 'cama', 'carrega', 'insert_bota', 'cel', 'no_arriba', 'porter_cara', 'porter', 'resultat']);   // càrrega d'energia, impacte, pilota, defensa projectat, cara del porter i estirada
+    expect(duradaTotal(plansXut(d))).toBeLessThan(duradaTotal(llarga));   // el segon cop del partit és la versió curta
+    expect(plansXut(d).map(q => q.pla)).toEqual(['cara', 'cos', 'carrega', 'insert_bota', 'cel', 'no_arriba', 'porter_cara', 'porter', 'resultat']);
+    expect(duradaTotal(llarga)).toBeLessThan(13);
     expect(d.noArriba).toBeTruthy(); expect(d.noArriba.keeper).toBeFalsy();
     expect(plansXut(jugadaReal('x_ras', 'k_bloca')).map(q => q.pla)).not.toContain('no_arriba');
   });

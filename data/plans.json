@@ -1,5 +1,5 @@
 {
-  "_desc": "Guions de plans de les cinemàtiques (estil Captain Tsubasa 4). Cada jugada és una llista de plans curts, sense clics entre ells. `pla` és el tipus de pla que dibuixa ui/TopCinematicView; `dur` són els segons (es multipliquen per `plans_ritme` de config.json); `narra` és la clau de la frase del narrador (ui/Guio.ts): xut → crit, fa, bolaVa, porterResp, final; passada → mira, passa, vaPer, final; regat → avanca, troba, fa, final; o buida (cap frase nova). Plans condicionals (Plans.ts): `defensor` només si hi ha defensor de camp amb una acció de defensa, `no_arriba` només als xuts especials amb un rival a prop, `arbitre` s'afegeix al final si hi ha falta. `gol` són els plans de la celebració del gol (flag plans_gol). El darrer pla és sempre `resultat`. Referència: docs/ok-legends/REFERENCIA_TSUBASA4.md `pilota` són els plans del duel per la pilota solta o per una passada rival en vol (flag plans_pilota); `camp` és la vista de dalt de la passada amb la graderia inclinada. `factor_vol` multiplica la durada del vol de la pilota als beats antics (plans_xut a 0): xut potent = molt ràpid, cullera = lent. Ritme (design/analisi-jugabilitat.md, fase 1): les jugades rutinàries són curtes (passada ~2 s, regat ~3 s, xut ~4,5 s); les tècniques amb nom i el xut potent tenen la versió llarga (`especial`) només el primer cop de cada partit i després la curta (`especial_curt`). `camp` i `defensor` només surten si un rival pot tallar la passada.",
+  "_desc": "Guions de plans de les cinemàtiques (estil Captain Tsubasa 4). Cada jugada és una llista de plans curts, sense clics entre ells. `pla` és el tipus de pla que dibuixa ui/TopCinematicView; `dur` són els segons (es multipliquen per `plans_ritme` de config.json); `narra` és la clau de la frase del narrador (ui/Guio.ts): xut → crit, fa, bolaVa, porterResp, final; passada → mira, passa, vaPer, final; regat → avanca, troba, fa, final; o buida (cap frase nova). Plans condicionals (Plans.ts): `defensor` només si hi ha defensor de camp amb una acció de defensa, `no_arriba` només als xuts especials amb un rival a prop, `arbitre` s'afegeix al final si hi ha falta. `gol` són els plans de la celebració del gol (flag plans_gol). El darrer pla és sempre `resultat`. Referència: docs/ok-legends/REFERENCIA_TSUBASA4.md `pilota` són els plans del duel per la pilota solta o per una passada rival en vol (flag plans_pilota); `camp` és la vista de dalt de la passada amb la graderia inclinada. `factor_vol` multiplica la durada del vol de la pilota als beats antics (plans_xut a 0): xut potent = molt ràpid, cullera = lent. Ritme (design/analisi-jugabilitat.md, fase 1): les jugades rutinàries són curtes (passada ~2 s, regat ~3 s, xut ~4,5 s); les tècniques amb nom i el xut potent tenen la versió llarga (`especial`) només el primer cop de cada partit i després la curta (`especial_curt`). `camp` i `defensor` només surten si un rival pot tallar la passada. Xut especial (Tsubasa 3): cara (cut-in panoràmic de la mirada amb el nom de la tècnica) -> cos -> cama -> carrega (primer pla de la pala amb aura) -> insert_bota (impacte amb fotogrames invertits) -> cel (pilota ovalada amb estela de foc) -> no_arriba (defensa projectat) -> porter_cara (terror o concentració) -> porter (estirada a càmera lenta) -> xarxa -> resultat.",
   "xut": {
     "normal": [
       {
@@ -61,27 +61,17 @@
       },
       {
         "pla": "cos",
-        "dur": 1.6,
+        "dur": 1.2,
         "narra": "fa"
       },
       {
         "pla": "cama",
-        "dur": 0.5,
+        "dur": 0.35,
         "narra": ""
       },
       {
-        "pla": "no_arriba",
-        "dur": 0.8,
-        "narra": "noArriba"
-      },
-      {
-        "pla": "porter_cara",
-        "dur": 0.9,
-        "narra": "porterEspera"
-      },
-      {
-        "pla": "ull_porter",
-        "dur": 0.4,
+        "pla": "carrega",
+        "dur": 1.0,
         "narra": ""
       },
       {
@@ -90,28 +80,33 @@
         "narra": ""
       },
       {
-        "pla": "sorpresa",
-        "dur": 0.7,
-        "narra": ""
-      },
-      {
         "pla": "cel",
-        "dur": 1.4,
+        "dur": 1.1,
         "narra": "bolaVa"
       },
       {
+        "pla": "no_arriba",
+        "dur": 0.8,
+        "narra": "noArriba"
+      },
+      {
+        "pla": "porter_cara",
+        "dur": 1.0,
+        "narra": "porterEspera"
+      },
+      {
         "pla": "porter",
-        "dur": 1.3,
+        "dur": 1.8,
         "narra": "porterResp"
       },
       {
         "pla": "xarxa",
-        "dur": 1.9,
+        "dur": 1.6,
         "narra": ""
       },
       {
         "pla": "resultat",
-        "dur": 1.8,
+        "dur": 1.6,
         "narra": "final"
       }
     ],
@@ -155,13 +150,23 @@
       },
       {
         "pla": "cos",
-        "dur": 0.9,
+        "dur": 0.8,
         "narra": "fa"
       },
       {
-        "pla": "cama",
-        "dur": 0.35,
+        "pla": "carrega",
+        "dur": 0.55,
         "narra": ""
+      },
+      {
+        "pla": "insert_bota",
+        "dur": 0.6,
+        "narra": ""
+      },
+      {
+        "pla": "cel",
+        "dur": 0.7,
+        "narra": "bolaVa"
       },
       {
         "pla": "no_arriba",
@@ -169,38 +174,23 @@
         "narra": "noArriba"
       },
       {
-        "pla": "ull_porter",
-        "dur": 0.35,
-        "narra": ""
-      },
-      {
-        "pla": "insert_bota",
+        "pla": "porter_cara",
         "dur": 0.55,
         "narra": ""
       },
       {
-        "pla": "sorpresa",
-        "dur": 0.5,
-        "narra": ""
-      },
-      {
-        "pla": "cel",
-        "dur": 0.8,
-        "narra": "bolaVa"
-      },
-      {
         "pla": "porter",
-        "dur": 0.9,
+        "dur": 1.2,
         "narra": "porterResp"
       },
       {
         "pla": "xarxa",
-        "dur": 1.1,
+        "dur": 1.0,
         "narra": ""
       },
       {
         "pla": "resultat",
-        "dur": 1.3,
+        "dur": 1.2,
         "narra": "final"
       }
     ]

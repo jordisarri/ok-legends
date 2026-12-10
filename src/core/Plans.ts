@@ -8,7 +8,7 @@ import { rng, state, tune } from './rt';
 
 /** Tipus de pla que sap dibuixar el visor superior. */
 export type TipusPla =
-  | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'bloca' | 'insert_bota' | 'sorpresa' | 'cel' | 'porter_cara' | 'porter' | 'xarxa' | 'cama' | 'ull_porter'   // xut (xarxa: només si és gol, la pilota entra a la xarxa en primer pla; cama: contrapicat de la cama que arma el xut; ull_porter: primer pla dels ulls del porter, només si hi ha porter)
+  | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'bloca' | 'insert_bota' | 'sorpresa' | 'cel' | 'porter_cara' | 'porter' | 'xarxa' | 'cama' | 'ull_porter' | 'carrega'   // xut (carrega: només als especials, primer pla de la pala que carrega energia just abans del cop; (xarxa: només si és gol, la pilota entra a la xarxa en primer pla; cama: contrapicat de la cama que arma el xut; ull_porter: primer pla dels ulls del porter, només si hi ha porter)
   | 'busca' | 'passa' | 'cel_passada' | 'camp' | 'vol'                // passada (camp = vista de dalt amb la graderia inclinada)
   | 'pilota_busca' | 'pilota_disputa'                                // pilota solta o passada rival en vol
   | 'avanca' | 'troba' | 'estrelles' | 'jugada'                     // regat
