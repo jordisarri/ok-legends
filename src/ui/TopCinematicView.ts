@@ -21,6 +21,7 @@ import { jugadorsPista, dist } from '../core/MatchEngine';
 import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
 import { PanelSlot } from './PanelSlot';
+import { decoraCansament, franjaTecnica } from './EscenesGuio';
 import { Juice } from './Juice';
 import { spriteJugador, spriteBola, spriteArbitre, TEX } from './VectorArt';
 import { so } from './Sfx';
@@ -385,6 +386,7 @@ export class TopCinematicView {
   // ---------------------------------------------------------------- cinemàtiques per beats
   private cine(c: any): void {
     if (c.kind === 'goal') return this.cineGol(c);
+    if (c.kind === 'guio') return this.cineGuio(c);   // esdeveniments de guió (ui/EscenesGuio.ts)
     if (c.kind === 'banner' || c.kind === 'bully') return this.cineBanner(c);
     this.dir = c.d.att.team === 0 ? 1 : -1;
     const b = Math.min(c.nBeats - 1, c.beat), pl = beatPla(c.kind, b, finalAuto(c), c.d), p = Math.min(1, c.bt / (pl.auto ? pl.dur : tune.beat_s));
@@ -1536,6 +1538,32 @@ export class TopCinematicView {
     vinyeta(gF, o, 0.35);
     S.text('gol2', T.res.goal, W / 2, 112, 34, COL.groc, { z: 4000, s: rebot(seg(p, 0, 0.25)) * (1 + 0.06 * Math.sin(t * 12)) });
     S.text('eq2', state.teams[c.team].name.toUpperCase().slice(0, 18), W / 2, 150, 10, COL.blanc, { z: 4000 });
+  }
+
+  /** Clau de la textura de la cara expressiva d'un jugador (o null si no n'hi ha), per als retrats de ui/EscenesGuio.ts. */
+  claCara(jug: any, expr: string): string | null { return texturaExpressio(this.scene, this.nomExpressio(jug, expr), this.kit(jug)); }
+  /** Tall d'un esdeveniment de guió: cansament (cara d'esforç i després de pànic, amb suor i respiració), xoc de rivals (dues cares) o tècnica desbloquejada (cara decidida i franja amb el nom). */
+  private cineGuio(c: any): void {
+    if (c.tipus === 'xoc') return this.cineXoc(c);
+    const p = Math.min(1, c.t / c.dur), jug = c.jug, cans = c.tipus === 'cansament', lado = cans ? 1 : -1, e = ease(p);
+    this.bandaCara(jug, p, this.colorEquip(jug, PAL.caraXutador), 'idle', 1.7, -38.9, cans ? (p < 0.5 ? 'esforc' : 'panic') : 'decidida', { lado, entrada: cans ? 'whip' : 'contrast' });
+    if (cans) decoraCansament(this.S, 180 - 26 * lado - 12 * lado * e, 177, p, c.t); else franjaTecnica(this.S, c, p);
+  }
+  /** Xoc de rivals: pantalla partida en diagonal amb els colors dels dos equips i les dues cares enfrontades; la que parla és la més gran. */
+  private cineXoc(c: any): void {
+    const S = this.S, o = S.ox, g = S.gBack, gF = S.gFront, t = c.t, qui = [c.jug, c.rival], cols = [this.colorEquip(c.jug, 0x1a4fc4), this.colorEquip(c.rival, 0xc4141c)], e = ease(seg(t, 0, 0.3));
+    S.fons('color', { color: 0x050818 });
+    g.fillStyle(cols[0], 1); g.fillTriangle(o - 40, -40, o + 215, -40, o + 145, TOP_H + 40); g.fillTriangle(o - 40, -40, o + 145, TOP_H + 40, o - 40, TOP_H + 40);
+    g.fillStyle(cols[1], 1); g.fillTriangle(o + 215, -40, o + W + 40, -40, o + W + 40, TOP_H + 40); g.fillTriangle(o + 215, -40, o + W + 40, TOP_H + 40, o + 145, TOP_H + 40);
+    for (let i = 0; i < 2; i++) {
+      liniesRadials(g, o, i ? 262 : 98, 176, t, { n: 22, r0: 80, r1: 420, col: tint(cols[i], 0.4), a: 0.45, gruix: 0.05, seed: i + 1 });
+      const kx = this.claCara(qui[i], 'decidida'), parla = i === c.linia;
+      if (kx) S.sprite('xocb' + i, kx, undefined, (i ? 262 : 98) + (i ? 1 : -1) * (1 - e) * 80, 176, { ox: 0.5, oy: 0.5, s: 0.41 * (parla ? 1.08 : 0.92) * lerp(0.9, 1, e), z: 49 }).setTint(tint(cols[i], -0.55));   // silueta fosca a sota: les zones semitransparents de la cara no deixen veure les línies del fons
+      if (kx) S.sprite('xoc' + i, kx, undefined, (i ? 262 : 98) + (i ? 1 : -1) * (1 - e) * 80, 176, { ox: 0.5, oy: 0.5, s: 0.41 * (parla ? 1.08 : 0.92) * lerp(0.9, 1, e), z: parla ? 55 : 50, alpha: parla ? 1 : 0.62 });
+    }
+    gF.lineStyle(7, 0xffffff, 1); gF.lineBetween(o + 215, -40, o + 145, TOP_H + 40);
+    vinyeta(gF, o, 0.4);
+    if (t < 0.1) this.flaix(0.5 * (1 - t / 0.1));
   }
 
   private cineBanner(c: any): void {

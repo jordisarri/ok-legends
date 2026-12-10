@@ -5,6 +5,7 @@ import { nouPartit, donaBola, comprovaDuel, porterDe, aplicaEspecial } from '../
 import { menuActual, botonsMenu } from '../../src/core/MenuModels';
 import { plansXut } from '../../src/core/Plans';
 import { ACT } from '../../src/data/accions';
+import './sense-guio';
 
 const nou = (): void => { setSeed(1); nouPartit(); };
 function davantPorter(y: number) {

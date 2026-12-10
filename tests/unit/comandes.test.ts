@@ -84,5 +84,6 @@ describe('comandes', () => {
 
 import { ACT } from '../../src/data/accions';
 import { potUsar } from '../../src/core/MenuModels';
+import './sense-guio';
 function ACT_OK(d: any, id: string): boolean { return !!ACT[id] && potUsar(d.att, id); }
 void porterDe;

@@ -6,6 +6,7 @@ import { POOL_DEF, POOL_PORTER, probBloqueigXut, probExit } from './DuelResolver
 import { jugadorsPista, companysEleccio, rivalProper, rivalTallaPassada, porterDe, companyRemat, companyProper, parellaCombo } from './consultes';
 import { iniciaDuel, atacantDecideix, defensorDecideix, blocadorDecideix, resolPilota } from './MatchEngine';
 import { ACT } from '../data/accions';
+import { tecnicaBloquejada } from './EsdevenimentsGuio';
 import { FORM_ORDER } from '../data/equips';
 import { T } from '../i18n/ca';
 
@@ -35,7 +36,7 @@ export function teclaMenu(i: number) { const m = menuActual(); if (!m || state.i
 
 // ---------------------------------------------------------------- constructors de menús
 /** Una acció es pot fer si és bàsica (sempre) o, si és una tècnica especial, si hi ha tota l'energia. */
-export const potUsar = (p: Jugador, id: string) => !ACT[id].sig || p.stamina >= ACT[id].cost;
+export const potUsar = (p: Jugador, id: string) => !ACT[id].sig || (p.stamina >= ACT[id].cost && !tecnicaBloquejada(id));   // o és bloquejada pel guió (core/EsdevenimentsGuio.ts)
 /** Text del cost d'una acció: «Energia 90», o «Energia: sense cost» si és gratuïta (Marcar). */
 export const costTxt = (cost: number): string => cost > 0 ? `${T.energy} ${cost}` : `${T.energy}: ${T.energiaGratis}`;
 /**

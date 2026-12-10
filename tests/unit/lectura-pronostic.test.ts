@@ -7,6 +7,7 @@ import { probExit, valorsDuel, POOL_DEF, POOL_PORTER } from '../../src/core/Duel
 import { preveuDefensaIA } from '../../src/core/TacticsAI';
 import { menuActual, botonsMenu, pronosticAccio, triaCompany, menuTipusPassada } from '../../src/core/MenuModels';
 import { ACT } from '../../src/data/accions';
+import './sense-guio';
 
 function duel(llavor = 1) {
   nouPartit(); setSeed(llavor);
