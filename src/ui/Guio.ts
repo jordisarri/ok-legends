@@ -3,51 +3,99 @@
 // i la frase la mostra Narrator lletra a lletra. Frases d'exemple: «el jugador va a per la pilota»,
 // «finalment no hi arriba», «la recull el jugador X», «deixa enrere el defensor», «fa un xut de pala»,
 // «el porter rebutja la pilota amb les guardes», «la pilota toca el pal».
+// Les frases d'atac, regat, passada, xut, aturada, etc. surten de ui/Frases.ts (T.comentari): variants sense repetir
+// la darrera i segons l'estat del partit (marcador, temps, energia, esperit, ratxa, tècnica especial).
 import { T } from '../i18n/ca';
 import { ACT } from '../data/accions';
 import { state } from '../core/rt';
 import type { Duel } from '../core/types';
 import type { ClauNarra } from '../core/Plans';
+import type { Emocio } from './VectorArt';
+import { fraseEmo, contextJugada, comptaJugada, type Ctx } from './Frases';
 
 /** «fa un xut de pala», «fa una passada a la tanca»... (el verb és a data/accions.ts). */
 export function verbAccio(id: string): string { return ACT[id].verb; }
 const RESPOSTA_PORTER: Record<string, string> = { k_bloca: 'un rebuig', k_desvia: 'una desviació', k_gran: 'fer-se gran' };
 const respostaPorter = (id: string): string => RESPOSTA_PORTER[ACT[id].base || id] || ACT[id].name.toLowerCase();
 
-/** Una frase per beat de la jugada `d` (la longitud coincideix amb nombreBeats(d)). */
-export function guio(d: Duel): string[] {
+/** Una frase per beat de la jugada `d` (la longitud coincideix amb nombreBeats(d)). Es calcula un cop per jugada i es recorda. */
+export function guio(d: Duel): string[] { return resol(d).fr; }
+/** L'expressió del locutor de cada beat (indefinida = la decideix el Narrator pel context). */
+export function guioEmocions(d: Duel): (Emocio | undefined)[] { return resol(d).emo; }
+
+interface Res { sig: string; plans: unknown; fr: string[]; emo: (Emocio | undefined)[] }
+const memo = new WeakMap<object, Res>();
+function resol(d: Duel): Res {
+  const sig = [d.res, d.win, d.foul, d.card, d.parada, d.desvia, d.pal, d.after, d.opcio, d.pas, d.sacada, d.bully, d.reflexos, d.blocat, d.guanyador && d.guanyador.name].join('|');
+  const m = memo.get(d);
+  if (m && m.sig === sig && m.plans === d.plans) return m;
+  const emo = new Map<string, Emocio>(), fr = frases(d, emo), r = { sig, plans: d.plans, fr, emo: fr.map(f => emo.get(f)) };
+  memo.set(d, r); return r;
+}
+
+function frases(d: Duel, emo: Map<string, Emocio>): string[] {
   if (d.sacada) { // sacada de centre: xiulet (un clic), passada enrere i el company que la rep
     const S = T.sacada, eq = state.teams[d.att.team].name, m = d.target.name;
     return [S.xiulet(d.motiu, eq), S.enrere(d.att.name, m), S.controla(m)];
   }
+  const ea = d.att.team ?? 0, ed = d.def ? d.def.team : 1 - ea;
+  const cA = contextJugada(d, ea), cD = contextJugada(d, ed);
+  /** Frase de la situació `clau`; `c` és el context de l'equip protagonista i `x` el completa. */
+  const F = (clau: string, c: Ctx, x: Ctx = {}): string => { const r = fraseEmo(clau, { ...c, ...x }); if (r.text && r.emo) emo.set(r.text, r.emo); return r.text; };
   if (d.kind === 'pilota' && d.plans) { // duel per la pilota solta: va, disputa i resultat
-    const G = T.guio, w = d.guanyador ? d.guanyador.name : d.att.name, f: Record<string, string> = { pilotaBusca: G.pilotaBusca(d.att.name, d.def.name), pilotaDisputa: G.pilotaDisputa(d.att.name, d.opcio), final: G.pilotaFinal(w, d.opcio, !!d.pas) };
-    return d.plans.map((q: { narra: ClauNarra }) => f[q.narra] ?? '');
+    const w = d.guanyador ? d.guanyador.name : d.att.name, ew = d.guanyador ? d.guanyador.team : ea, cW = contextJugada(d, ew);
+    const f: Record<string, () => string> = {
+      pilotaBusca: () => F('pilotaBusca', cA, { a: d.att.name, d: d.def.name }),
+      pilotaDisputa: () => F(d.opcio === 'intercepta' ? 'pilotaDisputaIntercepta' : d.opcio === 'arriba' ? 'pilotaDisputaArriba' : 'pilotaDisputaEstic', cA, { a: d.att.name }),
+      final: () => F(d.opcio === 'intercepta' && d.pas ? 'pilotaFinalIntercepta' : 'pilotaFinal', cW, { w }),
+    };
+    const r = d.plans.map((q: { narra: ClauNarra }) => f[q.narra]?.() ?? '');
+    comptaJugada(ew, true); return r;
   }
-  const G = T.guio, falta = (x: string, y: string) => G.falta(x, y) + (d.card ? ' ' + T.cartes[d.card as 'blue' | 'red'] : ''), a = d.att.name, def = d.def ? d.def.name : '', tg = d.target ? d.target.name : '', k = ACT[d.atkAct].kind;
-  const arbit = d.foul ? (d.after === 'penal' ? G.arbPenal() : d.after === 'free' ? G.arbLliure() : G.arbFalta()) : '';   // frase del pla de l'àrbitre (només hi és si hi ha falta)
-  const defensa = d.defAct ? (({ d_entrada: G.defensaEntrada, d_bloqueig: G.defensaBloqueig, d_marcatge: G.defensaMarcatge } as Record<string, (n: string) => string>)[ACT[d.defAct]?.base || d.defAct] ?? G.defensaMarcatge)(def || 'El defensa') : '';   // una acció de defensa sense frase pròpia usa la del marcatge: el pla mai queda mut
+  const a = d.att.name, def = d.def ? d.def.name : '', tg = d.target ? d.target.name : '', k = ACT[d.atkAct].kind, defN = def || 'el defensa';
+  const falta = () => F('falta', cD, { d: defN }) + (d.card ? ' ' + T.cartes[d.card as 'blue' | 'red'] : '');
+  const arbit = () => d.foul ? F(d.after === 'penal' ? 'arbPenal' : d.after === 'free' ? 'arbLliure' : 'arbFalta', cD) : '';   // frase del pla de l'àrbitre (només hi és si hi ha falta)
+  const defensa = () => d.defAct ? F(({ d_entrada: 'defensaEntrada', d_bloqueig: 'defensaBloqueig', d_marcatge: 'defensaMarcatge' } as Record<string, string>)[ACT[d.defAct]?.base || d.defAct] ?? 'defensaMarcatge', cD, { d: def || 'El defensa' }) : '';   // una acció de defensa sense frase pròpia usa la del marcatge: el pla mai queda mut
+  const passa = () => F(d.atkAct === 'p_rasa' ? 'passaRasa' : d.atkAct === 'passada_forcada' ? 'passaForcada' : 'passa', cA, { acc: verbAccio(d.atkAct), d: defN });
+  const fa = () => F('fa', cA, { acc: verbAccio(d.atkAct) });
   if (d.plans && k !== 'shot') { // regat i passada per plans: una frase (o cap) per pla
-    const ok = !d.foul && (d.win || !d.def), wall = !!ACT[d.atkAct].wall, fin = wall && !d.foul ? (ok ? G.paretOk(a, tg, def || 'el defensa') : G.paretKo(def)) : k === 'pass' ? (ok ? G.recull(tg) : d.foul ? falta(a, def) : G.talla(def)) : (d.foul ? falta(a, def) : d.res === 'embolicada' ? G.embolica(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def));
-    const frases: Record<string, string> = { mira: G.mira(a, tg), passa: G.passa(a, verbAccio(d.atkAct)), vaPer: ok ? G.vaPer(tg) : G.noArriba(tg), avanca: G.avanca(a), troba: G.troba(def || 'el defensa'), fa: G.fa(a, verbAccio(d.atkAct)), defensa, arbitre: arbit, final: fin };
-    return d.plans.map((q: { narra: ClauNarra }) => frases[q.narra] ?? '');
+    const ok = !d.foul && (d.win || !d.def), wall = !!ACT[d.atkAct].wall;
+    const fin = () => wall && !d.foul ? (ok ? F('paretOk', cA, { t: tg, d: defN }) : F('paretKo', cD, { d: defN }))
+      : k === 'pass' ? (ok ? F('recull', cA, { t: tg }) : d.foul ? falta() : F('talla', cD, { d: defN }))
+      : (d.foul ? falta() : d.res === 'embolicada' ? F('embolica', cA, { d: defN }) : d.win ? F('deixa', cA, { d: defN }) : F('roba', cD, { d: defN }));
+    const f: Record<string, () => string> = {
+      mira: () => F('mira', cA, { t: tg }), passa, vaPer: () => ok ? F('vaPer', cA, { t: tg }) : F('noArriba', cA, { t: tg }), avanca: () => F('avanca', cA),
+      troba: () => F('troba', cD, { d: defN }), fa, defensa, arbitre: arbit, final: fin,
+    };
+    const r = d.plans.map((q: { narra: ClauNarra }) => f[q.narra]?.() ?? '');
+    comptaJugada(ea, !!(d.win && !d.foul)); return r;
   }
-  if (k === 'dribble') return [G.avanca(a), G.troba(def || 'el defensa'), G.fa(a, verbAccio(d.atkAct)), d.foul ? falta(a, def) : d.res === 'embolicada' ? G.embolica(a, def) : d.win ? G.deixa(a, def || 'el defensa') : G.roba(a, def)];
+  if (k === 'dribble') {
+    const r = [F('avanca', cA), F('troba', cD, { d: defN }), fa(), d.foul ? falta() : d.res === 'embolicada' ? F('embolica', cA, { d: defN }) : d.win ? F('deixa', cA, { d: defN }) : F('roba', cD, { d: defN })];
+    comptaJugada(ea, !!(d.win && !d.foul)); return r;
+  }
   if (k === 'pass') {
     const ok = !d.foul && (d.win || !d.def);
-    return [G.mira(a, tg), G.passa(a, verbAccio(d.atkAct)), ok ? G.vaPer(tg) : G.noArriba(tg), ok ? G.recull(tg) : d.foul ? falta(a, def) : G.talla(def)];
+    const r = [F('mira', cA, { t: tg }), passa(), ok ? F('vaPer', cA, { t: tg }) : F('noArriba', cA, { t: tg }), ok ? F('recull', cA, { t: tg }) : d.foul ? falta() : F('talla', cD, { d: defN })];
+    comptaJugada(ea, ok); return r;
   }
-  const p = d.def ? d.def.name : 'El porter';
+  const p = d.def ? d.def.name : 'El porter', bl = d.blocador ? d.blocador.name : '', cP: Ctx = { p };
   // aturada i rebot: amb el braç o amb la cama (d.parada, decidit pel nucli); fora: la pilota rebota a la tanca i segueix viva
-  const ref = d.reflexos ? G.reflexos() : '';                                           // a boca de canó: aturada de reflexos
-  const save = ref + (d.parada === 'cos' ? G.saveCos(p) : d.parada === 'estic' ? G.saveEstic(p) : d.parada === 'braç' ? G.saveBrac(p) : d.parada === 'cama' ? G.saveCama(p) : G.save(p));
-  const rebot = ref + (d.desvia === 'darrere' ? G.desviaDarrere(p) : d.desvia === 'banda' ? G.desviaBanda(p)
-    : d.parada === 'estic' ? G.reboundEstic(p) : d.parada === 'braç' ? G.reboundBrac(p) : d.parada === 'cama' ? G.reboundCama(p) : G.rebound(p));
-  const bl = d.blocador ? d.blocador.name : '';
-  const final = d.res === 'blocat' ? (d.blocat === 'queda' ? G.blocaQueda(bl) : G.blocaDesvia(bl)) : d.res === 'fora' ? G.foraViva() : d.res === 'goal' ? G.gol(a) : d.res === 'anul' ? G.anul() : d.res === 'save' ? (d.bully ? G.saveBully(p) : save) : d.pal ? G.pal() : rebot;
+  const ref = () => d.reflexos ? F('reflexos', cD, cP) : '';                            // a boca de canó: aturada de reflexos
+  const save = () => ref() + (d.parada === 'cos' ? F('saveCos', cD, cP) : d.parada === 'estic' ? F('saveEstic', cD, cP) : d.parada === 'braç' ? F('saveBrac', cD, cP) : d.parada === 'cama' ? F('saveCama', cD, cP) : F('save', cD, cP));
+  const rebot = () => ref() + (d.desvia === 'darrere' ? F('desviaDarrere', cD, cP) : d.desvia === 'banda' ? F('desviaBanda', cD, cP)
+    : d.parada === 'estic' ? F('reboundEstic', cD, cP) : d.parada === 'braç' ? F('reboundBrac', cD, cP) : d.parada === 'cama' ? F('reboundCama', cD, cP) : F('rebound', cD, cP));
+  const final = () => d.res === 'blocat' ? (d.blocat === 'queda' ? F('blocaQueda', cD, { b: bl }) : F('blocaDesvia', cD, { b: bl })) : d.res === 'fora' ? F('fora', cA) : d.res === 'goal' ? F('gol', cA)
+    : d.res === 'anul' ? F('anul', cA) : d.res === 'save' ? (d.bully ? F('saveBully', cD, cP) : save()) : d.pal ? F('pal', cA) : rebot();
+  const respon = () => F('porterResp', cD, { p, acc: d.defAct ? respostaPorter(d.defAct) : 'una sortida' });
+  const xut = () => d.primera && !ACT[d.atkAct].sig ? F('rematPrimera', cA) : cA.tec ? F('xutEspecial', cA) : F('xutNormal', cA, { acc: verbAccio(d.atkAct) });
+  let r: string[];
   if (d.plans) { // xut per plans: una frase (o cap) per pla, segons la clau de data/plans.json
-    const frases: Record<string, string> = { crit: G.crit(a), fa: d.primera && !ACT[d.atkAct].sig ? G.rematPrimera(a) : G.fa(a, verbAccio(d.atkAct)), bolaVa: G.bolaVa(), porterResp: G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), porterEspera: G.porterEspera(p), bloca: G.blocaVa(bl), noArriba: d.noArriba ? G.noArribaDef(d.noArriba.name) : '', arbitre: arbit, final };
-    return d.plans.map((q: { narra: ClauNarra }) => frases[q.narra] ?? '');
-  }
-  return [G.enfila(a), G.fa(a, verbAccio(d.atkAct)), G.bolaVa(), G.porterResp(p, d.defAct ? respostaPorter(d.defAct) : 'una sortida'), final];
+    const f: Record<string, () => string> = {
+      crit: () => F('crit', cA), fa: xut, bolaVa: () => F('bolaVa', cA), porterResp: respon, porterEspera: () => F('porterEspera', cD, cP), bloca: () => F('blocaVa', cD, { b: bl }),
+      noArriba: () => d.noArriba ? F('noArribaDef', cD, { n: d.noArriba.name }) : '', arbitre: arbit, final,
+    };
+    r = d.plans.map((q: { narra: ClauNarra }) => f[q.narra]?.() ?? '');
+  } else r = [F('enfila', cA), xut(), F('bolaVa', cA), respon(), final()];
+  comptaJugada(ea, d.res === 'goal'); return r;
 }

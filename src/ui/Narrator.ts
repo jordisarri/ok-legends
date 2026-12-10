@@ -9,7 +9,8 @@ import { T } from '../i18n/ca';
 import { spriteNarrador, spriteArbitre, TEX, type Emocio } from './VectorArt';
 import { ACT } from '../data/accions';
 import { so } from './Sfx';
-import { guio } from './Guio';
+import { guio, guioEmocions } from './Guio';
+import { frase as fraseCom, contextJugada } from './Frases';
 import { beatPla, finalAuto } from '../core/Beats';
 import { TSUBASA } from '../look';
 
@@ -36,7 +37,8 @@ export class Narrator {
   /** Frase del beat actual de la jugada (o del gol / bàner). */
   private frase(c: any): string {
     if (c.d) { const g = guio(c.d); return g[Math.min(g.length - 1, c.beat)]; }
-    if (c.kind === 'goal') return T.narra.gol(c.scorer ? c.scorer.name : '', state.teams[c.team].name);
+    if (c.kind === 'goal') return c.frase ??= fraseCom('golMarcador', { ...contextJugada({ att: c.scorer }, c.team), a: c.scorer ? c.scorer.name : '' });   // una sola vegada per gol: el marcador ja és el nou
+    if (c.clau === 'descans' || c.clau === 'final') return c.frase ??= fraseCom(c.clau, contextJugada({ att: state.teams[0].players[0] }, 0));
     const x = T.banner[c.clau].s; return typeof x === 'function' ? x(state.score[0], state.score[1], state.teams[0].name, state.teams[1].name) : x;
   }
 
@@ -49,6 +51,8 @@ export class Narrator {
     if (c.kind === 'goal') return 'euforic';
     if (c.clau === 'penal' || c.clau === 'lliure' || state.golden || (state.mode !== 'PATINATGE' && state.clock <= 10)) return 'tens';
     if (!d) return 'neutre';
+    const eb = guioEmocions(d)[Math.min(c.beat, c.nBeats - 1)];   // l'expressió que porta la frase del guió (sorpresa, tensió, eufòria)
+    if (eb) return eb;
     if (ultim && (d.res === 'goal' || d.res === 'save')) return 'euforic';
     if (d.penal || d.free || d.especialTipus) return 'tens';
     const A = ACT[d.atkAct];

@@ -36,7 +36,7 @@ describe('plans del xut', () => {
     expect(frases).toHaveLength(d.plans.length); expect(nombreBeats(d)).toBe(d.plans.length);
     const ip = d.plans.findIndex((q: any) => q.pla === 'porter');
     expect(frases[0]).toContain('Arnau'); expect(frases[1]).toBe(''); expect(frases[2]).toBe(''); expect(frases[ip]).toContain('Adam');   // porter: «Adam respon…»
-    expect(frases[frases.length - 1]).toContain('GOOOL');
+    expect(frases[frases.length - 1]).toMatch(/gol|clava|míssil/i);
     expect(state.teams).toBeDefined();
   });
 });
