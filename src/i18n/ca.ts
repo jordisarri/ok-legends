@@ -33,6 +33,8 @@ export const T: any = {
   formations: { QUADRAT_2_2: 'Quadrat 2-2', ROMBE_1_2_1: 'Rombe 1-2-1', PRESSIO_ALTA: 'Pressió alta', CONTRAATAC: 'Contraatac' },
   roles: { PORTER: 'Porter', TANCA: 'Tanca', ALA_DRET: 'Ala dret', ALA_ESQUERRE: 'Ala esquerre', PIVOT: 'Pivot' },
   // text del resultat de cada jugada (clau que dona el nucli: clauResultat)
+  // Paret tàctica (ui/PlansParet.ts): la vinyeta partida amb els dos bustos creuant ordres. Un parell de paraules cadascú, sense exclamacions.
+  paret: { portador: ['Paret amb tu', 'Un i un', 'Em la tornes'], company: ['Primer toc', 'Ja la tinc', 'Va, corre'] },
   res: {
     dribbleWin: 'REGAT SUPERAT!', dribbleLose: 'HA PERDUT LA BOLA!',
     passWin: 'PASSADA COMPLETADA!', passLose: 'PASSADA INTERCEPTADA!',

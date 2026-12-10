@@ -9,6 +9,7 @@ import { rng, state, tune } from './rt';
 /** Tipus de pla que sap dibuixar el visor superior. */
 export type TipusPla =
   | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'bloca' | 'insert_bota' | 'sorpresa' | 'cel' | 'porter_cara' | 'porter' | 'xarxa' | 'cama' | 'ull_porter' | 'carrega'   // xut (carrega: només als especials, primer pla de la pala que carrega energia just abans del cop; (xarxa: només si és gol, la pilota entra a la xarxa en primer pla; cama: contrapicat de la cama que arma el xut; ull_porter: primer pla dels ulls del porter, només si hi ha porter)
+  | 'paret_ordres' | 'paret_passa' | 'paret_rep' | 'paret_esprint'   // paret tàctica (ui/PlansParet.ts): ordres, primera passada, retorn del company, esprint
   | 'busca' | 'passa' | 'cel_passada' | 'camp' | 'vol'                // passada (camp = vista de dalt amb la graderia inclinada)
   | 'pilota_busca' | 'pilota_disputa'                                // pilota solta o passada rival en vol
   | 'avanca' | 'troba' | 'estrelles' | 'jugada'                     // regat
@@ -66,7 +67,15 @@ export function plansXut(d: Duel): Pla[] {
   return escala(llista);
 }
 /** Plans d'una passada: busca el company, passa, (el defensor que respon,) el cel, el vol (on el defensor pot tallar) i el resultat. */
-export function plansPassada(d: Duel): Pla[] { return escala(filtra(dades.passada as Pla[], d)); }
+export function plansPassada(d: Duel): Pla[] { return ACT[d.atkAct]?.wall ? plansParet(d) : escala(filtra(dades.passada as Pla[], d)); }
+/**
+ * Plans de la paret tàctica: si surt bé, ordres creuades → primera passada → el company la torna → esprint sense pilota → recepció a l'espai (la
+ * llarga només el primer cop de la partida i la curta després); si el defensor la talla (o hi ha falta), una resolució curta: ordres, defensor, vol i resultat.
+ */
+export function plansParet(d: Duel): Pla[] {
+  const ok = !d.foul && (d.win || !d.def);
+  return escala(filtra((ok ? (primerCop(d) ? dades.paret.especial : dades.paret.especial_curt) : dades.paret.ko) as Pla[], d));
+}
 /** Plans d'un regat: avança, es troba el defensor, (la seva resposta,) (estrelles si és especial,) la jugada i el resultat. */
 export function plansRegat(d: Duel): Pla[] { return escala(filtra((xutEspecial(d) ? (primerCop(d) ? dades.regat.especial : dades.regat.especial_curt) : dades.regat.normal) as Pla[], d)); }
 

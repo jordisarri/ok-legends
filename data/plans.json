@@ -227,6 +227,84 @@
       "narra": "final"
     }
   ],
+  "paret": {
+    "especial": [
+      {
+        "pla": "paret_ordres",
+        "dur": 1.9,
+        "narra": "mira"
+      },
+      {
+        "pla": "paret_passa",
+        "dur": 1.2,
+        "narra": "passa"
+      },
+      {
+        "pla": "paret_rep",
+        "dur": 1.3,
+        "narra": "vaPer"
+      },
+      {
+        "pla": "paret_esprint",
+        "dur": 1.8,
+        "narra": ""
+      },
+      {
+        "pla": "resultat",
+        "dur": 1.5,
+        "narra": "final"
+      }
+    ],
+    "especial_curt": [
+      {
+        "pla": "paret_ordres",
+        "dur": 1.1,
+        "narra": "mira"
+      },
+      {
+        "pla": "paret_passa",
+        "dur": 0.7,
+        "narra": "passa"
+      },
+      {
+        "pla": "paret_rep",
+        "dur": 0.8,
+        "narra": "vaPer"
+      },
+      {
+        "pla": "paret_esprint",
+        "dur": 1.1,
+        "narra": ""
+      },
+      {
+        "pla": "resultat",
+        "dur": 1.1,
+        "narra": "final"
+      }
+    ],
+    "ko": [
+      {
+        "pla": "paret_ordres",
+        "dur": 1.1,
+        "narra": "mira"
+      },
+      {
+        "pla": "defensor",
+        "dur": 0.7,
+        "narra": "defensa"
+      },
+      {
+        "pla": "vol",
+        "dur": 0.6,
+        "narra": "vaPer"
+      },
+      {
+        "pla": "resultat",
+        "dur": 0.8,
+        "narra": "final"
+      }
+    ]
+  },
   "regat": {
     "normal": [
       {
