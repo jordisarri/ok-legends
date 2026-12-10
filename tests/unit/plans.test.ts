@@ -157,3 +157,21 @@ describe('robustesa dels plans', () => {
     }
   });
 });
+
+describe('plans de la paret tàctica', () => {
+  const paret = (res: any = {}): any => passada({ atkAct: 'paret', win: true, ...res });
+  it('si surt bé: ordres, primera passada, retorn, esprint i recepció (llarga el primer cop, curta després)', () => {
+    setSeed(1); nouPartit(); const llarga = plansPassada(paret()), curta = plansPassada(paret());
+    expect(llarga.map(q => q.pla)).toEqual(['paret_ordres', 'paret_passa', 'paret_rep', 'paret_esprint', 'resultat']);
+    expect(duradaTotal(llarga)).toBeGreaterThanOrEqual(6); expect(duradaTotal(llarga)).toBeLessThanOrEqual(8);
+    expect(curta.map(q => q.pla)).toEqual(llarga.map(q => q.pla)); expect(duradaTotal(curta)).toBeLessThan(duradaTotal(llarga));
+  });
+  it('si el defensor la talla, la resolució és curta: ordres, defensor, vol i resultat', () => {
+    setSeed(1); nouPartit(); const g = plansPassada(paret({ win: false, defAct: 'd_entrada' }));
+    expect(g.map(q => q.pla)).toEqual(['paret_ordres', 'defensor', 'vol', 'resultat']); expect(duradaTotal(g)).toBeLessThan(4);
+  });
+  it('el narrador té una frase (o cap) per pla i la darrera és la de la paret', () => {
+    setSeed(1); nouPartit(); const d = paret(); d.plans = plansPassada(d);
+    const f = guio(d); expect(f).toHaveLength(d.plans.length); expect(f[0]).toContain('Biel'); expect(f[f.length - 1].length).toBeGreaterThan(0);
+  });
+});

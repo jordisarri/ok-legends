@@ -12,6 +12,7 @@ import { spriteBola, spriteArbitre, TEX } from './VectorArt';
 import { puntaEstic } from './Sprites';
 import type { PanelSlot } from './PanelSlot';
 import type { Juice } from './Juice';
+import { plaParet } from './PlansParet';
 import { CamManual, CX, CY, TAU, angEntre, banda, clar, cop, entra3, fin, fosc, lerp, liniesConc, omple, poli, sua, surt3, escombra } from './CamPassada';
 
 /** El que els plans necessiten de TopCinematicView (que és qui té els sprites, les poses i el fons de pista). */
@@ -87,7 +88,8 @@ function tira(ctx: CtxPas, y0: number, y1: number, inclina: number): void {
 export function plaPassada(ctx: CtxPas, c: any, nom: string, p: number): void {
   if (nom === 'insert_bota') return insertPas(ctx, c, p);
   if (nom === 'vol') return volPas(ctx, c, p);
-  if (nom === 'resultat') { const G = geo(c); return G.foul ? faltaPas(ctx, c, p) : G.A.wall && G.d.def ? (G.ok ? paretPas(ctx, c, p) : tallaPas(ctx, c, p)) : G.ok ? recullPas(ctx, c, p) : tallaPas(ctx, c, p); }
+  if (nom.startsWith('paret_')) return plaParet(ctx, c, nom, p);   // paret tàctica: ordres, primera passada, retorn del company i esprint (ui/PlansParet.ts)
+  if (nom === 'resultat') { const G = geo(c); return G.foul ? faltaPas(ctx, c, p) : G.A.wall && G.d.def ? (G.ok ? plaParet(ctx, c, nom, p) : tallaPas(ctx, c, p)) : G.ok ? recullPas(ctx, c, p) : tallaPas(ctx, c, p); }
   return passaPas(ctx, c, p);
 }
 
@@ -195,24 +197,6 @@ function recullPas(ctx: CtxPas, c: any, p: number): void {
     golpe(ctx, c, 'recull', imp.x, imp.y, 0.7);
     const k = fin(p, 0.3, 0.55); if (k < 1) { g.lineStyle(Math.max(1, 5 * (1 - k)), 0xffffff, 1 - k); g.strokeCircle(ox + imp.x, imp.y, 14 + 60 * surt3(k)); }
   }
-}
-
-/** Resultat de la paret que surt bé: el portador recupera la pilota de rebot i arrenca en diagonal; el defensor, girat, es queda enrere i cau. Càmera que l'acompanya amb un gir. */
-function paretPas(ctx: CtxPas, c: any, p: number): void {
-  const G = geo(c), S = ctx.S, g = S.gBack, gF = S.gFront, ox = S.ox, m = ctx.dir, t = state.t, e = sua(p), def = G.d.def;
-  const cam = new CamManual(m).set(lerp(150, 250, e), 244, lerp(0.95, 1.2, e), lerp(-6, 6, e));
-  const col = fonsEquip(ctx, G.att, aS(m, -14));
-  const X = lerp(90, 330, surt3(fin(p, 0.05, 1))), Y = lerp(344, 322, e), pa = ctx.cadencia(), tp = punta(pa, X, Y, 4.4, 1), qd = cam.p(150, 300);
-  liniesDirigides(g, ox, { ang: aS(m, -14), t, n: 26, vel: 1800, llarg: 220, cols: COLS_FOC, alpha: 0.65, gruix: 3, sem: 15 });
-  // el defensor, a terra i petit, al fons de l'altra banda de la diagonal; un anell marca on l'ha deixat
-  spr(ctx, cam, 'def', def, p < 0.2 ? 'defensa' : 'cau', 150, 292, p < 0.2 ? 4.4 : 3.4, -1, { z: 150 });
-  if (p > 0.2) { const k = fin(p, 0.2, 0.55); g.lineStyle(Math.max(1, 4 * (1 - k)), 0xffffff, 1 - k); g.strokeCircle(ox + qd.x, qd.y, 20 + 80 * surt3(k)); }
-  if (G.tg) spr(ctx, cam, 'tg', G.tg, 'idle', 112, 336, 3.0, 1, { z: 200 });   // el company triat, que ha tornat la pilota: al fons de la diagonal
-  spr(ctx, cam, 'att', G.att, pa, X, Y, 4.4, 1, { z: 330 });
-  const q = cam.p(tp.x, tp.y), q0 = cam.p(tp.x - 90, tp.y + 4);
-  estela(gF, ox, q0.x, q0.y, q.x, q.y, 18 * cam.z, 0xffffff, 0.85); bolaPx(ctx, q.x, q.y - 6 * cam.z, 11 * cam.z, (t * 900) % 360);
-  liniesConc(g, ox, qd.x, qd.y, { t, n: 24, r0: 40, r1: 260, col: clar(col, 0.7), alpha: 0.5 * (1 - fin(p, 0.4, 0.8)), gruix: 7, sem: 2 });
-  if (p < 0.1) omple(gF, ox, 0xffffff, 0.5 * (1 - p / 0.1));
 }
 
 /** Resultat de la passada tallada: el defensor, enorme, arriba al contacte; ralentí amb aturada, flaix i la pilota que se'n va rebotada. */
