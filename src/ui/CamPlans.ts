@@ -4,6 +4,7 @@
 // del visor): cap d'elles toca l'estat del joc ni el so. Referència: design/guia-art-vinyetes.md i docs/ok-legends/REFERENCIA_TSUBASA4.md.
 import type * as Phaser from 'phaser';
 import { W, TOP_H, hashN } from './Estil';
+import { tune } from '../core/rt';
 
 type G = Phaser.GameObjects.Graphics;
 const clamp01 = (x: number): number => Math.max(0, Math.min(1, x));
@@ -86,6 +87,7 @@ export function barresInclinades(g: G, ox: number, y0: number, y1: number, incl:
  * `dir` (+1 = de dreta a esquerra) i s'esvaeixen; la imatge «arriba» frenant. Cal dibuixar-lo a `gFront`.
  */
 export function escombratge(g: G, ox: number, p: number, dir = 1, col = 0xffffff, dur = 0.22): void {
+  if (tune.tall_cortina < 0.5) return;   // tall sec per defecte: sense escombratge d'entrada
   const k = 1 - clamp01(p / dur); if (k <= 0) return;
   const kk = k * k;
   for (let i = 0; i < 16; i++) {

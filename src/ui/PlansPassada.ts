@@ -5,7 +5,7 @@
 // Ritme: curt (cara) – curt (cop) – mitjà (vol) – llarg (el receptor o la tallada). Cap onomatopeia ni text de més a la pantalla.
 import * as Phaser from 'phaser';
 import { W, TOP_H, COL, rebot, seg, hashN } from './Estil';
-import { state } from '../core/rt';
+import { state, tune } from '../core/rt';
 import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
 import { spriteBola, spriteArbitre, TEX } from './VectorArt';
@@ -140,7 +140,7 @@ function insertPas(ctx: CtxPas, c: any, p: number): void {
   if (k > 0) {
     const a = ang * Math.PI / 180, L = lerp(40, 520, entra3(k));
     estela(gF, ox, CX + Math.cos(a) * 30, CY + Math.sin(a) * 30, CX + Math.cos(a) * L, CY + Math.sin(a) * L, 26 * (1 - k * 0.5), 0xffffff, 0.95);
-    escombra(gF, ox, fin(p, 0.78, 1), ang, 0xffffff, 60);
+    if (tune.tall_cortina >= 0.5) escombra(gF, ox, fin(p, 0.78, 1), ang, 0xffffff, 60);   // tall sec per defecte: sense cortina
   }
 }
 

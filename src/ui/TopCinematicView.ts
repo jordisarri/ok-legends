@@ -17,6 +17,7 @@ import { TSUBASA } from '../look';
 import { W, TOP_H, COL, FONT_TITOL, seg, rebot, suau, hashN } from './Estil';
 import type { Pla } from '../core/Plans';
 import { state, tune } from '../core/rt';
+import { codiColorPla } from './CodiColor';
 import { jugadorsPista, dist } from '../core/MatchEngine';
 import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
@@ -31,7 +32,7 @@ import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
 import { Z } from './Estil';
 import { tint, lent, liniesDir, liniesRadials, vinyeta, barresInclinades, escombratge, flaixContrast, estela, copDeZoom, type CamPla } from './CamPlans';
-import { mescla, mesclaColor, angDir, dilata, liniesDir as liniesDirR, radials, panellsDiagonals, vora, tallEntrada, vinyeta as vinyetaR, raigs, espurna, paralelogram } from './CamRegat';
+import { mescla, mesclaColor, angDir, dilata, liniesDir as liniesDirR, radials, panellsDiagonals, vora, tallPla, vinyeta as vinyetaR, raigs, espurna, paralelogram } from './CamRegat';
 import { plaCarrega, plaNoArribaEsp, plaPorterEsp, impacteInvers, bolaOvalada, estelaFoc, type CtxEsp } from './CamEspecial';
 import { plaPassada, plaCamp as plaCampPas, plaPilota as plaPilotaPas, plaArbitre as plaArbitrePas, type CtxPas } from './PlansPassada';
 
@@ -369,6 +370,7 @@ export class TopCinematicView {
   /** Tall diagonal de manga (cobreix `k`=0..1 des de l'esquerra, o es retira `k`=1..0 si `surt`). Sense flaix blanc. */
   private tall(k: number): void {
     if (k <= 0) return;
+    if (tune.tall_cortina < 0.5) { if (k >= 0.97) { this.S.gFront.fillStyle(0x0a0f2c, 1); this.S.gFront.fillRect(this.S.ox - 300, -300, W + 600, TOP_H + 600); } return; }   // tall sec: un sol fotograma fosc al final
     const g = this.S.gFront, o = this.S.ox, base = lerp(-130, W + 300, Math.min(1, k)), y0 = -300, y1 = TOP_H + 300;
     const xb = (y: number) => base - y * 0.4;
     g.fillStyle(0x0a0f2c, 1); g.fillTriangle(o - 400, y0, o + xb(y0), y0, o - 400, y1); g.fillTriangle(o + xb(y0), y0, o + xb(y1), y1, o - 400, y1);
@@ -377,6 +379,7 @@ export class TopCinematicView {
   /** Tall que es retira (la imatge nova apareix de dreta a esquerra... de dalt a baix, `u`=0..1). */
   private tallSurt(u: number): void {
     if (u >= 1) return;
+    if (tune.tall_cortina < 0.5) { if (u <= 0.03) { this.S.gFront.fillStyle(0x0a0f2c, 1); this.S.gFront.fillRect(this.S.ox - 300, -300, W + 600, TOP_H + 600); } return; }   // tall sec: un sol fotograma fosc a l'inici
     const g = this.S.gFront, o = this.S.ox, base = lerp(-380, W + 300, u), y0 = -300, y1 = TOP_H + 300;
     const xb = (y: number) => base - y * 0.4;
     g.fillStyle(0x0a0f2c, 1); g.fillTriangle(o + xb(y0), y0, o + W + 400, y0, o + W + 400, y1); g.fillTriangle(o + xb(y0), y0, o + xb(y1), y1, o + W + 400, y1);
@@ -765,6 +768,7 @@ export class TopCinematicView {
   private cinePlans(c: any, b: number, p: number): void {
     const pl = c.d.plans[b] as Pla; this.sonsPlans(c, b, pl);
     this.cinePla(c, b, pl, p);
+    codiColorPla(this.S, c.d.att?.team, pl.pla);   // càlid (atac nostre) / fred (atac rival) / neutre (porter, àrbitre)
     if (b === 0 && (c.d.esperitAtt || c.d.esperitDef)) { // esperit d'equip encès: marc daurat i crit al primer pla de la jugada
       const g = this.S.gFront, a = 0.5 + 0.4 * Math.sin(state.t * 14); g.lineStyle(6, 0xffe14a, a); g.strokeRect(this.S.ox + 3, 3, W - 6, TOP_H - 6);
       this.S.text('esperit', T.esperitCrit, W / 2, 96, 13, '#ffe14a', { z: 4200, s: rebot(seg(p, 0, 0.35)) });
@@ -872,7 +876,7 @@ export class TopCinematicView {
     if (mir) { liniesDir(gF, o, 0.03 * lado, t, { n: 44, cols: [0xff1a1a, 0xff2a2a, 0xff4a2a, 0xffffff], a: 0.9, vel: 2600, llarg: 380, gruix: 6, cy: CY, buit: 0, seed: 9 }); liniesDir(g, o, 0.03 * lado, t, { n: 40, cols: [0xe01818, 0xff3a2a], a: 0.9, vel: 1500, llarg: 280, gruix: 7, cy: CY, seed: 4 }); }   // línies cinètiques vermelles
     vinyeta(gF, o, 0.4);
     const ent = op.entrada ?? 'flaix';
-    if (ent === 'whip') escombratge(gF, o, p, -lado, color, 0.2); else if (ent === 'contrast') flaixContrast(gF, o, 1 - p / 0.06, this.scene.time.now / 1000); else if (p < 0.1) this.flaix(0.5 * (1 - p / 0.1));
+    if (ent === 'whip') escombratge(gF, o, p, -lado, color, 0.2); else if (ent === 'contrast') flaixContrast(gF, o, 1 - p / 0.06, this.scene.time.now / 1000); else if (this.flaixEntrada(state.cine, p, 0.1)) this.flaix(0.5 * (1 - p / 0.1));
     barresInclinades(gF, o, Y0, Y1, incl);
     const f = (y: number, x: number): number => y - incl * (x - W / 2);   // franja fosca a baix, inclinada com la barra
     if (!op.titol) { gF.fillStyle(0x000000, 0.7); gF.fillTriangle(o, f(Y1 - 34, 0), o + W, f(Y1 - 34, W), o + W, f(Y1, W)); gF.fillTriangle(o, f(Y1 - 34, 0), o + W, f(Y1, W), o, f(Y1, 0)); }
@@ -1063,7 +1067,7 @@ export class TopCinematicView {
     liniesDir(gF, o, 0.04, t, { n: 14, a: 0.3, vel: 2000, llarg: 220, gruix: 2.4, cy: EY, seed: 2 });
     barresInclinades(gF, o, EY - h / 2, EY + h / 2, incl);
     gF.lineStyle(3, 0xffffff, 0.9); for (const sg of [-1, 1]) gF.lineBetween(o, EY + sg * h / 2 + incl * 180, o + W, EY + sg * h / 2 - incl * 180);
-    if (p < 0.08) this.flaix(0.4 * (1 - p / 0.08));
+    if (this.flaixEntrada(c, p, 0.08)) this.flaix(0.4 * (1 - p / 0.08));
   }
   /**
    * Pla de la pilota que creua la pantalla: de baix a l'esquerra a dalt a la dreta (cap a l'atac), cada cop més gran, amb una estela afilada del color de
@@ -1209,7 +1213,9 @@ export class TopCinematicView {
   /** Durada (s) del pla que es dibuixa ara. */
   private durPla(c: any): number { return c.d.plans?.[c.beat]?.dur ?? 0.8; }
   /** Cortina de transició diagonal als primers 0,13 s del pla; el sentit alterna a cada pla perquè els talls no es repeteixin. */
-  private entraTall(c: any, p: number): void { tallEntrada(this.S, 1 - Math.min(1, (p * this.durPla(c)) / 0.13), c.beat % 2 ? -1 : 1); }
+  private entraTall(c: any, p: number): void { tallPla(this.S, p * this.durPla(c), c.beat % 2 ? -1 : 1); }   // tall sec per defecte (tune.tall_cortina = 1: cortina)
+  /** Fotogrames d'entrada d'un pla on es permet un flaix: tall sec = 1-2 fotogrames; amb cortina, el tram antic `pAntic` (fracció del pla). */
+  private flaixEntrada(c: any, p: number, pAntic: number): boolean { return tune.tall_cortina >= 0.5 ? p < pAntic : p * this.durPla(c) < Math.max(1, Math.round(tune.tall_buit_fot)) / 60; }
   /** Cara expressiva (AutoSprite) centrada a (`cx`, `cy`) amb escala `sc`; si no hi és, el cos del jugador en gran. */
   private caraImg(id: string, jug: any, expr: string, cx: number, cy: number, sc: number, z = 50): void {
     const kx = texturaExpressio(this.scene, this.nomExpressio(jug, expr), this.kit(jug));

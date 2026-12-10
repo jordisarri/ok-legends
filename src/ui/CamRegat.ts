@@ -7,6 +7,7 @@
 import { W, TOP_H, hashN } from './Estil';
 import * as Phaser from 'phaser';
 import type { PanelSlot } from './PanelSlot';
+import { tune } from '../core/rt';
 
 /** Suavitzat clàssic (0..1 → 0..1, sortida i arribada suaus). */
 export const suavitza = (t: number): number => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
@@ -98,6 +99,19 @@ export function tallEntrada(S: PanelSlot, k: number, sentit: number, col = 0x070
   if (sentit > 0) poligon(g, [[o + xb(y0), y0], [o + W + 600, y0], [o + W + 600, y1], [o + xb(y1), y1]]);
   else poligon(g, [[o - 600, y0], [o + xb(y0), y0], [o + xb(y1), y1], [o - 600, y1]]);
   g.lineStyle(9, 0xffffff, 0.95); g.lineBetween(o + xb(y0), y0, o + xb(y1), y1);
+}
+
+/**
+ * Tall de transició entre plans. Per defecte és un TALL SEC: `tune.tall_buit_fot` fotogrames (0-2) de buit fosc (i, si `tall_flaix` > 0, de flaix blanc) i ja està.
+ * Amb `tall_cortina` = 1 torna la cortina diagonal suau d'abans. `elapsed` són els segons des de l'inici del pla.
+ */
+export function tallPla(S: PanelSlot, elapsed: number, sentit: number): void {
+  if (tune.tall_cortina >= 0.5) { tallEntrada(S, 1 - Math.min(1, elapsed / 0.13), sentit); return; }
+  const n = Math.round(tune.tall_buit_fot);
+  if (!(n > 0) || elapsed >= n / 60) return;
+  const g = S.gFront, o = S.ox;
+  g.fillStyle(0x07091c, 1); g.fillRect(o - 300, -300, W + 600, TOP_H + 600);
+  if (tune.tall_flaix > 0) { g.fillStyle(0xffffff, tune.tall_flaix); g.fillRect(o - 300, -300, W + 600, TOP_H + 600); }
 }
 
 /** Vinyeta fosca a les vores (`a` 0..1): estreny el quadre cap al centre. */
