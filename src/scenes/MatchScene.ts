@@ -22,6 +22,8 @@ import { so, silenci, musicaEscena, musicaPas } from '../ui/Sfx';
 import { enganxaPunter, suprimeClic, taps, ptr, down, hit, pressed, clics, joy } from '../input';
 import { Joystick } from '../ui/Joystick';
 import { escena } from '../escena';
+import { Obertura } from '../ui/Obertura';
+import { ControlObertura } from '../core/Obertura';
 
 export const STEP = 1 / 60;
 const FX0 = 3000;
@@ -33,6 +35,7 @@ export class MatchScene extends Phaser.Scene {
   private ovG!: Phaser.GameObjects.Graphics; private ovT: Phaser.GameObjects.Text[] = [];
   private ovT0 = 0; private ovTit!: Phaser.GameObjects.Text;
   private joystick!: Joystick;
+  private obert!: Obertura; private ctlObert = new ControlObertura();   // obertura de la retransmissió: una per partit, saltable
   private bullyG!: Phaser.GameObjects.Graphics; private bullyT!: Phaser.GameObjects.Text;
   /** Cert si el dit actual ha començat sobre un botó (llavors no és joystick). */
   constructor() { super('match'); }
@@ -52,6 +55,8 @@ export class MatchScene extends Phaser.Scene {
     this.ovG.setPosition(FX0, 0);
     this.joystick = new Joystick(this);
     this.bullyG = this.add.graphics().setDepth(950); this.bullyT = this.add.text(W / 2, 506, '', estilText(22)).setOrigin(0.5).setDepth(960);
+    this.obert = new Obertura(this, this.top, state, [(this.top as any).S.cam, (this.hud as any).cam]);
+    this.ctlObert = new ControlObertura();
     enganxaPunter(this);
   }
 
@@ -64,6 +69,10 @@ export class MatchScene extends Phaser.Scene {
 
   private pas(dt: number): void {
     if (pressed('KeyM')) silenci();
+    if (this.ctlObert.actiu) { // obertura: es salta amb un toc o Enter/Espai/Esc; el joc no avança fins que acaba
+      const salta = taps.length > 0 || pressed('Enter') || pressed('Space') || pressed('Escape');
+      this.ctlObert.pas(dt, salta); taps.length = 0; if (salta) suprimeClic(); hit.clear(); return;
+    }
     if (this.ovl) { this.entradaCapa(); this.juice.update(dt, state.t); hit.clear(); return; }
     if (this.juice.parada > 0) { this.juice.parada -= dt; state.t += dt; }
     else { this.entrada(); if (!this.ovl) pasPartit(dt); } // si ha obert la pausa, aquest pas no es juga
@@ -144,7 +153,7 @@ export class MatchScene extends Phaser.Scene {
     const toca = taps.length > 0; taps.length = 0;
     if (this.ovl === 'pause' && (toca || pressed('KeyP') || pressed('Escape'))) this.mostraCapa('');
     else if (this.ovl === 'halftime' && (toca || pressed('Enter'))) { this.mostraCapa(''); so('xiulet'); }
-    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(); sacadaOficial(0, 'inici'); this.mostraCapa(''); }
+    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(); sacadaOficial(0, 'inici'); this.ctlObert = new ControlObertura(); this.mostraCapa(''); }
     state.t += STEP;
   }
   private dibuixaCapa(): void {
@@ -216,6 +225,7 @@ export class MatchScene extends Phaser.Scene {
     this.joystick.dibuixa(state.mode === 'PATINATGE' && !this.ovl && joy.actiu && Math.hypot(joy.x - joy.x0, joy.y - joy.y0) > 8 ? joy : null);
     this.dibuixaBully(cine);
     this.dibuixaCapa();
+    this.obert.dibuixa(this.ctlObert.t, this.ctlObert.actiu);
   }
   /** Botó gran del minijoc del bully (a la part de baix; qualsevol toc compta): batega i es fa petit en prémer. */
   private dibuixaBully(c: any): void {

@@ -119,6 +119,12 @@ export const T: any = {
     controla: (h: string) => `${h} rep la pilota. Endavant!`,
     xiuletText: 'PIIIIT!',
   },
+  // obertura de la retransmissió, abans de la sacada inicial (core/Obertura.ts, ui/Obertura.ts)
+  obertura: {
+    directe: 'EN DIRECTE', canal: 'RETRANSMISSIÓ DE HOQUEI PATINS', alineacio: 'ALINEACIÓ', salta: 'Toca o Enter per saltar',
+    capita: (n: string) => `CAPITÀ  ${n.toUpperCase()}`,
+    frase: (a: string, b: string) => `${a} i ${b} no es poden veure ni en pintura. Avui la pista dirà qui mana.`,
+  },
   guio: {
     avanca: (a: string) => `${a} avança amb la pilota.`,
     troba: (d: string) => `${d} li surt a l'encontre.`,

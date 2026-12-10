@@ -838,7 +838,7 @@ export class TopCinematicView {
    * dels peus de la pose), amb el seu nom a sota. Es fa servir a la cara del xutador, a la del porter i a la del golejador.
    */
   /** Cara expressiva (AutoSprite) que correspon al cabell i la barba del jugador; les combinacions que encara no s'han dibuixat porten la més semblant. El porter porta la seva (casc amb gàbia). */
-  private nomExpressio(jug: any, expr: string): string {
+  nomExpressio(jug: any, expr: string): string {
     if (jug.keeper) return 'porter_' + (expr === 'esforc' || expr === 'decidida' ? 'decidit' : expr);
     const a = aspecteJugador(jug).aspecte as any, h = String(a.cabell?.cap ?? 'calb').replace('despentinat', 'desp'), b = String(a.barba?.cap ?? 'sense');
     const sub: Record<string, string> = { curt_curta: 'curt_3dies', mitja_3dies: 'mitja_curta', desp_sense: 'desp_3dies', desp_curta: 'desp_3dies' };   // combinacions pendents de dibuixar
