@@ -488,6 +488,69 @@
     "max": 5,
     "step": 0.1
   },
+  "rebots_tanca": {
+    "value": 0,
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "desc": "Rebots a la tanca com a segona decisió (0 = desactivat): si la pilota toca la tanca i algú l'arriba a tocar amb un rival a prop, s'obre una mini-decisió"
+  },
+  "rebots_tanca_ttl_s": {
+    "value": 2.5,
+    "min": 0.5,
+    "max": 6,
+    "step": 0.1,
+    "desc": "Segons després del rebot a la tanca durant els quals qui arriba primer a la pilota té la segona decisió"
+  },
+  "rebots_tanca_vmin": {
+    "value": 4,
+    "min": 1,
+    "max": 12,
+    "step": 0.5,
+    "desc": "Velocitat mínima (m/s) de la pilota en tocar la tanca perquè compti com a rebot"
+  },
+  "rebots_tanca_radi": {
+    "value": 5,
+    "min": 2,
+    "max": 10,
+    "step": 0.5,
+    "desc": "Distància màxima (m) del rival de camp més proper perquè hi hagi decisió (si no hi és, qui arriba es queda la pilota sense més)"
+  },
+  "rebots_tanca_xut_dist": {
+    "value": 14,
+    "min": 6,
+    "max": 25,
+    "step": 0.5,
+    "desc": "Distància màxima (m) a la porteria rival per oferir el xut de rebot"
+  },
+  "rebots_tanca_marge": {
+    "value": 4,
+    "min": 0,
+    "max": 20,
+    "step": 0.5,
+    "desc": "Avantatge (punts d'estadística) de qui ha arribat primer a la pilota en control i passada de primeres"
+  },
+  "rebots_tanca_stun_s": {
+    "value": 0.9,
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "desc": "Segons que qui perd la disputa del rebot queda aturat"
+  },
+  "rebots_tanca_ia_xut": {
+    "value": 0.6,
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "desc": "Probabilitat que la IA xuti de rebot quan és dins la distància de xut"
+  },
+  "rebots_tanca_ia_primera": {
+    "value": 0.4,
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "desc": "Probabilitat que la IA passi de primeres (si no xuta) quan té un company desmarcat"
+  },
   "gracia_possessio_s": {
     "value": 0,
     "min": 0,

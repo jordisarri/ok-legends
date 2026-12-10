@@ -6,6 +6,7 @@ import { POOL_DEF, POOL_PORTER, probBloqueigXut, probExit } from './DuelResolver
 import { jugadorsPista, companysEleccio, rivalProper, rivalTallaPassada, porterDe, companyRemat, companyProper, parellaCombo } from './consultes';
 import { iniciaDuel, atacantDecideix, defensorDecideix, blocadorDecideix, resolPilota } from './MatchEngine';
 import { ACT } from '../data/accions';
+import { opcionsRebot, resolRebot, companyDePrimera } from './RebotsTanca';
 import { tecnicaBloquejada } from './EsdevenimentsGuio';
 import { FORM_ORDER } from '../data/equips';
 import { T } from '../i18n/ca';
@@ -189,6 +190,15 @@ export function menuPilota(d: Duel) {
   if (d.pas) items.push({ label: P.intercepta, sub: P.interceptaSub, enabled: true, accent: 'DEFENSE', on: () => resolPilota(d, 'intercepta') });
   items.push({ label: P.deixa, sub: P.deixaSub, enabled: true, accent: '', on: () => { tancaMenu(); state.duelCool = tune.duel_cooldown; } });
   return { title: d.pas ? P.titolPassada : P.titol, sub: d.att.name, actor: d.att, accent: 'DEFENSE', headline: '', items };
+}
+/**
+ * Menú de la segona decisió després d'un rebot a la tanca (core/RebotsTanca.ts): control i sortir regatejant, passada de primeres o xut de rebot
+ * (només a prop de la porteria rival). El resultat el resol `resolRebot` amb les estadístiques de sempre.
+ */
+export function menuRebotTanca(d: Duel) {
+  const R = T.rebotTanca, p = d.att, ops = opcionsRebot(p), mate = companyDePrimera(p);
+  const it = (id: 'controla' | 'primera' | 'xut', accent: string) => ({ label: R[id], sub: id === 'primera' && mate ? `${R.primeraSub} · ${mate.name}` : R[`${id}Sub` as 'controlaSub'], enabled: ops.includes(id), accent, on: () => resolRebot(d, id) });
+  return { title: R.titol, sub: `${p.name} · ${R.rival(d.def.name)}`, actor: p, accent: 'DEFENSE', headline: '', items: [it('controla', 'DRIBBLE'), it('primera', 'PASS'), it('xut', 'SHOOT')] };
 }
 export function menuTactica() {
   const tm = state.teams[0];

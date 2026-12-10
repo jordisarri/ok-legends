@@ -81,7 +81,7 @@ export function nouPartit() {
 // ---------------------------------------------------------------- posicions i possessió
 export function donaBola(p: Jugador) {
   const b = state.ball; if (!p.keeper) state.lastShooter = p; /* l'últim jugador de camp amb la pilota és el golejador si entra sola */ b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
-  state.menuOferit = false; // possessió nova: es tornarà a oferir el menú
+  state.rebotTanca = null; state.menuOferit = false; // possessió nova: es tornarà a oferir el menú
   state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); // després de rebre la bola, 1-2 s de patinatge abans de res més
   if (p.team === 0 && !p.keeper) donaGracia(tune.gracia_possessio_s);
   else if (p.team === 1 && !p.keeper) state.graciaRival = Math.max(state.graciaRival || 0, tune.gracia_rival_s); // el rival recupera: avança una mica abans de xutar o passar // l'usuari rep o recupera la pilota: uns segons per patinar sol

@@ -89,6 +89,13 @@ export const T: any = {
     intercepta: 'Intercepta la passada', interceptaSub: 'Defensa i bloqueig contra el receptor',
     deixa: 'Deixa-ho', deixaSub: 'Continua patinant',
   },
+  /** Segona decisió després d'un rebot a la tanca (core/RebotsTanca.ts). */
+  rebotTanca: {
+    titol: 'REBOT A LA TANCA', rival: (n: string) => `${n} s'hi acosta`,
+    controla: 'Controla i surt regatejant', controlaSub: 'Control d’estic contra l’entrada del rival',
+    primera: 'Passa de primeres', primeraSub: 'Passada sense parar la pilota',
+    xut: 'Xut de rebot', xutSub: 'Remata de primera a porteria',
+  },
   duelMarcat: (n: string) => `${n} et tanca el pas`, headlineDuel: 'DUEL! TRIA LA TEVA JUGADA',
   narrador: 'NARRADOR',
   /** Esdeveniments de guió supervisats pel nucli (core/EsdevenimentsGuio.ts): talls i diàlegs breus durant el partit. */

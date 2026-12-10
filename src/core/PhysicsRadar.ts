@@ -2,6 +2,7 @@ import { state, tune } from './rt';
 import { PISTA } from './types';
 import { clamp, emet } from './util';
 import { donaBola, golMarcat } from './MatchEngine';
+import { marcaRebotTanca, passaRebotTanca, interceptaRecollida } from './RebotsTanca';
 
 // Física de la bola al radar: trajectòria, rebots reals contra la tanca (amb cantonades
 // arrodonides), xarxa sòlida per darrere i detecció de gol. Port: src/core/PhysicsRadar.ts.
@@ -26,7 +27,7 @@ export function xocTanca(b: any) {
     if (vn > 0) { b.vx -= (1 + e) * vn * nx; b.vy -= (1 + e) * vn * ny; }
   }
   const despres = Math.hypot(b.vx, b.vy);
-  if (abans > 2.5 && Math.abs(abans - despres) > 0.3) emet('REBOT_TANCA', { x: b.x, y: b.y, v: abans });
+  if (abans > 2.5 && Math.abs(abans - despres) > 0.3) { emet('REBOT_TANCA', { x: b.x, y: b.y, v: abans }); marcaRebotTanca(abans); }
 }
 
 /** Un pas de la bola: porta-la el jugador, o vola lliure amb fricció, rebots, gol i recollida. */
@@ -36,8 +37,9 @@ export function pasBola(dt: number) {
     const c = b.carrier;
     b.x = clamp(c.x + Math.cos(c.hd) * (c.keeper ? 0.5 : 0.75), 0.2, 19.8);
     b.y = clamp(c.y + Math.sin(c.hd) * (c.keeper ? 0.5 : 0.75), 0.2, 39.8);
-    b.vx = b.vy = 0; return;
+    b.vx = b.vy = 0; state.rebotTanca = null; return;
   }
+  passaRebotTanca(dt);
   const py = b.y;
   b.x += b.vx * dt; b.y += b.vy * dt;
   const f = Math.max(0, 1 - tune.ball_friction * dt); b.vx *= f; b.vy *= f;
@@ -58,5 +60,6 @@ export function pasBola(dt: number) {
     const d = Math.hypot(p.x - b.x, p.y - b.y);
     if (d < r && d < md) { millor = p; md = d; }
   }
+  if (millor && interceptaRecollida(millor)) return;   // rebot a la tanca: segona decisió (core/RebotsTanca.ts)
   if (millor) { const eraRival = b.lastTeam !== millor.team; donaBola(millor); emet('RECOLLIDA', { p: millor, robada: eraRival }); }
 }
