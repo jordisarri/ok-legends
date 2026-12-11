@@ -22,9 +22,10 @@ export default defineConfig(({ mode }) => ({
   // Relative paths, so the build works from any folder, itch.io included.
   base: './',
   // Assets are imported in the code (new URL('../assets/x.png', import.meta.url)),
-  // so Vite hashes them and the single file inlines them. A public folder would
-  // not be inlined, so there is none.
-  publicDir: false,
+  // so Vite hashes them and the single file inlines them. public/ only holds the
+  // PWA files (manifest, service worker, icons), copied as-is to dist/; the
+  // single-file build skips it, as it cannot be inlined.
+  publicDir: mode === 'single' ? false : 'public',
   plugins: mode === 'single' ? [viteSingleFile()] : [desaCares],
   // The game's page only: other pages in the project (one-shots in prototypes/)
   // are not scanned for packages.

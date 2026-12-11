@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OK Legends</title>
+<meta name="theme-color" content="#071030">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OK Legends">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="./icones/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./icones/favicon-16.png">
+<link rel="apple-touch-icon" href="./icones/apple-touch-icon.png">
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   /* Contenidor a l'alçada VISIBLE (svh = amb les barres del navegador desplegades, com l'iPhone): el llenç hi cap sencer, centrat
@@ -17,5 +27,11 @@
 <div id="joc"><canvas id="game"></canvas></div>
 <input id="nomEquip" maxlength="22" placeholder="HC Alpicat" autocomplete="off" spellcheck="false">
 <script type="module" src="./src/main.ts"></script>
+<script>
+  // Service worker només en el build publicat (no al servidor de desenvolupament ni en obrir des de disc).
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+</script>
 </body>
 </html>
