@@ -55,7 +55,7 @@
 
 | Equip | Samarreta | Pantaló | Mitges | Porter | Notes |
 |---|---|---|---|---|---|
-| **Alpicat** | vermell #d7263d amb ribet blanc | negre | negre amb franja vermella | groc #f2c200 | número blanc gros a l'esquena |
+| **Alpicat** | vermell #d7263d amb ribet blanc | negre | negre amb franja vermella | groc #f2c200 | número blanc a l'esquena i a la cama dreta del pantaló (davant) |
 | **Llista Negra** | negre #1a1a21 amb ribet gris acer | negre | negre | verd #24b070 | sense escut; inquietant |
 | Dragons de Jade | verd jade | blanc | verd | — | per definir al full de l'equip |
 | Aurora Boreal | blanc gel | blau nit | blanc | — | |
@@ -72,7 +72,7 @@
 
 | Jugador | Posició | Silueta | Pentinat i color | Ulls | Tret |
 |---|---|---|---|---|---|
-| **Arnau** | ala esquerra | prim i llarg, inclinat endavant | punxes cap enrere, negre blavós | afilats, iris ambre | somriure de mig costat, banda al canell |
+| **Arnau** | ala esquerra | prim i llarg, inclinat endavant | punxes cap enrere, negre blavós | afilats, iris ambre | dorsal 2 (esquena i davant dret del pantaló), rodes blanques, somriure de mig costat |
 | **Teo** | tanca | el més alt i ample de l'equip | rapat als costats, castany fosc | petits i seriosos, iris marró | cella partida, mai somriu |
 | **Pol** | ala dreta | mitjà, postura dreta | serrell llarg que li tapa un ull, ros | rodons i grans, iris verd | es toca el serrell quan dubta |
 | **Kenneth** | pivot | atlètic i compacte | cua curta, pèl-roig | ametllats i freds, iris gris | cinta al cap |
