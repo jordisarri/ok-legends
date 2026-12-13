@@ -156,6 +156,10 @@
     {
      "key": "comodi03",
      "frame": "comodi03_xutarcara_A"
+    },
+    {
+     "key": "comodi03",
+     "frame": "comodi03_xutarcara_B"
     }
    ],
    "frameRate": 8,

@@ -133,6 +133,18 @@
     {
      "key": "comodi05",
      "frame": "comodi05_patinarcara_A"
+    },
+    {
+     "key": "comodi05",
+     "frame": "comodi05_patinarcara_B"
+    },
+    {
+     "key": "comodi05",
+     "frame": "comodi05_patinarcara_C"
+    },
+    {
+     "key": "comodi05",
+     "frame": "comodi05_patinarcara_B"
     }
    ],
    "frameRate": 8,
@@ -144,6 +156,10 @@
     {
      "key": "comodi05",
      "frame": "comodi05_xutarcara_A"
+    },
+    {
+     "key": "comodi05",
+     "frame": "comodi05_xutarcara_B"
     }
    ],
    "frameRate": 8,
