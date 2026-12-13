@@ -1,7 +1,7 @@
 {
   "team": "alpicat",
   "model": "gemini-nano-banana-3",
-  "maxCalls": 140,
+  "maxCalls": 170,
   "outDir": "../assets/art/alpicat",
   "rawDir": "out/alpicat",
   "canvas": 640,
@@ -239,6 +239,31 @@
           0.36,
           0.78,
           0.82
+        ],
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp Same hair, same face shape, same head position and size."
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout Same hair, same face shape, same head position and size."
+          }
+        ],
+        "sequence": [
+          "A"
         ]
       }
     ],
@@ -319,6 +344,31 @@
           0.36,
           0.78,
           0.82
+        ],
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp The helmet and the face cage stay exactly the same."
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout The helmet and the face cage stay exactly the same."
+          }
+        ],
+        "sequence": [
+          "A"
         ]
       }
     ]

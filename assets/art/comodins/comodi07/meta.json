@@ -443,5 +443,71 @@
   "fps": 1,
   "loop": false,
   "label": "Retrat"
+ },
+ "retrat_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T19:56:16.461Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi07/retrat_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 410,
+     "matches": 402,
+     "scale": 0.999659287028769,
+     "rotationDeg": 0.02037954249163553,
+     "shiftX": 0.046040003497999346,
+     "shiftY": -0.20992188615561796,
+     "changedRatio": 0.07190271178882009,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 7.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 7.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T19:56:27.617Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi07/retrat_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 413,
+     "matches": 411,
+     "scale": 0.9997448152233899,
+     "rotationDeg": 0.010079519015496058,
+     "shiftX": -0.018709572021229484,
+     "shiftY": -0.19132114137661785,
+     "changedRatio": 0.060935220935220934,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 6.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 6.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
  }
 }

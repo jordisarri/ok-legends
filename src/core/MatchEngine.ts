@@ -14,7 +14,7 @@ import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
 import { TEAMS, RIVAL, type Equip } from '../data/equips';
-import { EQUIP, kitPropi, kitRival, kitRivalTriat, equipPorterTriat, distanciaColor } from '../data/equipament';
+import { EQUIP, kitPropi, kitRivalTriat, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE } from '../data/equipament';
 import { defecte, nomEquip, type Opcions, type EquipCfg } from './ConfigEquip';
 import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota, menuBloqueigXut } from './MenuModels';
 
@@ -27,7 +27,7 @@ import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspeci
 // Port: src/core/MatchEngine.ts.
 
 /** Nom de l'equip i colors de l'equipació (samarreta, pantalons, mitgetes) triats al títol. */
-/** Opcions de la portada: nom i colors de l'equip propi i de l'equip rival (`rival.editat` = l'usuari hi ha tocat; si no, el rival s'adapta sol perquè no es confonguin). */
+/** Opcions de la portada: noms de l'equip propi i del rival, i noms i dorsals dels jugadors. */
 export const OPCIONS: Opcions = defecte();
 
 /** Cua d'esdeveniments cap a la capa visual (tremolor, partícules, sons...). */
@@ -45,27 +45,14 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: 
   }));
   return { idx, name: nom, kit, formation: dades.formation, estil: dades.estil || 'equilibrat', players, fouls: 0, subTimer: 0, esperit: 0, esperitJugades: 0 };
 }
-/**
- * Equipacions del partit. L'equip propi juga amb la 1a. El rival, si no s'ha editat, tria sol la que contrasta més (`kitRival`); si s'ha editat,
- * juga amb la seva 1a i canvia a la 2a si és massa semblant a la de l'usuari; si encara ho és, l'usuari passa a la seva 2a.
- */
-export function triaEquipacions(o: Opcions, rival: Equip = RIVAL) {
-  const prim = (c: any) => kitPropi(c), sega = (c: any, k: any) => kitPropi({ ...c, ...k });
-  let kit0: any = prim(o.colors);
-  // equip amb equipació pròpia (comodins): la seva, si no es confon amb la de l'usuari
-  if (!o.rival.editat && rival.kit && distanciaColor(rival.kit.shirt, kit0.shirt) >= 150) return { kit0, kit1: { ...kitRivalTriat({ ...o.rival.colors, ...rival.kit }) } };
-  if (!o.rival.editat) return { kit0, kit1: { ...kitRival(kit0.shirt, kit0.keeper), hair: o.rival.colors.hair, ...equipPorterTriat(o.rival.colors) } };
-  let kit1: any = kitRivalTriat(o.rival.colors);
-  if (distanciaColor(kit1.shirt, kit0.shirt) < 150) {
-    kit1 = { ...kitRivalTriat({ ...o.rival.colors, ...o.rival.segona }) };
-    if (distanciaColor(kit1.shirt, kit0.shirt) < 150) kit0 = sega(o.colors, o.segona);
-  }
-  return { kit0, kit1 };
+/** Equipacions del partit: fixes. L'Alpicat juga sempre amb la titular i el rival amb la seva (`kit` a data/equips.json). */
+export function triaEquipacions(rival: Equip = RIVAL) {
+  return { kit0: kitPropi(COLORS_PER_DEFECTE), kit1: kitRivalTriat({ ...COLORS_RIVAL_DEFECTE, ...rival.kit }) };
 }
 /** Crea un partit nou. L'estat és un objecte pla (serialitzable) per facilitar tests i el port. */
 export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
-  const { kit0, kit1 } = triaEquipacions(OPCIONS);
+  const { kit0, kit1 } = triaEquipacions();
   const t0 = creaEquip(0, TEAMS.alpicat, kit0, nomEquip(OPCIONS, 0), OPCIONS);
   // els noms i dorsals que l'usuari ha editat al rival són de la Llista Negra: un altre rival (comodins) juga amb els seus
   const propi = RIVAL === TEAMS.olimpic;

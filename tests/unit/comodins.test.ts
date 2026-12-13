@@ -2,10 +2,9 @@
 import { describe, it, expect } from 'vitest';
 import { TEAMS, idRival } from '../../src/data/equips';
 import { triaEquipacions } from '../../src/core/MatchEngine';
-import { defecte } from '../../src/core/ConfigEquip';
 import cabells from '../../data/equips_comodins.json';
 
-const COMODINS = Object.entries(TEAMS).filter(([, e]) => e.kit);   // equips fets de comodins (la Llista Negra en fa servir de provisionals, però no és un d'ells)
+const COMODINS = Object.entries(TEAMS).filter(([id, e]) => e.kit && id !== 'olimpic');   // equips fets de comodins (la Llista Negra en fa servir de provisionals, però no és un d'ells)
 
 describe('equips de comodins', () => {
   it('hi ha els cinc equips del mode història, de 5 jugadors cadascun', () => {
@@ -53,15 +52,11 @@ describe('tria del rival', () => {
     expect(idRival('?rival=alpicat')).toBe('olimpic');
   });
 
-  it('un rival amb equipació pròpia la fa servir si no es confon amb la de l’usuari', () => {
-    const k = triaEquipacions(defecte(), TEAMS.dragons).kit1;
-    expect(k.shirt).toBe(TEAMS.dragons.kit!.shirt);
-    expect(k.shorts).toBe(TEAMS.dragons.kit!.shorts);
-    expect(k.keeper).toBe(TEAMS.dragons.kit!.keeper);
-  });
-
-  it('si la samarreta del rival s’assembla a la de l’usuari, en tria una altra que contrasti', () => {
-    const o = defecte(); o.colors.shirt = TEAMS.onix.kit!.shirt;
-    expect(triaEquipacions(o, TEAMS.onix).kit1.shirt).not.toBe(TEAMS.onix.kit!.shirt);
+  it('cada rival juga amb la seva equipació, sempre la mateixa', () => {
+    for (const [id, e] of Object.entries(TEAMS)) {
+      if (id === 'alpicat') continue;
+      const k = triaEquipacions(e).kit1;
+      expect(k.shirt, id).toBe(e.kit!.shirt); expect(k.shorts, id).toBe(e.kit!.shorts); expect(k.keeper, id).toBe(e.kit!.keeper);
+    }
   });
 });

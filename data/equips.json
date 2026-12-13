@@ -301,7 +301,13 @@
      "cabell": "marro"
     }
    ],
-   "estil": "pressio"
+   "estil": "pressio",
+   "kit": {
+    "shirt": "#1a1a21",
+    "shorts": "#1a1a21",
+    "sock": "#1a1a21",
+    "keeper": "#24b070"
+   }
   },
   "dragons": {
    "name": "Dragons de Jade",

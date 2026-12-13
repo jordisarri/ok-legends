@@ -1,19 +1,18 @@
-// Retrats de l'art nou (spritesheet-studio, acció «retrat»): cara i espatlles amb mirada desafiant de cada jugador de l'Alpicat i de
-// cada comodí. Substitueixen les cares genèriques (data: assets/art/expressions) a les expressions decidides i d'esforç: la
-// presentació dels capitans i els primers plans. Els comodins es pinten amb l'equipació de l'equip i el cabell de cada jugador.
+// Retrats de l'art nou (spritesheet-studio, acció «retrat»): cara i espatlles de cada jugador de l'Alpicat i de cada comodí, en tres
+// expressions: A decidida (mirada desafiant), B sorpresa i C pànic. Són les cares de la presentació dels capitans i dels primers plans.
+// Els comodins es pinten amb l'equipació de l'equip i el cabell de cada jugador.
 import * as Phaser from 'phaser';
 import { recolorEquip } from './Recolor';
-import { KITS } from '../data/equipament';
 import { cabellComodi } from './ArtComodins';
 
-const ALP = import.meta.glob('../../assets/art/alpicat/*/*_retrat_A.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const COM = import.meta.glob('../../assets/art/comodins/*/*_retrat_A.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const ALP = import.meta.glob('../../assets/art/alpicat/*/*_retrat_[ABC].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const COM = import.meta.glob('../../assets/art/comodins/*/*_retrat_[ABC].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 /** Mida a què es dibuixen (la de les cares genèriques, perquè els primers plans les col·loquin igual). */
 const MIDA = 512;
 /** Fracció de dalt del retrat on hi ha el cabell (fins a sobre dels ulls). */
 const ZONA_CABELL = 0.4;
 
-const id = (cami: string): string => (cami.split('/').pop() as string).replace('_retrat_A.png', '');
+const id = (cami: string): string => (cami.split('/').pop() as string).replace(/_retrat_([ABC])\.png$/, '_$1');
 const RETRATS: Record<string, string> = {};
 for (const [c, u] of Object.entries(ALP)) RETRATS[`alp_${id(c)}`] = u;
 for (const [c, u] of Object.entries(COM)) RETRATS[`com_${id(c)}`] = u;
@@ -23,15 +22,17 @@ export function carregaRetrats(loader: Phaser.Loader.LoaderPlugin): void {
   for (const [k, u] of Object.entries(RETRATS)) loader.image(`retrat_${k}`, u);
 }
 
+/** Variant del retrat de cada expressió dels primers plans (la que no hi sigui fa servir la decidida). */
+const VARIANT: Record<string, string> = { decidida: 'A', esforc: 'A', sorpresa: 'B', panic: 'C' };
+
 /**
- * Nom del retrat d'un jugador (`retrat:<clau>:<cabell>`) per a `texturaExpressio`, o null si no en té: l'Alpicat amb la seva
- * equipació titular (el vermell és pintat) i els jugadors fets amb comodins.
+ * Nom del retrat d'un jugador amb l'expressió `expr` (`retrat:<clau>:<cabell>`) per a `texturaExpressio`, o null si no en té:
+ * els jugadors de l'Alpicat i els fets amb comodins.
  */
-export function nomRetrat(p: any, kit: any): string | null {
-  if (p?.comodi && RETRATS[`com_${p.comodi}`]) return `retrat:com_${p.comodi}:${p.cabell ?? 'natural'}`;
-  const n = String(p?.nomBase ?? p?.name ?? '').toLowerCase();
-  if (p?.team === 0 && (kit?.shirt ?? '').toLowerCase() === KITS.home.shirt && RETRATS[`alp_${n}`]) return `retrat:alp_${n}:natural`;
-  return null;
+export function nomRetrat(p: any, expr = 'decidida'): string | null {
+  const base = p?.comodi ? `com_${p.comodi}` : p?.team === 0 ? `alp_${String(p?.nomBase ?? p?.name ?? '').toLowerCase()}` : '';
+  const clau = [`${base}_${VARIANT[expr] ?? 'A'}`, `${base}_A`].find(k => RETRATS[k]);
+  return clau ? `retrat:${clau}:${p?.comodi ? p.cabell ?? 'natural' : 'natural'}` : null;
 }
 
 /** Textura d'un retrat (`nom` de `nomRetrat`) a 512 × 512, amb l'equipació `kit` i el cabell del jugador si és un comodí; null si no hi és. */

@@ -863,7 +863,7 @@ export class TopCinematicView {
    */
   /** Cara expressiva (AutoSprite) que correspon al cabell i la barba del jugador; les combinacions que encara no s'han dibuixat porten la més semblant. El porter porta la seva (casc amb gàbia). */
   nomExpressio(jug: any, expr: string): string {
-    if (expr === 'decidida' || expr === 'esforc') { const r = nomRetrat(jug, this.kit(jug)); if (r) return r; }   // retrat de l'art nou (mirada desafiant)
+    const r = nomRetrat(jug, expr); if (r) return r;   // retrat de l'art nou (decidida, sorpresa o pànic)
     if (jug.keeper) return 'porter_' + (expr === 'esforc' || expr === 'decidida' ? 'decidit' : expr);
     const a = aspecteJugador(jug).aspecte as any, h = String(a.cabell?.cap ?? 'calb').replace('despentinat', 'desp'), b = String(a.barba?.cap ?? 'sense');
     const sub: Record<string, string> = { curt_curta: 'curt_3dies', mitja_3dies: 'mitja_curta', desp_sense: 'desp_3dies', desp_curta: 'desp_3dies' };   // combinacions pendents de dibuixar

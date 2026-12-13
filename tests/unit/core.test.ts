@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { recolorEquip, hsv } from '../../src/ui/Recolor';
 import { OPCIONS } from '../../src/core/MatchEngine';
-import { COLORS_PER_DEFECTE, KITS, distanciaColor, kitPropi, kitRival } from '../../src/data/equipament';
+import { COLORS_PER_DEFECTE, KITS, kitPropi } from '../../src/data/equipament';
 import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, bullyToc, pasCinematica, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix, comprovaPilotaSolta, resolPilota } from '../../src/core/MatchEngine';
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
@@ -300,21 +300,10 @@ describe('regat guanyat', () => {
   });
 });
 
-describe('equipació personalitzada', () => {
-  it("per defecte és la titular de l'Alpicat i el rival va de blau", () => {
+describe('equipacions fixes', () => {
+  it("l'Alpicat juga amb la titular i la Llista Negra de negre", () => {
     expect(kitPropi(COLORS_PER_DEFECTE)).toMatchObject({ shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, trim: '#ffffff', keeper: KITS.home.keeper });
-    expect(kitRival(KITS.home.shirt)).toBe(KITS.rival);
-    expect(kitRival(KITS.home.shirt, '#24b070').keeper).not.toBe('#24b070'); // el porter rival no es confon amb el teu
-  });
-  it("el rival no es confon amb la samarreta triada; el porter porta el color que triïs (groc per defecte)", () => {
-    const blau = kitRival('#2d6cdf'); expect(blau.shirt).not.toBe('#2d6cdf'); expect(distanciaColor(blau.shirt, '#2d6cdf')).toBeGreaterThan(150);
-    expect(kitPropi({ shirt: '#f2c200', shorts: '#15151c', sock: '#15151c' })).toMatchObject({ keeper: '#f2c200', trim: '#15151c' });
-    expect(kitPropi({ shirt: '#d7263d', shorts: '#15151c', sock: '#15151c', keeper: '#8a3fd1' }).keeper).toBe('#8a3fd1');
-  });
-  it('el partit usa els colors triats a OPCIONS', () => {
-    const abans = { ...OPCIONS.colors }; OPCIONS.colors.shirt = '#8a3fd1'; OPCIONS.colors.sock = '#f4f1ea';
-    try { nou(1); expect(state.teams[0].kit).toMatchObject({ shirt: '#8a3fd1', sock: '#f4f1ea' }); }
-    finally { Object.assign(OPCIONS.colors, abans); nou(1); }
+    nou(1); expect(state.teams[0].kit).toMatchObject({ shirt: KITS.home.shirt }); expect(state.teams[1].kit).toMatchObject({ shirt: KITS.rival.shirt, keeper: KITS.rival.keeper });
   });
 });
 
