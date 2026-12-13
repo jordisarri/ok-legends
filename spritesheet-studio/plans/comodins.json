@@ -252,42 +252,42 @@
     {
       "id": "comodi18",
       "name": "Comodí 18",
-      "role": "goalie",
+      "role": "field",
       "number": "",
       "heightPct": 88,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
       "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
-      "look": "Goalkeeper, tall chubby heavy-set. A high top fade, pale ash-blond (greyish, not yellow) hair. Amber eyes. Distinctive face: dimples and freckles across the nose. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.",
+      "look": "tall chubby heavy-set. A high top fade, pale ash-blond (greyish, not yellow) hair. Amber eyes. Distinctive face: dimples and freckles across the nose.",
       "skin": "brown skin",
       "enclosedHoles": true
     },
     {
       "id": "comodi19",
       "name": "Comodí 19",
-      "role": "goalie",
+      "role": "field",
       "number": "",
       "heightPct": 82,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
       "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
-      "look": "Goalkeeper, medium broad-shouldered muscular. A mohawk, light brown hair. Amber eyes. Distinctive face: a pointy nose and a serious frown. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.",
+      "look": "medium broad-shouldered muscular. A mohawk, light brown hair. Amber eyes. Distinctive face: a pointy nose and a serious frown.",
       "skin": "tanned skin",
       "enclosedHoles": true
     },
     {
       "id": "comodi20",
       "name": "Comodí 20",
-      "role": "goalie",
+      "role": "field",
       "number": "",
       "heightPct": 92,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
       "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
-      "look": "Goalkeeper, very tall broad-shouldered muscular. A side-swept fringe over one eye, chestnut brown hair. Black eyes. Distinctive face: a pointy nose and a sharp angular jaw. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.",
+      "look": "very tall broad-shouldered muscular. A side-swept fringe over one eye, chestnut brown hair. Black eyes. Distinctive face: a pointy nose and a sharp angular jaw.",
       "skin": "tanned skin",
       "enclosedHoles": true
     }
