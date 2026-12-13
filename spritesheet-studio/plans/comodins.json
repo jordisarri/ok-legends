@@ -1,7 +1,7 @@
 {
   "team": "comodins",
   "model": "gemini-nano-banana-3",
-  "maxCalls": 340,
+  "maxCalls": 240,
   "outDir": "../assets/art/comodins",
   "rawDir": "out/comodins",
   "canvas": 512,
@@ -16,12 +16,12 @@
       "name": "Comodí 1",
       "role": "field",
       "number": "",
-      "heightPct": 72,
+      "heightPct": 84,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "short broad-shouldered muscular. Short curly hair, dyed silver-white hair. Black eyes. Distinctive face: a small scar through one eyebrow and a confident smirk.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "medium height, athletic build. A short neat crew cut, very dark brown hair (almost black, the SAME very dark brown for every player). Brown eyes. An ordinary friendly face with a straight nose.",
       "enclosedHoles": true
     },
     {
@@ -29,12 +29,12 @@
       "name": "Comodí 2",
       "role": "field",
       "number": "",
-      "heightPct": 92,
+      "heightPct": 90,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "very tall chubby heavy-set. Cornrows, auburn hair. Blue eyes. Distinctive face: big round eyes and a wide toothy grin.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "tall and slim. Short tousled messy hair, very dark brown hair (almost black, the SAME very dark brown for every player). Brown eyes. An ordinary face with a narrow chin and a calm look.",
       "enclosedHoles": true
     },
     {
@@ -42,12 +42,12 @@
       "name": "Comodí 3",
       "role": "field",
       "number": "",
-      "heightPct": 88,
+      "heightPct": 80,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "tall chubby heavy-set. Long straight hair tied with a headband, copper red hair. Blue eyes. Distinctive face: a small scar through one eyebrow and dimples.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "medium height, stocky and solid. A very short buzz cut, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a square jaw and thick eyebrows.",
       "enclosedHoles": true
     },
     {
@@ -55,12 +55,12 @@
       "name": "Comodí 4",
       "role": "field",
       "number": "",
-      "heightPct": 82,
+      "heightPct": 80,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "medium thin and wiry. A man bun, platinum (dyed) hair. Amber eyes. Distinctive face: a sharp angular jaw and a gap between the front teeth.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "medium height and a bit chubby: a soft round belly that stretches the jersey a little, round face with full cheeks. Short wavy hair, very dark brown hair (almost black, the SAME very dark brown for every player). Brown eyes. A good-natured face.",
       "enclosedHoles": true
     },
     {
@@ -68,12 +68,12 @@
       "name": "Comodí 5",
       "role": "field",
       "number": "",
-      "heightPct": 82,
+      "heightPct": 88,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "medium athletic. Messy shaggy hair, copper red hair. Hazel eyes. Distinctive face: a serious frown and a mole under one eye.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "tall and athletic. Medium-length straight hair tucked behind the ears, very dark brown hair (almost black, the SAME very dark brown for every player). Brown eyes. An ordinary face with high cheekbones.",
       "enclosedHoles": true
     },
     {
@@ -81,12 +81,12 @@
       "name": "Comodí 6",
       "role": "field",
       "number": "",
-      "heightPct": 92,
+      "heightPct": 74,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "very tall lanky. Slicked-back hair, light brown hair. Blue eyes. Distinctive face: big round eyes and a sleepy half-closed gaze.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "short and slim. Short tight curly hair, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary lively face with a small nose.",
       "enclosedHoles": true
     },
     {
@@ -98,8 +98,8 @@
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "medium stocky. A long single braid down the back with a smooth flat top, very dark brown hair. Brown eyes. Distinctive face: a wide toothy grin and a pointy nose.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "medium height, slim. A short textured crop combed forward, very dark brown hair (almost black, the SAME very dark brown for every player). Brown eyes. An ordinary face with a slightly long nose.",
       "enclosedHoles": true
     },
     {
@@ -107,168 +107,25 @@
       "name": "Comodí 8",
       "role": "field",
       "number": "",
-      "heightPct": 82,
+      "heightPct": 90,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "medium broad-shouldered muscular. A curly afro, chestnut brown hair. Grey eyes. Distinctive face: dimples and a sticking plaster on the cheek.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.",
       "enclosedHoles": true
     },
     {
       "id": "comodi09",
       "name": "Comodí 9",
-      "role": "field",
-      "number": "",
-      "heightPct": 92,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "very tall stocky. A crew cut with a shaved line on the side, blue-black hair. Black eyes. Distinctive face: a serious frown and a wide toothy grin.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi10",
-      "name": "Comodí 10",
-      "role": "field",
-      "number": "",
-      "heightPct": 92,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "very tall stocky. Short spiky hair, dark brown hair. Black eyes. Distinctive face: a mole under one eye and a sticking plaster on the cheek.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi11",
-      "name": "Comodí 11",
-      "role": "field",
-      "number": "",
-      "heightPct": 88,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "tall chubby heavy-set. A shaved head, dark stubble hair. Dark brown eyes. Distinctive face: a serious frown and very thick eyebrows.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi12",
-      "name": "Comodí 12",
-      "role": "field",
-      "number": "",
-      "heightPct": 72,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "short lanky. A bowl cut, auburn hair. Blue eyes. Distinctive face: a mole under one eye and a sharp angular jaw.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi13",
-      "name": "Comodí 13",
-      "role": "field",
-      "number": "",
-      "heightPct": 80,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "medium stocky. A tall pompadour, platinum (dyed) hair. Amber eyes. Distinctive face: a sharp angular jaw and a gap between the front teeth.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi14",
-      "name": "Comodí 14",
-      "role": "field",
-      "number": "",
-      "heightPct": 88,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "tall lanky. Thick rope-like dreadlocks hanging down to the chin all around the head (clearly dreadlocks, NOT spiky), very dark brown hair. Grey eyes. Distinctive face: a gap between the front teeth and a sleepy half-closed gaze.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi15",
-      "name": "Comodí 15",
-      "role": "field",
-      "number": "",
-      "heightPct": 92,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "very tall lanky. Wavy shoulder-length hair, dyed silver-white hair. Grey eyes. Distinctive face: a mole under one eye and a confident smirk.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi16",
-      "name": "Comodí 16",
-      "role": "field",
-      "number": "",
-      "heightPct": 82,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "medium broad-shouldered muscular. A long ponytail, pale ash-blond (greyish, not yellow) hair. Amber eyes. Distinctive face: dimples and a sticking plaster on the cheek.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi17",
-      "name": "Comodí 17",
       "role": "goalie",
       "number": "",
-      "heightPct": 88,
+      "heightPct": 84,
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "Goalkeeper, tall chubby heavy-set. A buzz cut, dark brown hair. Hazel eyes. Distinctive face: a pointy nose and a sharp angular jaw. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi18",
-      "name": "Comodí 18",
-      "role": "field",
-      "number": "",
-      "heightPct": 88,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "tall chubby heavy-set. A high top fade, pale ash-blond (greyish, not yellow) hair. Amber eyes. Distinctive face: dimples and freckles across the nose.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi19",
-      "name": "Comodí 19",
-      "role": "field",
-      "number": "",
-      "heightPct": 82,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "medium broad-shouldered muscular. A mohawk, light brown hair. Amber eyes. Distinctive face: a pointy nose and a serious frown.",
-      "enclosedHoles": true
-    },
-    {
-      "id": "comodi20",
-      "name": "Comodí 20",
-      "role": "field",
-      "number": "",
-      "heightPct": 92,
-      "refs": [
-        "../assets/art/referencia/arnau/full-model.jpg"
-      ],
-      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back (that look belongs to the attached player only).",
-      "look": "very tall broad-shouldered muscular. A side-swept fringe over one eye, chestnut brown hair. Black eyes. Distinctive face: a pointy nose and a sharp angular jaw.",
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
+      "look": "Goalkeeper, medium height, sturdy build. Short plain hair, very dark brown hair (almost black, the SAME very dark brown for every player). Brown eyes. An ordinary face. He always wears the white goalkeeper helmet with the face cage.",
       "enclosedHoles": true
     }
   ],
