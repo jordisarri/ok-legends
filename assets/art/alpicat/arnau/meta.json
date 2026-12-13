@@ -42,9 +42,33 @@
      "headScale": 1.442508506268738
     },
     "warnings": []
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:01:13.571Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Arnau: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Arnau, 15-16 year old roller hockey player of the Alpicat team.\nLook: Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"2\" (white). Keep the exact digits, never mirrored.\n\nPOSE: skating forward at full speed, body leaning forward, knees bent; the leg on the RIGHT side of the picture is IN FRONT, stepping forward with the skate ahead of the body, and the leg on the LEFT side of the picture is BEHIND, stretched back and pushing; both hands on the stick, the blade low on the floor in front of the skates.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 82% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/patinar_A_v2.png",
+    "metrics": {
+     "footY": 487,
+     "headScale": 1.4863763088947295
+    },
+    "warnings": []
+   },
+   {
+    "v": 3,
+    "ts": "2026-12-13T14:05:09.722Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Arnau: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Arnau, 15-16 year old roller hockey player of the Alpicat team.\nLook: Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"2\" (white). Keep the exact digits, never mirrored.\n\nPOSE: skating forward at full speed, body leaning forward, knees bent; the leg on the RIGHT side of the picture is IN FRONT, stepping forward with the skate ahead of the body, and the leg on the LEFT side of the picture is BEHIND, stretched back and pushing; both hands on the stick, the stick held low and the BLADE LYING FLAT ON THE FLOOR in front of the skates, touching the floor at the same height as the skate wheels.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 82% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/patinar_A_v3.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.575966378365026
+    },
+    "warnings": []
    }
   ],
-  "fps": 6,
+  "fps": 8,
   "loop": true,
   "label": "Patinar / conduir"
  },
@@ -59,6 +83,18 @@
     "metrics": {
      "footY": 488,
      "headScale": 1.4277275907216178
+    },
+    "warnings": []
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:01:35.244Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Arnau: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Arnau, 15-16 year old roller hockey player of the Alpicat team.\nLook: Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"2\" (white). Keep the exact digits, never mirrored.\n\nPOSE: preparing a pass: short backswing, the stick drawn back low beside the body toward the LEFT side of the picture, shoulders turned, knees bent, both hands on the stick.\nFACE: intense, concentrated face: narrowed eyes, tight mouth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 82% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/passar_A_v2.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.4049381677739154
     },
     "warnings": []
    }
@@ -80,6 +116,18 @@
      "headScale": 1.3140082724163025
     },
     "warnings": []
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:01:54.813Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Arnau: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Arnau, 15-16 year old roller hockey player of the Alpicat team.\nLook: Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"2\" (white). Keep the exact digits, never mirrored.\n\nPOSE: loading a powerful shot: the stick raised high behind the shoulder on the LEFT side of the picture, body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, gritted teeth, mouth open shouting.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 82% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/xutar_A_v2.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.416534061445037
+    },
+    "warnings": []
    }
   ],
   "fps": 8,
@@ -99,6 +147,18 @@
      "headScale": 1.4440266235447714
     },
     "warnings": []
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:02:14.840Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Arnau: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Arnau, 15-16 year old roller hockey player of the Alpicat team.\nLook: Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"2\" (white). Keep the exact digits, never mirrored.\n\nPOSE: low defensive stance, knees deeply bent, body low, the stick held in one hand stretched far forward with the blade flat on the floor toward the RIGHT side of the picture, the other arm out for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes, gritted teeth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 82% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/defensar_A_v2.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.4776378555900123
+    },
+    "warnings": []
    }
   ],
   "fps": 1,
@@ -115,10 +175,10 @@
     "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/caure_A_v1.png",
     "metrics": {
      "footY": 488,
-     "headScale": 1.6047140902628028
+     "headScale": 1.4776378555900123
     },
     "warnings": [
-     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (160%). Revisa-la."
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (148%). Revisa-la."
     ]
    }
   ],
@@ -137,6 +197,30 @@
     "metrics": {
      "footY": 487,
      "headScale": 1.1217636404654143
+    },
+    "warnings": []
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:02:23.588Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Arnau: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Arnau, 15-16 year old roller hockey player of the Alpicat team.\nLook: Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"2\" (white). Keep the exact digits, never mirrored.\n\nPOSE: celebrating a goal: standing tall, one fist pumped up high, the other hand holding the stick up, mouth open shouting.\n\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 82% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/celebrar_A_v2.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.1432174921282652
+    },
+    "warnings": []
+   },
+   {
+    "v": 3,
+    "ts": "2026-12-13T14:05:18.676Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Arnau: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Arnau, 15-16 year old roller hockey player of the Alpicat team.\nLook: Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"2\" (white). Keep the exact digits, never mirrored.\n\nPOSE: CLOSE-UP from the waist up, facing the viewer (front view), raising a clenched fist next to his face in triumph, the other arm down; the stick is not visible.\nFACE: triumphant fierce grin.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/celebrar_A_v3.png",
+    "metrics": {
+     "footY": 511,
+     "headScale": null
     },
     "warnings": []
    }
@@ -168,9 +252,53 @@
      "warnings": []
     },
     "warnings": []
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:02:34.516Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/patinar_B_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 770,
+     "matches": 753,
+     "scale": 0.9995108333125892,
+     "rotationDeg": 0.0004936367840637248,
+     "shiftX": 0.012378033490990703,
+     "shiftY": -0.16074900031674477,
+     "changedRatio": 0.00569582589475474,
+     "footY": 492,
+     "baseFootY": 487,
+     "warnings": []
+    },
+    "warnings": []
+   },
+   {
+    "v": 3,
+    "ts": "2026-12-13T14:05:30.916Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/patinar_B_v3.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 769,
+     "matches": 766,
+     "scale": 0.9984779567169921,
+     "rotationDeg": -0.060947834203311235,
+     "shiftX": -0.03870897217802094,
+     "shiftY": 0.4227135770486046,
+     "changedRatio": 0.005302042590178183,
+     "footY": 490,
+     "baseFootY": 488,
+     "warnings": []
+    },
+    "warnings": []
    }
   ],
-  "fps": 6,
+  "fps": 8,
   "loop": true,
   "label": "Patinar / conduir"
  },
@@ -200,6 +328,32 @@
     },
     "warnings": [
      "Alguna cosa que havia de quedar quieta s'ha mogut: 12.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:03:42.008Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the pass: the stick swept forward low along the floor, the blade now in front of the skates pointing toward the RIGHT side of the picture, shoulders turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/passar_B_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 803,
+     "matches": 721,
+     "scale": 0.9998334963805241,
+     "rotationDeg": -0.012633640118510807,
+     "shiftX": -0.16842020186233772,
+     "shiftY": -0.11361199357486877,
+     "changedRatio": 0.09902758483826156,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 9.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 9.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
     ]
    }
   ],
@@ -234,6 +388,58 @@
     "warnings": [
      "Alguna cosa que havia de quedar quieta s'ha mogut: 18.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
     ]
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:03:52.183Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard, the blade striking the floor just in front of the skates, body leaning into the shot, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/xutar_B_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 500,
+     "matches": 482,
+     "scale": 1.002431738381253,
+     "rotationDeg": -0.005672057598318285,
+     "shiftX": -0.8325418447978372,
+     "shiftY": -1.363634552926149,
+     "changedRatio": 0.23293025528276537,
+     "footY": 489,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 23.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 23.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   },
+   {
+    "v": 3,
+    "ts": "2026-12-13T14:08:15.131Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard, the blade striking the floor just in front of the skates, body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/xutar_B_v3.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 560,
+     "matches": 492,
+     "scale": 1.000367783518182,
+     "rotationDeg": -0.0021065669193776485,
+     "shiftX": -0.2578024566803672,
+     "shiftY": -0.3986132834938675,
+     "changedRatio": 0.23170125512613396,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 23.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 23.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
    }
   ],
   "fps": 8,
@@ -266,6 +472,32 @@
     },
     "warnings": [
      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:04:02.190Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the follow-through: the stick swung high in front of the body toward the upper RIGHT side of the picture, body fully turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/xutar_C_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 693,
+     "matches": 657,
+     "scale": 0.9997890481545176,
+     "rotationDeg": 0.09294950217369376,
+     "shiftX": 0.560579366965655,
+     "shiftY": -0.8460839069070494,
+     "changedRatio": 0.052742775220704745,
+     "footY": 487,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 5.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 5.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
     ]
    }
   ],
@@ -300,10 +532,113 @@
     "warnings": [
      "Alguna cosa que havia de quedar quieta s'ha mogut: 19.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
     ]
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:04:26.061Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso and the legs pixel-identical: same head, face, hair, jersey, shorts with the number and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the arms and the stick to both arms raised high above the head, the stick held up high with both hands. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/celebrar_B_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 708,
+     "matches": 705,
+     "scale": 1.0003749950784229,
+     "rotationDeg": 0.010746656093556559,
+     "shiftX": -0.1752876544540656,
+     "shiftY": -0.4120642308145156,
+     "changedRatio": 0.21666412330230428,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 21.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 21.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   },
+   {
+    "v": 3,
+    "ts": "2026-12-13T14:06:59.886Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head and the arms to the fist punched up high above the head, mouth wide open shouting in triumph, fierce eyes. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/celebrar_B_v3.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 108,
+     "matches": 288,
+     "scale": 1.0081883607594964,
+     "rotationDeg": 0.3191155095029553,
+     "shiftX": -1.5811419115624896,
+     "shiftY": -4.847891134182456,
+     "changedRatio": 0.3810506455987265,
+     "footY": 511,
+     "baseFootY": 511,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 38.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 38.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
    }
   ],
   "fps": 5,
   "loop": true,
   "label": "Celebrar"
+ },
+ "patinar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:03:26.415Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/patinar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 838,
+     "matches": 808,
+     "scale": 0.9999148718221653,
+     "rotationDeg": -0.005278788759202422,
+     "shiftX": -0.11957131927721334,
+     "shiftY": -0.16882329661245182,
+     "changedRatio": 0,
+     "footY": 488,
+     "baseFootY": 487,
+     "warnings": []
+    },
+    "warnings": []
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T14:06:40.977Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/arnau/patinar_C_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 833,
+     "matches": 802,
+     "scale": 0.9993913502028166,
+     "rotationDeg": -0.031379252826955084,
+     "shiftX": -0.14963242625547937,
+     "shiftY": 0.061015888806516365,
+     "changedRatio": 0,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
  }
 }

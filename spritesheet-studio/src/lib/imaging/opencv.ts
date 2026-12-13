@@ -195,6 +195,10 @@ export interface BackgroundOptions {
   minAreaRatio?: number;
   /** Treu també els forats blancs tancats grans (pot menjar-se equipacions blanques). */
   enclosedHoles?: boolean;
+  /** Àrea mínima (fracció de la imatge) d'un forat tancat per treure'l. Per defecte, la mateixa que minAreaRatio. */
+  enclosedMinAreaRatio?: number;
+  /** Zona on els forats tancats NO es treuen (la cara: blanc dels ulls i dents). */
+  holeProtect?: { x: number; y: number; w: number; h: number } | null;
 }
 
 /**
@@ -209,6 +213,7 @@ export function removeWhiteBackground(cv: Cv, src: Raster, opts: BackgroundOptio
   const T = opts.whiteThreshold ?? 238;
   const k = opts.openingSize ?? Math.max(3, Math.round(Math.min(w, h) / 100) | 1);
   const minArea = (opts.minAreaRatio ?? 0.002) * w * h;
+  const minHole = (opts.enclosedMinAreaRatio ?? opts.minAreaRatio ?? 0.002) * w * h;
 
   const white = new cv.Mat(h, w, cv.CV_8UC1);
   const wd = white.data as Uint8Array;
@@ -226,7 +231,10 @@ export function removeWhiteBackground(cv: Cv, src: Raster, opts: BackgroundOptio
   for (let c = 1; c < n; c++) {
     const left = stats.intAt(c, 0), top = stats.intAt(c, 1), cw = stats.intAt(c, 2), ch = stats.intAt(c, 3), area = stats.intAt(c, 4);
     const touchesBorder = left === 0 || top === 0 || left + cw === w || top + ch === h;
-    if (area >= minArea && (touchesBorder || opts.enclosedHoles)) keep[c] = 1;
+    const pr = opts.holeProtect;
+    const cx = cents.doubleAt(c, 0), cy = cents.doubleAt(c, 1);
+    const protectedHole = !!pr && cx >= pr.x && cx < pr.x + pr.w && cy >= pr.y && cy < pr.y + pr.h;
+    if (touchesBorder ? area >= minArea : opts.enclosedHoles && !protectedHole && area >= minHole) keep[c] = 1;
   }
   const seed = new cv.Mat(h, w, cv.CV_8UC1);
   const sd = seed.data as Uint8Array;

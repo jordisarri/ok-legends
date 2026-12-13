@@ -196,5 +196,158 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 9918
+ },
+ {
+  "ts": "2026-12-13T14:01:12.987Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9877
+ },
+ {
+  "ts": "2026-12-13T14:01:34.652Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21080
+ },
+ {
+  "ts": "2026-12-13T14:01:54.321Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19075
+ },
+ {
+  "ts": "2026-12-13T14:02:14.146Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19331
+ },
+ {
+  "ts": "2026-12-13T14:02:23.096Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8254
+ },
+ {
+  "ts": "2026-12-13T14:02:33.472Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "patinar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8712
+ },
+ {
+  "ts": "2026-12-13T14:03:24.993Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "patinar_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 50389
+ },
+ {
+  "ts": "2026-12-13T14:03:41.012Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "passar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 14505
+ },
+ {
+  "ts": "2026-12-13T14:03:50.820Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "xutar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8733
+ },
+ {
+  "ts": "2026-12-13T14:04:01.126Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "xutar_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8840
+ },
+ {
+  "ts": "2026-12-13T14:04:24.740Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "celebrar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 22468
+ },
+ {
+  "ts": "2026-12-13T14:05:08.910Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 24461
+ },
+ {
+  "ts": "2026-12-13T14:05:18.489Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8764
+ },
+ {
+  "ts": "2026-12-13T14:05:29.793Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "patinar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10061
+ },
+ {
+  "ts": "2026-12-13T14:06:39.970Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "patinar_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 68968
+ },
+ {
+  "ts": "2026-12-13T14:06:58.806Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "celebrar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17702
+ },
+ {
+  "ts": "2026-12-13T14:08:13.664Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "xutar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 11649
  }
 ]

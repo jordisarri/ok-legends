@@ -42,6 +42,12 @@ interface ActionSpec {
   fps: number;
   loop: boolean;
   pose: string;
+  /** Expressió de la cara en aquesta acció (es manté als derivats perquè el cap queda fix). */
+  expression?: string;
+  /** Primer pla de mig cos cap amunt, de cara (celebracions): no s'iguala l'escala amb la resta. */
+  closeup?: boolean;
+  /** Ordre de reproducció dels fotogrames (per defecte A, B, C). */
+  sequence?: string[];
   frames?: DerivedSpec[];
 }
 interface CharacterSpec {
@@ -211,6 +217,12 @@ async function normalizeBase(raw: Buffer, scaleFix = 1): Promise<{ white: Raster
   return { white: out, warnings };
 }
 
+/** Primer pla: tota la imatge al llenç quadrat, sense moure-la (el cos queda tallat a la vora de baix). */
+async function fitCanvas(raw: Buffer): Promise<Raster> {
+  const N = plan.canvas;
+  return bufferToRaster(await sharp(raw).flatten({ background: '#ffffff' }).resize(N, N, { fit: 'contain', background: '#ffffff' }).png().toBuffer(), true);
+}
+
 // ---------- Gemini (a través del Worker) ----------
 
 async function callGemini(
@@ -294,8 +306,16 @@ function posePrompt(c: CharacterSpec, a: ActionSpec): string {
     identityBlock(c),
     '',
     `POSE: ${a.pose}.`,
-    'VIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.',
-    `FRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about ${c.heightPct}% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.`,
+    a.expression ? `FACE: ${a.expression}.` : '',
+    ...(a.closeup
+      ? [
+          'VIEW: front view, facing the viewer. Left and right always mean the sides of the picture.',
+          'FRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.',
+        ]
+      : [
+          'VIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.',
+          `FRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about ${c.heightPct}% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.`,
+        ]),
   ].join('\n');
 }
 
@@ -319,15 +339,23 @@ async function headScale(cv: Cv, c: CharacterSpec, white: Raster): Promise<numbe
   return r.ok ? 1 / similarityScale(r.model) : null;
 }
 
-function postOpts(c: CharacterSpec): PostOptions {
-  return { ...DEFAULT_POST_OPTIONS, enclosedHoles: c.enclosedHoles ?? false };
+/** Opcions de postprocés; la cara (franja del cap, o la meitat de dalt en un primer pla) conserva els seus blancs. */
+function postOpts(c: CharacterSpec, white?: Raster, a?: ActionSpec): PostOptions {
+  let holeProtect = null;
+  if (white) {
+    const b = inkBounds(white.data, white.width, white.height);
+    if (b) holeProtect = { x: b.x, y: b.y, w: b.w, h: Math.round(b.h * (a?.closeup ? 0.55 : 0.3)) };
+  }
+  return { ...DEFAULT_POST_OPTIONS, enclosedHoles: c.enclosedHoles ?? false, enclosedMinAreaRatio: 0.0002, holeProtect };
 }
 
 /** Normalitza una pose base, la iguala d'escala amb la de referència i en treu el fons. */
 async function finishBase(cv: Cv, c: CharacterSpec, a: ActionSpec, raw: Buffer) {
-  let { white, warnings } = await normalizeBase(raw);
+  let { white, warnings } = a.closeup ? { white: await fitCanvas(raw), warnings: [] as string[] } : await normalizeBase(raw);
   let scale: number | null = null;
-  if (a.id === scaleRefAction(c).id) {
+  if (a.closeup) {
+    // Primer pla: ocupa tot el llenç, no comparteix escala amb les poses del joc.
+  } else if (a.id === scaleRefAction(c).id) {
     // La referència fixa l'alçada del personatge al llenç: heightPct de l'alçada útil, amb marge
     // perquè les poses amb l'estic aixecat o les cames obertes hi càpiguen a la mateixa escala.
     const b = inkBounds(white.data, white.width, white.height);
@@ -341,7 +369,7 @@ async function finishBase(cv: Cv, c: CharacterSpec, a: ActionSpec, raw: Buffer) 
     if (scale === null) {
       // Sense cap mesurable (p. ex. caigut de costat): s'usa la mediana de les altres poses del personatge.
       const known = Object.entries(readMeta(c.id))
-        .filter(([k]) => k.endsWith('_A') && k !== `${a.id}_A`)
+        .filter(([k]) => k.endsWith('_A') && k !== `${a.id}_A` && !pickActions(c, 'all').find((x) => `${x.id}_A` === k)?.closeup)
         .map(([, m]) => (m.versions.at(-1)?.metrics as { headScale?: number | null } | undefined)?.headScale)
         .filter((x): x is number => typeof x === 'number')
         .sort((x, y) => x - y);
@@ -358,7 +386,7 @@ async function finishBase(cv: Cv, c: CharacterSpec, a: ActionSpec, raw: Buffer) 
     }
   }
   await writeRaster(white, basePath(c, a));
-  const { processed, footY } = processBase(cv, white, postOpts(c));
+  const { processed, footY } = processBase(cv, white, postOpts(c, white, a));
   await writeRaster(processed, finalPath(c, a, 'A'));
   return { footY, headScale: scale, warnings };
 }
@@ -487,7 +515,7 @@ async function cmdFrames(cv: Cv, csel?: string, asel?: string) {
         const raw = join(ensureDir(join(RAW, c.id)), `${key}_v${v}.png`);
         writeFileSync(raw, await sharp(buf).png().toBuffer());
         const derived = await bufferToRaster(buf, true);
-        const res = processDerived(cv, baseWhite, derived, f.fixed, postOpts(c));
+        const res = processDerived(cv, baseWhite, derived, f.fixed, postOpts(c, baseWhite, a));
         await writeRaster(res.processed, finalPath(c, a, f.letter));
         if (res.diff) await writeRaster(res.diff, join(RAW, c.id, `${key}_v${v}_diff.png`));
         pushVersion(meta, key, { v, ts: new Date().toISOString(), model: plan.model, prompt, raw, metrics: res.metrics, warnings: res.metrics.warnings }, a);
@@ -515,6 +543,18 @@ async function cmdRenorm(cv: Cv, csel?: string, asel?: string) {
       last.metrics = { footY: r.footY, headScale: r.headScale };
       last.warnings = r.warnings;
       console.log(`✓ ${c.id}/${a.id}: cap ${r.headScale === null ? '—' : (r.headScale * 100).toFixed(0) + '%'}${r.warnings.length ? '  ⚠ ' + r.warnings.join(' ') : ''}`);
+      // Els derivats depenen de la base: es tornen a alinear i netejar des de la seva última versió.
+      const baseWhite = await readRaster(basePath(c, a));
+      for (const f of a.frames ?? []) {
+        const fv = meta[`${a.id}_${f.letter}`]?.versions;
+        if (!fv?.length) continue;
+        const lv = fv[fv.length - 1];
+        const res = processDerived(cv, baseWhite, await readRaster(lv.raw), f.fixed, postOpts(c, baseWhite, a));
+        await writeRaster(res.processed, finalPath(c, a, f.letter));
+        lv.metrics = res.metrics;
+        lv.warnings = res.metrics.warnings;
+        console.log(`  ✓ ${a.id}_${f.letter}`);
+      }
     }
     writeMeta(c.id, meta);
   }
