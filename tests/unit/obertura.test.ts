@@ -1,6 +1,6 @@
 // Prova de la lògica de l'obertura de la retransmissió (core/Obertura.ts): fases, expressions, frase, capità, alineació i salt.
 import { describe, expect, it } from 'vitest';
-import { OBERTURA, faseObertura, exprCapita, lletresVistes, capita, capitans, alineacio, colorFonsEquip, ControlObertura } from '../../src/core/Obertura';
+import { OBERTURA, faseObertura, exprCapita, tensioCapitans, lletresVistes, capita, capitans, alineacio, colorFonsEquip, ControlObertura } from '../../src/core/Obertura';
 import { T } from '../../src/i18n/ca';
 
 const eq = { players: [
@@ -13,8 +13,9 @@ describe('obertura de la retransmissió', () => {
     expect(OBERTURA.total).toBeGreaterThanOrEqual(5); expect(OBERTURA.total).toBeLessThanOrEqual(6);
     expect(faseObertura(0)).toBe('directe'); expect(faseObertura(OBERTURA.directeFi)).toBe('equips'); expect(faseObertura(OBERTURA.total)).toBe('fi');
   });
-  it('els capitans passen de serens a tensos', () => {
-    expect(exprCapita(OBERTURA.fraseIni)).toBe('decidida'); expect(exprCapita(OBERTURA.tensaIni)).toBe('esforc'); expect(exprCapita(OBERTURA.total)).toBe('esforc');
+  it('els capitans sempre fan cara agressiva i la tensió arriba a tensaIni', () => {
+    expect(exprCapita(OBERTURA.fraseIni)).toBe('decidida'); expect(exprCapita(OBERTURA.tensaIni)).toBe('decidida'); expect(exprCapita(OBERTURA.total)).toBe('decidida');   // sempre agressiva
+    expect(tensioCapitans(OBERTURA.fraseIni)).toBe(false); expect(tensioCapitans(OBERTURA.tensaIni)).toBe(true);
   });
   it('la frase s\'escriu sencera abans del final', () => {
     const f = T.obertura.frase('Alpicat', 'Llista Negra');

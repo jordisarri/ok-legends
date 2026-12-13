@@ -11,12 +11,14 @@ export const OBERTURA = {
 } as const;
 
 export type FaseObertura = 'directe' | 'equips' | 'fi';
-export type ExprCapita = 'decidida' | 'esforc';
+export type ExprCapita = 'decidida';
 
 /** Fase en què és l'obertura al segon `t`. */
 export function faseObertura(t: number): FaseObertura { return t < OBERTURA.directeFi ? 'directe' : t < OBERTURA.total ? 'equips' : 'fi'; }
-/** Expressió dels capitans: serena (`decidida`, la més neutra que hi ha) fins a `tensaIni` i tensa (`esforc`) després. */
-export function exprCapita(t: number): ExprCapita { return t < OBERTURA.tensaIni ? 'decidida' : 'esforc'; }
+/** Expressió dels capitans: sempre agressiva (`decidida`, mirada desafiant); la d'esforç semblava que estiguessin fent força. */
+export function exprCapita(_t: number): ExprCapita { return 'decidida'; }
+/** El moment de tensió (línies, sacsejada i flaix) comença a `tensaIni`. */
+export function tensioCapitans(t: number): boolean { return t >= OBERTURA.tensaIni; }
 /** Nombre de lletres de la frase que ja s'han escrit al segon `t`. */
 export function lletresVistes(frase: string, t: number): number { return Math.max(0, Math.min(frase.length, Math.floor((t - OBERTURA.fraseIni) * OBERTURA.cps))); }
 

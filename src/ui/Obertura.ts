@@ -6,7 +6,7 @@ import { W, COL, PAL, estilText, estilUI, franja, panellTallat, finestra, rebot,
 import { texturaExpressio } from './Sprites';
 import { so } from './Sfx';
 import { T } from '../i18n/ca';
-import { OBERTURA, faseObertura, exprCapita, lletresVistes, capitans, alineacio, colorFonsEquip } from '../core/Obertura';
+import { OBERTURA, faseObertura, exprCapita, tensioCapitans, lletresVistes, capitans, alineacio, colorFonsEquip } from '../core/Obertura';
 
 const D = 2000;                                     // profunditat: per sobre de tot el partit
 const BUST = 160, BY = 46, BX = [8, 192];           // bust quadrat: mida i posició (un per equip)
@@ -61,7 +61,7 @@ export class Obertura {
       put('canal', T.obertura.canal, cx, cy + 74, { a: a * seg(t, 0.35, 0.7) });
       apaga('nom0', 'nom1', 'vs', 'cap0', 'cap1', 'alin', 'frase', 'tag', 'dor0', 'jug0', 'dor1', 'jug1'); for (const c of this.cares) c.setVisible(false); this.com.setVisible(false);
     } else {
-      const u = t - OBERTURA.directeFi, ent = (d: number) => surt(seg(u, d, d + 0.45)), tensa = exprCapita(t) === 'esforc', xoc = seg(t, OBERTURA.tensaIni, OBERTURA.tensaIni + 0.35);
+      const u = t - OBERTURA.directeFi, ent = (d: number) => surt(seg(u, d, d + 0.45)), tensa = tensioCapitans(t), xoc = seg(t, OBERTURA.tensaIni, OBERTURA.tensaIni + 0.35);
       // fons partit en diagonal amb el color de la samarreta de cada equip
       const e0 = ent(0), mig = 188;
       g.fillStyle(barreja(col[0], 0x000000, 0.4), 1); g.fillPoints([{ x: 0, y: 0 }, { x: mig + 14, y: 0 }, { x: mig - 14, y: 352 }, { x: 0, y: 352 }] as any, true);
