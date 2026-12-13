@@ -16,5 +16,330 @@
     "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/model_sheet_v2.png"
    }
   ]
+ },
+ "repos_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:11:51.487Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Teo: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Teo, 15-16 year old roller hockey player of the Alpicat team.\nLook: Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"47\" (white). Keep the exact digits, never mirrored.\n\nPOSE: standing relaxed and upright on the skates, both hands on the stick, the stick blade resting on the floor in front of the skates.\n\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 72% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/repos_A_v1.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Repòs"
+ },
+ "patinar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:12:12.606Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Teo: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Teo, 15-16 year old roller hockey player of the Alpicat team.\nLook: Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"47\" (white). Keep the exact digits, never mirrored.\n\nPOSE: skating forward at full speed, body leaning forward, knees bent; the leg on the RIGHT side of the picture is IN FRONT, stepping forward with the skate ahead of the body, and the leg on the LEFT side of the picture is BEHIND, stretched back and pushing; both hands on the stick, the stick held low and the BLADE LYING FLAT ON THE FLOOR in front of the skates, touching the floor at the same height as the skate wheels.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 72% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/patinar_A_v1.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.8471625229986897
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "passar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:12:21.449Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Teo: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Teo, 15-16 year old roller hockey player of the Alpicat team.\nLook: Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"47\" (white). Keep the exact digits, never mirrored.\n\nPOSE: preparing a pass: short backswing, the stick drawn back low beside the body toward the LEFT side of the picture, shoulders turned, knees bent, both hands on the stick.\nFACE: intense, concentrated face: narrowed eyes, tight mouth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 72% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/passar_A_v1.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.630843068244157
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 6,
+  "loop": false,
+  "label": "Passar"
+ },
+ "xutar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:12:44.685Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Teo: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Teo, 15-16 year old roller hockey player of the Alpicat team.\nLook: Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"47\" (white). Keep the exact digits, never mirrored.\n\nPOSE: loading a powerful shot: the stick raised high behind the shoulder on the LEFT side of the picture, body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, gritted teeth, mouth open shouting.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 72% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/xutar_A_v1.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.6808275632146352
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "defensar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:13:05.839Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Teo: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Teo, 15-16 year old roller hockey player of the Alpicat team.\nLook: Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"47\" (white). Keep the exact digits, never mirrored.\n\nPOSE: low defensive stance, knees deeply bent, body low, the stick held in one hand stretched far forward with the blade flat on the floor toward the RIGHT side of the picture, the other arm out for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes, gritted teeth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 72% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/defensar_A_v1.png",
+    "metrics": {
+     "footY": 488,
+     "headScale": 1.730454950297406
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Defensar / entrar"
+ },
+ "caure_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:13:16.881Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Teo: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Teo, 15-16 year old roller hockey player of the Alpicat team.\nLook: Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"47\" (white). Keep the exact digits, never mirrored.\n\nPOSE: fallen on the floor: lying on his side with one elbow on the floor, legs bent, skates on the floor, the stick lying on the floor next to him, grimacing.\nFACE: grimacing in pain.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 72% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/caure_A_v1.png",
+    "metrics": {
+     "footY": 487,
+     "headScale": 1.730454950297406
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (173%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Caure"
+ },
+ "celebrar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:13:34.696Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Teo: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Teo, 15-16 year old roller hockey player of the Alpicat team.\nLook: Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"47\" (white). Keep the exact digits, never mirrored.\n\nPOSE: CLOSE-UP from the waist up, facing the viewer (front view), raising a clenched fist next to his face in triumph, the other arm down; the stick is not visible.\nFACE: triumphant fierce grin.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/celebrar_A_v1.png",
+    "metrics": {
+     "footY": 511,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 5,
+  "loop": true,
+  "label": "Celebrar"
+ },
+ "patinar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:19:38.998Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/patinar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 687,
+     "matches": 653,
+     "scale": 0.9998987020810783,
+     "rotationDeg": -0.04109266572777487,
+     "shiftX": -0.3648898992524361,
+     "shiftY": -0.00957615933560177,
+     "changedRatio": 0.0057380738073807384,
+     "footY": 491,
+     "baseFootY": 488,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:20:26.587Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/patinar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 723,
+     "matches": 679,
+     "scale": 0.999390105580906,
+     "rotationDeg": -0.05236372808017839,
+     "shiftX": -0.28593163797422483,
+     "shiftY": 0.16328943088767237,
+     "changedRatio": 0,
+     "footY": 487,
+     "baseFootY": 488,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "passar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:20:42.521Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the pass: the stick swept forward low along the floor, the blade now in front of the skates pointing toward the RIGHT side of the picture, shoulders turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/passar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 583,
+     "matches": 558,
+     "scale": 1.0000956817159043,
+     "rotationDeg": 0.0013421274219077828,
+     "shiftX": -0.14136420086094853,
+     "shiftY": -0.3829907589385185,
+     "changedRatio": 0.1280761138047754,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 12.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 12.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 6,
+  "loop": false,
+  "label": "Passar"
+ },
+ "xutar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:20:53.420Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard, the blade striking the floor just in front of the skates, body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/xutar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 506,
+     "matches": 432,
+     "scale": 1.002257080681276,
+     "rotationDeg": 0.010815061355380956,
+     "shiftX": -0.667203782057758,
+     "shiftY": -1.4961391841691403,
+     "changedRatio": 0.1759838013909675,
+     "footY": 489,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 17.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 17.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "xutar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:21:09.459Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the follow-through: the stick swung high in front of the body toward the upper RIGHT side of the picture, body fully turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/xutar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 707,
+     "matches": 603,
+     "scale": 0.9995011466550277,
+     "rotationDeg": 0.022996063603480693,
+     "shiftX": 0.16131902917710506,
+     "shiftY": -0.17058545017144175,
+     "changedRatio": 0.1050535697354698,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 10.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 10.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "celebrar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T14:21:25.743Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head and the arms to the fist punched up high above the head, mouth wide open shouting in triumph, fierce eyes. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/teo/celebrar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 119,
+     "matches": 222,
+     "scale": 0.9952799917319471,
+     "rotationDeg": -0.07614147107430445,
+     "shiftX": 1.1284583061197508,
+     "shiftY": 0.5624791867851693,
+     "changedRatio": 0.37252967676169807,
+     "footY": 509,
+     "baseFootY": 511,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 37.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 37.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 5,
+  "loop": true,
+  "label": "Celebrar"
  }
 }

@@ -199,6 +199,11 @@ export interface BackgroundOptions {
   enclosedMinAreaRatio?: number;
   /** Zona on els forats tancats NO es treuen (la cara: blanc dels ulls i dents). */
   holeProtect?: { x: number; y: number; w: number; h: number } | null;
+  /**
+   * Ombres de terra: el fons s'estén pels píxels clars i grisos (canal mínim ≥ aquest valor, poc saturats)
+   * que hi estan connectats. Les línies negres del contorn aturen l'expansió. Sense valor, no s'aplica.
+   */
+  shadowMin?: number;
 }
 
 /**
@@ -247,6 +252,26 @@ export function removeWhiteBackground(cv: Cv, src: Raster, opts: BackgroundOptio
   for (let p = 0; p < w * h; p++) bg[p] = gd[p] && wd[p] ? 1 : 0;
   [white, kernel, opened, labels, stats, cents, seed, grown].forEach((x) => x.delete());
 
+  if (opts.shadowMin !== undefined) {
+    const S = opts.shadowMin;
+    const pr = opts.holeProtect;
+    const light = (p: number) => {
+      if (pr) {
+        const x = p % w, y = (p - x) / w;
+        if (x >= pr.x && x < pr.x + pr.w && y >= pr.y && y < pr.y + pr.h) return false;
+      }
+      const i = p * 4, r = src.data[i], g = src.data[i + 1], b = src.data[i + 2];
+      const lo = Math.min(r, g, b), hi = Math.max(r, g, b);
+      return lo >= S && hi - lo <= 40;
+    };
+    const stack: number[] = [];
+    for (let p = 0; p < w * h; p++) if (bg[p]) stack.push(p);
+    while (stack.length) {
+      const p = stack.pop()!, x = p % w, y = (p - x) / w;
+      const nb = [x > 0 ? p - 1 : -1, x < w - 1 ? p + 1 : -1, y > 0 ? p - w : -1, y < h - 1 ? p + w : -1];
+      for (const q of nb) if (q >= 0 && !bg[q] && light(q)) { bg[q] = 1; stack.push(q); }
+    }
+  }
   const out = new Uint8ClampedArray(src.data);
   const isBg = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && bg[y * w + x] === 1;
   for (let y = 0; y < h; y++) {

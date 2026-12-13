@@ -74,7 +74,7 @@
       ],
       "refNote": "The attached image is a TEAMMATE field player, not Adam: copy ONLY its art style and line weight. Adam is the GOALKEEPER: BLUE jersey and WHITE helmet as described below, not red. Do NOT copy the teammate's body shape: follow the body description below.",
       "look": "Goalkeeper, chubby and heavy-set: round belly, thick limbs, round face with chubby cheeks. Hair dyed WHITE, cut in a rounded helmet-like bowl shape. Very bright, very blue eyes. In every view he wears the goalkeeper helmet with the face cage; his white hair shows at the sides and back of the helmet and his blue eyes are visible behind the cage.",
-      "enclosedHoles": false
+      "enclosedHoles": true
     }
   ],
   "actions": {
@@ -253,7 +253,7 @@
             "change": [
               "legs"
             ],
-            "state": "the leg pads brought back together under the body in the crouched stance, both skates on the floor at the same height"
+            "state": "the leg pads brought back together under the body in the crouched stance, both skates on the floor at the same height, with no dust, no floor marks, no shadow and no motion effects"
           }
         ]
       },
@@ -275,7 +275,7 @@
               "legs",
               "stick"
             ],
-            "state": "a full stretch save: the leg pad on the RIGHT side of the picture stretched far out along the floor, the other knee down on the floor, the glove arm stretched out wide toward the RIGHT side of the picture, the stick flat on the floor"
+            "state": "a full stretch save: the leg pad on the RIGHT side of the picture stretched far out along the floor, the other knee down on the floor, the glove arm stretched out wide toward the RIGHT side of the picture, the stick flat on the floor, with no dust, no floor marks, no shadow and no motion effects"
           }
         ],
         "expression": "fierce, focused eyes behind the cage, gritted teeth"

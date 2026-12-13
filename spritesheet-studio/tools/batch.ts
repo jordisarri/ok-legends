@@ -346,7 +346,7 @@ function postOpts(c: CharacterSpec, white?: Raster, a?: ActionSpec): PostOptions
     const b = inkBounds(white.data, white.width, white.height);
     if (b) holeProtect = { x: b.x, y: b.y, w: b.w, h: Math.round(b.h * (a?.closeup ? 0.55 : 0.3)) };
   }
-  return { ...DEFAULT_POST_OPTIONS, enclosedHoles: c.enclosedHoles ?? false, enclosedMinAreaRatio: 0.0002, holeProtect };
+  return { ...DEFAULT_POST_OPTIONS, enclosedHoles: c.enclosedHoles ?? false, minAreaRatio: 0.0002, enclosedMinAreaRatio: 0.0002, holeProtect, shadowMin: 180 };
 }
 
 /** Normalitza una pose base, la iguala d'escala amb la de referència i en treu el fons. */
