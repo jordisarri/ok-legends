@@ -301,7 +301,7 @@ describe('regat guanyat', () => {
 });
 
 describe('equipacions fixes', () => {
-  it("l'Alpicat juga amb la titular i la Llista Negra de negre", () => {
+  it("l'Alpicat juga amb la titular i la Llista Grisa de gris", () => {
     expect(kitPropi(COLORS_PER_DEFECTE)).toMatchObject({ shirt: KITS.home.shirt, shorts: KITS.home.shorts, sock: KITS.home.sock, trim: '#ffffff', keeper: KITS.home.keeper });
     nou(1); expect(state.teams[0].kit).toMatchObject({ shirt: KITS.home.shirt }); expect(state.teams[1].kit).toMatchObject({ shirt: KITS.rival.shirt, keeper: KITS.rival.keeper });
   });

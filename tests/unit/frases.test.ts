@@ -8,7 +8,7 @@ import { nouPartit } from '../../src/core/MatchEngine';
 
 /** Generador determinista: una seqüència fixa en bucle. */
 const seq = (...v: number[]) => { let i = 0; return () => v[i++ % v.length]; };
-const base = { a: 'Arnau', d: 'Adam', t: 'Kenneth', p: 'Zeno', b: 'Teo', w: 'Arnau', n: 'Teo', acc: 'fa un regat', tec: 'Canonada', eqn: 'Alpicat', rvn: 'Llista Negra', res: 'Alpicat 1, Llista Negra 0' };
+const base = { a: 'Arnau', d: 'Adam', t: 'Kenneth', p: 'Zeno', b: 'Teo', w: 'Arnau', n: 'Teo', acc: 'fa un regat', tec: 'Canonada', eqn: 'Alpicat', rvn: 'Llista Grisa', res: 'Alpicat 1, Llista Grisa 0' };
 
 beforeEach(() => { resetFrases(); setRngFrases(seq(0.11, 0.52, 0.93, 0.27, 0.74, 0.38)); });
 
@@ -42,15 +42,15 @@ describe('selecció de frases', () => {
   it('les condicions de tècnica, equip i marcador es respecten', () => {
     setRngFrases(Math.random);
     const sense = new Set<string>(), amb = new Set<string>(), llista = new Set<string>();
-    for (let i = 0; i < 200; i++) { sense.add(frase('fa', { ...base, tec: undefined })); amb.add(frase('fa', base)); llista.add(frase('avanca', { ...base, eqn: 'Llista Negra', rvn: 'Alpicat' })); }
+    for (let i = 0; i < 200; i++) { sense.add(frase('fa', { ...base, tec: undefined })); amb.add(frase('fa', base)); llista.add(frase('avanca', { ...base, eqn: 'Llista Grisa', rvn: 'Alpicat' })); }
     expect([...sense].some(f => f.includes('Canonada'))).toBe(false);
     expect([...amb].some(f => f.includes('Canonada'))).toBe(true);
     expect([...llista].some(f => f === "Ataca l'Alpicat.")).toBe(false);
-    expect([...llista].some(f => f === 'Ataca la Llista Negra.')).toBe(true);
+    expect([...llista].some(f => f === 'Ataca la Llista Grisa.')).toBe(true);
     const gols = new Set<string>(); for (let i = 0; i < 200; i++) gols.add(frase('golMarcador', { ...base, marcador: 'perd', dif: -1 }));
     expect([...gols].some(f => f.includes('per davant') || f.includes('Empat') || f.includes('golejada'))).toBe(false);
   });
-  it('posa el nom i l\'article de l\'equip («Ataca l\'Alpicat», «Ataca la Llista Negra»)', () => {
+  it('posa el nom i l\'article de l\'equip («Ataca l\'Alpicat», «Ataca la Llista Grisa»)', () => {
     expect(frase('avanca', { ...base, eqn: 'Alpicat' })).toBeTruthy();
     setRngFrases(Math.random);
     const v = new Set<string>(); for (let i = 0; i < 200; i++) v.add(frase('avanca', { ...base, marcador: 'empat' }));

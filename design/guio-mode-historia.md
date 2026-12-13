@@ -34,8 +34,8 @@ Ara l'Albert entrena l'**Alpicat**, un equip de poble, i una nit arriba al club 
 - **Albert**, entrenador. Tranquil, irònic, amb una mirada que sempre sembla anar més lluny. Guarda en una caixa una foto de sis jugadors a qui no deixa mirar ningú.
 
 **Els rivals i els antagonistes**
-- **La Llista Negra**, el club dominant. Porten samarreta fosca, juguen amb pressió alta, i el seu cos tècnic sembla saber sempre què farà l'equip contrari. Jugadors: Zeno (porter), Ragnar (tanca), Dante (ala esquerra, capità), Orion (ala dreta), Lucian (pivot).
-- **Dante**, capità de la Llista Negra. Va ser company d'Arnau a les categories base fins que un dia va desaparèixer: l'havien «llistat». Ara és el seu rival més directe.
+- **La Llista Grisa**, el club dominant. Vesteixen tot de gris, juguen amb pressió alta, i el seu cos tècnic sembla saber sempre què farà l'equip contrari. Jugadors: Zeno (porter), Ragnar (tanca), Dante (ala esquerra, capità), Orion (ala dreta), Lucian (pivot).
+- **Dante**, capità de la Llista Grisa. Va ser company d'Arnau a les categories base fins que un dia va desaparèixer: l'havien «llistat». Ara és el seu rival més directe.
 - **L'Arxiver** (Marcel Voss), el cap de la Llista. Mai no apareix fins als capítols finals; abans només es veu una mà que escriu noms a un llibre.
 
 ---
@@ -57,11 +57,11 @@ Cada capítol té: **escena d'abans** (un objectiu i una decisió), **el partit*
 
 ### Fase 1: Qualificació
 
-**Capítol 1: La sacada** · Rival: Llista Negra (equip de gala) · ★
+**Capítol 1: La sacada** · Rival: Llista Grisa (equip de gala) · ★
 - *Abans.* L'Alpicat arriba al primer pavelló, enorme, ple de gent que mai no els ha vist. Els presenten per megafonia com «l'equip invitat». Dante els saluda amb un somriure fred.
-- *Partit.* Tutorial: passades, regat i xut. La Llista Negra juga amb pressió alta i els tapa tot. L'objectiu no és guanyar bé: és aguantar. (Si guanyes o perds, no canvia res; aquí s'aprèn el joc.)
+- *Partit.* Tutorial: passades, regat i xut. La Llista Grisa juga amb pressió alta i els tapa tot. L'objectiu no és guanyar bé: és aguantar. (Si guanyes o perds, no canvia res; aquí s'aprèn el joc.)
 - *Després.* Arnau, humiliat, s'enfada amb tothom. Albert li diu només: «Els millors jugadors no són els que no cauen».
-- *Pista.* Un jugador de la Llista Negra deixa caure una pàgina de paper amb un nom escrit: «A. Tenas». És el cognom d'Albert.
+- *Pista.* Un jugador de la Llista Grisa deixa caure una pàgina de paper amb un nom escrit: «A. Tenas». És el cognom d'Albert.
 
 **Capítol 2: El tren de jade** · Rival: Dragons de Jade (joc de toc i possessió) · ★★
 - *Abans.* Teo, mut i sol, s'entrena abans de l'hora. Un jugador dels Dragons el veu i li diu que el seu pare «jugava igual».
@@ -105,9 +105,9 @@ Cada capítol té: **escena d'abans** (un objectiu i una decisió), **el partit*
 
 ### Fase 4: Final
 
-**Capítol 8: L'Estic de Foc** · Rival: Llista Negra (equip complet) · ★★★★★
+**Capítol 8: L'Estic de Foc** · Rival: Llista Grisa (equip complet) · ★★★★★
 - *Abans.* Dante visita Arnau a la nit i li revela la veritat: el seu pare va ser un dels que va acceptar el pacte, i ell va ser llistat per ser el «fill traïdor». Vol guanyar per fer fugir l'Arxiver.
-- *Partit.* Final vibrant a doble pressió. La Llista Negra sap totes les jugades de l'Alpicat perquè l'Arxiver ha estat llegint-ne les dades, però no pot llegir el que La Sisena ha ensenyat als joves (jugades improvisades en equip). Cada gol és un moment del seu passat.
+- *Partit.* Final vibrant a doble pressió. La Llista Grisa sap totes les jugades de l'Alpicat perquè l'Arxiver ha estat llegint-ne les dades, però no pot llegir el que La Sisena ha ensenyat als joves (jugades improvisades en equip). Cada gol és un moment del seu passat.
 - *Després.* L'Alpicat guanya. L'Albert surt a la pista, encén l'Estic de Foc davant del món i, segons la tradició, ha de revelar un secret. Davant de tothom confessa que la Llista existeix i dóna la prova: les pàgines que els rivals han anat deixant caure.
 - *Gir final.* L'Arxiver és detingut. Entre el públic, apareix el Llamp, vell i fort: tornava a casa després de trenta anys. Arnau corre a abraçar-lo.
 
@@ -166,10 +166,10 @@ Cada capítol segueix el mateix cicle de cinc moments. Tot es juga amb escenes c
 - **Tècniques.** Cada capítol desbloqueja una tècnica pròpia del jugador protagonista (Teo al 2, Pol al 3, Kenneth al 4, Adam al 5, tots al 6, Arnau al 8). Això ja existeix a `data/accions.json` (`sig_*`).
 - **Esperit d'equip.** S'activa al capítol 6 i es manté fins al final.
 - **Estils de rival.** Cada capítol usa un estil de la IA diferent: toc, contraatac, pressió, mur, físic.
-- **Dificultat.** Puja de ★ a ★★★★★ com a estadístiques i nivell de la IA. La Llista Negra de la final és la versió més forta.
+- **Dificultat.** Puja de ★ a ★★★★★ com a estadístiques i nivell de la IA. La Llista Grisa de la final és la versió més forta.
   - Estadístiques del rival sobre el perfil base de cada posició: ★ −6 · ★★ 0 · ★★★ +3 · ★★★★ +6 · ★★★★★ +10.
   - Nivell de la IA a l'inici del partit: ★ 0 % · ★★ 20 % · ★★★ 40 % · ★★★★ 60 % · ★★★★★ 80 %; a la segona part sempre al 100 %.
-- **Tècniques dels rivals.** Només un o dos jugadors per equip en porten (Els Sis, tots): Llista Negra de gala, Dante (Canonada); Dragons de Jade, Jun (Fil de Seda); Aurora Boreal, Lars (Vent del Nord); Legió d'Acer, Max (Ariet); Reial Ònix, Marc Ònix (Mur d'Ònix, Reflex Negre); Fulgor Carioca, Thiago (Samba) i Rafinha (Fulla Seca); Llista Negra de la final, Dante (Canonada, Finta Doble) i Zeno (Muralla, Urpa).
+- **Tècniques dels rivals.** Només un o dos jugadors per equip en porten (Els Sis, tots): Llista Grisa de gala, Dante (Canonada); Dragons de Jade, Jun (Fil de Seda); Aurora Boreal, Lars (Vent del Nord); Legió d'Acer, Max (Ariet); Reial Ònix, Marc Ònix (Mur d'Ònix, Reflex Negre); Fulgor Carioca, Thiago (Samba) i Rafinha (Fulla Seca); Llista Grisa de la final, Dante (Canonada, Finta Doble) i Zeno (Muralla, Urpa).
 - **Progressió de l'Alpicat.** Tècniques: cap. 1 Arnau (Aixecada Fantasma), 2 Teo (Fuetada de Mitja Pista), 3 Pol (Passada Invisible), 4 Kenneth (Rebot de Tanca), 5 Adam (Estirada Fulminant), 6 esperit d'equip, combos i la segona tècnica de Teo, Pol, Kenneth i Adam, 8 Arnau (Cullera de Seda). Estadístiques: comencen 12 punts per sota dels valors actuals i en guanyen 2 per capítol guanyat (a la final, els valors actuals). Perdre no penalitza.
 - **Perdre.** Mai canvia la història: es repeteix el partit.
 
@@ -183,6 +183,5 @@ Un any després, l'Alpicat obre un nou pavelló que porta el nom de **La Sisena*
 
 ## 8. Pendent de decidir
 
-- Si la Llista Negra passa a vestir de negre (ara el kit del rival és blau).
 - Quins retrats i quines escenes dibuixem per a cada capítol (retrats d'AutoSprite per a Albert, l'Arxiver, Dante i els pares).
 - Si les escenes d'abans i després són diàlegs estil visual novel o breus cinemàtiques animades.

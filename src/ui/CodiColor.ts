@@ -1,5 +1,5 @@
 // Codi de color càlid/fred dels plans cinemàtics: quan ataquem nosaltres (equip 0, l'Alpicat) el pla agafa un to taronja/groc subtil;
-// quan ataca el rival (la Llista Negra), blau/cian; als plans del porter i de l'àrbitre, neutre (res). Es dibuixa en UN sol lloc (la vista
+// quan ataca el rival (la Llista Grisa), blau/cian; als plans del porter i de l'àrbitre, neutre (res). Es dibuixa en UN sol lloc (la vista
 // crida `codiColorPla` després de cada pla), amb un vel de color i una vinyeta tintada a `gFront`. Intensitat: tune.codi_color (global),
 // codi_color_tint (vel) i codi_color_vinyeta (data/config.json). Només dibuixa: cap so, cap estat del joc.
 import { TOP_H, W } from './Estil';

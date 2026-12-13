@@ -8,6 +8,19 @@ import { tune } from '../core/rt';
 
 /** Cicle de patinar: A-B-C-B. */
 export const PATINA = ['patinar_A', 'patinar_B', 'patinar_C', 'patinar_B'];
+/** Cicle de patinar de cara a la càmera: A-B-C-B. */
+export const PATINA_CARA = ['patinarcara_A', 'patinarcara_B', 'patinarcara_C', 'patinarcara_B'];
+/** Fotograma de reserva per a un d'art nou que un jugador encara no té (el més semblant de les poses de sempre). */
+const RESERVA: Record<string, string> = {
+  esquena_A: 'patinar_A', patinarcara_A: 'patinar_A', patinarcara_B: 'patinar_B', patinarcara_C: 'patinar_C',
+  xutarcara_A: 'xutar_A', xutarcara_B: 'xutar_B', regat_A: 'patinar_A', entrada_A: 'defensar_A', cara_A: 'guardia_A',
+};
+/** Nom complet (`<id>_<fotograma>`) del fotograma de `pose` que hi ha a `frames`, provant el de reserva si cal; null si no n'hi ha. */
+export function triaFotograma(id: string, frames: Record<string, any>, pose: string, porter: boolean): string | null {
+  const f = fotogramaNou(pose, porter); if (!f) return null;
+  if (frames[`${id}_${f}`]) return `${id}_${f}`;
+  const r = RESERVA[f]; return r && frames[`${id}_${r}`] ? `${id}_${r}` : null;
+}
 /** Unitats d'alçada que ocupa el llenç d'un primer pla (la celebració): com un jugador sencer de l'art antic. */
 const ALCADA_PRIMER_PLA = 50;
 
@@ -21,8 +34,8 @@ function tram(f: number, trams: number[], lletres: string[], acc: string): strin
 }
 
 /**
- * Fotograma de l'atles (sense el prefix del jugador) per a una pose del joc, o null si no n'hi ha cap d'equivalent. Les poses
- * d'esquena (que l'art nou no té) fan servir la de cara més propera; la de repòs es dibuixa patinant: en un partit no s'està mai quiet.
+ * Fotograma de l'atles (sense el prefix del jugador) per a una pose del joc, o null si no n'hi ha cap d'equivalent. La de repòs es
+ * dibuixa patinant: en un partit no s'està mai quiet. Si un jugador no té el fotograma, `triaFotograma` en prova un de reserva.
  */
 export function fotogramaNou(pose: string, porter: boolean): string | null {
   const n = pose.replace(/_v\d+$/, '').replace(/^sc_/, '');
@@ -32,25 +45,34 @@ export function fotogramaNou(pose: string, porter: boolean): string | null {
     if (/guardes|cama/.test(n)) return n.includes('cama') ? 'lateral_B' : 'lateral_A';
     if (/dive|gran|desvia/.test(n)) return 'parada_B';
     if (/braç|atrapa|bloca/.test(n)) return 'parada_A';
-    return 'guardia_A';   // ajupit, idle, cara, estic, kf...
+    if (/^kf|^porter_cara/.test(n)) return 'cara_A';   // de cara a la càmera (ajupit, estic)
+    return 'guardia_A';   // ajupit, idle, estic...
   }
   switch (arrel) {
-    case 'patinac': case 'patina_cam': return PATINA[Math.floor(f / 3) % 4];
-    case 'anim_corre_cam': return PATINA[Math.floor(f / 2) % 4];
+    case 'patinac': return PATINA[Math.floor(f / 3) % 4];
+    case 'patina_cam': return PATINA_CARA[Math.floor(f / 3) % 4];
+    case 'anim_corre_cam': return PATINA_CARA[Math.floor(f / 2) % 4];
     case 'anim_passa': return f < 4 ? 'passar_A' : 'passar_B';
-    case 'anim_xut_front': case 'anim_xut_lat': return tram(f, [3, 2, 3], ['A', 'B', 'C'], 'xutar');
-    case 'anim_intercepta': return 'defensar_A';
+    case 'anim_xut_front': return f < 3 ? 'xutarcara_A' : 'xutarcara_B';
+    case 'anim_xut_lat': return tram(f, [3, 2, 3], ['A', 'B', 'C'], 'xutar');
+    case 'anim_intercepta': return 'entrada_A';
   }
   if (/^corre(\d)$/.test(n)) return PATINA[Number(n.slice(5)) % 4];
   if (/^patina_(\d)$/.test(n)) return PATINA[(Number(n.slice(7)) - 1) % 3];
+  if (n === 'xut_front_carrega') return 'xutarcara_A';
+  if (n === 'xut_front_copeja') return 'xutarcara_B';
   if (/carrega$/.test(n) || n === 'esq_xut0') return 'xutar_A';
   if (/copeja$/.test(n) || n === 'esq_xut1') return 'xutar_B';
   switch (n) {
-    case 'idle': case 'driblat': case 'regat': case 'esquena': return 'patinar_A';
-    case 'defensa': case 'def_esquena': case 'intercepta': case 'entrada': return 'defensar_A';
+    case 'idle': return 'patinar_A';
+    case 'esquena': case 'def_esquena': return 'esquena_A';
+    case 'driblat': case 'regat': return 'regat_A';
+    case 'defensa': return 'defensar_A';
+    case 'intercepta': case 'entrada': return 'entrada_A';
     case 'passada': case 'passa': return 'passar_B';
     case 'cau': return 'caure_A';
     case 'celebra': return 'celebrar_A';
+    case 'celebra_puny': return 'celebrar_B';
   }
   return null;
 }
@@ -100,6 +122,6 @@ function calculaPuntes(): Record<string, { x: number; y: number }> {
  * sense saber quin jugador la porta; null si la pose no té equivalent a l'art nou.
  */
 export function puntaMitjana(pose: string, cara = 1): { x: number; y: number } | null {
-  const f = fotogramaNou(pose, false), m = f ? (puntes ??= calculaPuntes())[f] : undefined;
+  const f = fotogramaNou(pose, false), P = (puntes ??= calculaPuntes()), m = f ? P[f] ?? P[RESERVA[f]] : undefined;
   return m ? { x: m.x * cara, y: m.y } : null;
 }

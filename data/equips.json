@@ -1,5 +1,5 @@
 {
- "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). Equips del mode història fets amb comodins: `kit` = equipació pròpia (samarreta, pantalons, mitgetes, porter; #rrggbb) i, a cada jugador, `comodi` (art base d'assets/art/comodins) i `cabell` (clau de data/equips_comodins.json → cabells). La Llista Negra fa servir comodins de manera provisional fins que tingui art propi. `estils`: multiplicadors de la IA de cada estil d'equip (radi de pressió, ganes de passar, distància de xut, parets).",
+ "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). Equips del mode història fets amb comodins: `kit` = equipació pròpia (samarreta, pantalons, mitgetes, porter; #rrggbb) i, a cada jugador, `comodi` (art base d'assets/art/comodins) i `cabell` (clau de data/equips_comodins.json → cabells). La Llista Grisa fa servir comodins de manera provisional fins que tingui art propi. `estils`: multiplicadors de la IA de cada estil d'equip (radi de pressió, ganes de passar, distància de xut, parets).",
  "arquetips": {
   "agressiu": {
    "d_entrada": 0.6,
@@ -163,7 +163,7 @@
    "estil": "equilibrat"
   },
   "olimpic": {
-   "name": "Llista Negra",
+   "name": "Llista Grisa",
    "formation": "ROMBE_1_2_1",
    "players": [
     {
@@ -303,9 +303,9 @@
    ],
    "estil": "pressio",
    "kit": {
-    "shirt": "#1a1a21",
-    "shorts": "#1a1a21",
-    "sock": "#1a1a21",
+    "shirt": "#7a8290",
+    "shorts": "#7a8290",
+    "sock": "#7a8290",
     "keeper": "#24b070"
    }
   },
@@ -574,9 +574,9 @@
    "formation": "PRESSIO_ALTA",
    "estil": "pressio",
    "kit": {
-    "shirt": "#7a8290",
-    "shorts": "#7a1f2b",
-    "sock": "#7a8290",
+    "shirt": "#5ec8f2",
+    "shorts": "#1c2a5c",
+    "sock": "#5ec8f2",
     "keeper": "#24b070"
    },
    "players": [

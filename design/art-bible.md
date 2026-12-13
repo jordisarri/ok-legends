@@ -56,13 +56,13 @@
 | Equip | Samarreta | Pantaló | Mitges | Porter | Notes |
 |---|---|---|---|---|---|
 | **Alpicat** | vermell #d7263d amb ribet blanc | negre | negre amb franja vermella | groc #f2c200 | número blanc a l'esquena i a la cama dreta del pantaló (davant) |
-| **Llista Negra** | negre #1a1a21 amb ribet gris acer | negre | negre | verd #24b070 | sense escut; inquietant |
-| Dragons de Jade | verd jade | blanc | verd | — | per definir al full de l'equip |
-| Aurora Boreal | blanc gel | blau nit | blanc | — | |
-| Legió d'Acer | gris metall | negre | gris | — | |
-| Reial Ònix | porpra | negre | porpra | — | Marc Ònix, porter estrella |
-| Fulgor Carioca | groc | blau | groc | — | |
-| Els Sis | sense colors: màscares de fusta | | | | |
+| **Llista Grisa** | gris #7a8290 | gris | gris | verd #24b070 | sense escut; inquietant |
+| Dragons de Jade | verd jade #1f9e6e | blanc #f4f1ea | verd #1f9e6e | groc #f2c200 | comodins |
+| Aurora Boreal | lila #8a3fd1 | blau nit #1c2a5c | turquesa #2ec4b6 | taronja #ff7a2a | comodins |
+| Legió d'Acer | celeste #5ec8f2 | blau marí #1c2a5c | celeste #5ec8f2 | verd #24b070 | comodins |
+| Reial Ònix | blau #2d6cdf | blanc #f4f1ea | blanc #f4f1ea | negre #15151c | comodins; Marc Ònix, porter estrella |
+| Fulgor Carioca | groc #f2c200 | blau #2d6cdf | blanc #f4f1ea | blanc #f4f1ea | comodins |
+| Els Sis | negre #1a1a21 | negre | negre | per definir | màscares de fusta |
 
 ## 8. Fulls de personatge (cast principal)
 
@@ -78,7 +78,7 @@
 | **Kenneth** | pivot | atlètic i compacte | cua curta, pèl-roig | ametllats i freds, iris gris | cinta al cap |
 | **Adam** | porter | ample per l'equip; sense casc, cara rodona | rínxols curts, castany clar | caiguts, iris blau | es mossega el llavi |
 
-**Llista Negra**
+**Llista Grisa**
 
 | Jugador | Posició | Silueta | Pentinat i color | Ulls | Tret |
 |---|---|---|---|---|---|
@@ -95,7 +95,7 @@
 | Nivell | Qui | Què |
 |---|---|---|
 | **A** | Alpicat (5), Dante, Zeno | animacions completes pròpies (camp i cinemàtica), busts i 6+ expressions |
-| **B** | resta de la Llista Negra, capità de cada rival | cos d'arquetip compartit + cap/cara propis, bust i 4 expressions |
+| **B** | resta de la Llista Grisa, capità de cada rival | cos d'arquetip compartit + cap/cara propis, bust i 4 expressions |
 | **C** | resta de jugadors rivals | arquetip compartit + pentinat i color propis, sense bust |
 
 **Arquetips de cos** (per als nivells B i C): *llarg* (ala), *robust* (tanca), *atlètic* (pivot), *porter*. Tots segueixen les proporcions de la secció 3.

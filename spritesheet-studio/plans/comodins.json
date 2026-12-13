@@ -1,7 +1,7 @@
 {
   "team": "comodins",
   "model": "gemini-nano-banana-3",
-  "maxCalls": 290,
+  "maxCalls": 420,
   "outDir": "../assets/art/comodins",
   "rawDir": "out/comodins",
   "canvas": 640,
@@ -312,11 +312,112 @@
               "head"
             ],
             "state": "a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout Same hair, same face shape, same head position and size."
+          },
+          {
+            "letter": "D",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard Same hair, same face shape, same head position and size."
           }
         ],
         "sequence": [
           "A"
         ]
+      },
+      {
+        "id": "esquena",
+        "label": "Patinar d'esquena",
+        "fps": 1,
+        "loop": false,
+        "pose": "skating AWAY from the viewer at speed, seen from BEHIND: the back of the jersey with the big number clearly visible, the body leaning forward, knees bent, the leg on the LEFT side of the picture pushing back, both hands on the stick in front of the body with the blade on the floor (the stick partly hidden by the body)",
+        "view": "back view, the character seen from directly behind, facing AWAY from the viewer, the face not visible"
+      },
+      {
+        "id": "patinarcara",
+        "label": "Patinar de cara",
+        "fps": 8,
+        "loop": true,
+        "pose": "skating straight TOWARD the viewer at full speed, body leaning forward, knees bent, the leg on the LEFT side of the picture forward with the skate ahead, the leg on the RIGHT side of the picture pushing back and out to the side; both hands on the stick held low in front of the skates with the BLADE LYING FLAT ON THE FLOOR",
+        "view": "front view, the character skating straight toward the viewer",
+        "expression": "fierce, focused face: narrowed eyes, frowning brows, clenched jaw",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor"
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the opposite stride: the leg on the RIGHT side of the picture is now forward with the skate ahead, and the leg on the LEFT side of the picture pushes back and out to the side; both skates touch the floor"
+          }
+        ],
+        "sequence": [
+          "A",
+          "B",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "id": "xutarcara",
+        "label": "Xutar de cara",
+        "fps": 8,
+        "loop": false,
+        "pose": "loading a powerful shot TOWARD the viewer: the stick raised high behind the shoulder on the RIGHT side of the picture, the body coiled and twisted, legs wide apart and bent, both hands on the stick",
+        "view": "front view, the character facing the viewer",
+        "expression": "aggressive battle-cry face: fierce narrowed eyes, frowning brows, mouth open shouting",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "legs"
+            ],
+            "change": [
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "state": "the impact: the stick swung down hard toward the viewer, the blade striking the floor just in front of the skates, the body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects"
+          }
+        ]
+      },
+      {
+        "id": "regat",
+        "label": "Regat",
+        "fps": 1,
+        "loop": false,
+        "pose": "dribbling past an opponent with a quick feint: the upper body leaning sharply toward the LEFT side of the picture while the skates cut toward the RIGHT side of the picture, one knee deeply bent, both hands on the stick, the blade flat on the floor dragging sideways in front of the skates",
+        "expression": "fierce, focused face: narrowed eyes, frowning brows, a confident half-smile"
+      },
+      {
+        "id": "entrada",
+        "label": "Entrada lliscant",
+        "fps": 1,
+        "loop": false,
+        "pose": "a sliding tackle: the body very low, sliding on the floor on one hip and one knee toward the RIGHT side of the picture, the other leg stretched forward, the stick held in one hand stretched far forward with the blade flat on the floor, the other hand touching the floor for balance",
+        "expression": "aggressive, determined face: frowning brows, fierce eyes"
       }
     ],
     "goalie": [
@@ -417,11 +518,30 @@
               "head"
             ],
             "state": "a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout The helmet and the face cage stay exactly the same."
+          },
+          {
+            "letter": "D",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard The helmet and the face cage stay exactly the same."
           }
         ],
         "sequence": [
           "A"
         ]
+      },
+      {
+        "id": "cara",
+        "label": "Porter de cara",
+        "fps": 1,
+        "loop": false,
+        "pose": "goalkeeper crouched in the ready stance facing the viewer: knees bent, the big leg pads together on the floor, the stick in the blocker hand with the blade flat on the floor in front of the pads, the catching glove open at the side",
+        "view": "front view, the character facing the viewer",
+        "expression": "focused, alert face behind the cage"
       }
     ]
   },

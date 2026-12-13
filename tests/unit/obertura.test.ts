@@ -18,12 +18,12 @@ describe('obertura de la retransmissió', () => {
     expect(tensioCapitans(OBERTURA.fraseIni)).toBe(false); expect(tensioCapitans(OBERTURA.tensaIni)).toBe(true);
   });
   it('la frase s\'escriu sencera abans del final', () => {
-    const f = T.obertura.frase('Alpicat', 'Llista Negra');
+    const f = T.obertura.frase('Alpicat', 'Llista Grisa');
     expect(lletresVistes(f, 0)).toBe(0); expect(lletresVistes(f, OBERTURA.fraseIni + 1)).toBeGreaterThan(0);
     expect(lletresVistes(f, OBERTURA.total - 0.3)).toBe(f.length);
   });
   it('els textos no porten onomatopeies, «!!» ni el pavelló municipal', () => {
-    const tot = JSON.stringify([T.obertura.directe, T.obertura.canal, T.obertura.alineacio, T.obertura.capita('X'), T.obertura.salta, T.obertura.frase('Alpicat', 'Llista Negra')]);
+    const tot = JSON.stringify([T.obertura.directe, T.obertura.canal, T.obertura.alineacio, T.obertura.capita('X'), T.obertura.salta, T.obertura.frase('Alpicat', 'Llista Grisa')]);
     expect(tot).not.toMatch(/!!|pavell|piiit|goool/i);
   });
   it('el capità és el pivot; l\'alineació porta el porter primer', () => {

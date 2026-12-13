@@ -38,6 +38,6 @@ describe('ConfigEquip', () => {
   });
   it("les equipacions són fixes: l'Alpicat la titular i el rival la seva", () => {
     nouPartit(); const { kit0, kit1 } = triaEquipacions();
-    expect(state.teams[0].kit.shirt).toBe(kit0.shirt); expect(kit0.shirt).toBe('#d7263d'); expect(kit1.shirt).toBe('#1a1a21');
+    expect(state.teams[0].kit.shirt).toBe(kit0.shirt); expect(kit0.shirt).toBe('#d7263d'); expect(kit1.shirt).toBe('#7a8290');
   });
 });

@@ -23,7 +23,7 @@ export function carregaRetrats(loader: Phaser.Loader.LoaderPlugin): void {
 }
 
 /** Variant del retrat de cada expressió dels primers plans (la que no hi sigui fa servir la decidida). */
-const VARIANT: Record<string, string> = { decidida: 'A', esforc: 'A', sorpresa: 'B', panic: 'C' };
+const VARIANT: Record<string, string> = { decidida: 'A', esforc: 'D', sorpresa: 'B', panic: 'C' };
 
 /**
  * Nom del retrat d'un jugador amb l'expressió `expr` (`retrat:<clau>:<cabell>`) per a `texturaExpressio`, o null si no en té:

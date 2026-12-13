@@ -54,7 +54,7 @@ export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
   const { kit0, kit1 } = triaEquipacions();
   const t0 = creaEquip(0, TEAMS.alpicat, kit0, nomEquip(OPCIONS, 0), OPCIONS);
-  // els noms i dorsals que l'usuari ha editat al rival són de la Llista Negra: un altre rival (comodins) juga amb els seus
+  // els noms i dorsals que l'usuari ha editat al rival són de la Llista Grisa: un altre rival (comodins) juga amb els seus
   const propi = RIVAL === TEAMS.olimpic;
   const t1 = creaEquip(1, RIVAL, kit1, propi ? nomEquip(OPCIONS, 1) : RIVAL.name, propi ? OPCIONS.rival : undefined);
   resetState({

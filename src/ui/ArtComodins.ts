@@ -4,7 +4,7 @@
 // Com l'art de l'Alpicat, es fa servir a tot arreu (joc i cinemàtiques).
 import * as Phaser from 'phaser';
 import { recolorEquip } from './Recolor';
-import { fotogramaNou, texturaFotograma, puntaFotograma, registraPuntes } from './ArtNou';
+import { triaFotograma, texturaFotograma, puntaFotograma, registraPuntes } from './ArtNou';
 import dades from '../../data/equips_comodins.json';
 
 const PNGS = import.meta.glob('../../assets/art/comodins/export/comodi*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -32,8 +32,7 @@ function quiComodi(p: any): string | null {
 
 /** Fotograma de l'atles per a una pose, o null (la pose es dibuixa amb l'art de sempre). */
 function fotograma(id: string, p: any, pose: string): string | null {
-  const f = fotogramaNou(pose, !!p.keeper);
-  return f && ATLES[id].json.frames[`${id}_${f}`] ? `${id}_${f}` : null;
+  return triaFotograma(id, ATLES[id].json.frames, pose, !!p.keeper);
 }
 
 /** Color de cabell d'un jugador (#rrggbb), o undefined si porta el de l'art. */

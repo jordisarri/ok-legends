@@ -15,7 +15,7 @@ export const TEAMS: Record<string, Equip> = dades.equips as Record<string, Equip
 /** Una plantilla. `kit` (equips de comodins): l'equipació pròpia de l'equip, que fa servir de rival si l'usuari no l'ha editada. */
 export interface Equip { name: string; formation: string; estil?: string; kit?: { shirt: string; shorts: string; sock: string; keeper: string }; players: any[] }
 
-/** Id de l'equip rival: `?rival=<id>` a l'adreça (dragons, aurora, legio, onix, fulgor...), o la Llista Negra per defecte. */
+/** Id de l'equip rival: `?rival=<id>` a l'adreça (dragons, aurora, legio, onix, fulgor...), o la Llista Grisa per defecte. */
 export function idRival(cerca: string = (globalThis as any).location?.search ?? ''): string {
   const r = new URLSearchParams(cerca).get('rival');
   return r && r !== 'alpicat' && TEAMS[r] ? r : 'olimpic';

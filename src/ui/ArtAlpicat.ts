@@ -3,7 +3,7 @@
 // l'equip porta la primera equipació per defecte; si l'usuari canvia els colors, es torna a l'art recolorable.
 import * as Phaser from 'phaser';
 import { KITS } from '../data/equipament';
-import { fotogramaNou, texturaFotograma, puntaFotograma, registraPuntes } from './ArtNou';
+import { triaFotograma, texturaFotograma, puntaFotograma, registraPuntes } from './ArtNou';
 
 /** Atles exportats: `<id>.png` + `<id>.json` (JSON hash amb pivot als peus i `anchors.punta`). */
 const PNGS = import.meta.glob('../../assets/art/alpicat/export/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -31,8 +31,7 @@ function quiAlpicat(p: any, kit: any): string | null {
 
 /** Fotograma de l'atles per a una pose, o null. */
 function fotograma(id: string, p: any, pose: string): string | null {
-  const f = fotogramaNou(pose, !!p.keeper);
-  return f && ATLES[id].json.frames[`${id}_${f}`] ? `${id}_${f}` : null;
+  return triaFotograma(id, ATLES[id].json.frames, pose, !!p.keeper);
 }
 
 /** Textura d'un jugador de l'Alpicat en una pose, o null si s'ha de dibuixar amb l'art de sempre. */

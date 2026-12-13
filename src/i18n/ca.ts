@@ -223,8 +223,8 @@ export const T: any = {
     reflexos: () => `Reflexos! `,
     foraViva: () => `Fora! La pilota rebota a la tanca del fons i torna a la pista.`,
   },
-  /** Articles dels equips per a les frases del comentarista («Ataca l'Alpicat», «Ataca la Llista Negra»). */
-  articles: { 'Alpicat': "l'Alpicat", 'Llista Negra': 'la Llista Negra' } as Record<string, string>,
+  /** Articles dels equips per a les frases del comentarista («Ataca l'Alpicat», «Ataca la Llista Grisa»). */
+  articles: { 'Alpicat': "l'Alpicat", 'Llista Grisa': 'la Llista Grisa' } as Record<string, string>,
   /**
    * Comentari del partit (src/ui/Frases.ts: `frase(clau, ctx)`). Cada clau és una llista de VARIANTS: una cadena, o
    * { t, si?, emo? } amb condicions `si` (marcador, ultims, energia, esperit, ratxa, tecnica, fort, equip, rival, part, dif, difMin)
@@ -243,7 +243,7 @@ export const T: any = {
       { t: '{a} puja cansat, però puja.', si: { energia: 'baixa' } },
       { t: "{Eq} s'ho creu. {a} puja amb tot.", si: { esperit: true } },
       { t: '{Eq} mana. {a} puja tranquil.', si: { marcador: 'guanya' } },
-      { t: "Ataca l'Alpicat.", si: { equip: 'Alpicat' } }, { t: 'Ataca la Llista Negra.', si: { equip: 'Llista Negra' } },
+      { t: "Ataca l'Alpicat.", si: { equip: 'Alpicat' } }, { t: 'Ataca la Llista Grisa.', si: { equip: 'Llista Grisa' } },
     ],
     troba: ['{d} li surt al pas.', "{d} tanca l'espai.", "{d} s'hi posa al davant.", 'Es planta {d}.', '{d} no es mou del seu lloc.', { t: '{d} ho dóna tot per aturar-lo.', si: { ultims: true } }],
     fa: ['{a} {acc}.', "{a} no s'ho pensa: {acc}.", '{a} ho prova: {acc}.',

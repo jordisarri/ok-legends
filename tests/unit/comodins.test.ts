@@ -4,7 +4,7 @@ import { TEAMS, idRival } from '../../src/data/equips';
 import { triaEquipacions } from '../../src/core/MatchEngine';
 import cabells from '../../data/equips_comodins.json';
 
-const COMODINS = Object.entries(TEAMS).filter(([id, e]) => e.kit && id !== 'olimpic');   // equips fets de comodins (la Llista Negra en fa servir de provisionals, però no és un d'ells)
+const COMODINS = Object.entries(TEAMS).filter(([id, e]) => e.kit && id !== 'olimpic');   // equips fets de comodins (la Llista Grisa en fa servir de provisionals, però no és un d'ells)
 
 describe('equips de comodins', () => {
   it('hi ha els cinc equips del mode història, de 5 jugadors cadascun', () => {
@@ -26,7 +26,7 @@ describe('equips de comodins', () => {
     expect(new Set(camp).size).toBe(camp.length);
   });
 
-  it('tots els noms són diferents, també respecte a l’Alpicat i la Llista Negra', () => {
+  it('tots els noms són diferents, també respecte a l’Alpicat i la Llista Grisa', () => {
     const noms = Object.values(TEAMS).flatMap(e => e.players.map((p: any) => p.name));
     expect(new Set(noms).size).toBe(noms.length);
   });
@@ -45,7 +45,7 @@ describe('equips de comodins', () => {
 });
 
 describe('tria del rival', () => {
-  it('?rival=<id> tria aquell equip; sense paràmetre, o amb un id desconegut o l’Alpicat, la Llista Negra', () => {
+  it('?rival=<id> tria aquell equip; sense paràmetre, o amb un id desconegut o l’Alpicat, la Llista Grisa', () => {
     expect(idRival('?rival=dragons')).toBe('dragons');
     expect(idRival('')).toBe('olimpic');
     expect(idRival('?rival=inventat')).toBe('olimpic');

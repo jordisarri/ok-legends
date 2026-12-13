@@ -1543,13 +1543,13 @@ export class TopCinematicView {
     flaixContrast(gF, o, 1 - p / 0.06, this.scene.time.now / 1000); vinyeta(gF, o, 0.4);
   }
   /**
-   * Primer pla del golejador celebrant el gol amb el puny alçat (pose `celebra_puny`, una per combinació de cabell i barba): raigs giratoris, halo que bategui,
+   * Primer pla del golejador celebrant el gol amb el puny alçat (pose `celebra_puny`: el fotograma celebrar_B de l'art nou): raigs giratoris, halo que bategui,
    * el jugador que pulsa al ritme, esclat de confeti i estrelles, anells de xoc, sacsejada, flaix i vibració a l'entrada, i el nom a la franja de baix.
-   * Si el jugador no té la pose (art antic), torna a la franja amb la cara.
+   * Si el jugador no té la pose, torna a la franja amb la cara.
    */
   private plaPuny(c: any, sc: any, p: number): void {
     const J = this.juice, f = c.fx || (c.fx = {}), pose = 'celebra_puny';
-    if (sc.keeper || !String(spriteJugador(this.scene, sc, this.kit(sc), pose)).startsWith('cap_')) { this.bandaCara(sc, p, PAL.caraGol, this.tex('celebra') ? 'celebra' : 'idle', 1.7, -38.9); return; }
+    if (sc.keeper || !String(spriteJugador(this.scene, sc, this.kit(sc), pose)).includes('_celebrar_B')) { this.bandaCara(sc, p, PAL.caraGol, this.tex('celebra') ? 'celebra' : 'idle', 1.7, -38.9); return; }
     const S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, Y0 = 36, Y1 = 290, CX = W / 2, CY = (Y0 + Y1) / 2 + 6, e = ease(seg(p, 0, 0.45));
     const puls = 0, beat = 0;   // sense pulsació: tot és continu i suau
     S.fons('color', { color: 0x000000 });
