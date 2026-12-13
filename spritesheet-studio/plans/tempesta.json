@@ -121,13 +121,41 @@
               "legs"
             ],
             "state": "the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor"
+          },
+          {
+            "letter": "D",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "just after the push: the leg on the RIGHT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the LEFT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg"
+          },
+          {
+            "letter": "E",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "just after the push: the leg on the LEFT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the RIGHT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg"
           }
         ],
         "expression": "fierce, focused face: narrowed eyes, frowning brows, clenched jaw",
         "sequence": [
           "A",
+          "D",
           "B",
           "C",
+          "E",
           "B"
         ]
       },

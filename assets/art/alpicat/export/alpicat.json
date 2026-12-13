@@ -6,7 +6,7 @@
    "atlas": "arnau.json",
    "image": "arnau.png",
    "anims": "arnau_anims.json",
-   "frames": 25,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -16,7 +16,7 @@
    "atlas": "pol.json",
    "image": "pol.png",
    "anims": "pol_anims.json",
-   "frames": 25,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -26,7 +26,7 @@
    "atlas": "teo.json",
    "image": "teo.png",
    "anims": "teo_anims.json",
-   "frames": 25,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -36,7 +36,7 @@
    "atlas": "kenneth.json",
    "image": "kenneth.png",
    "anims": "kenneth_anims.json",
-   "frames": 25,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048

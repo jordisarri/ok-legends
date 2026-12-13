@@ -703,5 +703,63 @@
   "fps": 8,
   "loop": false,
   "label": "Xutar de cara"
+ },
+ "patinar_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:59:32.779Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the RIGHT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the LEFT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/patinar_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 963,
+     "matches": 923,
+     "scale": 0.9998780327799857,
+     "rotationDeg": -0.006674122591404963,
+     "shiftX": -0.18149732814481362,
+     "shiftY": -0.1230862430246383,
+     "changedRatio": 0.006033064326568988,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_E": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T23:00:05.616Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the LEFT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the RIGHT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/patinar_E_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 1005,
+     "matches": 943,
+     "scale": 0.9998841651236446,
+     "rotationDeg": -0.020565194709623227,
+     "shiftX": -0.23650621044160616,
+     "shiftY": -0.017158084538300616,
+     "changedRatio": 0.0032977386934673367,
+     "footY": 611,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
  }
 }

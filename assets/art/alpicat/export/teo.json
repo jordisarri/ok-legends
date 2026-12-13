@@ -2,8 +2,8 @@
  "frames": {
   "teo_caure_A": {
    "frame": {
-    "x": 1662,
-    "y": 858,
+    "x": 252,
+    "y": 1105,
     "w": 242,
     "h": 210
    },
@@ -82,8 +82,8 @@
   },
   "teo_defensar_A": {
    "frame": {
-    "x": 1412,
-    "y": 858,
+    "x": 2,
+    "y": 1105,
     "w": 248,
     "h": 217
    },
@@ -112,7 +112,7 @@
   },
   "teo_entrada_A": {
    "frame": {
-    "x": 2,
+    "x": 496,
     "y": 1105,
     "w": 246,
     "h": 174
@@ -232,7 +232,7 @@
   },
   "teo_patinar_A": {
    "frame": {
-    "x": 737,
+    "x": 947,
     "y": 858,
     "w": 234,
     "h": 229
@@ -292,7 +292,7 @@
   },
   "teo_patinar_C": {
    "frame": {
-    "x": 973,
+    "x": 1183,
     "y": 858,
     "w": 234,
     "h": 229
@@ -317,6 +317,66 @@
     "punta": {
      "x": 332.4,
      "y": 422.8
+    }
+   }
+  },
+  "teo_patinar_D": {
+   "frame": {
+    "x": 1419,
+    "y": 858,
+    "w": 229,
+    "h": 229
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 112,
+    "y": 205,
+    "w": 229,
+    "h": 229
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 332.1,
+     "y": 423.2
+    }
+   }
+  },
+  "teo_patinar_E": {
+   "frame": {
+    "x": 565,
+    "y": 858,
+    "w": 208,
+    "h": 232
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 133,
+    "y": 205,
+    "w": 208,
+    "h": 232
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 332.1,
+     "y": 423.2
     }
    }
   },
@@ -412,7 +472,7 @@
   },
   "teo_regat_A": {
    "frame": {
-    "x": 1209,
+    "x": 1650,
     "y": 858,
     "w": 201,
     "h": 228
@@ -692,7 +752,7 @@
   },
   "teo_xutarcara_B": {
    "frame": {
-    "x": 565,
+    "x": 775,
     "y": 858,
     "w": 170,
     "h": 232
@@ -748,8 +808,10 @@
    "teo_patinar": {
     "frames": [
      "teo_patinar_A",
+     "teo_patinar_D",
      "teo_patinar_B",
      "teo_patinar_C",
+     "teo_patinar_E",
      "teo_patinar_B"
     ],
     "fps": 8,

@@ -20,11 +20,19 @@
     },
     {
      "key": "pol",
+     "frame": "pol_patinar_D"
+    },
+    {
+     "key": "pol",
      "frame": "pol_patinar_B"
     },
     {
      "key": "pol",
      "frame": "pol_patinar_C"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_patinar_E"
     },
     {
      "key": "pol",

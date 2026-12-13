@@ -6,12 +6,13 @@ import * as Phaser from 'phaser';
 import { QUADRE } from './Sprites';
 import { tune } from '../core/rt';
 
-/** Cicle de patinar: A-B-C-B. */
-export const PATINA = ['patinar_A', 'patinar_B', 'patinar_C', 'patinar_B'];
+/** Cicle de patinar: A-D-B-C-E-B (D i E: la cama de darrere es recupera enlaire). Qui encara no té D o E fa servir A o C (RESERVA). */
+export const PATINA = ['patinar_A', 'patinar_D', 'patinar_B', 'patinar_C', 'patinar_E', 'patinar_B'];
 /** Cicle de patinar de cara a la càmera: A-B-C-B. */
 export const PATINA_CARA = ['patinarcara_A', 'patinarcara_B', 'patinarcara_C', 'patinarcara_B'];
 /** Fotogrames de reserva, per ordre, per a un d'art nou que un jugador encara no té. */
 const RESERVA: Record<string, string[]> = {
+  patinar_D: ['patinar_A'], patinar_E: ['patinar_C'],
   esquena_A: ['patinar_A'], patinarcara_A: ['patinar_A'], patinarcara_B: ['patinarcara_A', 'patinar_B'], patinarcara_C: ['patinarcara_A', 'patinar_C'],
   xutarcara_A: ['xutar_A'], xutarcara_B: ['xutarcara_A', 'xutar_B'], regat_A: ['patinar_A'], entrada_A: ['defensar_A'], cara_A: ['guardia_A'],
 };
@@ -52,7 +53,7 @@ export function fotogramaNou(pose: string, porter: boolean): string | null {
     return 'guardia_A';   // ajupit, idle, estic...
   }
   switch (arrel) {
-    case 'patinac': return PATINA[Math.floor(f / 3) % 4];
+    case 'patinac': return PATINA[Math.floor(f / 2) % PATINA.length];
     case 'patina_cam': return PATINA_CARA[Math.floor(f / 3) % 4];
     case 'anim_corre_cam': return PATINA_CARA[Math.floor(f / 2) % 4];
     case 'anim_passa': return f < 4 ? 'passar_A' : 'passar_B';
@@ -60,8 +61,8 @@ export function fotogramaNou(pose: string, porter: boolean): string | null {
     case 'anim_xut_lat': return tram(f, [3, 2, 3], ['A', 'B', 'C'], 'xutar');
     case 'anim_intercepta': return 'entrada_A';
   }
-  if (/^corre(\d)$/.test(n)) return PATINA[Number(n.slice(5)) % 4];
-  if (/^patina_(\d)$/.test(n)) return PATINA[(Number(n.slice(7)) - 1) % 3];
+  if (/^corre(\d)$/.test(n)) return PATINA[[0, 2, 3, 2][Number(n.slice(5)) % 4]];
+  if (/^patina_(\d)$/.test(n)) return PATINA[[0, 2, 3][(Number(n.slice(7)) - 1) % 3]];
   if (n === 'xut_front_carrega') return 'xutarcara_A';
   if (n === 'xut_front_copeja') return 'xutarcara_B';
   if (/carrega$/.test(n) || n === 'esq_xut0') return 'xutar_A';

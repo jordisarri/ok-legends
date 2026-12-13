@@ -2,7 +2,7 @@
  "frames": {
   "arnau_caure_A": {
    "frame": {
-    "x": 256,
+    "x": 731,
     "y": 1157,
     "w": 283,
     "h": 197
@@ -112,7 +112,7 @@
   },
   "arnau_entrada_A": {
    "frame": {
-    "x": 541,
+    "x": 1016,
     "y": 1157,
     "w": 289,
     "h": 175
@@ -317,6 +317,66 @@
     "punta": {
      "x": 342.4,
      "y": 421.8
+    }
+   }
+  },
+  "arnau_patinar_D": {
+   "frame": {
+    "x": 256,
+    "y": 1157,
+    "w": 239,
+    "h": 266
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 111,
+    "y": 168,
+    "w": 239,
+    "h": 266
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 342.2,
+     "y": 422.1
+    }
+   }
+  },
+  "arnau_patinar_E": {
+   "frame": {
+    "x": 497,
+    "y": 1157,
+    "w": 232,
+    "h": 266
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 118,
+    "y": 168,
+    "w": 232,
+    "h": 266
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 342.2,
+     "y": 422.1
     }
    }
   },
@@ -748,8 +808,10 @@
    "arnau_patinar": {
     "frames": [
      "arnau_patinar_A",
+     "arnau_patinar_D",
      "arnau_patinar_B",
      "arnau_patinar_C",
+     "arnau_patinar_E",
      "arnau_patinar_B"
     ],
     "fps": 8,

@@ -106,8 +106,8 @@ describe("plans del defensor, del xut especial i de l'àrbitre", () => {
     const f = guio(d); expect(f).toHaveLength(d.plans.length); expect(f[f.length - 1]).toContain('penal');
     expect(plansJugada(jugadaReal('regat', 'd_entrada', { foul: false }))!.map((q: any) => q.pla)).not.toContain('arbitre');
   });
-  it('la celebració del gol té tres plans (celebra, cara_gol, grada) i amb plans_gol a 0 no en té', () => {
-    expect(plansGol()!.map(q => q.pla)).toEqual(['celebra', 'cara_gol', 'grada']);
+  it('la celebració del gol va directa al puny alçat (cara_gol) i a la grada, i amb plans_gol a 0 no en té', () => {
+    expect(plansGol()!.map(q => q.pla)).toEqual(['cara_gol', 'grada']);
     const v = CONFIG.plans_gol.value; CONFIG.plans_gol.value = 0;
     try { expect(plansGol()).toBeNull(); } finally { CONFIG.plans_gol.value = v; }
   });

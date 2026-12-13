@@ -20,11 +20,19 @@
     },
     {
      "key": "arnau",
+     "frame": "arnau_patinar_D"
+    },
+    {
+     "key": "arnau",
      "frame": "arnau_patinar_B"
     },
     {
      "key": "arnau",
      "frame": "arnau_patinar_C"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_patinar_E"
     },
     {
      "key": "arnau",

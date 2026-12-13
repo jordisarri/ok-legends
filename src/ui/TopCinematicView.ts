@@ -41,7 +41,11 @@ import { plaPassada, plaCamp as plaCampPas, plaPilota as plaPilotaPas, plaArbitr
 
 const BOOST_VEL_BASE = 2.8;                                  // multiplicador del desplaçament visual del terra i el fons en patinar (sensació de velocitat)
 const S_M = 26;                                        // píxels per metre a la vista lateral
-const ZOOM_PAT = 1.25;                                  // patinant sol, el jugador i la pilota es veuen més grans (primer pla)
+const ZOOM_PAT = 1.6;
+/** «Aixeca i pica»: moment del cop (fracció del pla) i alçada de la cara on es pica la pilota (unitats del sprite sobre els patins). */
+const T_COP_AIXECA = 0.74, ALT_CARA_AIXECA = 27;
+/** Sacada de centre: el sacador i el company que rep, més grans que a la resta d'escenes. */
+const ZOOM_SAC = 1.45;                                   // patinant sol, el jugador i la pilota es veuen més grans (primer pla)
 const FOCUS_X = 180;                                   // la bola/portador queda al centre
 const YB = (xm: number) => 236 + (xm / 20) * 84;       // línia de terra segons la profunditat (amplada de la pista)
 /**
@@ -436,17 +440,19 @@ export class TopCinematicView {
     if (b <= 1) { g.lineStyle(3, 0xffffff, 0.85); g.strokeEllipse(o + 180, 296, 330, 64); g.lineBetween(o + 180, 138, o + 180, TOP_H + 260); g.fillStyle(0xffffff, 0.9); g.fillCircle(o + 180, 296, 3); }
     // càmera FIXA durant tota la sacada (sense girs ni zooms). La passada és SEMPRE ENRERE (cap a la pròpia porteria, a l'esquerra normalitzada):
     // el sacador és al centre i mira a l'atac; el company que la rep és més enrere (esquerra) i la pilota li arriba des de la dreta.
-    const A = { x: 190, y: 296, s: 2.9 }, M = { x: 95, y: 300, s: 3.1 };
-    const bola0 = this.punta('idle', A.x, A.y, A.s), bolaP = this.punta('passada', A.x, A.y, A.s, -1), bolaM = this.punta('patina_2', M.x, M.y, M.s);
+    // la càmera no fa zoom a l'aspecte Tsubasa: els jugadors (i la pilota) es fan grans amb ZOOM_SAC, i la pilota a l'estic s'escala igual
+    const Z = ZOOM_SAC, A = { x: 190, y: 304, s: 2.9 }, M = { x: 110, y: 310, s: 3.1 }, zo = { zoom: Z };
+    const pz = (pose: string, P: { x: number; y: number; s: number }, cara = 1) => { const q = this.punta(pose, P.x, P.y, P.s, cara); return { x: P.x + (q.x - P.x) * Z, y: P.y + (q.y - P.y) * Z }; };
+    const bolaP = pz('passada', A, -1), bolaM = pz('patina_2', M), BS = 2.6 * Z;
     this.camN(0, 1.1, 150, 200);
-    if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1); this.bn(180, 296, 2.6); }   // la pilota, EXACTAMENT al centre del cercle                       // xiulet: només el sacador
+    if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1, zo); this.bn(180, 296, BS); }   // la pilota, EXACTAMENT al centre del cercle                       // xiulet: només el sacador
     else if (b === 1) { // passada enrere: el sacador gira l'estic cap a la seva porteria i la pilota surt cap a l'esquerra
       // el sacador es queda congelat amb la postura de passada fins al final del pla (com als animes), sense tornar a la postura de preparat
-      const w = seg(p, 0.15, 1), q = { x: lerp(bolaP.x, -30, ease(w)), y: lerp(bolaP.y, bolaM.y, ease(w)), s: 2.6 };
-      this.spn('att', a, 'passada', A.x, A.y, A.s, -1);
+      const w = seg(p, 0.15, 1), q = { x: lerp(bolaP.x, -30, ease(w)), y: lerp(bolaP.y, bolaM.y, ease(w)), s: BS };
+      this.spn('att', a, 'passada', A.x, A.y, A.s, -1, zo);
       if (w > 0) this.bolaRodant(this.N(q.x), q.y, q.s, this.dir === 1 ? 180 : 0); else this.bnEstic(bolaP.x, bolaP.y, q.s); }   // la passada rodant pel parquet
-    else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(340, bolaM.x, w), y: bolaM.y, s: 2.6 };   // el company la rep patinant: la pilota li arriba des de la dreta (continuïtat del moviment cap a l'esquerra)
-      this.spn('tg', m, 'patina_2', M.x, M.y, M.s, 1); this.bnEstic(q.x, q.y, q.s); }
+    else { const w = ease(Math.min(1, p * 1.6)), q = { x: lerp(340, bolaM.x, w), y: bolaM.y, s: BS };   // el company la rep patinant: la pilota li arriba des de la dreta (continuïtat del moviment cap a l'esquerra)
+      this.spn('tg', m, 'patina_2', M.x, M.y, M.s, 1, zo); this.bnEstic(q.x, q.y, q.s); }
   }
 
   // ---------------------------------------------------------------- regat
@@ -1146,20 +1152,22 @@ export class TopCinematicView {
   /**
    * «Aixeca i pica» amb l'animació de perfil del xut (`anim_xut_lat_0N`): 1) l'estic entra per baix (fotograma 3 → 4) i AIXECA la pilota de terra, que puja amb un arc;
    * 2) el jugador torna a armar el bateig (fotogrames 0 → 1 → 2, estic per sobre del cap) mentre la pilota és a dalt; 3) la pilota cau i la PICA a l'aire quan és a la pala
-   * (fotograma 4, aturada i flaix). La pilota sempre va a la punta de la pala (`puntaEstic` de cada fotograma) mentre la toca.
+   * a l'alçada de la cara (aturada, flaix i el gest acabat amb l'estic amunt). La pilota no torna mai a terra.
    */
   private plaAixecaAnim(att: any, p: number): void {
     const s = 4.5, X = 150, YB = 332, ap = (f: number) => { const q = puntaEstic(`anim_xut_lat_0${f}`, 1); return { x: X + q.x * s, y: YB + q.y * s }; };
-    const f = p < 0.1 ? 3 : p < 0.34 ? 4 : p < 0.44 ? 0 : p < 0.54 ? 1 : p < 0.78 ? 2 : p < 0.9 ? 4 : 5;   // després d'aixecar, directe al bateig per dalt (sense cap fotograma amb l'estic avall)
+    // aixeca (B) → arma el bateig (A) → la PICA a l'aire, a l'alçada de la cara, i acaba el gest amb l'estic amunt (C): mai no la deixa caure fins a terra
+    const f = p < 0.1 ? 3 : p < 0.34 ? 4 : p < 0.44 ? 0 : p < 0.54 ? 1 : p < T_COP_AIXECA ? 2 : 5;
     this.liniesVerticals(300);
     this.spn('att', att, `anim_xut_lat_0${f}`, X, YB, s, 1, { fixa: true });
-    const P = ap(4), alt = 150, ANG = 6;   // P: la pala a terra, al davant, on la pilota espera i on es colpeja
+    const P = ap(4), alt = 165, cara = ALT_CARA_AIXECA * s, ANG = 6;   // P: la pala a terra, on la pilota espera; `cara`: alçada (px sobre els patins) on es colpeja
     let x = P.x, y = P.y, aixafa = 0;
     if (p >= 0.1 && p < 0.42) { const u = seg(p, 0.1, 0.42), e = Math.sin(u * Math.PI / 2); x = P.x + 8 * e; y = P.y - alt * e; }       // la pala l'aixeca de terra
-    else if (p >= 0.42 && p < 0.62) { x = P.x + 8; y = P.y - alt; }                                                                       // penjada a dalt mentre s'arma el bateig
-    else if (p >= 0.62) { const u = seg(p, 0.62, 0.8), e = u * u; x = lerp(P.x + 8, P.x, e); y = lerp(P.y - alt, P.y - 4, e); if (p >= 0.78) aixafa = p < 0.86 ? 1 : 0; }   // cau i la pala la troba
+    else if (p >= 0.42 && p < 0.56) { x = P.x + 8; y = P.y - alt; }                                                                       // penjada a dalt mentre s'arma el bateig
+    else if (p < T_COP_AIXECA) { const e = seg(p, 0.56, T_COP_AIXECA) ** 2; x = lerp(P.x + 8, P.x + 4, e); y = lerp(P.y - alt, YB - cara, e); }   // baixa fins a l'alçada de la cara
+    else { const u = seg(p, T_COP_AIXECA + 0.08, 1); x = P.x + 4 + 260 * u * u; y = YB - cara - 30 * u; aixafa = p < T_COP_AIXECA + 0.08 ? 1 : 0; }   // el cop: aixafada i surt disparada
     this.bolaAnime(Math.round(this.N(x)), y, 3.2, ANG * p, 0, aixafa);
-    if (p >= 0.78 && p < 0.88) this.flaix(0.45 * (1 - (p - 0.78) / 0.1));   // flaix al cop
+    if (p >= T_COP_AIXECA && p < T_COP_AIXECA + 0.1) { this.flaix(0.45 * (1 - (p - T_COP_AIXECA) / 0.1)); this.liniesConc(this.N(x), y, 30, 0.3); }   // flaix i línies al cop
     if (p >= 0.1 && p < 0.42) this.liniesConc(this.N(x), y + 30, 40 + 30 * seg(p, 0.1, 0.42), 0.12);
   }
   /**
@@ -1524,7 +1532,7 @@ export class TopCinematicView {
     let t = c.t, i = 0; while (i < pls.length - 1 && t >= pls[i].dur) { t -= pls[i].dur; i++; }
     const p = Math.min(1, t / pls[i].dur), q = pls[i].pla, f = c.fx || (c.fx = {});
     if (!f[q]) { f[q] = 1; if (q === 'grada') so('ovacio'); else if (q !== 'celebra') so('whoosh'); }
-    if (q === 'cara_gol') { if (sc) this.plaPuny(c, sc, p); S.text('gola', T.res.goal, W / 2, 40, 18, COL.groc, { z: 4000, s: rebot(seg(p, 0, 0.3)) }); return; }
+    if (q === 'cara_gol') { if (sc) this.plaPuny(c, sc, p); S.text('gola', T.res.goal, W / 2, 218, 18, COL.groc, { z: 4000, s: rebot(seg(p, 0, 0.3)) }); return; }
     if (q === 'grada') { this.plaGrada(c, p); return; }
     // el golejador (sol) salta de alegria sobre un fons abstracte amb el color de l'equip: raigs que giren, ratlles que pugen, entrada amb flaix de contrast i el temps dilatat a l'àpex del salt
     this.plaCelebra(c, sc, p, f);
@@ -1556,8 +1564,8 @@ export class TopCinematicView {
     g.fillStyle(0xa85a00, 1); g.fillRect(o, Y0, W, Y1 - Y0);
     for (let i = 0; i < 20; i++) { const a0 = (i / 20) * Math.PI * 2 + t * 0.4, a1 = a0 + 0.16; g.fillStyle(i % 2 ? 0xffd23a : 0xff8a1a, 0.5 + 0.2 * puls); g.fillTriangle(o + CX, CY, o + CX + Math.cos(a0) * 560, CY + Math.sin(a0) * 560, o + CX + Math.cos(a1) * 560, CY + Math.sin(a1) * 560); }   // raigs giratoris
     g.fillStyle(0xfff2a8, 0.32 + 0.2 * puls); g.fillCircle(o + CX, CY, 118 + 26 * puls); g.fillStyle(0xffffff, 0.18); g.fillCircle(o + CX, CY, 70 + 16 * puls);   // halo que bategui
-    const k = lerp(0.46, 0.6, ease(p)), tremol = 0, pujada = 1 - ease(seg(p, 0, 0.4));   // el jugador puja a quadre amb força i s'apropa a poc a poc
-    this.sp('cara', sc, pose, CX + tremol, Y1 + 8 + 90 * pujada * pujada, k * PX, false, { fixa: true, z: 50, angle: 0 });
+    const k = lerp(0.62, 0.74, ease(p)), tremol = 0, pujada = 1 - ease(seg(p, 0, 0.4));   // el jugador puja a quadre amb força i s'apropa a poc a poc
+    this.sp('cara', sc, pose, CX + tremol, Y1 + 62 + 90 * pujada * pujada, k * PX, false, { fixa: true, z: 50, angle: 0 });
     this.liniesConc(CX, CY, 150 + 20 * puls, 0.28);
     liniesDir(g, o, -Math.PI / 2 - 0.15 * this.dir, t, { n: 24, cols: [0xffffff, 0xffe14a], a: 0.4, vel: 900, llarg: 190, gruix: 3, cy: CY, buit: 90, seed: 17 });   // ratlles que pugen
     this.camCine(1 + 0.07 * ease(p), 0, CX, CY);
@@ -1606,11 +1614,11 @@ export class TopCinematicView {
 
   /** Clau de la textura de la cara expressiva d'un jugador (o null si no n'hi ha), per als retrats de ui/EscenesGuio.ts. */
   claCara(jug: any, expr: string): string | null { return texturaExpressio(this.scene, this.nomExpressio(jug, expr), this.kit(jug)); }
-  /** Tall d'un esdeveniment de guió: cansament (cara d'esforç i després de pànic, amb suor i respiració), xoc de rivals (dues cares) o tècnica desbloquejada (cara decidida i franja amb el nom). */
+  /** Tall d'un esdeveniment de guió: cansament (la cara normal, amb suor i respiració), xoc de rivals (dues cares) o tècnica desbloquejada (cara decidida i franja amb el nom). */
   private cineGuio(c: any): void {
     if (c.tipus === 'xoc') return this.cineXoc(c);
     const p = Math.min(1, c.t / c.dur), jug = c.jug, cans = c.tipus === 'cansament', lado = cans ? 1 : -1, e = ease(p);
-    this.bandaCara(jug, p, this.colorEquip(jug, PAL.caraXutador), 'idle', 1.7, -38.9, cans ? (p < 0.5 ? 'esforc' : 'panic') : 'decidida', { lado, entrada: cans ? 'whip' : 'contrast' });
+    this.bandaCara(jug, p, this.colorEquip(jug, PAL.caraXutador), 'idle', 1.7, -38.9, 'decidida', { lado, entrada: cans ? 'whip' : 'contrast' });
     if (cans) decoraCansament(this.S, 180 - 26 * lado - 12 * lado * e, 177, p, c.t); else franjaTecnica(this.S, c, p);
   }
   /** Xoc de rivals: pantalla partida en diagonal amb els colors dels dos equips i les dues cares enfrontades; la que parla és la més gran. */

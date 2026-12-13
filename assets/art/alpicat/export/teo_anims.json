@@ -20,11 +20,19 @@
     },
     {
      "key": "teo",
+     "frame": "teo_patinar_D"
+    },
+    {
+     "key": "teo",
      "frame": "teo_patinar_B"
     },
     {
      "key": "teo",
      "frame": "teo_patinar_C"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_patinar_E"
     },
     {
      "key": "teo",

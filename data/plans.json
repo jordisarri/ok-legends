@@ -390,13 +390,8 @@
   },
   "gol": [
     {
-      "pla": "celebra",
-      "dur": 1.4,
-      "narra": ""
-    },
-    {
       "pla": "cara_gol",
-      "dur": 1.1,
+      "dur": 2.0,
       "narra": ""
     },
     {

@@ -125,5 +125,166 @@
   "fps": 1,
   "loop": false,
   "label": "Porter de cara"
+ },
+ "lateral_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:56:58.377Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the leg pads brought back together under the body in the crouched stance, both skates on the floor at the same height, with no dust, no floor marks, no shadow and no motion effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/lateral_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 990,
+     "matches": 904,
+     "scale": 0.9998522765158284,
+     "rotationDeg": -0.014860988140595806,
+     "shiftX": -0.15583065069246455,
+     "shiftY": -0.04562534023339639,
+     "changedRatio": 0.0051555104800540905,
+     "footY": 615,
+     "baseFootY": 615,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 6,
+  "loop": true,
+  "label": "Desplaçament lateral"
+ },
+ "parada_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:57:30.302Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the torso pixel-identical: same head, face, hair and jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the arms, the legs and the stick to a full stretch save: the leg pad on the RIGHT side of the picture stretched far out along the floor, the other knee down on the floor, the glove arm stretched out wide toward the RIGHT side of the picture, the stick flat on the floor, with no dust, no floor marks, no shadow and no motion effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/parada_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 871,
+     "matches": 852,
+     "scale": 0.9995237228517987,
+     "rotationDeg": 0.018864455386452508,
+     "shiftX": 0.08110217262715115,
+     "shiftY": -0.26444971168567727,
+     "changedRatio": 0.017311033883579498,
+     "footY": 535,
+     "baseFootY": 616,
+     "warnings": [
+      "Els peus han quedat a 535 px i a la base són a 616 px: el pivot no coincidirà."
+     ]
+    },
+    "warnings": [
+     "Els peus han quedat a 535 px i a la base són a 616 px: el pivot no coincidirà."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Parada"
+ },
+ "retrat_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:57:41.481Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp The helmet and the face cage stay exactly the same. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/retrat_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 761,
+     "matches": 771,
+     "scale": 1.0000276900132885,
+     "rotationDeg": -0.011778425647981105,
+     "shiftX": -0.24651188153356693,
+     "shiftY": -0.17493999913682892,
+     "changedRatio": 0.024858986578334713,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 2.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 2.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:57:52.777Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout The helmet and the face cage stay exactly the same. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/retrat_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 753,
+     "matches": 748,
+     "scale": 0.9999462388839633,
+     "rotationDeg": -0.0033361407040147103,
+     "shiftX": -0.19655387548453335,
+     "shiftY": -0.17856008639665,
+     "changedRatio": 0.029670295295295294,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:58:03.056Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard The helmet and the face cage stay exactly the same. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/retrat_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 707,
+     "matches": 701,
+     "scale": 1.000213311969697,
+     "rotationDeg": -0.004510617126473509,
+     "shiftX": -0.2581253756558821,
+     "shiftY": -0.23331128216085484,
+     "changedRatio": 0.030142256558229007,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
  }
 }
