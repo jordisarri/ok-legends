@@ -1,0 +1,509 @@
+{
+  "team": "comodins",
+  "model": "gemini-nano-banana-3",
+  "maxCalls": 300,
+  "outDir": "../assets/art/comodins",
+  "rawDir": "out/comodins",
+  "canvas": 512,
+  "footBaseline": 488,
+  "style": "1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.",
+  "kit": "Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).",
+  "goalieKit": "Generic roller hockey GOALKEEPER kit in KEY COLORS for in-game recoloring: padded long-sleeve jersey PURE GREEN #00FF00, padded shorts PURE CYAN #00FFFF, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes. A WHITE goalkeeper helmet with a metal face cage, large WHITE rectangular leg pads, big navy goalkeeper gloves, black quad roller skates with WHITE wheels, a brown wooden goalkeeper stick. Nothing else in the drawing may be magenta, cyan, yellow or green.",
+  "skin": "as described for each character",
+  "characters": [
+    {
+      "id": "comodi01",
+      "name": "Comodí 1",
+      "role": "field",
+      "number": "",
+      "heightPct": 72,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "short broad-shouldered muscular. Short curly hair, dyed silver-white hair. Black eyes. Distinctive face: a small scar through one eyebrow and a confident smirk.",
+      "skin": "dark brown skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi02",
+      "name": "Comodí 2",
+      "role": "field",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "very tall chubby heavy-set. Cornrows, auburn hair. Blue eyes. Distinctive face: big round eyes and a wide toothy grin.",
+      "skin": "deep dark skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi03",
+      "name": "Comodí 3",
+      "role": "field",
+      "number": "",
+      "heightPct": 88,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "tall chubby heavy-set. Long straight hair tied with a headband, copper red hair. Blue eyes. Distinctive face: a small scar through one eyebrow and dimples.",
+      "skin": "fair skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi04",
+      "name": "Comodí 4",
+      "role": "field",
+      "number": "",
+      "heightPct": 82,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "medium thin and wiry. A man bun, platinum (dyed) hair. Amber eyes. Distinctive face: a sharp angular jaw and a gap between the front teeth.",
+      "skin": "deep dark skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi05",
+      "name": "Comodí 5",
+      "role": "field",
+      "number": "",
+      "heightPct": 82,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "medium athletic. Messy shaggy hair, copper red hair. Hazel eyes. Distinctive face: a serious frown and a mole under one eye.",
+      "skin": "olive skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi06",
+      "name": "Comodí 6",
+      "role": "field",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "very tall lanky. Slicked-back hair, light brown hair. Blue eyes. Distinctive face: big round eyes and a sleepy half-closed gaze.",
+      "skin": "fair skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi07",
+      "name": "Comodí 7",
+      "role": "field",
+      "number": "",
+      "heightPct": 82,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "medium stocky. Twin-tail spikes swept back, blue-black hair. Brown eyes. Distinctive face: a wide toothy grin and a pointy nose.",
+      "skin": "olive skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi08",
+      "name": "Comodí 8",
+      "role": "field",
+      "number": "",
+      "heightPct": 82,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "medium broad-shouldered muscular. A curly afro, chestnut brown hair. Grey eyes. Distinctive face: dimples and a sticking plaster on the cheek.",
+      "skin": "fair skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi09",
+      "name": "Comodí 9",
+      "role": "field",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "very tall stocky. A crew cut with a shaved line on the side, blue-black hair. Black eyes. Distinctive face: a serious frown and a wide toothy grin.",
+      "skin": "brown skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi10",
+      "name": "Comodí 10",
+      "role": "field",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "very tall stocky. Short spiky hair, dark brown hair. Black eyes. Distinctive face: a mole under one eye and a sticking plaster on the cheek.",
+      "skin": "olive skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi11",
+      "name": "Comodí 11",
+      "role": "field",
+      "number": "",
+      "heightPct": 88,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "tall chubby heavy-set. A shaved head, dark stubble hair. Dark brown eyes. Distinctive face: a serious frown and very thick eyebrows.",
+      "skin": "brown skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi12",
+      "name": "Comodí 12",
+      "role": "field",
+      "number": "",
+      "heightPct": 72,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "short lanky. A bowl cut, auburn hair. Blue eyes. Distinctive face: a mole under one eye and a sharp angular jaw.",
+      "skin": "dark brown skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi13",
+      "name": "Comodí 13",
+      "role": "field",
+      "number": "",
+      "heightPct": 80,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "medium stocky. A tall pompadour, platinum (dyed) hair. Amber eyes. Distinctive face: a sharp angular jaw and a gap between the front teeth.",
+      "skin": "dark brown skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi14",
+      "name": "Comodí 14",
+      "role": "field",
+      "number": "",
+      "heightPct": 88,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "tall lanky. Short dreadlocks, jet black hair. Grey eyes. Distinctive face: a gap between the front teeth and a sleepy half-closed gaze.",
+      "skin": "brown skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi15",
+      "name": "Comodí 15",
+      "role": "field",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "very tall lanky. Wavy shoulder-length hair, dyed silver-white hair. Grey eyes. Distinctive face: a mole under one eye and a confident smirk.",
+      "skin": "deep dark skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi16",
+      "name": "Comodí 16",
+      "role": "field",
+      "number": "",
+      "heightPct": 82,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "medium broad-shouldered muscular. A long ponytail, pale ash-blond (greyish, not yellow) hair. Amber eyes. Distinctive face: dimples and a sticking plaster on the cheek.",
+      "skin": "light skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi17",
+      "name": "Comodí 17",
+      "role": "goalie",
+      "number": "",
+      "heightPct": 88,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "Goalkeeper, tall chubby heavy-set. A buzz cut, dark brown hair. Hazel eyes. Distinctive face: a pointy nose and a sharp angular jaw. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.",
+      "skin": "light skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi18",
+      "name": "Comodí 18",
+      "role": "goalie",
+      "number": "",
+      "heightPct": 88,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "Goalkeeper, tall chubby heavy-set. A high top fade, pale ash-blond (greyish, not yellow) hair. Amber eyes. Distinctive face: dimples and freckles across the nose. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.",
+      "skin": "brown skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi19",
+      "name": "Comodí 19",
+      "role": "goalie",
+      "number": "",
+      "heightPct": 82,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "Goalkeeper, medium broad-shouldered muscular. A mohawk, light brown hair. Amber eyes. Distinctive face: a pointy nose and a serious frown. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.",
+      "skin": "tanned skin",
+      "enclosedHoles": true
+    },
+    {
+      "id": "comodi20",
+      "name": "Comodí 20",
+      "role": "goalie",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.",
+      "look": "Goalkeeper, very tall broad-shouldered muscular. A side-swept fringe over one eye, chestnut brown hair. Black eyes. Distinctive face: a pointy nose and a sharp angular jaw. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.",
+      "skin": "tanned skin",
+      "enclosedHoles": true
+    }
+  ],
+  "actions": {
+    "field": [
+      {
+        "id": "repos",
+        "label": "Repòs",
+        "fps": 1,
+        "loop": false,
+        "pose": "standing relaxed and upright on the skates, both hands on the stick, the stick blade resting on the floor in front of the skates"
+      },
+      {
+        "id": "patinar",
+        "label": "Patinar / conduir",
+        "fps": 8,
+        "loop": true,
+        "pose": "skating forward at full speed, body leaning forward, knees bent; the leg on the RIGHT side of the picture is IN FRONT, stepping forward with the skate ahead of the body, and the leg on the LEFT side of the picture is BEHIND, stretched back and pushing; both hands on the stick, the stick held low and the BLADE LYING FLAT ON THE FLOOR in front of the skates, touching the floor at the same height as the skate wheels",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor"
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor"
+          }
+        ],
+        "expression": "fierce, focused face: narrowed eyes, frowning brows, clenched jaw",
+        "sequence": [
+          "A",
+          "B",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "id": "passar",
+        "label": "Passar",
+        "fps": 6,
+        "loop": false,
+        "pose": "preparing a pass: short backswing, the stick drawn back low beside the body toward the LEFT side of the picture, shoulders turned, knees bent, both hands on the stick",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "legs"
+            ],
+            "change": [
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "state": "the pass: the stick swept forward low along the floor, the blade now in front of the skates pointing toward the RIGHT side of the picture, shoulders turned forward, both hands on the stick"
+          }
+        ],
+        "expression": "intense, concentrated face: narrowed eyes, tight mouth"
+      },
+      {
+        "id": "xutar",
+        "label": "Xutar",
+        "fps": 8,
+        "loop": false,
+        "pose": "loading a powerful shot: the stick raised high behind the shoulder on the LEFT side of the picture, body coiled and twisted, legs wide apart and bent, both hands on the stick",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "legs"
+            ],
+            "change": [
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "state": "the impact: the stick swung down hard, the blade striking the floor just in front of the skates, body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects"
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "head",
+              "legs"
+            ],
+            "change": [
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "state": "the follow-through: the stick swung high in front of the body toward the upper RIGHT side of the picture, body fully turned forward, both hands on the stick"
+          }
+        ],
+        "expression": "aggressive battle-cry face: fierce narrowed eyes, frowning brows, gritted teeth, mouth open shouting"
+      },
+      {
+        "id": "defensar",
+        "label": "Defensar / entrar",
+        "fps": 1,
+        "loop": false,
+        "pose": "low defensive stance, knees deeply bent, body low, the stick held in one hand stretched far forward with the blade flat on the floor toward the RIGHT side of the picture, the other arm out for balance",
+        "expression": "aggressive, determined face: frowning brows, fierce eyes, gritted teeth"
+      },
+      {
+        "id": "caure",
+        "label": "Caure",
+        "fps": 1,
+        "loop": false,
+        "pose": "fallen on the floor: lying on his side with one elbow on the floor, legs bent, skates on the floor, the stick lying on the floor next to him, grimacing",
+        "expression": "grimacing in pain"
+      },
+      {
+        "id": "celebrar",
+        "label": "Celebrar",
+        "fps": 5,
+        "loop": true,
+        "pose": "CLOSE-UP from the waist up, facing the viewer (front view), raising a clenched fist next to his face in triumph, the other arm down; the stick is not visible",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head",
+              "arms"
+            ],
+            "state": "the fist punched up high above the head, mouth wide open shouting in triumph, fierce eyes"
+          }
+        ],
+        "closeup": true,
+        "expression": "triumphant fierce grin"
+      }
+    ],
+    "goalie": [
+      {
+        "id": "guardia",
+        "label": "Guàrdia",
+        "fps": 1,
+        "loop": false,
+        "pose": "goalkeeper ready stance: crouched, leg pads together, knees bent, the stick blade flat on the floor in front of the pads, the catching glove open at the side",
+        "expression": "fierce, focused eyes behind the cage"
+      },
+      {
+        "id": "lateral",
+        "label": "Desplaçament lateral",
+        "fps": 6,
+        "loop": true,
+        "pose": "goalkeeper shuffling sideways in a crouch: the leg on the RIGHT side of the picture steps out to the side, the other leg pushes, stick blade on the floor, glove open",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the leg pads brought back together under the body in the crouched stance, both skates on the floor at the same height, with no dust, no floor marks, no shadow and no motion effects"
+          }
+        ]
+      },
+      {
+        "id": "parada",
+        "label": "Parada",
+        "fps": 8,
+        "loop": false,
+        "pose": "goalkeeper about to dive: deep crouch, weight shifting toward the RIGHT side of the picture, glove reaching out, stick on the floor",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "torso"
+            ],
+            "change": [
+              "arms",
+              "legs",
+              "stick"
+            ],
+            "state": "a full stretch save: the leg pad on the RIGHT side of the picture stretched far out along the floor, the other knee down on the floor, the glove arm stretched out wide toward the RIGHT side of the picture, the stick flat on the floor, with no dust, no floor marks, no shadow and no motion effects"
+          }
+        ],
+        "expression": "fierce, focused eyes behind the cage, gritted teeth"
+      },
+      {
+        "id": "celebrar",
+        "label": "Celebrar",
+        "fps": 1,
+        "loop": false,
+        "pose": "CLOSE-UP from the waist up, facing the viewer (front view), raising the goalkeeper stick high above the helmet with one hand, the other glove down",
+        "closeup": true,
+        "expression": "triumphant shout behind the cage"
+      }
+    ]
+  }
+}

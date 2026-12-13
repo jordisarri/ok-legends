@@ -62,6 +62,8 @@ interface CharacterSpec {
   refs: string[];
   refNote: string;
   look: string;
+  /** To de pell propi (si no, el comú del pla). */
+  skin?: string;
   /** Treu també els forats blancs tancats (entre cames i braços). No per a equipacions amb blancs grans (casc blanc). */
   enclosedHoles?: boolean;
 }
@@ -277,9 +279,9 @@ function identityBlock(c: CharacterSpec): string {
   return [
     `CHARACTER (must stay 100% consistent): ${c.name}, 15-16 year old roller hockey ${c.role === 'goalie' ? 'GOALKEEPER' : 'player'} of the Alpicat team.`,
     `Look: ${c.look}`,
-    `Skin: ${plan.skin}.`,
+    `Skin: ${c.skin ?? plan.skin}.`,
     `Kit: ${kitFor(c)}`,
-    `Jersey number: "${c.number}" (white). Keep the exact digits, never mirrored.`,
+    c.number ? `Jersey number: "${c.number}" (white). Keep the exact digits, never mirrored.` : 'No number anywhere on the kit.',
   ].join('\n');
 }
 
@@ -294,7 +296,7 @@ function sheetPrompt(c: CharacterSpec): string {
     'LAYOUT: a clean character turnaround in a single horizontal row on a plain white background, all views the same height with feet on the same line:',
     '1) front view, standing neutral on the skates;',
     '2) three-quarter front view, turned toward the RIGHT side of the picture;',
-    `3) back view, clearly showing the number "${c.number}" on the back of the jersey;`,
+    c.number ? `3) back view, clearly showing the number "${c.number}" on the back of the jersey;` : '3) back view;',
     '4) a larger head close-up of the face, three-quarter view.',
     'No text labels, no scenery, no ball.',
   ].join('\n');

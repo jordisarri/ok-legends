@@ -1,0 +1,189 @@
+[
+ {
+  "ts": "2026-12-13T15:05:32.102Z",
+  "character": "comodi01",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10059
+ },
+ {
+  "ts": "2026-12-13T15:05:52.061Z",
+  "character": "comodi02",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19804
+ },
+ {
+  "ts": "2026-12-13T15:06:12.519Z",
+  "character": "comodi03",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20314
+ },
+ {
+  "ts": "2026-12-13T15:06:41.503Z",
+  "character": "comodi04",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 28843
+ },
+ {
+  "ts": "2026-12-13T15:07:01.998Z",
+  "character": "comodi05",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20349
+ },
+ {
+  "ts": "2026-12-13T15:07:10.353Z",
+  "character": "comodi06",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8218
+ },
+ {
+  "ts": "2026-12-13T15:07:22.516Z",
+  "character": "comodi07",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 12002
+ },
+ {
+  "ts": "2026-12-13T15:07:34.710Z",
+  "character": "comodi08",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 12035
+ },
+ {
+  "ts": "2026-12-13T15:07:44.232Z",
+  "character": "comodi09",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9384
+ },
+ {
+  "ts": "2026-12-13T15:07:53.556Z",
+  "character": "comodi10",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9163
+ },
+ {
+  "ts": "2026-12-13T15:08:14.581Z",
+  "character": "comodi11",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20892
+ },
+ {
+  "ts": "2026-12-13T15:08:23.396Z",
+  "character": "comodi12",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8671
+ },
+ {
+  "ts": "2026-12-13T15:08:23.716Z",
+  "character": "comodi13",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": false,
+  "ms": 168,
+  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+ },
+ {
+  "ts": "2026-12-13T15:08:24.346Z",
+  "character": "comodi14",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": false,
+  "ms": 627,
+  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+ },
+ {
+  "ts": "2026-12-13T15:08:24.541Z",
+  "character": "comodi15",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": false,
+  "ms": 192,
+  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+ },
+ {
+  "ts": "2026-12-13T15:08:33.738Z",
+  "character": "comodi16",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9195
+ },
+ {
+  "ts": "2026-12-13T15:08:34.553Z",
+  "character": "comodi17",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": false,
+  "ms": 658,
+  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+ },
+ {
+  "ts": "2026-12-13T15:08:34.758Z",
+  "character": "comodi18",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": false,
+  "ms": 202,
+  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+ },
+ {
+  "ts": "2026-12-13T15:08:34.967Z",
+  "character": "comodi19",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": false,
+  "ms": 204,
+  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+ },
+ {
+  "ts": "2026-12-13T15:08:35.205Z",
+  "character": "comodi20",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": false,
+  "ms": 236,
+  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
+ }
+]

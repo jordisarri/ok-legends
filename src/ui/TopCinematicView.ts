@@ -28,6 +28,7 @@ import { spriteJugador, spriteBola, spriteArbitre, TEX } from './VectorArt';
 import { so } from './Sfx';
 import { aspecteJugador } from './Cares';
 import { puntaEstic, PX, BASE, texturaExpressio } from './Sprites';
+import { puntaAlpicat } from './ArtAlpicat';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
 import { Z } from './Estil';
@@ -304,7 +305,7 @@ export class TopCinematicView {
         this.sp('j' + p.id + '_e' + i, p, pose, Math.round(x) - (flip ? -1 : 1) * i * 16 * rit, yb, 0, flip, { vel, zoom: ZOOM_PAT, alpha: a * rit, z: yb - i });
       this.sp('j' + p.id, p, pose, Math.round(x), yb, 0, flip, { vel, zoom: ZOOM_PAT * (ràfega ? 1 + 0.22 * Math.sin(Math.PI * Math.min(1, (1.4 - this.rafega) / 1.4)) : 1) });
       if (p === b.carrier) { // la pilota, a la fulla de l'estic de la pose (de cara a la càmera: davant dels patins)
-        const s = ESC_Y(yb) * ZOOM_PAT, t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaEstic('patinac_00', flip ? -1 : 1);   // desplaçament FIX: la pilota va enganxada a l'estic i no salta amb els fotogrames
+        const s = ESC_Y(yb) * ZOOM_PAT, t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaAlpicat(p, this.kit(p), 'patinac_00', flip ? -1 : 1) ?? puntaEstic('patinac_00', flip ? -1 : 1);   // desplaçament FIX: la pilota va enganxada a l'estic i no salta amb els fotogrames
         bolaPortador = p.keeper ? { x: Math.round(x), y: yb - 3 } : { x: Math.round(x) + t.x * s, y: yb + t.y * s };
       }
     }
