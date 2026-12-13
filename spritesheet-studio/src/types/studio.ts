@@ -9,6 +9,7 @@ export interface ImageModelOption {
  * Suggestions only: the user can type any other model ID in the app.
  */
 export const IMAGE_MODELS: ImageModelOption[] = [
+  { id: 'gemini-nano-banana-3', label: 'Nano Banana 3' },
   { id: 'gemini-3.1-flash-image', label: 'Nano Banana 2' },
   { id: 'gemini-3-pro-image', label: 'Nano Banana Pro' },
 ];
