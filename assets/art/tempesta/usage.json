@@ -313,5 +313,14 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 7468
+ },
+ {
+  "ts": "2026-12-13T22:27:37.031Z",
+  "character": "tro",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 13897
  }
 ]
