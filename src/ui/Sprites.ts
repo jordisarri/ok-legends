@@ -4,6 +4,7 @@
 import * as Phaser from 'phaser';
 import { recolorEquip } from './Recolor';
 import { puntaMitjana } from './ArtNou';
+import { texturaRetrat } from './ArtRetrats';
 import caps from '../../data/caps.json';
 import { posaCap, type Aspecte } from './CapsVector';
 import { URLS_CAPES, teCapesPng, caixaCap, tintaCapa, tintaPell } from './CapesPng';
@@ -146,6 +147,7 @@ const FITXERS_EFECTES = import.meta.glob('../../assets/art/efectes/*.png', { eag
 const FITXERS_EXPR = import.meta.glob('../../assets/art/expressions/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 /** Cares expressives (sorpresa, esforç, decidida, pànic) generades amb AutoSprite; la samarreta és magenta clau i es recolora amb l'equip. */
 export function texturaExpressio(scene: Phaser.Scene, nom: string, kit: Kit): string | null {
+  if (nom.startsWith('retrat:')) return texturaRetrat(scene, nom, kit);   // retrats de l'art nou (ArtRetrats)
   const base = 'expr_' + nom; if (!scene.textures.exists(base)) return null;
   const clau = `${base}_${kit.shirt}`.replace(/#/g, ''); if (scene.textures.exists(clau)) return clau;
   const font = scene.textures.get(base).getSourceImage() as HTMLImageElement, cv = document.createElement('canvas'); cv.width = font.width; cv.height = font.height;

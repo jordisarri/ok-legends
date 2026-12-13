@@ -1942,5 +1942,113 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 27285
+ },
+ {
+  "ts": "2026-12-13T19:39:19.602Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 11312
+ },
+ {
+  "ts": "2026-12-13T19:39:30.038Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10037
+ },
+ {
+  "ts": "2026-12-13T19:39:47.135Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16684
+ },
+ {
+  "ts": "2026-12-13T19:41:23.764Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10119
+ },
+ {
+  "ts": "2026-12-13T19:41:31.753Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7653
+ },
+ {
+  "ts": "2026-12-13T19:41:51.463Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19386
+ },
+ {
+  "ts": "2026-12-13T19:42:01.882Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10126
+ },
+ {
+  "ts": "2026-12-13T19:42:19.908Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17755
+ },
+ {
+  "ts": "2026-12-13T19:42:28.158Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7926
+ },
+ {
+  "ts": "2026-12-13T19:42:37.969Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9502
+ },
+ {
+  "ts": "2026-12-13T19:42:54.942Z",
+  "character": "comodi08",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16462
+ },
+ {
+  "ts": "2026-12-13T19:43:05.995Z",
+  "character": "comodi09",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10778
  }
 ]

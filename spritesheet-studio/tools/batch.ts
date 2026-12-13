@@ -49,6 +49,10 @@ interface ActionSpec {
   expression?: string;
   /** Primer pla de mig cos cap amunt, de cara (celebracions): no s'iguala l'escala amb la resta. */
   closeup?: boolean;
+  /** Enquadrament propi (substitueix el del primer pla de celebració). */
+  framing?: string;
+  /** Zona on es conserven els forats blancs tancats (ulls, dents), en fraccions del requadre de tinta [x0, y0, x1, y1]; per defecte la part de dalt. */
+  protect?: [number, number, number, number];
   /** Ordre de reproducció dels fotogrames (per defecte A, B, C). */
   sequence?: string[];
   frames?: DerivedSpec[];
@@ -317,7 +321,7 @@ function posePrompt(c: CharacterSpec, a: ActionSpec): string {
     ...(a.closeup
       ? [
           'VIEW: front view, facing the viewer. Left and right always mean the sides of the picture.',
-          'FRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.',
+          a.framing ? `FRAMING: ${a.framing}` : 'FRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.',
         ]
       : [
           'VIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.',
@@ -351,7 +355,8 @@ function postOpts(c: CharacterSpec, white?: Raster, a?: ActionSpec): PostOptions
   let holeProtect = null;
   if (white) {
     const b = inkBounds(white.data, white.width, white.height);
-    if (b) holeProtect = { x: b.x, y: b.y, w: b.w, h: Math.round(b.h * (a?.closeup ? 0.55 : 0.3)) };
+    if (b && a?.protect) { const [x0, y0, x1, y1] = a.protect; holeProtect = { x: Math.round(b.x + b.w * x0), y: Math.round(b.y + b.h * y0), w: Math.round(b.w * (x1 - x0)), h: Math.round(b.h * (y1 - y0)) }; }
+    else if (b) holeProtect = { x: b.x, y: b.y, w: b.w, h: Math.round(b.h * (a?.closeup ? 0.55 : 0.3)) };
   }
   return { ...DEFAULT_POST_OPTIONS, enclosedHoles: c.enclosedHoles ?? false, minAreaRatio: 0.0002, enclosedMinAreaRatio: 0.0002, holeProtect, shadowMin: 180 };
 }

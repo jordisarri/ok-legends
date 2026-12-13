@@ -1,7 +1,7 @@
 {
   "team": "alpicat",
   "model": "gemini-nano-banana-3",
-  "maxCalls": 120,
+  "maxCalls": 140,
   "outDir": "../assets/art/alpicat",
   "rawDir": "out/alpicat",
   "canvas": 640,
@@ -224,6 +224,22 @@
         ],
         "closeup": true,
         "expression": "triumphant fierce grin"
+      },
+      {
+        "id": "retrat",
+        "label": "Retrat",
+        "fps": 1,
+        "loop": false,
+        "closeup": true,
+        "pose": "PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the jersey cut by the bottom edge; no stick, no hands",
+        "expression": "AGGRESSIVE and intimidating: a fierce glare straight at the viewer, eyebrows sharply lowered, eyes wide open and focused, jaw set, a defiant confident half-smirk; NOT straining, NOT squinting, NOT grimacing",
+        "framing": "square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+        "protect": [
+          0.22,
+          0.36,
+          0.78,
+          0.82
+        ]
       }
     ],
     "goalie": [
@@ -288,6 +304,22 @@
         "pose": "CLOSE-UP from the waist up, facing the viewer (front view), raising the goalkeeper stick high above the helmet with one hand, the other glove down",
         "closeup": true,
         "expression": "triumphant shout behind the cage"
+      },
+      {
+        "id": "retrat",
+        "label": "Retrat",
+        "fps": 1,
+        "loop": false,
+        "closeup": true,
+        "pose": "PORTRAIT: square head-and-shoulders close-up facing the viewer, wearing the goalkeeper helmet with the face cage, the helmet big and centered (top of the helmet just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the jersey cut by the bottom edge; no stick, no gloves",
+        "expression": "AGGRESSIVE and intimidating: a fierce glare through the cage straight at the viewer, eyebrows sharply lowered, eyes wide open, jaw set; NOT straining, NOT squinting",
+        "framing": "square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+        "protect": [
+          0.22,
+          0.36,
+          0.78,
+          0.82
+        ]
       }
     ]
   },

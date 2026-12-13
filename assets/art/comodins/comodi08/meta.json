@@ -362,5 +362,24 @@
   "fps": 5,
   "loop": true,
   "label": "Celebrar"
+ },
+ "retrat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T19:42:55.211Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Comodí 8: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 8, 15-16 year old roller hockey player of the Alpicat team.\nLook: tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).\nNo number anywhere on the kit.\n\nPOSE: PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the jersey cut by the bottom edge; no stick, no hands.\nFACE: AGGRESSIVE and intimidating: a fierce glare straight at the viewer, eyebrows sharply lowered, eyes wide open and focused, jaw set, a defiant confident half-smirk; NOT straining, NOT squinting, NOT grimacing.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi08/retrat_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
  }
 }

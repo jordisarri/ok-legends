@@ -5,6 +5,7 @@ import { generaFons } from '../ui/Fons';
 import { carregaImatges, preparaTextures } from '../ui/Sprites';
 import { carregaAlpicat } from '../ui/ArtAlpicat';
 import { carregaComodins } from '../ui/ArtComodins';
+import { carregaRetrats } from '../ui/ArtRetrats';
 import { W, H, Z, estilText, posaCamera } from '../ui/Estil';
 import { manual, params } from '../hook';
 
@@ -13,7 +14,7 @@ export class BootScene extends Phaser.Scene {
   preload(): void {
     posaCamera(this.cameras.main, 0, 0, W, H, 0, 0); const t = this.add.text(W / 2, H / 2, 'CARREGANT...', estilText(8)).setOrigin(0.5);
     carregaImatges(this.load);
-    carregaAlpicat(this.load); carregaComodins(this.load);
+    carregaAlpicat(this.load); carregaComodins(this.load); carregaRetrats(this.load);
     this.load.on('progress', (p: number) => t.setText(`CARREGANT ${Math.round(p * 100)}%`));
   }
   create(): void {

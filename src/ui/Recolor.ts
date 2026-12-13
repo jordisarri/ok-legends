@@ -5,7 +5,7 @@
 // És una funció pura sobre els píxels (sense Phaser), així es pot provar sense navegador.
 
 /** Colors triats (`#rrggbb`) per a cada peça. `keeper` és la samarreta del porter; `hair` i `skin` (opcionals) canvien el cabell i la pell de tot l'equip. */
-export interface ColorsEquip { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string; skin?: string; gloves?: string }
+export interface ColorsEquip { shirt: string; shorts: string; sock: string; keeper?: string; hair?: string; skin?: string; gloves?: string; /** Fracció de dalt de la silueta on es busca el cabell (per defecte CABELL_ZONA; els retrats en fan servir més). */ zonaCabell?: number }
 
 /** Peça i finestra de to (graus, 0-360) del seu color clau. */
 const CLAUS: { peca: keyof ColorsEquip; to: number; fin: number }[] = [
@@ -59,7 +59,7 @@ export function recolorEquip(px: Uint8ClampedArray, colors: ColorsEquip): void {
   if (cabell) {
     const ample = Math.round(Math.sqrt(px.length / 4)); let dalt = -1, baix = -1;
     for (let i = 3; i < px.length; i += 4) if (px[i] > 0) { const fila = Math.floor(i / 4 / ample); if (dalt < 0) dalt = fila; baix = fila; }
-    if (dalt >= 0) cabellFins = (dalt + (baix - dalt) * CABELL_ZONA) * ample * 4;
+    if (dalt >= 0) cabellFins = (dalt + (baix - dalt) * (colors.zonaCabell ?? CABELL_ZONA)) * ample * 4;
   }
   for (let i = 0; i < px.length; i += 4) {
     if (px[i + 3] === 0) continue;
