@@ -1,0 +1,502 @@
+/**
+ * Mode per lots de l'estudi: genera fulls de model, poses base i fotogrames derivats d'un equip
+ * sencer a partir d'un fitxer de pla (plans/*.json), reaprofitant els prompts, la crida a Gemini
+ * i el postprocés (alineació ORB+RANSAC, fons transparent, diferències) de l'app web.
+ *
+ *   npx vite-node tools/batch.ts <ordre> [args] [--plan plans/alpicat.json] [--force] [--dry]
+ *
+ * Ordres:
+ *   sheet   <ids|all>                   full de model (16:9) de cada personatge
+ *   pose    <id|all> <accions|all>      pose base A (1:1) de cada acció
+ *   frames  <id|all> <accions|all> [--only B]  fotogrames derivats, sempre editant la base A
+ *   contact <ids|all>                   full de contactes amb tots els fotogrames
+ *   usage                               crides i límit
+ *
+ * La contrasenya del Worker es llegeix de STUDIO_TOKEN o del fitxer de STUDIO_TOKEN_FILE; l'adreça,
+ * de STUDIO_WORKER (per defecte el Worker de l'estudi). La clau de Gemini no passa mai per aquí.
+ */
+import { createRequire } from 'node:module';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import sharp from 'sharp';
+import { buildRequestBody, parseResponse } from '../src/lib/gemini';
+import { buildEditPrompt, PartId } from '../src/lib/cycles';
+import { Cv, loadCv, provideCv } from '../src/lib/imaging/opencv';
+import { DEFAULT_POST_OPTIONS, processBase, processDerived } from '../src/lib/imaging/pipeline';
+import { Raster } from '../src/lib/imaging/types';
+
+// ---------- Pla ----------
+
+interface DerivedSpec {
+  letter: 'B' | 'C';
+  fixed: PartId[];
+  change: PartId[];
+  state: string;
+}
+interface ActionSpec {
+  id: string;
+  label: string;
+  fps: number;
+  loop: boolean;
+  pose: string;
+  frames?: DerivedSpec[];
+}
+interface CharacterSpec {
+  id: string;
+  name: string;
+  role: 'field' | 'goalie';
+  number: string;
+  heightPct: number;
+  refs: string[];
+  refNote: string;
+  look: string;
+}
+interface Plan {
+  team: string;
+  model: string;
+  maxCalls: number;
+  outDir: string;
+  rawDir: string;
+  canvas: number;
+  footBaseline: number;
+  style: string;
+  kit: string;
+  goalieKit: string;
+  skin: string;
+  characters: CharacterSpec[];
+  actions: { field: ActionSpec[]; goalie: ActionSpec[] };
+}
+
+const args = process.argv.slice(2);
+const flag = (name: string) => args.includes(`--${name}`);
+const opt = (name: string) => {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--plan', '--only'].includes(args[i - 1])));
+
+const studioRoot = resolve(dirname(new URL(import.meta.url).pathname), '..');
+const planPath = resolve(studioRoot, opt('plan') ?? 'plans/alpicat.json');
+const plan: Plan = JSON.parse(readFileSync(planPath, 'utf8'));
+const OUT = resolve(studioRoot, plan.outDir);
+const RAW = resolve(studioRoot, plan.rawDir);
+
+const WORKER = (process.env.STUDIO_WORKER ?? 'https://studio-gemini.jordisarri.workers.dev').replace(/\/+$/, '');
+const ORIGIN = process.env.STUDIO_ORIGIN ?? 'https://jordisarri.github.io';
+
+function token(): string {
+  const t = process.env.STUDIO_TOKEN ?? (process.env.STUDIO_TOKEN_FILE ? readFileSync(process.env.STUDIO_TOKEN_FILE, 'utf8') : '');
+  if (!t.trim()) throw new Error('Falta STUDIO_TOKEN o STUDIO_TOKEN_FILE (contrasenya del Worker).');
+  return t.trim();
+}
+
+function ensureDir(p: string): string {
+  mkdirSync(p, { recursive: true });
+  return p;
+}
+
+// ---------- Ús i límit ----------
+
+interface UsageEntry {
+  ts: string;
+  character: string;
+  kind: 'sheet' | 'pose' | 'frame';
+  target: string;
+  model: string;
+  ok: boolean;
+  ms: number;
+  error?: string;
+}
+const usagePath = () => join(ensureDir(OUT), 'usage.json');
+function readUsage(): UsageEntry[] {
+  return existsSync(usagePath()) ? JSON.parse(readFileSync(usagePath(), 'utf8')) : [];
+}
+function addUsage(e: UsageEntry) {
+  const all = readUsage();
+  all.push(e);
+  writeFileSync(usagePath(), JSON.stringify(all, null, 1));
+}
+
+// ---------- Metadades per personatge ----------
+
+interface VersionMeta {
+  v: number;
+  ts: string;
+  model: string;
+  prompt: string;
+  raw: string;
+  metrics?: unknown;
+  warnings?: string[];
+}
+type Meta = Record<string, { versions: VersionMeta[]; fps?: number; loop?: boolean; label?: string }>;
+const metaPath = (id: string) => join(ensureDir(join(OUT, id)), 'meta.json');
+const readMeta = (id: string): Meta => (existsSync(metaPath(id)) ? JSON.parse(readFileSync(metaPath(id), 'utf8')) : {});
+const writeMeta = (id: string, m: Meta) => writeFileSync(metaPath(id), JSON.stringify(m, null, 1));
+
+// ---------- Imatges ----------
+
+async function fileToDataUrl(path: string): Promise<string> {
+  const buf = readFileSync(path);
+  const mime = /\.jpe?g$/i.test(path) ? 'image/jpeg' : 'image/png';
+  return `data:${mime};base64,${buf.toString('base64')}`;
+}
+async function rasterToPngBuffer(r: Raster): Promise<Buffer> {
+  return sharp(Buffer.from(r.data.buffer, r.data.byteOffset, r.data.byteLength), { raw: { width: r.width, height: r.height, channels: 4 } })
+    .png()
+    .toBuffer();
+}
+async function bufferToRaster(buf: Buffer, flattenWhite: boolean): Promise<Raster> {
+  let img = sharp(buf);
+  if (flattenWhite) img = img.flatten({ background: '#ffffff' });
+  const { data, info } = await img.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  return { data: new Uint8ClampedArray(data.buffer, data.byteOffset, data.byteLength), width: info.width, height: info.height };
+}
+const readRaster = (path: string, flattenWhite = true) => bufferToRaster(readFileSync(path), flattenWhite);
+async function writeRaster(r: Raster, path: string) {
+  ensureDir(dirname(path));
+  writeFileSync(path, await rasterToPngBuffer(r));
+}
+
+/**
+ * Pose base → llenç quadrat fix: escala fixa (la mida relativa del personatge la decideix el prompt),
+ * peus a la línia `footBaseline`, centrat horitzontalment pel requadre de tinta.
+ * Si no hi cap, s'encongeix i es retorna un avís.
+ */
+async function normalizeBase(raw: Buffer): Promise<{ white: Raster; warnings: string[] }> {
+  const N = plan.canvas;
+  const fitted = await bufferToRaster(
+    await sharp(raw).flatten({ background: '#ffffff' }).resize(N, N, { fit: 'contain', background: '#ffffff' }).png().toBuffer(),
+    true,
+  );
+  const warnings: string[] = [];
+  const { data, width: w, height: h } = fitted;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      if (Math.min(data[i], data[i + 1], data[i + 2]) < 238) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  if (x1 < 0) throw new Error('La pose generada és en blanc.');
+  let cw = x1 - x0 + 1, ch = y1 - y0 + 1;
+  let crop: Raster = { data: new Uint8ClampedArray(cw * ch * 4), width: cw, height: ch };
+  for (let y = 0; y < ch; y++) crop.data.set(data.subarray(((y + y0) * w + x0) * 4, ((y + y0) * w + x0 + cw) * 4), y * cw * 4);
+  const maxH = plan.footBaseline - 6, maxW = N - 12;
+  if (ch > maxH || cw > maxW) {
+    const k = Math.min(maxH / ch, maxW / cw);
+    warnings.push(`La pose no hi cabia: s'ha reduït un ${((1 - k) * 100).toFixed(0)}%.`);
+    const nb = await sharp(await rasterToPngBuffer(crop)).resize(Math.max(1, Math.round(cw * k)), Math.max(1, Math.round(ch * k))).png().toBuffer();
+    crop = await bufferToRaster(nb, true);
+    cw = crop.width;
+    ch = crop.height;
+  }
+  const out: Raster = { data: new Uint8ClampedArray(N * N * 4).fill(255), width: N, height: N };
+  const ox = Math.round(N / 2 - cw / 2), oy = plan.footBaseline - ch + 1;
+  for (let y = 0; y < ch; y++) out.data.set(crop.data.subarray(y * cw * 4, (y + 1) * cw * 4), ((y + oy) * N + ox) * 4);
+  return { white: out, warnings };
+}
+
+// ---------- Gemini (a través del Worker) ----------
+
+async function callGemini(
+  ctx: { character: string; kind: UsageEntry['kind']; target: string },
+  prompt: string,
+  images: string[],
+  aspectRatio: '1:1' | '16:9',
+): Promise<Buffer> {
+  if (flag('dry')) {
+    console.log(`\n--- [dry] ${ctx.character} ${ctx.target} (${aspectRatio}, ${images.length} imatges)\n${prompt}`);
+    throw new Error('dry');
+  }
+  const body = buildRequestBody({ prompt, images, aspectRatio }, '');
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const used = readUsage().length;
+    if (used >= plan.maxCalls) throw new Error(`Límit de ${plan.maxCalls} crides assolit. Augmenta maxCalls al pla si ho vols.`);
+    const t0 = Date.now();
+    try {
+      const res = await fetch(`${WORKER}/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Studio-Token': token(), Origin: ORIGIN },
+        body: JSON.stringify({ model: plan.model, body }),
+        signal: AbortSignal.timeout(180000),
+      });
+      const text = await res.text();
+      if (!res.ok) throw Object.assign(new Error(`${res.status}: ${text.slice(0, 300)}`), { status: res.status });
+      const parsed = parseResponse(JSON.parse(text));
+      addUsage({ ts: new Date().toISOString(), ...ctx, model: plan.model, ok: true, ms: Date.now() - t0 });
+      return Buffer.from(parsed.dataUrl.split(',')[1], 'base64');
+    } catch (e) {
+      const err = e as Error & { status?: number };
+      addUsage({ ts: new Date().toISOString(), ...ctx, model: plan.model, ok: false, ms: Date.now() - t0, error: err.message.slice(0, 300) });
+      const retriable = !err.status || err.status === 429 || err.status >= 500;
+      console.warn(`  ! intent ${attempt}: ${err.message.slice(0, 200)}`);
+      if (!retriable || attempt === 3) throw err;
+      await new Promise((r) => setTimeout(r, 5000 * attempt));
+    }
+  }
+  throw new Error('inabastable');
+}
+
+// ---------- Prompts ----------
+
+function kitFor(c: CharacterSpec) {
+  return c.role === 'goalie' ? plan.goalieKit : plan.kit;
+}
+
+function identityBlock(c: CharacterSpec): string {
+  return [
+    `CHARACTER (must stay 100% consistent): ${c.name}, 15-16 year old roller hockey ${c.role === 'goalie' ? 'GOALKEEPER' : 'player'} of the Alpicat team.`,
+    `Look: ${c.look}`,
+    `Skin: ${plan.skin}.`,
+    `Kit: ${kitFor(c)}`,
+    `Jersey number: "${c.number}" (white). Keep the exact digits, never mirrored.`,
+  ].join('\n');
+}
+
+function sheetPrompt(c: CharacterSpec): string {
+  return [
+    '[CHARACTER MODEL SHEET]',
+    c.refNote,
+    plan.style,
+    '',
+    identityBlock(c),
+    '',
+    'LAYOUT: a clean character turnaround in a single horizontal row on a plain white background, all views the same height with feet on the same line:',
+    '1) front view, standing neutral on the skates;',
+    '2) three-quarter front view, turned toward the RIGHT side of the picture;',
+    `3) back view, clearly showing the number "${c.number}" on the back of the jersey;`,
+    '4) a larger head close-up of the face, three-quarter view.',
+    'No text labels, no scenery, no ball.',
+  ].join('\n');
+}
+
+function posePrompt(c: CharacterSpec, a: ActionSpec): string {
+  return [
+    '[KEY POSE]',
+    `The attached image is the official model sheet of ${c.name}: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.`,
+    plan.style,
+    '',
+    identityBlock(c),
+    '',
+    `POSE: ${a.pose}.`,
+    'VIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.',
+    `FRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about ${c.heightPct}% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.`,
+  ].join('\n');
+}
+
+// ---------- Ordres ----------
+
+function pickCharacters(sel: string | undefined): CharacterSpec[] {
+  if (!sel || sel === 'all') return plan.characters;
+  const ids = sel.split(',');
+  const out = plan.characters.filter((c) => ids.includes(c.id));
+  if (out.length !== ids.length) throw new Error(`Personatge desconegut: ${sel}`);
+  return out;
+}
+function pickActions(c: CharacterSpec, sel: string | undefined): ActionSpec[] {
+  const list = c.role === 'goalie' ? plan.actions.goalie : plan.actions.field;
+  if (!sel || sel === 'all') return list;
+  const ids = sel.split(',');
+  return list.filter((a) => ids.includes(a.id));
+}
+
+const sheetPath = (c: CharacterSpec) => join(OUT, c.id, 'model_sheet.png');
+const basePath = (c: CharacterSpec, a: ActionSpec) => join(OUT, c.id, '_base', `${a.id}_A.png`);
+const finalPath = (c: CharacterSpec, a: ActionSpec, L: string) => join(OUT, c.id, `${c.id}_${a.id}_${L}.png`);
+
+function nextVersion(meta: Meta, key: string): number {
+  return (meta[key]?.versions.length ?? 0) + 1;
+}
+function pushVersion(meta: Meta, key: string, v: VersionMeta, a?: ActionSpec) {
+  meta[key] ??= { versions: [] };
+  if (a) Object.assign(meta[key], { fps: a.fps, loop: a.loop, label: a.label });
+  meta[key].versions.push(v);
+}
+
+async function cmdSheet(sel?: string) {
+  for (const c of pickCharacters(sel)) {
+    if (existsSync(sheetPath(c)) && !flag('force')) {
+      console.log(`= ${c.id}: ja té full de model (usa --force per refer-lo)`);
+      continue;
+    }
+    const prompt = sheetPrompt(c);
+    const refs = await Promise.all(c.refs.map((r) => fileToDataUrl(resolve(studioRoot, r))));
+    console.log(`> ${c.id}: full de model…`);
+    let buf: Buffer;
+    try {
+      buf = await callGemini({ character: c.id, kind: 'sheet', target: 'model_sheet' }, prompt, refs, '16:9');
+    } catch (e) {
+      if ((e as Error).message === 'dry') continue;
+      console.error(`  x ${c.id}: ${(e as Error).message}`);
+      continue;
+    }
+    const meta = readMeta(c.id);
+    const v = nextVersion(meta, 'model_sheet');
+    const raw = join(ensureDir(join(RAW, c.id)), `model_sheet_v${v}.png`);
+    writeFileSync(raw, await sharp(buf).png().toBuffer());
+    ensureDir(join(OUT, c.id));
+    writeFileSync(sheetPath(c), await sharp(buf).png().toBuffer());
+    pushVersion(meta, 'model_sheet', { v, ts: new Date().toISOString(), model: plan.model, prompt, raw });
+    writeMeta(c.id, meta);
+    console.log(`  ✓ ${sheetPath(c)}`);
+  }
+}
+
+async function cmdPose(cv: Cv, csel?: string, asel?: string) {
+  for (const c of pickCharacters(csel)) {
+    if (!existsSync(sheetPath(c))) {
+      console.error(`x ${c.id}: primer cal el full de model`);
+      continue;
+    }
+    const sheet = await fileToDataUrl(sheetPath(c));
+    for (const a of pickActions(c, asel)) {
+      if (existsSync(basePath(c, a)) && !flag('force')) {
+        console.log(`= ${c.id}/${a.id}: ja té pose base`);
+        continue;
+      }
+      const prompt = posePrompt(c, a);
+      console.log(`> ${c.id}/${a.id}: pose base…`);
+      let buf: Buffer;
+      try {
+        buf = await callGemini({ character: c.id, kind: 'pose', target: `${a.id}_A` }, prompt, [sheet], '1:1');
+      } catch (e) {
+        if ((e as Error).message !== 'dry') console.error(`  x ${c.id}/${a.id}: ${(e as Error).message}`);
+        continue;
+      }
+      const meta = readMeta(c.id);
+      const key = `${a.id}_A`;
+      const v = nextVersion(meta, key);
+      const raw = join(ensureDir(join(RAW, c.id)), `${key}_v${v}.png`);
+      writeFileSync(raw, await sharp(buf).png().toBuffer());
+      const { white, warnings } = await normalizeBase(buf);
+      await writeRaster(white, basePath(c, a));
+      const { processed, footY } = processBase(cv, white, DEFAULT_POST_OPTIONS);
+      await writeRaster(processed, finalPath(c, a, 'A'));
+      pushVersion(meta, key, { v, ts: new Date().toISOString(), model: plan.model, prompt, raw, metrics: { footY }, warnings }, a);
+      writeMeta(c.id, meta);
+      console.log(`  ✓ ${finalPath(c, a, 'A')}${warnings.length ? `  ⚠ ${warnings.join(' ')}` : ''}`);
+    }
+  }
+}
+
+async function cmdFrames(cv: Cv, csel?: string, asel?: string) {
+  const only = opt('only');
+  for (const c of pickCharacters(csel)) {
+    for (const a of pickActions(c, asel)) {
+      for (const f of a.frames ?? []) {
+        if (only && f.letter !== only) continue;
+        if (!existsSync(basePath(c, a))) {
+          console.error(`x ${c.id}/${a.id}: falta la pose base`);
+          break;
+        }
+        if (existsSync(finalPath(c, a, f.letter)) && !flag('force')) {
+          console.log(`= ${c.id}/${a.id}_${f.letter}: ja existeix`);
+          continue;
+        }
+        const baseWhite = await readRaster(basePath(c, a));
+        // S'envia la base al doble de mida: el model edita millor amb més resolució; fitToSize la torna a 512.
+        const up = await sharp(await rasterToPngBuffer(baseWhite)).resize(baseWhite.width * 2, baseWhite.height * 2, { kernel: 'lanczos3' }).png().toBuffer();
+        const prompt = buildEditPrompt({ fixedParts: f.fixed, changeParts: f.change, newState: f.state });
+        console.log(`> ${c.id}/${a.id}_${f.letter}: edició…`);
+        let buf: Buffer;
+        try {
+          buf = await callGemini({ character: c.id, kind: 'frame', target: `${a.id}_${f.letter}` }, prompt, [`data:image/png;base64,${up.toString('base64')}`], '1:1');
+        } catch (e) {
+          if ((e as Error).message !== 'dry') console.error(`  x ${c.id}/${a.id}_${f.letter}: ${(e as Error).message}`);
+          continue;
+        }
+        const meta = readMeta(c.id);
+        const key = `${a.id}_${f.letter}`;
+        const v = nextVersion(meta, key);
+        const raw = join(ensureDir(join(RAW, c.id)), `${key}_v${v}.png`);
+        writeFileSync(raw, await sharp(buf).png().toBuffer());
+        const derived = await bufferToRaster(buf, true);
+        const res = processDerived(cv, baseWhite, derived, f.fixed, DEFAULT_POST_OPTIONS);
+        await writeRaster(res.processed, finalPath(c, a, f.letter));
+        if (res.diff) await writeRaster(res.diff, join(RAW, c.id, `${key}_v${v}_diff.png`));
+        pushVersion(meta, key, { v, ts: new Date().toISOString(), model: plan.model, prompt, raw, metrics: res.metrics, warnings: res.metrics.warnings }, a);
+        writeMeta(c.id, meta);
+        const m = res.metrics;
+        console.log(
+          `  ✓ ${finalPath(c, a, f.letter)}  punts ${m.inliers}/${m.matches}, escala ${(m.scale * 100).toFixed(1)}%, canvi zona fixa ${m.changedRatio === null ? '—' : (m.changedRatio * 100).toFixed(1) + '%'}, peus ${m.footY}/${m.baseFootY}` +
+            (m.warnings.length ? `\n    ⚠ ${m.warnings.join('\n    ⚠ ')}` : ''),
+        );
+      }
+    }
+  }
+}
+
+/** Full de contactes: cada acció en una fila (A, B, C), sobre el color de la pista. */
+async function cmdContact(sel?: string) {
+  const cell = 220, pad = 10, labelW = 150;
+  for (const c of pickCharacters(sel)) {
+    const actions = c.role === 'goalie' ? plan.actions.goalie : plan.actions.field;
+    const rows = actions.map((a) => ['A', ...(a.frames ?? []).map((f) => f.letter)].map((L) => ({ a, L, p: finalPath(c, a, L) })));
+    const cols = Math.max(...rows.map((r) => r.length));
+    const W = labelW + cols * (cell + pad) + pad, H = 60 + rows.length * (cell + pad) + pad;
+    const comps: sharp.OverlayOptions[] = [];
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    let svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"><style>text{font-family:sans-serif;fill:#fff}</style>`;
+    svg += `<text x="${pad}" y="38" font-size="28" font-weight="bold">${esc(c.name)} · #${c.number}</text>`;
+    for (const [ri, row] of rows.entries()) {
+      const y = 60 + ri * (cell + pad);
+      svg += `<text x="${pad}" y="${y + cell / 2}" font-size="18">${esc(row[0].a.label)}</text>`;
+      for (const [ci, it] of row.entries()) {
+        const x = labelW + ci * (cell + pad);
+        svg += `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#3d7fb3" rx="6"/>`;
+        svg += `<line x1="${x}" x2="${x + cell}" y1="${y + Math.round((plan.footBaseline / plan.canvas) * cell)}" y2="${y + Math.round((plan.footBaseline / plan.canvas) * cell)}" stroke="#ffffff55"/>`;
+        svg += `<text x="${x + 6}" y="${y + 20}" font-size="16">${it.L}</text>`;
+        if (existsSync(it.p)) comps.push({ input: await sharp(it.p).resize(cell, cell).png().toBuffer(), left: x, top: y });
+        else svg += `<text x="${x + cell / 2 - 30}" y="${y + cell / 2}" font-size="16">(falta)</text>`;
+      }
+    }
+    svg += '</svg>';
+    const out = join(OUT, c.id, `${c.id}_contactes.png`);
+    await sharp({ create: { width: W, height: H, channels: 4, background: '#1d3557' } })
+      .composite([{ input: Buffer.from(svg), left: 0, top: 0 }, ...comps])
+      .png()
+      .toFile(out);
+    console.log(`✓ ${out}`);
+  }
+}
+
+function cmdUsage() {
+  const u = readUsage();
+  const ok = u.filter((e) => e.ok).length;
+  const by: Record<string, number> = {};
+  for (const e of u) by[e.character] = (by[e.character] ?? 0) + 1;
+  console.log(`Crides: ${u.length}/${plan.maxCalls} (correctes ${ok}, fallides ${u.length - ok})`);
+  for (const [k, v] of Object.entries(by)) console.log(`  ${k}: ${v}`);
+}
+
+async function getCv(): Promise<Cv> {
+  provideCv(createRequire(import.meta.url)('@techstark/opencv-js'));
+  return (await loadCv()).cv;
+}
+
+async function main() {
+  const [cmd, a1, a2] = positional;
+  switch (cmd) {
+    case 'sheet':
+      return cmdSheet(a1);
+    case 'pose':
+      return cmdPose(await getCv(), a1, a2);
+    case 'frames':
+      return cmdFrames(await getCv(), a1, a2);
+    case 'contact':
+      return cmdContact(a1);
+    case 'usage':
+      return cmdUsage();
+    default:
+      console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(0, 18).join('\n'));
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

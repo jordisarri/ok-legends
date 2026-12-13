@@ -1,0 +1,83 @@
+[
+ {
+  "ts": "2026-12-13T13:12:14.571Z",
+  "character": "arnau",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 12107
+ },
+ {
+  "ts": "2026-12-13T13:12:27.584Z",
+  "character": "pol",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 12845
+ },
+ {
+  "ts": "2026-12-13T13:12:36.259Z",
+  "character": "teo",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8529
+ },
+ {
+  "ts": "2026-12-13T13:12:52.646Z",
+  "character": "kenneth",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16234
+ },
+ {
+  "ts": "2026-12-13T13:13:04.674Z",
+  "character": "adam",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 11860
+ },
+ {
+  "ts": "2026-12-13T13:13:40.447Z",
+  "character": "pol",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10474
+ },
+ {
+  "ts": "2026-12-13T13:13:54.246Z",
+  "character": "teo",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 13645
+ },
+ {
+  "ts": "2026-12-13T13:14:06.228Z",
+  "character": "kenneth",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 11825
+ },
+ {
+  "ts": "2026-12-13T13:14:15.324Z",
+  "character": "adam",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8942
+ }
+]
