@@ -16,5 +16,24 @@
     "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi11/model_sheet_v2.png"
    }
   ]
+ },
+ "guardia_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:02:48.111Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Emmascarat porter: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Emmascarat porter, an adult veteran (about 45 years old) roller hockey GOALKEEPER of the Alpicat team.\nLook: solid adult build, calm still stance. He is MASKED and anonymous: a matte BLACK roller hockey helmet with a CLEAR transparent visor and clear face cage, and under it a tight BLACK balaclava that covers the whole head, face, ears and neck. Through the visor the face is pure black: no skin, no hair, no nose, no mouth, no eyebrows; ONLY two WHITE eyes (blank white almond shapes with no pupils, glowing slightly) in the black face. The balaclava and the helmet are his ONLY distinctive items: NO undershirt, NO sleeves under the jersey, NO tights or leggings; bare arms and bare legs with normal skin, exactly like any other player of the team.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey GOALKEEPER kit in KEY COLORS for in-game recoloring: padded long-sleeve jersey PURE GREEN #00FF00, padded shorts PURE CYAN #00FFFF, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes. The matte BLACK helmet with the clear visor and clear face cage described above (NOT white), large WHITE rectangular leg pads, big navy goalkeeper gloves, black quad roller skates with WHITE wheels, a brown wooden goalkeeper stick. Nothing else in the drawing may be magenta, cyan, yellow or green.\nNo number anywhere on the kit.\n\nPOSE: goalkeeper ready stance: crouched, leg pads together, knees bent, the stick blade flat on the floor in front of the pads, the catching glove open at the side.\nFACE: fierce, focused eyes behind the cage.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 92% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi11/guardia_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Guàrdia"
  }
 }

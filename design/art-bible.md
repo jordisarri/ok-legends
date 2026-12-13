@@ -62,7 +62,7 @@
 | Legió d'Acer | celeste #5ec8f2 | blau marí #1c2a5c | celeste #5ec8f2 | verd #24b070 | comodins |
 | Reial Ònix | blau #2d6cdf | blanc #f4f1ea | blanc #f4f1ea | negre #15151c | comodins; Marc Ònix, porter estrella |
 | Fulgor Carioca | groc #f2c200 | blau #2d6cdf | blanc #f4f1ea | blanc #f4f1ea | comodins |
-| La Tempesta | negre #1a1a21 amb un llamp a l'escut | negre | negre | per definir | cap. 7 emmascarats: casc negre amb visera transparent i passamuntanyes negre amb només els ulls blancs, braços i cames a la vista (Tro, Boira, Gebre, Llamp i Torb, que és Dante); un sol cos per a tots (comodi10, porter comodi11); cap. 8 a cara descoberta (Cicló, Llamp, Tro, Boira, Gebre), adults |
+| La Tempesta | negre #1a1a21 amb un llamp a l'escut | negre | negre | per definir | cap. 7 emmascarats: casc negre amb visera transparent i passamuntanyes negre amb només els ulls blancs, braços i cames a la vista (Tro, Boira, Gebre, Llamp i Xàfec, que és Dante); un sol cos per a tots (comodi10, porter comodi11); cap. 8 a cara descoberta (Cicló, Llamp, Tro, Boira, Gebre), adults |
 
 ## 8. Fulls de personatge (cast principal)
 

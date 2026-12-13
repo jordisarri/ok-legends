@@ -55,7 +55,7 @@ describe('La Tempesta (emmascarats)', () => {
     expect(t.kit).toEqual({ shirt: '#1a1a21', shorts: '#1a1a21', sock: '#1a1a21', keeper: '#1a1a21' });
   });
   it('els jugadors es diuen pel sobrenom de temporal i els dorsals no es repeteixen', () => {
-    expect(t.players.map((p: any) => p.name).sort()).toEqual(['Boira', 'Gebre', 'Llamp', 'Torb', 'Tro']);
+    expect(t.players.map((p: any) => p.name).sort()).toEqual(['Boira', 'Gebre', 'Llamp', 'Tro', 'Xàfec']);
     expect(new Set(t.players.map((p: any) => p.number)).size).toBe(5);
   });
 });
