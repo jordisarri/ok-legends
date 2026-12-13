@@ -8,7 +8,7 @@
   "footBaseline": 488,
   "style": "1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.",
   "kit": "Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.",
-  "goalieKit": "Alpicat roller hockey GOALKEEPER kit: RED long-sleeve jersey with BLACK collar and BLACK cuffs, padded; BLACK padded shorts; a rink hockey goalkeeper helmet with a metal face cage (red shell); large rectangular RED and BLACK leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper rink hockey stick. The jersey number is large and WHITE on the back, and small and WHITE on the front of the shorts on the player's own RIGHT leg. No logos, no other text.",
+  "goalieKit": "Alpicat roller hockey GOALKEEPER kit: BLUE long-sleeve padded jersey with BLACK collar and BLACK cuffs; BLACK padded shorts; a WHITE rink hockey goalkeeper helmet with a metal face cage; large rectangular BLUE and BLACK leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper rink hockey stick. The jersey number is large and WHITE on the back, and small and WHITE on the front of the shorts on the player's own RIGHT leg. No logos, no other text.",
   "skin": "light warm skin tone, the SAME skin tone for every player of the team",
   "characters": [
     {
@@ -68,7 +68,7 @@
       "refs": [
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
-      "refNote": "The attached image is a TEAMMATE field player, not Adam: copy ONLY its art style and line weight. Adam is the GOALKEEPER and wears the goalkeeper kit described below. Do NOT copy the teammate's body shape: follow the body description below.",
+      "refNote": "The attached image is a TEAMMATE field player, not Adam: copy ONLY its art style and line weight. Adam is the GOALKEEPER: BLUE jersey and WHITE helmet as described below, not red. Do NOT copy the teammate's body shape: follow the body description below.",
       "look": "Goalkeeper, chubby and heavy-set: round belly, thick limbs, round face with chubby cheeks. Hair dyed WHITE, cut in a rounded helmet-like bowl shape. Very bright, very blue eyes. In every view he wears the goalkeeper helmet with the face cage; his white hair shows at the sides and back of the helmet and his blue eyes are visible behind the cage."
     }
   ],
