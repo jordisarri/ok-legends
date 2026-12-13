@@ -1195,5 +1195,104 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 15115
+ },
+ {
+  "ts": "2026-12-13T20:58:31.055Z",
+  "character": "pol",
+  "kind": "frame",
+  "target": "patinarcara_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21849
+ },
+ {
+  "ts": "2026-12-13T20:58:41.474Z",
+  "character": "pol",
+  "kind": "frame",
+  "target": "xutarcara_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8683
+ },
+ {
+  "ts": "2026-12-13T20:58:52.459Z",
+  "character": "teo",
+  "kind": "frame",
+  "target": "retrat_D",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9196
+ },
+ {
+  "ts": "2026-12-13T20:59:01.857Z",
+  "character": "teo",
+  "kind": "frame",
+  "target": "patinarcara_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8023
+ },
+ {
+  "ts": "2026-12-13T20:59:18.853Z",
+  "character": "teo",
+  "kind": "frame",
+  "target": "patinarcara_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15319
+ },
+ {
+  "ts": "2026-12-13T20:59:36.671Z",
+  "character": "teo",
+  "kind": "frame",
+  "target": "xutarcara_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16469
+ },
+ {
+  "ts": "2026-12-13T20:59:51.234Z",
+  "character": "kenneth",
+  "kind": "frame",
+  "target": "retrat_D",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 13225
+ },
+ {
+  "ts": "2026-12-13T21:00:01.993Z",
+  "character": "kenneth",
+  "kind": "frame",
+  "target": "patinarcara_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9149
+ },
+ {
+  "ts": "2026-12-13T21:00:50.491Z",
+  "character": "kenneth",
+  "kind": "frame",
+  "target": "patinarcara_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 47148
+ },
+ {
+  "ts": "2026-12-13T21:01:07.644Z",
+  "character": "kenneth",
+  "kind": "frame",
+  "target": "xutarcara_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15797
+ },
+ {
+  "ts": "2026-12-13T21:01:18.254Z",
+  "character": "adam",
+  "kind": "frame",
+  "target": "retrat_D",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8775
  }
 ]

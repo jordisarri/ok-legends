@@ -2212,5 +2212,392 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 9289
+ },
+ {
+  "ts": "2026-12-13T21:01:47.309Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 26172
+ },
+ {
+  "ts": "2026-12-13T21:02:05.998Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17971
+ },
+ {
+  "ts": "2026-12-13T21:02:26.829Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20231
+ },
+ {
+  "ts": "2026-12-13T21:02:46.114Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18675
+ },
+ {
+  "ts": "2026-12-13T21:03:06.307Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19478
+ },
+ {
+  "ts": "2026-12-13T21:03:53.325Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 46274
+ },
+ {
+  "ts": "2026-12-13T21:04:02.926Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8778
+ },
+ {
+  "ts": "2026-12-13T21:04:21.405Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17829
+ },
+ {
+  "ts": "2026-12-13T21:04:46.856Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 24853
+ },
+ {
+  "ts": "2026-12-13T21:05:24.554Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 36861
+ },
+ {
+  "ts": "2026-12-13T21:06:20.308Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 54911
+ },
+ {
+  "ts": "2026-12-13T21:06:40.547Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19589
+ },
+ {
+  "ts": "2026-12-13T21:06:55.594Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 14451
+ },
+ {
+  "ts": "2026-12-13T21:07:23.635Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 27349
+ },
+ {
+  "ts": "2026-12-13T21:07:44.316Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20035
+ },
+ {
+  "ts": "2026-12-13T21:07:54.778Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9775
+ },
+ {
+  "ts": "2026-12-13T21:08:17.586Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21989
+ },
+ {
+  "ts": "2026-12-13T21:08:37.056Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18767
+ },
+ {
+  "ts": "2026-12-13T21:08:56.469Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18764
+ },
+ {
+  "ts": "2026-12-13T21:09:06.135Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8783
+ },
+ {
+  "ts": "2026-12-13T21:09:55.522Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 48615
+ },
+ {
+  "ts": "2026-12-13T21:10:15.951Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19599
+ },
+ {
+  "ts": "2026-12-13T21:10:33.018Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16384
+ },
+ {
+  "ts": "2026-12-13T21:10:41.447Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7892
+ },
+ {
+  "ts": "2026-12-13T21:11:02.069Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19890
+ },
+ {
+  "ts": "2026-12-13T21:11:29.471Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 26678
+ },
+ {
+  "ts": "2026-12-13T21:11:48.651Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18644
+ },
+ {
+  "ts": "2026-12-13T21:12:09.969Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20803
+ },
+ {
+  "ts": "2026-12-13T21:12:18.438Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7924
+ },
+ {
+  "ts": "2026-12-13T21:12:39.029Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19774
+ },
+ {
+  "ts": "2026-12-13T21:13:14.224Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 34540
+ },
+ {
+  "ts": "2026-12-13T21:13:22.932Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7991
+ },
+ {
+  "ts": "2026-12-13T21:13:44.200Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20668
+ },
+ {
+  "ts": "2026-12-13T21:14:03.748Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18880
+ },
+ {
+  "ts": "2026-12-13T21:14:25.285Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20624
+ },
+ {
+  "ts": "2026-12-13T21:14:54.916Z",
+  "character": "comodi08",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 28750
+ },
+ {
+  "ts": "2026-12-13T21:15:04.104Z",
+  "character": "comodi08",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8364
+ },
+ {
+  "ts": "2026-12-13T21:15:24.085Z",
+  "character": "comodi08",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19363
+ },
+ {
+  "ts": "2026-12-13T21:15:33.624Z",
+  "character": "comodi08",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8905
+ },
+ {
+  "ts": "2026-12-13T21:15:55.199Z",
+  "character": "comodi08",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20471
+ },
+ {
+  "ts": "2026-12-13T21:16:13.174Z",
+  "character": "comodi09",
+  "kind": "pose",
+  "target": "cara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17047
+ },
+ {
+  "ts": "2026-12-13T21:16:31.112Z",
+  "character": "comodi01",
+  "kind": "frame",
+  "target": "retrat_D",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15205
+ },
+ {
+  "ts": "2026-12-13T21:16:42.266Z",
+  "character": "comodi01",
+  "kind": "frame",
+  "target": "patinarcara_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9227
  }
 ]
