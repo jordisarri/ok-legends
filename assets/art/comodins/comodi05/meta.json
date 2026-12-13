@@ -244,5 +244,195 @@
   "fps": 5,
   "loop": true,
   "label": "Celebrar"
+ },
+ "patinar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T16:45:19.616Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi05/patinar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 778,
+     "matches": 745,
+     "scale": 0.9999563850136413,
+     "rotationDeg": -0.03882110174634262,
+     "shiftX": -0.3129836901753019,
+     "shiftY": -0.01783201239403162,
+     "changedRatio": 0.005180533751962323,
+     "footY": 491,
+     "baseFootY": 488,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T16:45:49.997Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi05/patinar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 879,
+     "matches": 839,
+     "scale": 0.9993514598776156,
+     "rotationDeg": -0.042496374497306685,
+     "shiftX": -0.18551207605202252,
+     "shiftY": 0.2242964745670032,
+     "changedRatio": 0,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "passar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T16:46:14.198Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the pass: the stick swept forward low along the floor, the blade now in front of the skates pointing toward the RIGHT side of the picture, shoulders turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi05/passar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 616,
+     "matches": 588,
+     "scale": 0.9999516728617438,
+     "rotationDeg": 0.0069514008281347135,
+     "shiftX": -0.051586847328288915,
+     "shiftY": -0.26113023649600586,
+     "changedRatio": 0.22456066505314112,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 22.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 22.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 6,
+  "loop": false,
+  "label": "Passar"
+ },
+ "xutar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T16:46:29.525Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard, the blade striking the floor just in front of the skates, body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi05/xutar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 635,
+     "matches": 587,
+     "scale": 1.0008872652496235,
+     "rotationDeg": -0.007346730420370982,
+     "shiftX": -0.4570921510600796,
+     "shiftY": -0.6246154376777111,
+     "changedRatio": 0.2313530179058461,
+     "footY": 488,
+     "baseFootY": 487,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 23.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 23.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "xutar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T16:46:39.421Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the follow-through: the stick swung high in front of the body toward the upper RIGHT side of the picture, body fully turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi05/xutar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 534,
+     "matches": 627,
+     "scale": 1.0006335070962422,
+     "rotationDeg": 0.11457510670484407,
+     "shiftX": 0.3503423062271597,
+     "shiftY": -1.4867299045754145,
+     "changedRatio": 0.1610292723019536,
+     "footY": 487,
+     "baseFootY": 487,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 16.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 16.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "celebrar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T16:46:55.922Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head and the arms to the fist punched up high above the head, mouth wide open shouting in triumph, fierce eyes. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi05/celebrar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 302,
+     "matches": 435,
+     "scale": 0.9931571293484408,
+     "rotationDeg": -0.2261226249640733,
+     "shiftX": 1.0558929465456786,
+     "shiftY": 2.392075359514961,
+     "changedRatio": 0.3502535129653774,
+     "footY": 510,
+     "baseFootY": 511,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 35.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 35.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 5,
+  "loop": true,
+  "label": "Celebrar"
  }
 }
