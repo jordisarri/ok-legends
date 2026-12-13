@@ -250,7 +250,7 @@ async function callGemini(
   ctx: { character: string; kind: UsageEntry['kind']; target: string },
   prompt: string,
   images: string[],
-  aspectRatio: '1:1' | '16:9',
+  aspectRatio: '1:1' | '16:9' | '9:16',
 ): Promise<Buffer> {
   if (flag('dry')) {
     console.log(`\n--- [dry] ${ctx.character} ${ctx.target} (${aspectRatio}, ${images.length} imatges)\n${prompt}`);
@@ -772,6 +772,25 @@ function cmdUsage() {
   for (const [k, v] of Object.entries(by)) console.log(`  ${k}: ${v}`);
 }
 
+/**
+ * Il·lustració solta (portada, escenes): `illus <nom> --prompt <fitxer.txt> [--refs a.png,b.png] [--aspect 9:16]`.
+ * Desa la imatge tal com arriba a `<outDir>/illus/<nom>.png` (sense retallar el fons).
+ */
+async function cmdIllus(nom: string | undefined) {
+  const pf = opt('prompt');
+  if (!nom || !pf) throw new Error('Ús: illus <nom> --prompt <fitxer.txt> [--refs a,b] [--aspect 9:16]');
+  const prompt = readFileSync(resolve(studioRoot, pf), 'utf8');
+  const refs = await Promise.all((opt('refs') ?? '').split(',').filter(Boolean).map((r) => fileToDataUrl(resolve(studioRoot, r))));
+  const aspect = (opt('aspect') ?? '9:16') as '1:1' | '16:9' | '9:16';
+  const dir = resolve(studioRoot, plan.outDir, 'illus');
+  const out = resolve(dir, `${nom}.png`);
+  if (existsSync(out) && !flag('force')) { console.log(`= ${out}: ja existeix`); return; }
+  const buf = await callGemini({ character: nom, kind: 'sheet', target: 'illus' }, prompt, refs, aspect);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(out, buf);
+  console.log(`  ✓ ${out}`);
+}
+
 async function getCv(): Promise<Cv> {
   provideCv(createRequire(import.meta.url)('@techstark/opencv-js'));
   return (await loadCv()).cv;
@@ -794,6 +813,8 @@ async function main() {
       return cmdExport(a1);
     case 'usage':
       return cmdUsage();
+    case 'illus':
+      return cmdIllus(a1);
     default:
       console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(0, 18).join('\n'));
   }

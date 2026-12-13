@@ -35,3 +35,7 @@ L'art que fa servir el joc ara és el de `spritesheet-studio`: `assets/art/alpic
 
 Els jugadors dibuixats en vectors (`VectorArt.ts`) i el recolorat de les poses PNG (`Sprites.ts`) s'han tret del codi; són a
 l'historial de git (commit anterior a l'arxivat).
+
+## Portada antiga
+
+- `art-antic/portada/portada.png`: la portada d'abans de l'art nou (jugador genèric amb el 10). La nova és a `assets/art/manga/fons/portada.png` (original a `assets/art/personatges/illus/portada2.png`).

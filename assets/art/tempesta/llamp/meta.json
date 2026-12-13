@@ -163,5 +163,106 @@
   "fps": 1,
   "loop": false,
   "label": "Retrat"
+ },
+ "esquena_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:25:11.322Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Llamp: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Llamp, a 48 year old man roller hockey player of the La Tempesta team.\nLook: the former star: lean, wiry and fast-looking, long legs. Spiky BLACK hair swept back like his son's, with GREY streaks at the temples, a short black beard with grey, tired but burning brown eyes, a thin scar on the left cheekbone, a weathered sun-tanned face.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: skating AWAY from the viewer at speed, seen from BEHIND: the back of the jersey with the big number clearly visible, the body leaning forward, knees bent, the leg on the LEFT side of the picture pushing back, both hands on the stick in front of the body with the blade on the floor (the stick partly hidden by the body).\n\nVIEW: back view, the character seen from directly behind, facing AWAY from the viewer, the face not visible. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 88% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/llamp/esquena_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.2933163919442907
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (129%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Patinar d'esquena"
+ },
+ "patinarcara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:25:19.742Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Llamp: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Llamp, a 48 year old man roller hockey player of the La Tempesta team.\nLook: the former star: lean, wiry and fast-looking, long legs. Spiky BLACK hair swept back like his son's, with GREY streaks at the temples, a short black beard with grey, tired but burning brown eyes, a thin scar on the left cheekbone, a weathered sun-tanned face.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: skating straight TOWARD the viewer at full speed, body leaning forward, knees bent, the leg on the LEFT side of the picture forward with the skate ahead, the leg on the RIGHT side of the picture pushing back and out to the side; both hands on the stick held low in front of the skates with the BLADE LYING FLAT ON THE FLOOR.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: front view, the character skating straight toward the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 88% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/llamp/patinarcara_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.2933163919442907
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (129%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "xutarcara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:25:42.648Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Llamp: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Llamp, a 48 year old man roller hockey player of the La Tempesta team.\nLook: the former star: lean, wiry and fast-looking, long legs. Spiky BLACK hair swept back like his son's, with GREY streaks at the temples, a short black beard with grey, tired but burning brown eyes, a thin scar on the left cheekbone, a weathered sun-tanned face.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: loading a powerful shot TOWARD the viewer: the stick raised high behind the shoulder on the RIGHT side of the picture, the body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, mouth open shouting.\nVIEW: front view, the character facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 88% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/llamp/xutarcara_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.2933163919442907
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (129%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar de cara"
+ },
+ "regat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:26:01.361Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Llamp: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Llamp, a 48 year old man roller hockey player of the La Tempesta team.\nLook: the former star: lean, wiry and fast-looking, long legs. Spiky BLACK hair swept back like his son's, with GREY streaks at the temples, a short black beard with grey, tired but burning brown eyes, a thin scar on the left cheekbone, a weathered sun-tanned face.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: dribbling past an opponent with a quick feint: the upper body leaning sharply toward the LEFT side of the picture while the skates cut toward the RIGHT side of the picture, one knee deeply bent, both hands on the stick, the blade flat on the floor dragging sideways in front of the skates.\nFACE: fierce, focused face: narrowed eyes, frowning brows, a confident half-smile.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 88% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/llamp/regat_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.3267764949950487
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Regat"
+ },
+ "entrada_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:26:08.935Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Llamp: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Llamp, a 48 year old man roller hockey player of the La Tempesta team.\nLook: the former star: lean, wiry and fast-looking, long legs. Spiky BLACK hair swept back like his son's, with GREY streaks at the temples, a short black beard with grey, tired but burning brown eyes, a thin scar on the left cheekbone, a weathered sun-tanned face.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: a sliding tackle: the body very low, sliding on the floor on one hip and one knee toward the RIGHT side of the picture, the other leg stretched forward, the stick held in one hand stretched far forward with the blade flat on the floor, the other hand touching the floor for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 88% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/llamp/entrada_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.223939324177298
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Entrada lliscant"
  }
 }
