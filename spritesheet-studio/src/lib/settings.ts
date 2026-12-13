@@ -45,11 +45,21 @@ export function saveSettings(s: Settings): void {
   localStorage.setItem(KEY, JSON.stringify(s));
 }
 
-/** Normalitza l'adreça del Worker: sense espais ni barra final. */
+/** Normalitza l'adreça del Worker: sense espais ni barra final, i amb https:// si l'usuari l'ha ometit. */
 export function cleanWorkerUrl(url: string): string {
-  return url.trim().replace(/\/+$/, '');
+  const trimmed = url.trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
+/** Què falta per poder parlar amb el Worker (buit si res). */
+export function missingWorkerFields(s: Settings): string[] {
+  const missing: string[] = [];
+  if (!cleanWorkerUrl(s.workerUrl)) missing.push("l'adreça del Worker");
+  if (!s.workerToken.trim()) missing.push('la contrasenya del Worker');
+  return missing;
 }
 
 export function isWorkerConfigured(s: Settings): boolean {
-  return /^https?:\/\//i.test(cleanWorkerUrl(s.workerUrl)) && s.workerToken.trim().length > 0;
+  return missingWorkerFields(s).length === 0;
 }

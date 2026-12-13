@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildRequestBody, GeminiError, parseResponse } from '../../src/lib/gemini';
 import { callCost, formatCost, summarizeUsage } from '../../src/lib/usage';
-import { cleanWorkerUrl, isWorkerConfigured, DEFAULT_SETTINGS } from '../../src/lib/settings';
+import { cleanWorkerUrl, isWorkerConfigured, missingWorkerFields, DEFAULT_SETTINGS } from '../../src/lib/settings';
 import { UsageEntry } from '../../src/types/studio';
 
 const PNG = 'data:image/png;base64,AAAA';
@@ -59,6 +59,11 @@ describe('ús i cost', () => {
 describe('ajustos', () => {
   it('neteja l\'adreça i detecta si el Worker està configurat', () => {
     expect(cleanWorkerUrl(' https://a.b.workers.dev/// ')).toBe('https://a.b.workers.dev');
+    expect(cleanWorkerUrl('studio-gemini.x.workers.dev')).toBe('https://studio-gemini.x.workers.dev');
+    expect(cleanWorkerUrl('   ')).toBe('');
+    expect(missingWorkerFields(DEFAULT_SETTINGS)).toEqual(["l'adreça del Worker", 'la contrasenya del Worker']);
+    expect(missingWorkerFields({ ...DEFAULT_SETTINGS, workerUrl: 'a.workers.dev' })).toEqual(['la contrasenya del Worker']);
+    expect(isWorkerConfigured({ ...DEFAULT_SETTINGS, workerUrl: 'a.workers.dev', workerToken: 'x' })).toBe(true);
     expect(isWorkerConfigured(DEFAULT_SETTINGS)).toBe(false);
     expect(isWorkerConfigured({ ...DEFAULT_SETTINGS, workerUrl: 'https://a.b.workers.dev', workerToken: 'x' })).toBe(true);
   });

@@ -1,4 +1,4 @@
-import { cleanWorkerUrl, isWorkerConfigured, Settings } from './settings';
+import { cleanWorkerUrl, missingWorkerFields, Settings } from './settings';
 
 export class GeminiError extends Error {
   status?: number;
@@ -82,9 +82,8 @@ export function parseResponse(json: any): GenerateResult {
 }
 
 async function workerFetch(settings: Settings, path: string, init: RequestInit, timeoutMs: number): Promise<any> {
-  if (!isWorkerConfigured(settings)) {
-    throw new GeminiError('Falta configurar l\'adreça i la contrasenya del Worker (Ajustos).');
-  }
+  const missing = missingWorkerFields(settings);
+  if (missing.length) throw new GeminiError(`Falta ${missing.join(' i ')} (Ajustos).`);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -109,7 +108,11 @@ async function workerFetch(settings: Settings, path: string, init: RequestInit, 
   } catch (e) {
     if (e instanceof GeminiError) throw e;
     if (e instanceof DOMException && e.name === 'AbortError') throw new GeminiError('La petició ha trigat massa (més de 2 minuts).');
-    throw new GeminiError(`No s'ha pogut connectar amb el Worker: ${(e as Error).message}`);
+    // Un 403 d'origen no permès no porta capçaleres CORS: el navegador només diu "Failed to fetch".
+    throw new GeminiError(
+      `No s'ha pogut connectar amb ${cleanWorkerUrl(settings.workerUrl)}${path} (${(e as Error).message}). ` +
+        `Revisa que l'adreça sigui correcta, que el Worker estigui desplegat i que ALLOWED_ORIGINS sigui exactament ${location.origin}.`,
+    );
   } finally {
     clearTimeout(timer);
   }

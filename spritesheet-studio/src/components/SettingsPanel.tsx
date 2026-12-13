@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { IMAGE_MODELS, imageModelLabel } from '../types/studio';
-import { Settings, isWorkerConfigured } from '../lib/settings';
+import { Settings, cleanWorkerUrl, isWorkerConfigured, missingWorkerFields } from '../lib/settings';
 import { listModels } from '../lib/gemini';
 
 interface Props {
@@ -11,22 +11,31 @@ interface Props {
 
 export const SettingsPanel: React.FC<Props> = ({ settings, onChange, onNotify }) => {
   const [checking, setChecking] = useState(false);
-  const [report, setReport] = useState<string | null>(null);
+  const [report, setReport] = useState<{ ok: boolean; text: string } | null>(null);
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => onChange({ ...settings, [k]: v });
 
   const check = async () => {
+    const missing = missingWorkerFields(settings);
+    if (missing.length) {
+      setReport({ ok: false, text: `Falta ${missing.join(' i ')}.` });
+      onNotify(`Falta ${missing.join(' i ')}.`);
+      return;
+    }
     setChecking(true);
-    setReport(null);
+    setReport({ ok: true, text: `Connectant amb ${cleanWorkerUrl(settings.workerUrl)}/models …` });
     try {
       const models = await listModels(settings);
       const found = models.find((m) => m.name === settings.model.trim());
       const similar = models.filter((m) => /image|banana/i.test(m.name)).map((m) => m.name);
-      setReport(
-        `${found ? '✓ El model existeix' : '✗ El model NO apareix a la llista'} (${models.length} models visibles).` +
+      setReport({
+        ok: !!found,
+        text:
+          `${found ? '✓ Connexió correcta. El model existeix' : '✓ Connexió correcta, però el model NO apareix a la llista'} (${models.length} models visibles).` +
           (similar.length ? ` Models d'imatge disponibles: ${similar.join(', ')}.` : ''),
-      );
+      });
+      onNotify(found ? 'Connexió i model correctes.' : 'Connexió correcta, però el model no existeix.');
     } catch (e) {
-      setReport(`✗ ${(e as Error).message}`);
+      setReport({ ok: false, text: `✗ ${(e as Error).message}` });
       onNotify('No s\'ha pogut comprovar la connexió.');
     } finally {
       setChecking(false);
@@ -75,11 +84,15 @@ export const SettingsPanel: React.FC<Props> = ({ settings, onChange, onNotify })
         </label>
         <p className="hint">La clau de Gemini viu només al Worker. Aquí només hi ha l'adreça i la contrasenya del Worker, desades en aquest navegador.</p>
         <div className="row-gap">
-          <button type="button" className="btn btn-secondary" disabled={checking || !isWorkerConfigured(settings)} onClick={check}>
+          <button type="button" className="btn btn-secondary" disabled={checking} onClick={check}>
             {checking ? 'Comprovant…' : 'Comprovar connexió i model'}
           </button>
         </div>
-        {report && <p className="hint">{report}</p>}
+        {report && (
+          <div role="status" className={`badge ${report.ok ? 'badge-ok' : 'badge-warn'}`} style={{ display: 'block', borderRadius: 10, whiteSpace: 'normal', wordBreak: 'break-word' }}>
+            {report.text}
+          </div>
+        )}
         <div className="two-col">
           <label>
             Preu estimat per imatge ($)
