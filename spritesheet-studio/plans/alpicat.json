@@ -21,7 +21,8 @@
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
       "refNote": "The attached image is Arnau himself: keep his face, hair and body exactly, but the collar and sleeve cuffs must be BLACK (not white).",
-      "look": "Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile."
+      "look": "Classic Captain Tsubasa protagonist. Slim, athletic, long legs. Spiky black hair swept back with a few strands on the forehead. Big determined brown eyes, a confident half smile.",
+      "enclosedHoles": true
     },
     {
       "id": "pol",
@@ -33,7 +34,8 @@
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
       "refNote": "The attached image is a TEAMMATE, not Pol: copy ONLY its art style, line weight, kit and gear (but the collar and cuffs must be BLACK). Pol's face, hair, body and number are different. Do NOT copy the teammate's body shape or height: follow the body description below.",
-      "look": "Very tall and EXTREMELY skinny, a beanpole: about 9 heads tall, long neck, very narrow shoulders, stick-thin arms and legs with visible knobbly knees, the jersey and shorts hang loose on him. Long narrow face with a long chin. Short dark hair (not shaved), neat with a small side parting. Calm brown eyes."
+      "look": "Very tall and EXTREMELY skinny, a beanpole: about 9 heads tall, long neck, very narrow shoulders, stick-thin arms and legs with visible knobbly knees, the jersey and shorts hang loose on him. Long narrow face with a long chin. Short dark hair (not shaved), neat with a small side parting. Calm brown eyes.",
+      "enclosedHoles": true
     },
     {
       "id": "teo",
@@ -45,7 +47,8 @@
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
       "refNote": "The attached image is a TEAMMATE, not Teo: copy ONLY its art style, line weight, kit and gear (but the collar and cuffs must be BLACK). Teo's face, hair, body and number are different. Do NOT copy the teammate's body shape or height: follow the body description below.",
-      "look": "Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed."
+      "look": "Short and slight, the smallest player of the team: only about 7 heads tall, small narrow shoulders, thin short arms and legs, the kit looks a bit big on him. Short dark hair with a straight fringe (bangs) cut across the forehead. Lively brown eyes. Two big buck teeth (mouse-like front teeth) that are ALWAYS visible, even with the mouth almost closed.",
+      "enclosedHoles": true
     },
     {
       "id": "kenneth",
@@ -57,7 +60,8 @@
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
       "refNote": "The attached image is a TEAMMATE, not Kenneth: copy ONLY its art style, line weight, kit and gear (but the collar and cuffs must be BLACK). Kenneth's face, hair, body and number are different. Do NOT copy the teammate's body shape or height: follow the body description below.",
-      "look": "Chubby and heavy-set: a clearly round belly that stretches the jersey, wide hips, thick thighs and thick arms, round full face with chubby cheeks and a slight double chin, short neck. Short dark hair. Friendly brown eyes."
+      "look": "Chubby and heavy-set: a clearly round belly that stretches the jersey, wide hips, thick thighs and thick arms, round full face with chubby cheeks and a slight double chin, short neck. Short dark hair. Friendly brown eyes.",
+      "enclosedHoles": true
     },
     {
       "id": "adam",
@@ -69,7 +73,8 @@
         "../assets/art/referencia/arnau/full-model.jpg"
       ],
       "refNote": "The attached image is a TEAMMATE field player, not Adam: copy ONLY its art style and line weight. Adam is the GOALKEEPER: BLUE jersey and WHITE helmet as described below, not red. Do NOT copy the teammate's body shape: follow the body description below.",
-      "look": "Goalkeeper, chubby and heavy-set: round belly, thick limbs, round face with chubby cheeks. Hair dyed WHITE, cut in a rounded helmet-like bowl shape. Very bright, very blue eyes. In every view he wears the goalkeeper helmet with the face cage; his white hair shows at the sides and back of the helmet and his blue eyes are visible behind the cage."
+      "look": "Goalkeeper, chubby and heavy-set: round belly, thick limbs, round face with chubby cheeks. Hair dyed WHITE, cut in a rounded helmet-like bowl shape. Very bright, very blue eyes. In every view he wears the goalkeeper helmet with the face cage; his white hair shows at the sides and back of the helmet and his blue eyes are visible behind the cage.",
+      "enclosedHoles": false
     }
   ],
   "actions": {

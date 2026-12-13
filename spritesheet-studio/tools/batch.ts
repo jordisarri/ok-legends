@@ -9,6 +9,7 @@
  *   sheet   <ids|all>                   full de model (16:9) de cada personatge
  *   pose    <id|all> <accions|all>      pose base A (1:1) de cada acció
  *   frames  <id|all> <accions|all> [--only B]  fotogrames derivats, sempre editant la base A
+ *   renorm  <id|all> <accions|all>      torna a postprocessar les poses base (sense crides)
  *   contact <ids|all>                   full de contactes amb tots els fotogrames
  *   usage                               crides i límit
  *
@@ -22,7 +23,9 @@ import sharp from 'sharp';
 import { buildRequestBody, parseResponse } from '../src/lib/gemini';
 import { buildEditPrompt, PartId } from '../src/lib/cycles';
 import { Cv, loadCv, provideCv } from '../src/lib/imaging/opencv';
-import { DEFAULT_POST_OPTIONS, processBase, processDerived } from '../src/lib/imaging/pipeline';
+import { DEFAULT_POST_OPTIONS, PostOptions, processBase, processDerived } from '../src/lib/imaging/pipeline';
+import { alignToBase } from '../src/lib/imaging/opencv';
+import { fixedZoneRects, inkBounds, rectsToMask, similarityScale } from '../src/lib/imaging/geometry';
 import { Raster } from '../src/lib/imaging/types';
 
 // ---------- Pla ----------
@@ -50,6 +53,8 @@ interface CharacterSpec {
   refs: string[];
   refNote: string;
   look: string;
+  /** Treu també els forats blancs tancats (entre cames i braços). No per a equipacions amb blancs grans (casc blanc). */
+  enclosedHoles?: boolean;
 }
 interface Plan {
   team: string;
@@ -162,7 +167,7 @@ async function writeRaster(r: Raster, path: string) {
  * peus a la línia `footBaseline`, centrat horitzontalment pel requadre de tinta.
  * Si no hi cap, s'encongeix i es retorna un avís.
  */
-async function normalizeBase(raw: Buffer): Promise<{ white: Raster; warnings: string[] }> {
+async function normalizeBase(raw: Buffer, scaleFix = 1): Promise<{ white: Raster; warnings: string[] }> {
   const N = plan.canvas;
   const fitted = await bufferToRaster(
     await sharp(raw).flatten({ background: '#ffffff' }).resize(N, N, { fit: 'contain', background: '#ffffff' }).png().toBuffer(),
@@ -185,6 +190,12 @@ async function normalizeBase(raw: Buffer): Promise<{ white: Raster; warnings: st
   let cw = x1 - x0 + 1, ch = y1 - y0 + 1;
   let crop: Raster = { data: new Uint8ClampedArray(cw * ch * 4), width: cw, height: ch };
   for (let y = 0; y < ch; y++) crop.data.set(data.subarray(((y + y0) * w + x0) * 4, ((y + y0) * w + x0 + cw) * 4), y * cw * 4);
+  if (Math.abs(scaleFix - 1) > 0.001) {
+    const nb = await sharp(await rasterToPngBuffer(crop)).resize(Math.max(1, Math.round(cw * scaleFix)), Math.max(1, Math.round(ch * scaleFix)), { kernel: 'lanczos3' }).png().toBuffer();
+    crop = await bufferToRaster(nb, true);
+    cw = crop.width;
+    ch = crop.height;
+  }
   const maxH = plan.footBaseline - 6, maxW = N - 12;
   if (ch > maxH || cw > maxW) {
     const k = Math.min(maxH / ch, maxW / cw);
@@ -288,6 +299,70 @@ function posePrompt(c: CharacterSpec, a: ActionSpec): string {
   ].join('\n');
 }
 
+// ---------- Escala comuna ----------
+
+/** Pose de referència d'escala: la primera acció de la llista (repòs / guàrdia). */
+const scaleRefAction = (c: CharacterSpec) => (c.role === 'goalie' ? plan.actions.goalie : plan.actions.field)[0];
+
+/**
+ * Mida del cap respecte de la pose de referència (ORB + RANSAC de similitud sobre la franja del cap).
+ * >1 vol dir que el personatge s'ha dibuixat més gran. null si no s'ha pogut mesurar.
+ */
+async function headScale(cv: Cv, c: CharacterSpec, white: Raster): Promise<number | null> {
+  const refPath = basePath(c, scaleRefAction(c));
+  if (!existsSync(refPath)) return null;
+  const ref = await readRaster(refPath);
+  const b = inkBounds(ref.data, ref.width, ref.height);
+  if (!b) return null;
+  const mask = rectsToMask(ref.width, ref.height, fixedZoneRects(b, ['head']));
+  const r = alignToBase(cv, ref, white, mask, null, 8, { minScale: 0.4, maxScale: 2.5 });
+  return r.ok ? 1 / similarityScale(r.model) : null;
+}
+
+function postOpts(c: CharacterSpec): PostOptions {
+  return { ...DEFAULT_POST_OPTIONS, enclosedHoles: c.enclosedHoles ?? false };
+}
+
+/** Normalitza una pose base, la iguala d'escala amb la de referència i en treu el fons. */
+async function finishBase(cv: Cv, c: CharacterSpec, a: ActionSpec, raw: Buffer) {
+  let { white, warnings } = await normalizeBase(raw);
+  let scale: number | null = null;
+  if (a.id === scaleRefAction(c).id) {
+    // La referència fixa l'alçada del personatge al llenç: heightPct de l'alçada útil, amb marge
+    // perquè les poses amb l'estic aixecat o les cames obertes hi càpiguen a la mateixa escala.
+    const b = inkBounds(white.data, white.width, white.height);
+    if (b) {
+      const target = (c.heightPct / 100) * 0.9 * plan.footBaseline;
+      ({ white, warnings } = await normalizeBase(raw, target / b.h));
+    }
+  } else {
+    let extra: string[] = [];
+    scale = await headScale(cv, c, white);
+    if (scale === null) {
+      // Sense cap mesurable (p. ex. caigut de costat): s'usa la mediana de les altres poses del personatge.
+      const known = Object.entries(readMeta(c.id))
+        .filter(([k]) => k.endsWith('_A') && k !== `${a.id}_A`)
+        .map(([, m]) => (m.versions.at(-1)?.metrics as { headScale?: number | null } | undefined)?.headScale)
+        .filter((x): x is number => typeof x === 'number')
+        .sort((x, y) => x - y);
+      if (known.length) {
+        scale = known[Math.floor(known.length / 2)];
+        warnings.push(`No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (${(scale * 100).toFixed(0)}%). Revisa-la.`);
+      } else warnings.push("No s'ha pogut mesurar la mida del cap: l'escala no s'ha igualat.");
+    }
+    if (scale !== null && (scale < 0.5 || scale > 2.2)) warnings.push(`Mida del cap ${(scale * 100).toFixed(0)}% de la referència: massa diferent per fiar-s'hi, no s'ha corregit.`);
+    else if (scale !== null && Math.abs(scale - 1) > 0.03) {
+      const notes = warnings.filter((w) => !w.startsWith('La pose no hi cabia'));
+      ({ white, warnings: extra } = await normalizeBase(raw, 1 / scale));
+      warnings = [...notes, ...extra];
+    }
+  }
+  await writeRaster(white, basePath(c, a));
+  const { processed, footY } = processBase(cv, white, postOpts(c));
+  await writeRaster(processed, finalPath(c, a, 'A'));
+  return { footY, headScale: scale, warnings };
+}
+
 // ---------- Ordres ----------
 
 function pickCharacters(sel: string | undefined): CharacterSpec[] {
@@ -372,11 +447,8 @@ async function cmdPose(cv: Cv, csel?: string, asel?: string) {
       const v = nextVersion(meta, key);
       const raw = join(ensureDir(join(RAW, c.id)), `${key}_v${v}.png`);
       writeFileSync(raw, await sharp(buf).png().toBuffer());
-      const { white, warnings } = await normalizeBase(buf);
-      await writeRaster(white, basePath(c, a));
-      const { processed, footY } = processBase(cv, white, DEFAULT_POST_OPTIONS);
-      await writeRaster(processed, finalPath(c, a, 'A'));
-      pushVersion(meta, key, { v, ts: new Date().toISOString(), model: plan.model, prompt, raw, metrics: { footY }, warnings }, a);
+      const { footY, headScale: hs, warnings } = await finishBase(cv, c, a, buf);
+      pushVersion(meta, key, { v, ts: new Date().toISOString(), model: plan.model, prompt, raw, metrics: { footY, headScale: hs }, warnings }, a);
       writeMeta(c.id, meta);
       console.log(`  ✓ ${finalPath(c, a, 'A')}${warnings.length ? `  ⚠ ${warnings.join(' ')}` : ''}`);
     }
@@ -415,7 +487,7 @@ async function cmdFrames(cv: Cv, csel?: string, asel?: string) {
         const raw = join(ensureDir(join(RAW, c.id)), `${key}_v${v}.png`);
         writeFileSync(raw, await sharp(buf).png().toBuffer());
         const derived = await bufferToRaster(buf, true);
-        const res = processDerived(cv, baseWhite, derived, f.fixed, DEFAULT_POST_OPTIONS);
+        const res = processDerived(cv, baseWhite, derived, f.fixed, postOpts(c));
         await writeRaster(res.processed, finalPath(c, a, f.letter));
         if (res.diff) await writeRaster(res.diff, join(RAW, c.id, `${key}_v${v}_diff.png`));
         pushVersion(meta, key, { v, ts: new Date().toISOString(), model: plan.model, prompt, raw, metrics: res.metrics, warnings: res.metrics.warnings }, a);
@@ -427,6 +499,24 @@ async function cmdFrames(cv: Cv, csel?: string, asel?: string) {
         );
       }
     }
+  }
+}
+
+/** Torna a postprocessar l'última versió de cada pose base (sense cap crida). La referència d'escala va primer. */
+async function cmdRenorm(cv: Cv, csel?: string, asel?: string) {
+  for (const c of pickCharacters(csel)) {
+    const meta = readMeta(c.id);
+    const list = pickActions(c, asel).sort((x, y) => (x.id === scaleRefAction(c).id ? -1 : y.id === scaleRefAction(c).id ? 1 : 0));
+    for (const a of list) {
+      const vs = meta[`${a.id}_A`]?.versions;
+      if (!vs?.length) continue;
+      const last = vs[vs.length - 1];
+      const r = await finishBase(cv, c, a, readFileSync(last.raw));
+      last.metrics = { footY: r.footY, headScale: r.headScale };
+      last.warnings = r.warnings;
+      console.log(`✓ ${c.id}/${a.id}: cap ${r.headScale === null ? '—' : (r.headScale * 100).toFixed(0) + '%'}${r.warnings.length ? '  ⚠ ' + r.warnings.join(' ') : ''}`);
+    }
+    writeMeta(c.id, meta);
   }
 }
 
@@ -487,6 +577,8 @@ async function main() {
       return cmdPose(await getCv(), a1, a2);
     case 'frames':
       return cmdFrames(await getCv(), a1, a2);
+    case 'renorm':
+      return cmdRenorm(await getCv(), a1, a2);
     case 'contact':
       return cmdContact(a1);
     case 'usage':

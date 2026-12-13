@@ -88,5 +88,113 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 8915
+ },
+ {
+  "ts": "2026-12-13T13:22:45.492Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 24121
+ },
+ {
+  "ts": "2026-12-13T13:23:01.630Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15861
+ },
+ {
+  "ts": "2026-12-13T13:23:20.130Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18300
+ },
+ {
+  "ts": "2026-12-13T13:23:37.428Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17110
+ },
+ {
+  "ts": "2026-12-13T13:23:45.694Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8092
+ },
+ {
+  "ts": "2026-12-13T13:24:04.675Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18825
+ },
+ {
+  "ts": "2026-12-13T13:24:22.314Z",
+  "character": "arnau",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17470
+ },
+ {
+  "ts": "2026-12-13T13:27:59.473Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "patinar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 68883
+ },
+ {
+  "ts": "2026-12-13T13:28:20.580Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "passar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19376
+ },
+ {
+  "ts": "2026-12-13T13:28:37.809Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "xutar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15920
+ },
+ {
+  "ts": "2026-12-13T13:28:47.985Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "xutar_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8696
+ },
+ {
+  "ts": "2026-12-13T13:28:59.112Z",
+  "character": "arnau",
+  "kind": "frame",
+  "target": "celebrar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9918
  }
 ]

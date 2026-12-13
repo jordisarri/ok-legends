@@ -133,6 +133,8 @@ export function alignToBase(
   baseMask: Uint8Array | null,
   derivedMask: Uint8Array | null,
   minInliers = 10,
+  /** Marge d'escala acceptat a la primera passada (per defecte 0,85–1,18: fotogrames d'una mateixa base). */
+  scaleRange?: { minScale: number; maxScale: number },
 ): AlignResult {
   const fb = detectOrb(cv, base, baseMask, 1500);
   const fd = detectOrb(cv, derived, derivedMask, 1500);
@@ -144,7 +146,7 @@ export function alignToBase(
   if (matches.length < minInliers) return fail('Massa poques coincidències entre la base i el fotograma', matches.length);
   const src = matches.map((m) => fd.points[m.a]);
   const dst = matches.map((m) => fb.points[m.b]);
-  const res: RansacResult | null = ransacSimilarity(src, dst, { threshold: 2.5 });
+  const res: RansacResult | null = ransacSimilarity(src, dst, { threshold: 2.5, ...scaleRange });
   if (!res || res.inlierCount < minInliers) return fail('RANSAC no ha trobat un moviment coherent', matches.length);
 
   const warp = (r: Raster, m: Similarity): Raster => {
