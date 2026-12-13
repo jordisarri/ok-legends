@@ -10,7 +10,7 @@ export const CARES = { rival: { hair: '#d9a441', skin: '#f7c9a0' } };
 
 export const KITS = {
   home: { shirt: '#d7263d', shorts: '#15151c', trim: '#ffffff', sock: '#15151c', keeper: '#f2c200', name: 'titular' },
-  away: { shirt: '#f4f1ea', shorts: '#15151c', trim: '#15151c', sock: '#15151c', keeper: '#f2c200', name: 'suplent' },
+  away: { shirt: '#f4f1ea', shorts: '#f4f1ea', trim: '#15151c', sock: '#15151c', keeper: '#f2c200', name: 'suplent' },   // suplent de l'Alpicat (samarreta i pantalons blancs, mitges negres): ara no cal, cap rival va de vermell
   rival: { shirt: '#1a1a21', shorts: '#1a1a21', trim: '#9aa0b4', sock: '#1a1a21', keeper: '#24b070', name: 'rival', ...CARES.rival },
 };
 

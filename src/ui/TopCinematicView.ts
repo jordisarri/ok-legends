@@ -26,11 +26,11 @@ import { decoraCansament, franjaTecnica } from './EscenesGuio';
 import { Juice } from './Juice';
 import { spriteJugador, spriteBola, spriteArbitre, TEX } from './VectorArt';
 import { so } from './Sfx';
-import { aspecteJugador } from './Cares';
 import { puntaEstic, PX, BASE, texturaExpressio } from './Sprites';
 import { puntaAlpicat } from './ArtAlpicat';
 import { puntaComodi } from './ArtComodins';
 import { nomRetrat } from './ArtRetrats';
+import { fotogramaNou } from './ArtNou';
 import { beatPla, finalAuto } from '../core/Beats';
 import { PAD } from './PanelSlot';
 import { Z } from './Estil';
@@ -234,7 +234,8 @@ export class TopCinematicView {
   private ritmePle = false; private tEmbranzida = 0;
   /** Sensació de velocitat en patinar: el terra i el fons es mouen més que el moviment real (ULT_* = darrera posició per acumular el sobredesplaçament), i de tant en tant el jugador ve de cara a la càmera (ràfega). */
   private extraScroll = 0; private extraFlux = 0; private ultFoco: number | null = null; private ultOfY = 0; private velT = 0; private rafega = 0; private cdRafega = 0;
-  private tex(nom: string): boolean { return this.scene.textures.exists('png_' + nom); }
+  /** Si l'art té la pose `nom` (l'art nou dóna fotograma a totes les poses de les cinemàtiques; les que no hi són fan servir la seva reserva). */
+  private tex(nom: string): boolean { return fotogramaNou(nom, /^(porter|k_|kf)/.test(nom)) !== null; }
   /**
    * Fotograma d'una animació en forma d'spritesheet (`anim_<nom>_00`..`_NN`): amb `loop` el fotograma avança amb el temps (`fps`), si no segons
    * el progrés `p` (0..1) de la jugada, així una acció (xut, passada...) és UNA animació contínua i no un canvi de pose estàtica. Si l'animació encara
@@ -861,13 +862,9 @@ export class TopCinematicView {
    * Franja panoràmica de color amb barres negres i ratlles de velocitat; el jugador `jug` es veu de cara, molt ampliat (el cap a `HX`,`HY` unitats
    * dels peus de la pose), amb el seu nom a sota. Es fa servir a la cara del xutador, a la del porter i a la del golejador.
    */
-  /** Cara expressiva (AutoSprite) que correspon al cabell i la barba del jugador; les combinacions que encara no s'han dibuixat porten la més semblant. El porter porta la seva (casc amb gàbia). */
+  /** Cara del jugador en un primer pla: el seu retrat amb l'expressió `expr` (decidida, sorpresa o pànic); buit si no en té. */
   nomExpressio(jug: any, expr: string): string {
-    const r = nomRetrat(jug, expr); if (r) return r;   // retrat de l'art nou (decidida, sorpresa o pànic)
-    if (jug.keeper) return 'porter_' + (expr === 'esforc' || expr === 'decidida' ? 'decidit' : expr);
-    const a = aspecteJugador(jug).aspecte as any, h = String(a.cabell?.cap ?? 'calb').replace('despentinat', 'desp'), b = String(a.barba?.cap ?? 'sense');
-    const sub: Record<string, string> = { curt_curta: 'curt_3dies', mitja_3dies: 'mitja_curta', desp_sense: 'desp_3dies', desp_curta: 'desp_3dies' };   // combinacions pendents de dibuixar
-    return `${sub[`${h}_${b}`] ?? `${h}_${b}`}_${expr}`;
+    return nomRetrat(jug, expr) ?? '';   // retrat de l'art nou (decidida, sorpresa o pànic)
   }
   /**
    * Primer pla d'una cara a l'estil Tsubasa: franja PANORÀMICA INCLINADA (barres negres en diagonal) amb el color de l'equip, línies radials que
@@ -1231,7 +1228,7 @@ export class TopCinematicView {
   /** Ombra el·líptica als peus d'un sprite (a `gBack`, sota els sprites). */
   private ombraPeus(nx: number, yb: number, w: number, a = 0.3): void { this.S.gBack.fillStyle(0x000000, a); this.S.gBack.fillEllipse(this.S.ox + this.N(nx), yb + 2, w, w * 0.18); }
   /** Durada (s) del pla que es dibuixa ara. */
-  private durPla(c: any): number { return c.d.plans?.[c.beat]?.dur ?? 0.8; }
+  private durPla(c: any): number { return c?.d?.plans?.[c.beat]?.dur ?? 0.8; }   // sense cinemàtica (saltada) o sense plans: la durada per defecte
   /** Cortina de transició diagonal als primers 0,13 s del pla; el sentit alterna a cada pla perquè els talls no es repeteixin. */
   private entraTall(c: any, p: number): void { tallPla(this.S, p * this.durPla(c), c.beat % 2 ? -1 : 1); }   // tall sec per defecte (tune.tall_cortina = 1: cortina)
   /** Fotogrames d'entrada d'un pla on es permet un flaix: tall sec = 1-2 fotogrames; amb cortina, el tram antic `pAntic` (fracció del pla). */
