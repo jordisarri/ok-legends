@@ -642,5 +642,137 @@
   "fps": 1,
   "loop": false,
   "label": "Entrada lliscant"
+ },
+ "retrat_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T21:17:38.763Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi02/retrat_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 371,
+     "matches": 413,
+     "scale": 0.9994156701852124,
+     "rotationDeg": 0.020044680546334053,
+     "shiftX": 0.1020331440672346,
+     "shiftY": -0.30317659055293955,
+     "changedRatio": 0.0655048772024521,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 6.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 6.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "patinarcara_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T21:17:50.349Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi02/patinarcara_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 843,
+     "matches": 847,
+     "scale": 0.9999862510607157,
+     "rotationDeg": -0.06064451285667807,
+     "shiftX": -0.39172092914205475,
+     "shiftY": 0.10916716328851121,
+     "changedRatio": 0.023482871812137027,
+     "footY": 618,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 2.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 2.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "patinarcara_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T21:18:13.679Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the RIGHT side of the picture is now forward with the skate ahead, and the leg on the LEFT side of the picture pushes back and out to the side; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi02/patinarcara_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 797,
+     "matches": 770,
+     "scale": 0.9995458786980319,
+     "rotationDeg": 0.00797208395383398,
+     "shiftX": 0.051435616882687385,
+     "shiftY": -0.11993775783239682,
+     "changedRatio": 0.02669172932330827,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 2.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 2.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "xutarcara_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T21:18:30.498Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard toward the viewer, the blade striking the floor just in front of the skates, the body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi02/xutarcara_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 735,
+     "matches": 605,
+     "scale": 1.0006974646156852,
+     "rotationDeg": 0.01584581432890793,
+     "shiftX": -0.23740252154406138,
+     "shiftY": -0.7274959640820383,
+     "changedRatio": 0.24311875898153948,
+     "footY": 617,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 24.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 24.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar de cara"
  }
 }
