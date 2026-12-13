@@ -62,7 +62,7 @@
 | Legió d'Acer | celeste #5ec8f2 | blau marí #1c2a5c | celeste #5ec8f2 | verd #24b070 | comodins |
 | Reial Ònix | blau #2d6cdf | blanc #f4f1ea | blanc #f4f1ea | negre #15151c | comodins; Marc Ònix, porter estrella |
 | Fulgor Carioca | groc #f2c200 | blau #2d6cdf | blanc #f4f1ea | blanc #f4f1ea | comodins |
-| Els Sis | negre #1a1a21 | negre | negre | per definir | màscares de fusta |
+| La Tempesta | negre #1a1a21 amb un llamp a l'escut | negre | negre | per definir | cap. 7 amb màscares de fusta (Tro, Boira, Gebre, Llamp i Dante); cap. 8 a cara descoberta (Cicló, Llamp, Tro, Boira, Gebre), adults |
 
 ## 8. Fulls de personatge (cast principal)
 
