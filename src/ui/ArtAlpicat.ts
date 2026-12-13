@@ -6,10 +6,11 @@ import { KITS } from '../data/equipament';
 import { triaFotograma, texturaFotograma, puntaFotograma, registraPuntes } from './ArtNou';
 
 /** Atles exportats: `<id>.png` + `<id>.json` (JSON hash amb pivot als peus i `anchors.punta`). */
-const PNGS = import.meta.glob('../../assets/art/alpicat/export/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const JSONS = import.meta.glob('../../assets/art/alpicat/export/*.json', { eager: true, import: 'default' }) as Record<string, any>;
+// També La Tempesta a cara descoberta (assets/art/tempesta/export): equipació negra pintada, un atles per jugador (camp `art` de data/equips.json).
+const PNGS = import.meta.glob(['../../assets/art/alpicat/export/*.png', '../../assets/art/tempesta/export/*.png'], { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const JSONS = import.meta.glob(['../../assets/art/alpicat/export/*.json', '../../assets/art/tempesta/export/*.json'], { eager: true, import: 'default' }) as Record<string, any>;
 
-/** Atles de cada jugador (per id: arnau, pol, teo, kenneth, adam). */
+/** Atles de cada jugador (per id: arnau, pol, teo, kenneth, adam; ciclo, llamp, tro, boira, gebre). */
 const ATLES: Record<string, { png: string; json: any }> = {};
 for (const [cami, url] of Object.entries(PNGS)) {
   const id = (cami.split('/').pop() as string).replace('.png', ''), json = JSONS[cami.replace('.png', '.json')];
@@ -23,6 +24,7 @@ export function carregaAlpicat(loader: Phaser.Loader.LoaderPlugin): void {
 
 /** Id de l'art de l'Alpicat d'un jugador, o null si no en té (o no és el moment de fer-lo servir). */
 function quiAlpicat(p: any, kit: any): string | null {
+  if (p?.art) return ATLES[p.art] ? p.art : null;   // un jugador amb art propi (La Tempesta), sigui de l'equip que sigui
   if (!p || p.team !== 0) return null;
   if ((kit?.shirt ?? '').toLowerCase() !== KITS.home.shirt) return null;   // l'art porta l'equipació titular pintada: amb altres colors, l'art recolorable
   const id = String(p.name ?? '').toLowerCase();

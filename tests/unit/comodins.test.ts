@@ -4,7 +4,7 @@ import { TEAMS, idRival } from '../../src/data/equips';
 import { triaEquipacions } from '../../src/core/MatchEngine';
 import cabells from '../../data/equips_comodins.json';
 
-const COMODINS = Object.entries(TEAMS).filter(([id, e]) => e.kit && id !== 'olimpic' && id !== 'tempesta');   // equips fets de comodins (la Llista Grisa en fa servir de provisionals i La Tempesta té els seus emmascarats: no en són)
+const COMODINS = Object.entries(TEAMS).filter(([id, e]) => e.kit && id !== 'olimpic' && !id.startsWith('tempesta'));   // equips fets de comodins (la Llista Grisa en fa servir de provisionals i La Tempesta té els seus emmascarats: no en són)
 
 describe('equips de comodins', () => {
   it('hi ha els cinc equips del mode història, de 5 jugadors cadascun', () => {
@@ -27,7 +27,7 @@ describe('equips de comodins', () => {
   });
 
   it('tots els noms són diferents, també respecte a l’Alpicat i la Llista Grisa', () => {
-    const noms = Object.values(TEAMS).flatMap(e => e.players.map((p: any) => p.name));
+    const noms = Object.entries(TEAMS).filter(([id]) => id !== 'tempesta_final').flatMap(([, e]) => e.players.map((p: any) => p.name));   // La Tempesta de la final són els mateixos emmascarats, a cara descoberta
     expect(new Set(noms).size).toBe(noms.length);
   });
 
@@ -58,6 +58,17 @@ describe('La Tempesta (emmascarats)', () => {
     expect(t.players.map((p: any) => p.name).sort()).toEqual(['Boira', 'Gebre', 'Llamp', 'Tro', 'Xàfec']);
     expect(new Set(t.players.map((p: any) => p.number)).size).toBe(5);
   });
+});
+
+describe('La Tempesta de la final (a cara descoberta)', () => {
+  const t = TEAMS.tempesta_final;
+  it('juga amb el Cicló (l\'Albert) i els quatre de la Tempesta emmascarada, cadascun amb el seu art', () => {
+    expect(t.players.map((p: any) => p.name).sort()).toEqual(['Boira', 'Cicló', 'Gebre', 'Llamp', 'Tro']);
+    for (const p of t.players) { expect(p.art).toBeTruthy(); expect(p.comodi).toBeUndefined(); }
+    const emm = TEAMS.tempesta.players.map((p: any) => p.name);
+    expect(t.players.filter((p: any) => p.name !== 'Cicló').every((p: any) => emm.includes(p.name))).toBe(true);
+  });
+  it('tots porten tècnica pròpia', () => { for (const p of t.players) expect((p as any).sig.length).toBeGreaterThan(0); });
 });
 
 describe('tria del rival', () => {

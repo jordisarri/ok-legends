@@ -787,6 +787,19 @@
       "verb": "deixa anar el Cop de Llamp",
       "hint": "Llamp: el xut que va guanyar l'Estic de Foc",
       "effect": "XUT_ATURADOR"
+    },
+    "sig_ciclo": {
+      "base": "p_aixecada",
+      "sig": true,
+      "cat": "PASS",
+      "kind": "pass",
+      "name": "Ull del Cicló",
+      "stat": "PAS",
+      "cost": 120,
+      "mult": 1.45,
+      "foul": 0,
+      "verb": "obre l'Ull del Cicló",
+      "hint": "Cicló: al centre de la tempesta, ho veu tot"
     }
   },
   "counter": {

@@ -81,6 +81,8 @@ interface CharacterSpec {
 }
 interface Plan {
   team: string;
+  /** Nom de l'equip als prompts (si no, Alpicat). */
+  teamName?: string;
   model: string;
   maxCalls: number;
   outDir: string;
@@ -291,7 +293,7 @@ function kitFor(c: CharacterSpec) {
 
 function identityBlock(c: CharacterSpec): string {
   return [
-    `CHARACTER (must stay 100% consistent): ${c.name}, ${c.age ?? '15-16 year old'} roller hockey ${c.role === 'goalie' ? 'GOALKEEPER' : 'player'} of the Alpicat team.`,
+    `CHARACTER (must stay 100% consistent): ${c.name}, ${c.age ?? '15-16 year old'} roller hockey ${c.role === 'goalie' ? 'GOALKEEPER' : 'player'} of the ${plan.teamName ?? 'Alpicat'} team.`,
     `Look: ${c.look}`,
     `Skin: ${c.skin ?? plan.skin}.`,
     `Kit: ${kitFor(c)}`,

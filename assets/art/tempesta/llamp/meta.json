@@ -1,0 +1,13 @@
+{
+ "model_sheet": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:16:49.932Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[CHARACTER MODEL SHEET]\nThe attached image is Arnau, this man's SON: give him the SAME face shape, eyes and spiky swept-back hair style, but as a weathered 48 year old man. Copy also the art style and line weight. Do NOT copy the red kit.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Llamp, a 48 year old man roller hockey player of the La Tempesta team.\nLook: the former star: lean, wiry and fast-looking, long legs. Spiky BLACK hair swept back like his son's, with GREY streaks at the temples, a short black beard with grey, tired but burning brown eyes, a thin scar on the left cheekbone, a weathered sun-tanned face.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nLAYOUT: a clean character turnaround in a single horizontal row on a plain white background, all views the same height with feet on the same line:\n1) front view, standing neutral on the skates;\n2) three-quarter front view, turned toward the RIGHT side of the picture;\n3) back view;\n4) a larger head close-up of the face, three-quarter view.\nNo text labels, no scenery, no ball.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/llamp/model_sheet_v1.png"
+   }
+  ]
+ }
+}

@@ -35,7 +35,7 @@ export const OPCIONS: Opcions = defecte();
 // ---------------------------------------------------------------- jugadors i consultes
 export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: EquipCfg) {
   const players = dades.players.map((d: any, i: number) => ({
-    id: idx * 10 + i, team: idx, i, role: d.role, name: cfg?.jugadors[i]?.nom || d.name, nomBase: d.name, number: cfg?.jugadors[i]?.dorsal ?? d.number, look: cfg?.jugadors[i], cara: (d as any).cara ?? 0, personality: d.personality, comodi: d.comodi, cabell: d.cabell,
+    id: idx * 10 + i, team: idx, i, role: d.role, name: cfg?.jugadors[i]?.nom || d.name, nomBase: d.name, number: cfg?.jugadors[i]?.dorsal ?? d.number, look: cfg?.jugadors[i], cara: (d as any).cara ?? 0, personality: d.personality, comodi: d.comodi, cabell: d.cabell, art: d.art,
     stats: { ...d.stats }, stick: (EQUIP.sticks as any)[d.stick], skates: (EQUIP.skates as any)[d.skates],
     maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(), arq: d.arq || '', ritme: 0,
     x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,

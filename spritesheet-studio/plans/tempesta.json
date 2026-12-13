@@ -1,0 +1,499 @@
+{
+  "team": "tempesta",
+  "teamName": "La Tempesta",
+  "model": "gemini-nano-banana-3",
+  "maxCalls": 200,
+  "outDir": "../assets/art/tempesta",
+  "rawDir": "out/tempesta",
+  "canvas": 640,
+  "footBaseline": 616,
+  "style": "1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.",
+  "kit": "La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.",
+  "goalieKit": "La Tempesta GOALKEEPER kit: BLACK long-sleeve padded jersey with a small WHITE lightning-bolt crest on the left chest; BLACK padded shorts; a BLACK rink hockey goalkeeper helmet with a metal face cage; large rectangular WHITE leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper stick. NO numbers anywhere, no other logos, no text.",
+  "skin": "light warm skin tone, the SAME skin tone for every player of the team",
+  "refHeight": 590,
+  "characters": [
+    {
+      "id": "ciclo",
+      "name": "Cicló",
+      "role": "field",
+      "number": "",
+      "heightPct": 86,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player (a teenager of a different team): copy ONLY its art style and line weight. Do NOT copy his face, hair, age, body or red kit: follow the description below. This character is an ADULT.",
+      "age": "a 50 year old man",
+      "enclosedHoles": true,
+      "look": "Albert, the captain: medium height, solid and calm, slightly broad. SHORT neatly cut GREY hair, a three-day grey stubble beard, deep-set grey eyes with a far-away look, crow's feet, a quiet ironic half smile."
+    },
+    {
+      "id": "llamp",
+      "name": "Llamp",
+      "role": "field",
+      "number": "",
+      "heightPct": 88,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is Arnau, this man's SON: give him the SAME face shape, eyes and spiky swept-back hair style, but as a weathered 48 year old man. Copy also the art style and line weight. Do NOT copy the red kit.",
+      "age": "a 48 year old man",
+      "look": "the former star: lean, wiry and fast-looking, long legs. Spiky BLACK hair swept back like his son's, with GREY streaks at the temples, a short black beard with grey, tired but burning brown eyes, a thin scar on the left cheekbone, a weathered sun-tanned face."
+    },
+    {
+      "id": "tro",
+      "name": "Tro",
+      "role": "field",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player (a teenager of a different team): copy ONLY its art style and line weight. Do NOT copy his face, hair, age, body or red kit: follow the description below. This character is an ADULT.",
+      "age": "a 50 year old man",
+      "look": "the hard defender: very big and heavy, broad shoulders, thick arms and neck. Very short BLACK buzz-cut hair going grey, thick black eyebrows, a broken nose, a square heavy jaw, a stern look."
+    },
+    {
+      "id": "boira",
+      "name": "Boira",
+      "role": "field",
+      "number": "",
+      "heightPct": 84,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player (a teenager of a different team): copy ONLY its art style and line weight. Do NOT copy his face, hair, age, body or red kit: follow the description below. This character is an ADULT.",
+      "age": "a 47 year old WOMAN",
+      "look": "Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile."
+    },
+    {
+      "id": "gebre",
+      "name": "Gebre",
+      "role": "goalie",
+      "number": "",
+      "heightPct": 90,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER player (a teenager of a different team): copy ONLY its art style and line weight. Do NOT copy his face, hair, age, body or red kit: follow the description below. This character is an ADULT.",
+      "age": "a 49 year old man",
+      "look": "Xavier, the goalkeeper: tall and lanky, long arms, very pale skin. Very short WHITE-BLOND almost white hair, pale ice-blue eyes, a long calm face, an icy unreadable expression. In every view he wears the goalkeeper helmet with the face cage; his pale eyes are visible behind the cage."
+    }
+  ],
+  "actions": {
+    "field": [
+      {
+        "id": "repos",
+        "label": "Repòs",
+        "fps": 1,
+        "loop": false,
+        "pose": "standing relaxed and upright on the skates, both hands on the stick, the stick blade resting on the floor in front of the skates"
+      },
+      {
+        "id": "patinar",
+        "label": "Patinar / conduir",
+        "fps": 8,
+        "loop": true,
+        "pose": "skating forward at full speed, body leaning forward, knees bent; the leg on the RIGHT side of the picture is IN FRONT, stepping forward with the skate ahead of the body, and the leg on the LEFT side of the picture is BEHIND, stretched back and pushing; both hands on the stick, the stick held low and the BLADE LYING FLAT ON THE FLOOR in front of the skates, touching the floor at the same height as the skate wheels",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor"
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor"
+          }
+        ],
+        "expression": "fierce, focused face: narrowed eyes, frowning brows, clenched jaw",
+        "sequence": [
+          "A",
+          "B",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "id": "passar",
+        "label": "Passar",
+        "fps": 6,
+        "loop": false,
+        "pose": "preparing a pass: short backswing, the stick drawn back low beside the body toward the LEFT side of the picture, shoulders turned, knees bent, both hands on the stick",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "legs"
+            ],
+            "change": [
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "state": "the pass: the stick swept forward low along the floor, the blade now in front of the skates pointing toward the RIGHT side of the picture, shoulders turned forward, both hands on the stick"
+          }
+        ],
+        "expression": "intense, concentrated face: narrowed eyes, tight mouth"
+      },
+      {
+        "id": "xutar",
+        "label": "Xutar",
+        "fps": 8,
+        "loop": false,
+        "pose": "loading a powerful shot: the stick raised high behind the shoulder on the LEFT side of the picture, body coiled and twisted, legs wide apart and bent, both hands on the stick",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "legs"
+            ],
+            "change": [
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "state": "the impact: the stick swung down hard, the blade striking the floor just in front of the skates, body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects"
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "head",
+              "legs"
+            ],
+            "change": [
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "state": "the follow-through: the stick swung high in front of the body toward the upper RIGHT side of the picture, body fully turned forward, both hands on the stick"
+          }
+        ],
+        "expression": "aggressive battle-cry face: fierce narrowed eyes, frowning brows, gritted teeth, mouth open shouting"
+      },
+      {
+        "id": "defensar",
+        "label": "Defensar / entrar",
+        "fps": 1,
+        "loop": false,
+        "pose": "low defensive stance, knees deeply bent, body low, the stick held in one hand stretched far forward with the blade flat on the floor toward the RIGHT side of the picture, the other arm out for balance",
+        "expression": "aggressive, determined face: frowning brows, fierce eyes, gritted teeth"
+      },
+      {
+        "id": "caure",
+        "label": "Caure",
+        "fps": 1,
+        "loop": false,
+        "pose": "fallen on the floor: lying on his side with one elbow on the floor, legs bent, skates on the floor, the stick lying on the floor next to him, grimacing",
+        "expression": "grimacing in pain"
+      },
+      {
+        "id": "celebrar",
+        "label": "Celebrar",
+        "fps": 5,
+        "loop": true,
+        "pose": "CLOSE-UP from the waist up, facing the viewer (front view), raising a clenched fist next to his face in triumph, the other arm down; the stick is not visible",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head",
+              "arms"
+            ],
+            "state": "the fist punched up high above the head, mouth wide open shouting in triumph, fierce eyes"
+          }
+        ],
+        "closeup": true,
+        "expression": "triumphant fierce grin"
+      },
+      {
+        "id": "retrat",
+        "label": "Retrat",
+        "fps": 1,
+        "loop": false,
+        "closeup": true,
+        "pose": "PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the jersey cut by the bottom edge; no stick, no hands",
+        "expression": "AGGRESSIVE and intimidating: a fierce glare straight at the viewer, eyebrows sharply lowered, eyes wide open and focused, jaw set, a defiant confident half-smirk; NOT straining, NOT squinting, NOT grimacing",
+        "framing": "square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+        "protect": [
+          0.22,
+          0.36,
+          0.78,
+          0.82
+        ],
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp Same hair, same face shape, same head position and size."
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout Same hair, same face shape, same head position and size."
+          },
+          {
+            "letter": "D",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard Same hair, same face shape, same head position and size."
+          }
+        ],
+        "sequence": [
+          "A"
+        ]
+      },
+      {
+        "id": "esquena",
+        "label": "Patinar d'esquena",
+        "fps": 1,
+        "loop": false,
+        "pose": "skating AWAY from the viewer at speed, seen from BEHIND: the back of the jersey with the big number clearly visible, the body leaning forward, knees bent, the leg on the LEFT side of the picture pushing back, both hands on the stick in front of the body with the blade on the floor (the stick partly hidden by the body)",
+        "view": "back view, the character seen from directly behind, facing AWAY from the viewer, the face not visible"
+      },
+      {
+        "id": "patinarcara",
+        "label": "Patinar de cara",
+        "fps": 8,
+        "loop": true,
+        "pose": "skating straight TOWARD the viewer at full speed, body leaning forward, knees bent, the leg on the LEFT side of the picture forward with the skate ahead, the leg on the RIGHT side of the picture pushing back and out to the side; both hands on the stick held low in front of the skates with the BLADE LYING FLAT ON THE FLOOR",
+        "view": "front view, the character skating straight toward the viewer",
+        "expression": "fierce, focused face: narrowed eyes, frowning brows, clenched jaw",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor"
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the opposite stride: the leg on the RIGHT side of the picture is now forward with the skate ahead, and the leg on the LEFT side of the picture pushes back and out to the side; both skates touch the floor"
+          }
+        ],
+        "sequence": [
+          "A",
+          "B",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "id": "xutarcara",
+        "label": "Xutar de cara",
+        "fps": 8,
+        "loop": false,
+        "pose": "loading a powerful shot TOWARD the viewer: the stick raised high behind the shoulder on the RIGHT side of the picture, the body coiled and twisted, legs wide apart and bent, both hands on the stick",
+        "view": "front view, the character facing the viewer",
+        "expression": "aggressive battle-cry face: fierce narrowed eyes, frowning brows, mouth open shouting",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "legs"
+            ],
+            "change": [
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "state": "the impact: the stick swung down hard toward the viewer, the blade striking the floor just in front of the skates, the body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects"
+          }
+        ]
+      },
+      {
+        "id": "regat",
+        "label": "Regat",
+        "fps": 1,
+        "loop": false,
+        "pose": "dribbling past an opponent with a quick feint: the upper body leaning sharply toward the LEFT side of the picture while the skates cut toward the RIGHT side of the picture, one knee deeply bent, both hands on the stick, the blade flat on the floor dragging sideways in front of the skates",
+        "expression": "fierce, focused face: narrowed eyes, frowning brows, a confident half-smile"
+      },
+      {
+        "id": "entrada",
+        "label": "Entrada lliscant",
+        "fps": 1,
+        "loop": false,
+        "pose": "a sliding tackle: the body very low, sliding on the floor on one hip and one knee toward the RIGHT side of the picture, the other leg stretched forward, the stick held in one hand stretched far forward with the blade flat on the floor, the other hand touching the floor for balance",
+        "expression": "aggressive, determined face: frowning brows, fierce eyes"
+      }
+    ],
+    "goalie": [
+      {
+        "id": "guardia",
+        "label": "Guàrdia",
+        "fps": 1,
+        "loop": false,
+        "pose": "goalkeeper ready stance: crouched, leg pads together, knees bent, the stick blade flat on the floor in front of the pads, the catching glove open at the side",
+        "expression": "fierce, focused eyes behind the cage"
+      },
+      {
+        "id": "lateral",
+        "label": "Desplaçament lateral",
+        "fps": 6,
+        "loop": true,
+        "pose": "goalkeeper shuffling sideways in a crouch: the leg on the RIGHT side of the picture steps out to the side, the other leg pushes, stick blade on the floor, glove open",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "torso",
+              "arms",
+              "stick"
+            ],
+            "change": [
+              "legs"
+            ],
+            "state": "the leg pads brought back together under the body in the crouched stance, both skates on the floor at the same height, with no dust, no floor marks, no shadow and no motion effects"
+          }
+        ]
+      },
+      {
+        "id": "parada",
+        "label": "Parada",
+        "fps": 8,
+        "loop": false,
+        "pose": "goalkeeper about to dive: deep crouch, weight shifting toward the RIGHT side of the picture, glove reaching out, stick on the floor",
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "head",
+              "torso"
+            ],
+            "change": [
+              "arms",
+              "legs",
+              "stick"
+            ],
+            "state": "a full stretch save: the leg pad on the RIGHT side of the picture stretched far out along the floor, the other knee down on the floor, the glove arm stretched out wide toward the RIGHT side of the picture, the stick flat on the floor, with no dust, no floor marks, no shadow and no motion effects"
+          }
+        ],
+        "expression": "fierce, focused eyes behind the cage, gritted teeth"
+      },
+      {
+        "id": "celebrar",
+        "label": "Celebrar",
+        "fps": 1,
+        "loop": false,
+        "pose": "CLOSE-UP from the waist up, facing the viewer (front view), raising the goalkeeper stick high above the helmet with one hand, the other glove down",
+        "closeup": true,
+        "expression": "triumphant shout behind the cage"
+      },
+      {
+        "id": "retrat",
+        "label": "Retrat",
+        "fps": 1,
+        "loop": false,
+        "closeup": true,
+        "pose": "PORTRAIT: square head-and-shoulders close-up facing the viewer, wearing the goalkeeper helmet with the face cage, the helmet big and centered (top of the helmet just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the jersey cut by the bottom edge; no stick, no gloves",
+        "expression": "AGGRESSIVE and intimidating: a fierce glare through the cage straight at the viewer, eyebrows sharply lowered, eyes wide open, jaw set; NOT straining, NOT squinting",
+        "framing": "square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+        "protect": [
+          0.22,
+          0.36,
+          0.78,
+          0.82
+        ],
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp The helmet and the face cage stay exactly the same."
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout The helmet and the face cage stay exactly the same."
+          },
+          {
+            "letter": "D",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard The helmet and the face cage stay exactly the same."
+          }
+        ],
+        "sequence": [
+          "A"
+        ]
+      },
+      {
+        "id": "cara",
+        "label": "Porter de cara",
+        "fps": 1,
+        "loop": false,
+        "pose": "goalkeeper crouched in the ready stance facing the viewer: knees bent, the big leg pads together on the floor, the stick in the blocker hand with the blade flat on the floor in front of the pads, the catching glove open at the side",
+        "view": "front view, the character facing the viewer",
+        "expression": "focused, alert face behind the cage"
+      }
+    ]
+  }
+}

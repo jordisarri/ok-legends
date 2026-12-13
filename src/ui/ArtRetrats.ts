@@ -5,7 +5,7 @@ import * as Phaser from 'phaser';
 import { recolorEquip } from './Recolor';
 import { cabellComodi } from './ArtComodins';
 
-const ALP = import.meta.glob('../../assets/art/alpicat/*/*_retrat_[ABCD].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const ALP = import.meta.glob(['../../assets/art/alpicat/*/*_retrat_[ABCD].png', '../../assets/art/tempesta/*/*_retrat_[ABCD].png'], { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const COM = import.meta.glob('../../assets/art/comodins/*/*_retrat_[ABCD].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 /** Mida a què es dibuixen (la de les cares genèriques, perquè els primers plans les col·loquin igual). */
 const MIDA = 512;
@@ -30,7 +30,7 @@ const VARIANT: Record<string, string> = { decidida: 'A', esforc: 'D', sorpresa: 
  * els jugadors de l'Alpicat i els fets amb comodins.
  */
 export function nomRetrat(p: any, expr = 'decidida'): string | null {
-  const base = p?.comodi ? `com_${p.comodi}` : p?.team === 0 ? `alp_${String(p?.nomBase ?? p?.name ?? '').toLowerCase()}` : '';
+  const base = p?.art ? `alp_${p.art}` : p?.comodi ? `com_${p.comodi}` : p?.team === 0 ? `alp_${String(p?.nomBase ?? p?.name ?? '').toLowerCase()}` : '';
   const clau = [`${base}_${VARIANT[expr] ?? 'A'}`, `${base}_A`].find(k => RETRATS[k]);
   return clau ? `retrat:${clau}:${p?.comodi ? p.cabell ?? 'natural' : 'natural'}` : null;
 }

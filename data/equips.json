@@ -1100,6 +1100,139 @@
      "cabell": "natural"
     }
    ]
+  },
+  "tempesta_final": {
+   "name": "La Tempesta",
+   "formation": "QUADRAT_2_2",
+   "estil": "pressio",
+   "kit": {
+    "shirt": "#1a1a21",
+    "shorts": "#1a1a21",
+    "sock": "#1a1a21",
+    "keeper": "#1a1a21"
+   },
+   "players": [
+    {
+     "name": "Gebre",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Mur",
+     "stats": {
+      "PAT": 60,
+      "REG": 58,
+      "PAS": 62,
+      "XUT": 62,
+      "BLQ": 72,
+      "ENT": 70,
+      "BLC": 82,
+      "DES": 78
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [
+      "sig_gebre"
+     ],
+     "arq": "gat",
+     "art": "gebre"
+    },
+    {
+     "name": "Tro",
+     "number": 5,
+     "role": "TANCA",
+     "personality": "Dur",
+     "stats": {
+      "PAT": 70,
+      "REG": 72,
+      "PAS": 72,
+      "XUT": 80,
+      "BLQ": 80,
+      "ENT": 82,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [
+      "sig_tro"
+     ],
+     "arq": "agressiu",
+     "art": "tro"
+    },
+    {
+     "name": "Boira",
+     "number": 6,
+     "role": "ALA_ESQUERRE",
+     "personality": "Ràpid",
+     "stats": {
+      "PAT": 80,
+      "REG": 78,
+      "PAS": 72,
+      "XUT": 84,
+      "BLQ": 64,
+      "ENT": 65,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [
+      "sig_boira"
+     ],
+     "arq": "ombra",
+     "art": "boira"
+    },
+    {
+     "name": "Llamp",
+     "number": 11,
+     "role": "ALA_DRET",
+     "personality": "L’estrella",
+     "stats": {
+      "PAT": 82,
+      "REG": 76,
+      "PAS": 74,
+      "XUT": 68,
+      "BLQ": 66,
+      "ENT": 64,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [
+      "sig_llamp"
+     ],
+     "arq": "ombra",
+     "art": "llamp"
+    },
+    {
+     "name": "Cicló",
+     "number": 9,
+     "role": "PIVOT",
+     "personality": "Líder",
+     "stats": {
+      "PAT": 68,
+      "REG": 72,
+      "PAS": 74,
+      "XUT": 76,
+      "BLQ": 72,
+      "ENT": 86,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [
+      "sig_ciclo"
+     ],
+     "arq": "mur",
+     "art": "ciclo"
+    }
+   ]
   }
  },
  "estils": {

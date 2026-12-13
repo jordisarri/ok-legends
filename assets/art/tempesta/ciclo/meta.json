@@ -1,0 +1,32 @@
+{
+ "model_sheet": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:16:41.938Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[CHARACTER MODEL SHEET]\nThe attached image is ANOTHER player (a teenager of a different team): copy ONLY its art style and line weight. Do NOT copy his face, hair, age, body or red kit: follow the description below. This character is an ADULT.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Cicló, a 50 year old man roller hockey player of the La Tempesta team.\nLook: Albert, the captain: medium height, solid and calm, slightly broad. SHORT neatly cut GREY hair, a three-day grey stubble beard, deep-set grey eyes with a far-away look, crow's feet, a quiet ironic half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nLAYOUT: a clean character turnaround in a single horizontal row on a plain white background, all views the same height with feet on the same line:\n1) front view, standing neutral on the skates;\n2) three-quarter front view, turned toward the RIGHT side of the picture;\n3) back view;\n4) a larger head close-up of the face, three-quarter view.\nNo text labels, no scenery, no ball.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/ciclo/model_sheet_v1.png"
+   }
+  ]
+ },
+ "repos_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:18:02.375Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Cicló: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Cicló, a 50 year old man roller hockey player of the La Tempesta team.\nLook: Albert, the captain: medium height, solid and calm, slightly broad. SHORT neatly cut GREY hair, a three-day grey stubble beard, deep-set grey eyes with a far-away look, crow's feet, a quiet ironic half smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: standing relaxed and upright on the skates, both hands on the stick, the stick blade resting on the floor in front of the skates.\n\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 86% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/ciclo/repos_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Repòs"
+ }
+}
