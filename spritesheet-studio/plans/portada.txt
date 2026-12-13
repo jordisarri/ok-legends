@@ -1,15 +1,13 @@
 [GAME COVER ILLUSTRATION, vertical 9:16]
-1980s-1990s classic shonen sports anime style (Captain Tsubasa), clean crisp cel-shading, variable-weight black ink outlines, dramatic lighting. Roller hockey (rink hockey, quad skates, curved wooden sticks, small hard black ball).
+1980s-1990s classic shonen sports anime style (Captain Tsubasa), clean crisp cel-shading, variable-weight black ink outlines, dramatic lighting, speed lines. Roller hockey (rink hockey, quad skates, curved wooden sticks, small hard black ball).
 
-The attached images are the official model sheets of the characters: keep their faces, hair, bodies and kits EXACTLY (images 1-5 are the Alpicat team; image 6 is one of the masked rivals).
+The attached image is the official model sheet of ARNAU: keep his face, spiky black hair, body and red kit EXACTLY.
 
-COMPOSITION:
-- FOREGROUND, in the MIDDLE band of the picture (between 25% and 65% of the height), big and dynamic: ARNAU (image 1, red jersey number 2 with black collar, spiky black hair) skating toward the viewer and swinging his stick in a powerful shot; the black ball flies toward the viewer wrapped in orange FLAMES with a fiery trail, at about 45-55% of the height, clearly ABOVE the bottom third.
-- MIDDLE GROUND behind him, smaller, in a confident line-up: POL, TEO, KENNETH (images 2-4, red jerseys) and the goalkeeper ADAM (image 5, blue goalkeeper kit, white helmet with cage, white hair).
-- BACKGROUND: a huge rink hockey arena at night, crowded stands, bright spotlights; at the RIGHT side, at about 22-35% of the height (not at the very top), a legendary wooden stick with a burnt black tip, burning with fire (the "Estic de Foc"), glowing like a trophy, standing upright.
-- In the dark shadows of the background, five MASKED figures (like image 6: black helmets with clear visors, black balaclavas, only glowing WHITE eyes) watching, half hidden, menacing.
-- Polished wooden parquet floor with reflections.
+COMPOSITION (only TWO players in the whole picture):
+- In the MIDDLE band of the picture (between 25% and 68% of the height), big, dynamic and close to the viewer: two rival teenage captains fighting shoulder to shoulder for the same ball, both leaning in, sticks crossed and clashing over the ball, intense eyes locked on each other, sparks of rivalry.
+- LEFT: ARNAU (the attached model sheet: red jersey with black collar, NO number on the front, spiky black hair, determined expression).
+- RIGHT: DANTE, his rival, same age (about 14), a mirror of Arnau but more rigid and cold: long straight PLATINUM-blond hair slicked back, sharp narrow eyes with RED irises, a thin scar on one cheek, cold confident half-smile. He wears an all-GREY kit (grey jersey #7a8290 with no crest and no number, grey shorts, grey socks), green #24b070 skates details, grey gloves.
+- The ball is an ordinary small black rink hockey ball on the floor between their sticks (NO fire, NO glow, NO flames).
+- BACKGROUND: a huge rink hockey arena at night, crowded blurred stands, bright spotlights, polished wooden parquet floor with reflections. Nobody else on the rink. No trophies, no burning objects.
 
-KITS: the Alpicat jerseys have NO number on the FRONT of the chest (the number is only on the back and small on the shorts).
-
-LAYOUT: keep the TOP 22% of the picture dark and empty (only the arena roof and spotlights) for a logo, and the BOTTOM 32% only darker empty wooden floor (skates may touch it, nothing else), for menu buttons. No text, no letters, no logos, no watermark, no frame.
+LAYOUT: keep the TOP 22% of the picture dark and empty (only the arena roof and spotlights) for a logo, and the BOTTOM 30% only darker empty wooden floor (skates may touch it, nothing else), for menu buttons. No text, no letters, no numbers, no logos, no watermark, no frame.
