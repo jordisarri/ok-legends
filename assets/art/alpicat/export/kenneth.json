@@ -22,6 +22,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 159.7,
+     "y": 239.5
+    }
    }
   },
   "kenneth_celebrar_A": {
@@ -46,7 +52,8 @@
    "pivot": {
     "x": 0.5,
     "y": 1
-   }
+   },
+   "anchors": {}
   },
   "kenneth_celebrar_B": {
    "frame": {
@@ -70,7 +77,8 @@
    "pivot": {
     "x": 0.5,
     "y": 1
-   }
+   },
+   "anchors": {}
   },
   "kenneth_defensar_A": {
    "frame": {
@@ -94,6 +102,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 180.3,
+     "y": 234.9
+    }
    }
   },
   "kenneth_passar_A": {
@@ -118,6 +132,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 62.2,
+     "y": 183.9
+    }
    }
   },
   "kenneth_passar_B": {
@@ -142,6 +162,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 226.5,
+     "y": 233.7
+    }
    }
   },
   "kenneth_patinar_A": {
@@ -166,6 +192,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 197,
+     "y": 239.3
+    }
    }
   },
   "kenneth_patinar_B": {
@@ -190,6 +222,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 197.3,
+     "y": 239.3
+    }
    }
   },
   "kenneth_patinar_C": {
@@ -214,6 +252,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 197.3,
+     "y": 239.4
+    }
    }
   },
   "kenneth_repos_A": {
@@ -238,6 +282,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 134.9,
+     "y": 241.8
+    }
    }
   },
   "kenneth_xutar_A": {
@@ -262,6 +312,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 67.1,
+     "y": 89
+    }
    }
   },
   "kenneth_xutar_B": {
@@ -286,6 +342,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 166.5,
+     "y": 241.9
+    }
    }
   },
   "kenneth_xutar_C": {
@@ -310,6 +372,12 @@
    "pivot": {
     "x": 0.5,
     "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 220.2,
+     "y": 55.1
+    }
    }
   }
  },

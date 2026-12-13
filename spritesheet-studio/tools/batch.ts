@@ -22,6 +22,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { GIFEncoder, applyPalette, quantize } from 'gifenc';
+import { stickTip } from './stick';
 import { buildRequestBody, parseResponse } from '../src/lib/gemini';
 import { buildEditPrompt, PartId } from '../src/lib/cycles';
 import { Cv, loadCv, provideCv } from '../src/lib/imaging/opencv';
@@ -605,6 +606,8 @@ interface PackItem {
   src: { x: number; y: number; w: number; h: number };
   srcSize: number;
   pivot: { x: number; y: number };
+  /** Punta de l'estic en píxels del fotograma sencer (sense retallar), o null si no es veu. */
+  punta: { x: number; y: number } | null;
   x?: number;
   y?: number;
 }
@@ -687,7 +690,11 @@ async function cmdExport(sel?: string) {
         for (let y = 0; y < src.h; y++) crop.data.set(img.data.subarray(((y + src.y) * size + src.x) * 4, ((y + src.y) * size + src.x + src.w) * 4), y * src.w * 4);
         // Pivot als peus (mig de la línia de peus); als primers plans, a baix al mig.
         const pivot = a.closeup ? { x: 0.5, y: 1 } : { x: 0.5, y: plan.footBaseline / plan.canvas };
-        items.push({ name: `${c.id}_${a.id}_${L}`, img: crop, src, srcSize: size, pivot });
+        // La punta es mesura al fotograma de 512 (més precís) i s'escala.
+        const full = await readRaster(p, false);
+        const tip = a.closeup ? null : stickTip(full);
+        const punta = tip ? { x: +(tip.x * scale).toFixed(1), y: +(tip.y * scale).toFixed(1) } : null;
+        items.push({ name: `${c.id}_${a.id}_${L}`, img: crop, src, srcSize: size, pivot, punta });
       }
       const seq = (a.sequence ?? letters).filter((L) => scaled[L]);
       if (!seq.length) continue;
@@ -713,6 +720,8 @@ async function cmdExport(sel?: string) {
         spriteSourceSize: it.src,
         sourceSize: { w: it.srcSize, h: it.srcSize },
         pivot: it.pivot,
+        // Ancoratges en píxels del fotograma sencer (sourceSize), com el pivot multiplicat per la mida.
+        anchors: it.punta ? { punta: it.punta } : {},
       };
     const atlas = {
       frames,

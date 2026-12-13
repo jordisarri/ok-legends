@@ -25,4 +25,15 @@ Animacions dels jugadors de pista: `repos`, `patinar` (A-B-C-B, també per condu
 `passar`, `xutar`, `defensar`, `caure`, `celebrar` (primer pla).
 Porter: `guardia`, `lateral`, `parada`, `celebrar` (primer pla).
 
-La bola no surt als sprites: la dibuixa el joc.
+La bola no surt als sprites: la dibuixa el joc. Cada fotograma porta `anchors.punta`
+(punta de la pala, en píxels del fotograma sencer, `sourceSize`), detectada pel color de
+la fusta. Els primers plans no en porten. A Phaser és a `frame.customData.anchors`:
+
+```ts
+const f = sprite.frame, t = f.customData.anchors?.punta, ss = f.customData.sourceSize;
+if (t) bola.setPosition(sprite.x + (t.x - ss.w * f.pivotX) * sprite.scaleX,
+                        sprite.y + (t.y - ss.h * f.pivotY) * sprite.scaleY);
+```
+
+Als fotogrames amb l'estic aixecat (xutar A i C) la punta és dalt: la bola s'hi ha de
+lligar només quan toca (patinar, passar, xutar B, defensar).
