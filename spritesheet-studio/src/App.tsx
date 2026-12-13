@@ -1,21 +1,28 @@
 import React, { useEffect, useState } from 'react';
-import { Character, DEFAULT_IMAGE_MODEL, IMAGE_MODELS, KeyPose, imageModelLabel } from './types/studio';
+import { Character, Cycle, KeyPose, UsageEntry, imageModelLabel } from './types/studio';
 import {
+  addUsage,
   exportBackup,
   importBackup,
   listCharacters,
+  listCycles,
   listPoses,
+  listUsage,
   removeCharacter,
+  removeCycle,
   removePose,
   saveCharacter,
+  saveCycle,
   savePose,
 } from './lib/db';
+import { Settings, loadSettings, saveSettings } from './lib/settings';
 import { CharactersTab } from './components/CharactersTab';
 import { PosesTab } from './components/PosesTab';
+import { CyclesTab } from './components/CyclesTab';
+import { SettingsPanel } from './components/SettingsPanel';
 
 type Tab = 'characters' | 'poses' | 'cycles' | 'review' | 'export';
 
-const MODEL_STORAGE_KEY = 'spritesheet-studio:image-model';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<Tab>('characters');
@@ -23,15 +30,13 @@ export const App: React.FC = () => {
   const [poses, setPoses] = useState<KeyPose[]>([]);
   const [selectedCharId, setSelectedCharId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const [imageModel, setImageModel] = useState<string>(
-    () => localStorage.getItem(MODEL_STORAGE_KEY) || DEFAULT_IMAGE_MODEL
-  );
+  const [settings, setSettings] = useState<Settings>(() => loadSettings());
+  const [cycles, setCycles] = useState<Cycle[]>([]);
+  const [usage, setUsage] = useState<UsageEntry[]>([]);
 
-  const handleModelChange = (value: string) => {
-    setImageModel(value);
-    const trimmed = value.trim();
-    if (trimmed) localStorage.setItem(MODEL_STORAGE_KEY, trimmed);
-    else localStorage.removeItem(MODEL_STORAGE_KEY);
+  const handleSettings = (next: Settings) => {
+    setSettings(next);
+    saveSettings(next);
   };
 
   const notify = (msg: string) => {
@@ -41,9 +46,11 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     (async () => {
-      const [chars, allPoses] = await Promise.all([listCharacters(), listPoses()]);
+      const [chars, allPoses, allCycles, allUsage] = await Promise.all([listCharacters(), listPoses(), listCycles(), listUsage()]);
       setCharacters(chars);
       setPoses(allPoses);
+      setCycles(allCycles);
+      setUsage(allUsage);
       if (chars.length > 0) setSelectedCharId(chars[0].id);
     })();
   }, []);
@@ -57,9 +64,10 @@ export const App: React.FC = () => {
 
   const handleDeleteCharacter = async (id: string) => {
     await removeCharacter(id);
-    const [chars, allPoses] = await Promise.all([listCharacters(), listPoses()]);
+    const [chars, allPoses, allCycles] = await Promise.all([listCharacters(), listPoses(), listCycles()]);
     setCharacters(chars);
     setPoses(allPoses);
+    setCycles(allCycles);
     setSelectedCharId(chars[0]?.id ?? null);
   };
 
@@ -71,6 +79,21 @@ export const App: React.FC = () => {
   const handleDeletePose = async (id: string) => {
     await removePose(id);
     setPoses(await listPoses());
+  };
+
+  const handleSaveCycle = async (c: Cycle) => {
+    await saveCycle(c);
+    setCycles(await listCycles());
+  };
+
+  const handleDeleteCycle = async (id: string) => {
+    await removeCycle(id);
+    setCycles(await listCycles());
+  };
+
+  const handleUsage = async (e: UsageEntry) => {
+    await addUsage(e);
+    setUsage(await listUsage());
   };
 
   const handleExportJson = async () => {
@@ -90,9 +113,11 @@ export const App: React.FC = () => {
     try {
       const text = await file.text();
       await importBackup(JSON.parse(text));
-      const [chars, allPoses] = await Promise.all([listCharacters(), listPoses()]);
+      const [chars, allPoses, allCycles, allUsage] = await Promise.all([listCharacters(), listPoses(), listCycles(), listUsage()]);
       setCharacters(chars);
       setPoses(allPoses);
+      setCycles(allCycles);
+      setUsage(allUsage);
       if (!selectedCharId && chars.length > 0) setSelectedCharId(chars[0].id);
       notify('Còpia restaurada correctament!');
     } catch {
@@ -105,7 +130,7 @@ export const App: React.FC = () => {
       <header className="topbar">
         <div>
           <h1>Tsubasa SpriteStudio</h1>
-          <span className="sub">{imageModelLabel(imageModel.trim() || DEFAULT_IMAGE_MODEL)} · 512×512 · Phaser 4</span>
+          <span className="sub">{imageModelLabel(settings.model.trim())} · 512×512 · Phaser 4</span>
         </div>
         <div className="row-gap">
           <button type="button" className="btn-mini" onClick={handleExportJson}>
@@ -119,25 +144,7 @@ export const App: React.FC = () => {
       </header>
 
       <div className="model-bar">
-        <label>
-          Model d'imatge (Gemini)
-          <input
-            list="image-models"
-            value={imageModel}
-            onChange={(e) => handleModelChange(e.target.value)}
-            placeholder={DEFAULT_IMAGE_MODEL}
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-          />
-        </label>
-        <datalist id="image-models">
-          {IMAGE_MODELS.map((m) => (
-            <option key={m.id} value={m.id}>
-              {m.label}
-            </option>
-          ))}
-        </datalist>
+        <SettingsPanel settings={settings} onChange={handleSettings} onNotify={notify} />
       </div>
 
       {toast && <div className="toast">{toast}</div>}
@@ -150,6 +157,8 @@ export const App: React.FC = () => {
             onSelect={setSelectedCharId}
             onSave={handleSaveCharacter}
             onDelete={handleDeleteCharacter}
+            settings={settings}
+            onUsage={handleUsage}
             onNotify={notify}
           />
         )}
@@ -160,15 +169,30 @@ export const App: React.FC = () => {
             poses={poses}
             onSavePose={handleSavePose}
             onDeletePose={handleDeletePose}
+            settings={settings}
+            onUsage={handleUsage}
             onNotify={notify}
           />
         )}
 
-        {(tab === 'cycles' || tab === 'review' || tab === 'export') && (
+        {tab === 'cycles' && (
+          <CyclesTab
+            character={selectedCharacter}
+            poses={poses}
+            cycles={cycles}
+            usage={usage}
+            settings={settings}
+            onSaveCycle={handleSaveCycle}
+            onDeleteCycle={handleDeleteCycle}
+            onUsage={handleUsage}
+            onNotify={notify}
+          />
+        )}
+
+        {(tab === 'review' || tab === 'export') && (
           <section className="card muted">
             <h3>Pròxima fase</h3>
             <p>
-              {tab === 'cycles' && "Fase (b): Cicles d'animació, prompt d'edició estricta, alineació OpenCV ORB+RANSAC i neteja de fons."}
               {tab === 'review' && 'Fase (c): Previsualització 5-8 fps, pell de ceba, mida 60 px vs cinemàtica, silueta i mapa de diferències.'}
               {tab === 'export' && 'Fase (d): Full de sprites 512×512 PNG + atles JSON per a Phaser 4 + GIF.'}
             </p>
@@ -184,7 +208,7 @@ export const App: React.FC = () => {
           Poses clau
         </button>
         <button type="button" className={tab === 'cycles' ? 'active' : ''} onClick={() => setTab('cycles')}>
-          Cicles (b)
+          Cicles
         </button>
         <button type="button" className={tab === 'review' ? 'active' : ''} onClick={() => setTab('review')}>
           Revisió (c)

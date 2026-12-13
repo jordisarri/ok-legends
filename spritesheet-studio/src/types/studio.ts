@@ -1,3 +1,7 @@
+import type { PartId } from '../lib/imaging/types';
+
+export type { PartId };
+
 export const NORMALIZED_SIZE = 512;
 export interface ImageModelOption {
   id: string;
@@ -101,9 +105,90 @@ export interface KeyPose {
   createdAt: number;
 }
 
+export type FrameLetter = 'A' | 'B' | 'C';
+
+export interface FrameMetrics {
+  alignOk: boolean;
+  /** S'ha intentat alinear (hi havia zona fixa). */
+  aligned: boolean;
+  inliers: number;
+  matches: number;
+  scale: number;
+  rotationDeg: number;
+  shiftX: number;
+  shiftY: number;
+  /** Fracció de tinta de la zona fixa que ha canviat; null si no hi ha zona fixa. */
+  changedRatio: number | null;
+  footY: number | null;
+  baseFootY: number | null;
+  warnings: string[];
+}
+
+/** Una versió d'un fotograma: es conserva tot per poder reproduir-lo i tornar-hi. */
+export interface FrameVersion {
+  id: string;
+  createdAt: number;
+  source: 'base' | 'gemini' | 'upload' | 'mirror';
+  model?: string;
+  /** Prompt exacte enviat (només 'gemini'). */
+  prompt?: string;
+  /** Imatge tal com ha arribat (sobre blanc). */
+  rawDataUrl: string;
+  /** Alineada, sense fons i a mida normalitzada. */
+  processedDataUrl: string;
+  /** Mapa de diferències sobre la zona fixa. */
+  diffDataUrl?: string;
+  metrics?: FrameMetrics;
+}
+
+export interface CycleFrame {
+  id: string;
+  letter: FrameLetter;
+  label: string;
+  fixedParts: PartId[];
+  changeParts: PartId[];
+  newState: string;
+  /** Si l'usuari ha editat el prompt a mà, es guarda aquí en lloc de generar-lo de la plantilla. */
+  promptOverride?: string;
+  versions: FrameVersion[];
+  activeVersionId?: string;
+}
+
+export interface Cycle {
+  id: string;
+  characterId: string;
+  templateId: string;
+  /** Part del nom de fitxer: [personatge]_[accio]_[A|B|C].png */
+  action: string;
+  basePoseId: string;
+  /** Còpia de la pose base (512×512 sobre blanc) amb què s'editen tots els derivats. */
+  baseWhiteDataUrl: string;
+  /** Línia dels peus de la pose base (fracció de l'alçada): és el pivot. */
+  footBaselineRatio: number;
+  fps: number;
+  loop: boolean;
+  frames: CycleFrame[];
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface UsageEntry {
+  id: string;
+  ts: number;
+  characterId: string;
+  cycleId?: string;
+  kind: 'sheet' | 'pose' | 'frame';
+  model: string;
+  ok: boolean;
+  /** Cost estimat (USD) en el moment de la crida; 0 si no hi havia preu configurat. */
+  costUsd: number;
+}
+
 export interface StudioBackup {
   version: 1;
   exportedAt: number;
   characters: Character[];
   poses: KeyPose[];
+  cycles?: Cycle[];
+  usage?: UsageEntry[];
 }

@@ -94,3 +94,12 @@ input[type='color'] { height: 42px; padding: 4px; cursor: pointer; }
 .bottom-nav button.active { color: var(--accent); border-top: 2px solid var(--accent); }
 .model-bar { padding: 10px 12px 0; }
 .model-bar input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
+.settings summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; color: var(--muted); }
+.chip-fixed { border-color: var(--ok); background: rgba(52, 211, 153, 0.14); }
+.chip-change { border-color: var(--gold); background: rgba(250, 204, 21, 0.14); }
+.checker-frame {
+  width: 100%; max-width: 360px; aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--border);
+  background: repeating-conic-gradient(#1e293b 0% 25%, #263449 0% 50%) 0 0 / 32px 32px;
+}
+.frame-img { width: 100%; height: 100%; object-fit: contain; display: block; image-rendering: pixelated; }
+.metrics { font-size: 0.8rem; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }

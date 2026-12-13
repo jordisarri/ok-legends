@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { Character, RefImage, RefImageKind } from '../types/studio';
+import { Character, RefImage, RefImageKind, UsageEntry } from '../types/studio';
+import { Settings, isWorkerConfigured } from '../lib/settings';
+import { generateImage } from '../lib/gemini';
+import { callCost } from '../lib/usage';
 import { buildModelSheetPrompt } from '../lib/prompts';
 import { copyText, readImageFileAsDataUrl, shareImages } from '../lib/mobile';
 
@@ -9,6 +12,8 @@ interface Props {
   onSelect: (id: string) => void;
   onSave: (char: Character) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
+  settings: Settings;
+  onUsage: (e: UsageEntry) => Promise<void>;
   onNotify: (msg: string) => void;
 }
 
@@ -40,10 +45,13 @@ export const CharactersTab: React.FC<Props> = ({
   onSelect,
   onSave,
   onDelete,
+  settings,
+  onUsage,
   onNotify,
 }) => {
   const active = characters.find((c) => c.id === selectedId) || null;
   const [draft, setDraft] = useState<Character | null>(null);
+  const [generating, setGenerating] = useState(false);
   const [refKind, setRefKind] = useState<RefImageKind>('model_sheet');
 
   const current = draft ?? active;
@@ -112,6 +120,28 @@ export const CharactersTab: React.FC<Props> = ({
   };
 
   const modelSheetPrompt = current ? buildModelSheetPrompt(current) : '';
+
+  const handleGenerateSheet = async () => {
+    if (!current || draft) return;
+    setGenerating(true);
+    const entry = { id: crypto.randomUUID(), ts: Date.now(), characterId: current.id, kind: 'sheet' as const, model: settings.model.trim() };
+    try {
+      const result = await generateImage(settings, {
+        prompt: modelSheetPrompt,
+        images: current.referenceImages.map((r) => r.dataUrl),
+        aspectRatio: '16:9',
+      });
+      await onUsage({ ...entry, ok: true, costUsd: callCost(settings, true) });
+      const ref: RefImage = { id: crypto.randomUUID(), kind: 'model_sheet', label: 'Full de model generat', dataUrl: result.dataUrl, createdAt: Date.now() };
+      await onSave({ ...current, referenceImages: [...current.referenceImages, ref], updatedAt: Date.now() });
+      onNotify('Full de model generat i afegit a les referències.');
+    } catch (e) {
+      await onUsage({ ...entry, ok: false, costUsd: 0 });
+      onNotify((e as Error).message);
+    } finally {
+      setGenerating(false);
+    }
+  };
 
   return (
     <div className="stack">
@@ -317,16 +347,21 @@ export const CharactersTab: React.FC<Props> = ({
           <section className="card">
             <div className="row-between">
               <h3>Prompt Full de Model (Nano Banana)</h3>
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={async () => {
-                  const ok = await copyText(modelSheetPrompt);
-                  onNotify(ok ? 'Prompt del full de model copiat!' : "No s'ha pogut copiar automàticament.");
-                }}
-              >
-                Copiar prompt
-              </button>
+              <div className="row-gap">
+                <button type="button" className="btn btn-primary" disabled={generating || !!draft || !isWorkerConfigured(settings)} onClick={handleGenerateSheet}>
+                  {generating ? 'Generant…' : 'Generar amb Gemini'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={async () => {
+                    const ok = await copyText(modelSheetPrompt);
+                    onNotify(ok ? 'Prompt del full de model copiat!' : "No s'ha pogut copiar automàticament.");
+                  }}
+                >
+                  Copiar prompt
+                </button>
+              </div>
             </div>
             <pre className="prompt-box">{modelSheetPrompt}</pre>
           </section>

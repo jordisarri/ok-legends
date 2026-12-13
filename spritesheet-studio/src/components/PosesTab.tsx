@@ -3,10 +3,14 @@ import {
   Character,
   KeyPose,
   NORMALIZED_SIZE,
+  UsageEntry,
   POSE_VIEW_LABELS,
   PoseView,
 } from '../types/studio';
 import { buildKeyPosePrompt } from '../lib/prompts';
+import { Settings, isWorkerConfigured } from '../lib/settings';
+import { generateImage } from '../lib/gemini';
+import { callCost } from '../lib/usage';
 import {
   copyText,
   detectImageTransparency,
@@ -21,6 +25,8 @@ interface Props {
   poses: KeyPose[];
   onSavePose: (pose: KeyPose) => Promise<void>;
   onDeletePose: (id: string) => Promise<void>;
+  settings: Settings;
+  onUsage: (e: UsageEntry) => Promise<void>;
   onNotify: (msg: string) => void;
 }
 
@@ -36,6 +42,8 @@ export const PosesTab: React.FC<Props> = ({
   poses,
   onSavePose,
   onDeletePose,
+  settings,
+  onUsage,
   onNotify,
 }) => {
   const [poseName, setPoseName] = useState('conduir_pilota');
@@ -51,6 +59,7 @@ export const PosesTab: React.FC<Props> = ({
   const [baselineRatio, setBaselineRatio] = useState(0.88);
   const [hasAlpha, setHasAlpha] = useState<boolean | undefined>(undefined);
 
+  const [generating, setGenerating] = useState(false);
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const charPoses = character ? poses.filter((p) => p.characterId === character.id) : [];
 
@@ -137,6 +146,31 @@ export const PosesTab: React.FC<Props> = ({
     setOffsetX(0);
     setOffsetY(0);
     onNotify(alpha ? 'Imatge carregada (amb transparència alfa detectada).' : 'Imatge carregada (fons sòlid; es netejarà a la Fase b).');
+  };
+
+  const handleGenerate = async () => {
+    setGenerating(true);
+    const entry = { id: crypto.randomUUID(), ts: Date.now(), characterId: character.id, kind: 'pose' as const, model: settings.model.trim() };
+    try {
+      const result = await generateImage(settings, {
+        prompt,
+        images: character.referenceImages.map((r) => r.dataUrl),
+        aspectRatio: '1:1',
+      });
+      await onUsage({ ...entry, ok: true, costUsd: callCost(settings, true) });
+      const alpha = await detectImageTransparency(result.dataUrl);
+      setRawDataUrl(result.dataUrl);
+      setHasAlpha(alpha);
+      setScale(1);
+      setOffsetX(0);
+      setOffsetY(0);
+      onNotify(alpha ? 'Pose generada (amb transparència alfa).' : 'Pose generada. Ajusta els peus a la línia groga i desa-la.');
+    } catch (e) {
+      await onUsage({ ...entry, ok: false, costUsd: 0 });
+      onNotify((e as Error).message);
+    } finally {
+      setGenerating(false);
+    }
   };
 
   const handlePaste = async (e: React.ClipboardEvent) => {
@@ -274,6 +308,14 @@ export const PosesTab: React.FC<Props> = ({
             <button
               type="button"
               className="btn btn-primary"
+              disabled={generating || !isWorkerConfigured(settings)}
+              onClick={handleGenerate}
+            >
+              {generating ? 'Generant…' : 'Generar amb Gemini'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
               onClick={async () => {
                 const ok = await copyText(prompt);
                 onNotify(ok ? 'Prompt de pose base copiat!' : "No s'ha pogut copiar.");
