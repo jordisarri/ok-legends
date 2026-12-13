@@ -1,0 +1,109 @@
+{
+ "anims": [
+  {
+   "key": "kenneth_repos",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_patinar",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_patinar_A"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_patinar_B"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_patinar_C"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "kenneth_passar",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_passar_A"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_xutar",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_xutar_A"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_xutar_B"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_defensar",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_caure",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_celebrar",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_celebrar_A"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  }
+ ]
+}

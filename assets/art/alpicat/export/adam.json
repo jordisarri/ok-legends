@@ -1,0 +1,197 @@
+{
+ "frames": {
+  "adam_celebrar_A": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 199,
+    "h": 247
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 11,
+    "y": 9,
+    "w": 199,
+    "h": 247
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "adam_guardia_A": {
+   "frame": {
+    "x": 355,
+    "y": 2,
+    "w": 146,
+    "h": 181
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 55,
+    "y": 66,
+    "w": 146,
+    "h": 181
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "adam_lateral_A": {
+   "frame": {
+    "x": 203,
+    "y": 2,
+    "w": 150,
+    "h": 182
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 53,
+    "y": 65,
+    "w": 150,
+    "h": 182
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "adam_lateral_B": {
+   "frame": {
+    "x": 503,
+    "y": 2,
+    "w": 149,
+    "h": 181
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 54,
+    "y": 66,
+    "w": 149,
+    "h": 181
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "adam_parada_A": {
+   "frame": {
+    "x": 654,
+    "y": 2,
+    "w": 167,
+    "h": 177
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 45,
+    "y": 70,
+    "w": 167,
+    "h": 177
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  },
+  "adam_parada_B": {
+   "frame": {
+    "x": 823,
+    "y": 2,
+    "w": 192,
+    "h": 177
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 32,
+    "y": 70,
+    "w": 192,
+    "h": 177
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   }
+  }
+ },
+ "meta": {
+  "app": "spritesheet-studio",
+  "version": "1",
+  "image": "adam.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1024,
+   "h": 256
+  },
+  "scale": "0.5",
+  "character": {
+   "id": "adam",
+   "name": "Adam",
+   "number": "10",
+   "role": "goalie"
+  },
+  "animations": {
+   "adam_guardia": {
+    "frames": [
+     "adam_guardia_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "adam_lateral": {
+    "frames": [
+     "adam_lateral_A",
+     "adam_lateral_B"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "adam_parada": {
+    "frames": [
+     "adam_parada_A",
+     "adam_parada_B"
+    ],
+    "fps": 8,
+    "loop": false
+   },
+   "adam_celebrar": {
+    "frames": [
+     "adam_celebrar_A"
+    ],
+    "fps": 1,
+    "loop": false
+   }
+  }
+ }
+}

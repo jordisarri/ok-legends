@@ -1,0 +1,109 @@
+{
+ "anims": [
+  {
+   "key": "teo_repos",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "teo_patinar",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_patinar_A"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_patinar_B"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_patinar_C"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "teo_passar",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_passar_A"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "teo_xutar",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_xutar_A"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_xutar_B"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "teo_defensar",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "teo_caure",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "teo_celebrar",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_celebrar_A"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  }
+ ]
+}

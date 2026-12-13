@@ -11,6 +11,7 @@
  *   frames  <id|all> <accions|all> [--only B]  fotogrames derivats, sempre editant la base A
  *   renorm  <id|all> <accions|all>      torna a postprocessar les poses base (sense crides)
  *   contact <ids|all>                   full de contactes amb tots els fotogrames
+ *   export  <ids|all> [--scale 0.5]     atles de Phaser (PNG + JSON hash amb pivots), animacions i GIFs
  *   usage                               crides i límit
  *
  * La contrasenya del Worker es llegeix de STUDIO_TOKEN o del fitxer de STUDIO_TOKEN_FILE; l'adreça,
@@ -20,6 +21,7 @@ import { createRequire } from 'node:module';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import sharp from 'sharp';
+import { GIFEncoder, applyPalette, quantize } from 'gifenc';
 import { buildRequestBody, parseResponse } from '../src/lib/gemini';
 import { buildEditPrompt, PartId } from '../src/lib/cycles';
 import { Cv, loadCv, provideCv } from '../src/lib/imaging/opencv';
@@ -84,7 +86,7 @@ const opt = (name: string) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--plan', '--only'].includes(args[i - 1])));
+const positional = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--plan', '--only', '--scale'].includes(args[i - 1])));
 
 const studioRoot = resolve(dirname(new URL(import.meta.url).pathname), '..');
 const planPath = resolve(studioRoot, opt('plan') ?? 'plans/alpicat.json');
@@ -594,6 +596,145 @@ async function cmdContact(sel?: string) {
   }
 }
 
+// ---------- Exportació per a Phaser ----------
+
+interface PackItem {
+  name: string;
+  img: Raster;
+  /** Retall dins del fotograma original escalat. */
+  src: { x: number; y: number; w: number; h: number };
+  srcSize: number;
+  pivot: { x: number; y: number };
+  x?: number;
+  y?: number;
+}
+
+function trimAlpha(r: Raster): { x: number; y: number; w: number; h: number } {
+  let x0 = r.width, y0 = r.height, x1 = -1, y1 = -1;
+  for (let y = 0; y < r.height; y++)
+    for (let x = 0; x < r.width; x++)
+      if (r.data[(y * r.width + x) * 4 + 3] > 0) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+  return x1 < 0 ? { x: 0, y: 0, w: 1, h: 1 } : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+
+/** Empaquetat en prestatges (més alts primer), amb 2 px de separació. */
+function pack(items: PackItem[], maxW: number): { w: number; h: number } {
+  const pad = 2;
+  items.sort((a, b) => b.src.h - a.src.h);
+  let x = pad, y = pad, rowH = 0, usedW = 0;
+  for (const it of items) {
+    if (x + it.src.w + pad > maxW) {
+      x = pad;
+      y += rowH + pad;
+      rowH = 0;
+    }
+    it.x = x;
+    it.y = y;
+    x += it.src.w + pad;
+    rowH = Math.max(rowH, it.src.h);
+    usedW = Math.max(usedW, x);
+  }
+  const pow2 = (n: number) => 2 ** Math.ceil(Math.log2(n));
+  return { w: pow2(usedW), h: pow2(y + rowH + pad) };
+}
+
+async function writeGif(frames: Raster[], fps: number, path: string, bg = [61, 127, 179]) {
+  const gif = GIFEncoder();
+  const delay = Math.round(1000 / Math.max(1, fps));
+  for (const f of frames) {
+    const rgba = new Uint8ClampedArray(f.data.length);
+    for (let i = 0; i < f.data.length; i += 4) {
+      const a = f.data[i + 3] / 255;
+      for (let k = 0; k < 3; k++) rgba[i + k] = Math.round(f.data[i + k] * a + bg[k] * (1 - a));
+      rgba[i + 3] = 255;
+    }
+    const palette = quantize(rgba, 256);
+    gif.writeFrame(applyPalette(rgba, palette), f.width, f.height, { palette, delay });
+  }
+  gif.finish();
+  ensureDir(dirname(path));
+  writeFileSync(path, gif.bytes());
+}
+
+async function cmdExport(sel?: string) {
+  const scale = Number(opt('scale') ?? '0.5');
+  const size = Math.round(plan.canvas * scale);
+  const exp = ensureDir(join(OUT, 'export'));
+  const index: Record<string, unknown> = {};
+  for (const c of pickCharacters(sel)) {
+    const actions = c.role === 'goalie' ? plan.actions.goalie : plan.actions.field;
+    const items: PackItem[] = [];
+    const anims: { key: string; frames: { key: string; frame: string }[]; frameRate: number; repeat: number }[] = [];
+    const missing: string[] = [];
+    for (const a of actions) {
+      const letters = ['A', ...(a.frames ?? []).map((f) => f.letter)];
+      const scaled: Record<string, Raster> = {};
+      for (const L of letters) {
+        const p = finalPath(c, a, L);
+        if (!existsSync(p)) {
+          missing.push(`${a.id}_${L}`);
+          continue;
+        }
+        const img = await bufferToRaster(await sharp(p).resize(size, size, { kernel: 'lanczos3' }).png().toBuffer(), false);
+        scaled[L] = img;
+        const src = trimAlpha(img);
+        const crop: Raster = { data: new Uint8ClampedArray(src.w * src.h * 4), width: src.w, height: src.h };
+        for (let y = 0; y < src.h; y++) crop.data.set(img.data.subarray(((y + src.y) * size + src.x) * 4, ((y + src.y) * size + src.x + src.w) * 4), y * src.w * 4);
+        // Pivot als peus (mig de la línia de peus); als primers plans, a baix al mig.
+        const pivot = a.closeup ? { x: 0.5, y: 1 } : { x: 0.5, y: plan.footBaseline / plan.canvas };
+        items.push({ name: `${c.id}_${a.id}_${L}`, img: crop, src, srcSize: size, pivot });
+      }
+      const seq = (a.sequence ?? letters).filter((L) => scaled[L]);
+      if (!seq.length) continue;
+      anims.push({
+        key: `${c.id}_${a.id}`,
+        frames: seq.map((L) => ({ key: c.id, frame: `${c.id}_${a.id}_${L}` })),
+        frameRate: a.fps,
+        repeat: a.loop ? -1 : 0,
+      });
+      await writeGif(seq.map((L) => scaled[L]), a.fps, join(exp, 'gif', `${c.id}_${a.id}.gif`));
+    }
+    const { w, h } = pack(items, 2048);
+    const sheet: Raster = { data: new Uint8ClampedArray(w * h * 4), width: w, height: h };
+    for (const it of items)
+      for (let y = 0; y < it.src.h; y++) sheet.data.set(it.img.data.subarray(y * it.src.w * 4, (y + 1) * it.src.w * 4), ((y + it.y!) * w + it.x!) * 4);
+    await writeRaster(sheet, join(exp, `${c.id}.png`));
+    const frames: Record<string, unknown> = {};
+    for (const it of items.sort((a, b) => a.name.localeCompare(b.name)))
+      frames[it.name] = {
+        frame: { x: it.x, y: it.y, w: it.src.w, h: it.src.h },
+        rotated: false,
+        trimmed: true,
+        spriteSourceSize: it.src,
+        sourceSize: { w: it.srcSize, h: it.srcSize },
+        pivot: it.pivot,
+      };
+    const atlas = {
+      frames,
+      meta: {
+        app: 'spritesheet-studio',
+        version: '1',
+        image: `${c.id}.png`,
+        format: 'RGBA8888',
+        size: { w, h },
+        scale: String(scale),
+        character: { id: c.id, name: c.name, number: c.number, role: c.role },
+        animations: Object.fromEntries(anims.map((an) => [an.key, { frames: an.frames.map((f) => f.frame), fps: an.frameRate, loop: an.repeat === -1 }])),
+      },
+    };
+    writeFileSync(join(exp, `${c.id}.json`), JSON.stringify(atlas, null, 1));
+    writeFileSync(join(exp, `${c.id}_anims.json`), JSON.stringify({ anims }, null, 1));
+    index[c.id] = { atlas: `${c.id}.json`, image: `${c.id}.png`, anims: `${c.id}_anims.json`, frames: items.length, size: { w, h } };
+    console.log(`✓ ${c.id}: ${items.length} fotogrames, atles ${w}×${h}, ${anims.length} animacions${missing.length ? `  ⚠ falten ${missing.join(', ')}` : ''}`);
+  }
+  if (!sel || sel === 'all') writeFileSync(join(exp, `${plan.team}.json`), JSON.stringify({ team: plan.team, frameSize: size, characters: index }, null, 1));
+}
+
 function cmdUsage() {
   const u = readUsage();
   const ok = u.filter((e) => e.ok).length;
@@ -621,6 +762,8 @@ async function main() {
       return cmdRenorm(await getCv(), a1, a2);
     case 'contact':
       return cmdContact(a1);
+    case 'export':
+      return cmdExport(a1);
     case 'usage':
       return cmdUsage();
     default:

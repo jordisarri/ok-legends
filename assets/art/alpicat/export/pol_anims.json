@@ -1,0 +1,109 @@
+{
+ "anims": [
+  {
+   "key": "pol_repos",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "pol_patinar",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_patinar_A"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_patinar_B"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_patinar_C"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "pol_passar",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_passar_A"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "pol_xutar",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_xutar_A"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_xutar_B"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "pol_defensar",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "pol_caure",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "pol_celebrar",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_celebrar_A"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  }
+ ]
+}

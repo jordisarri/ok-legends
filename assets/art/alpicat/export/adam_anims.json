@@ -1,0 +1,56 @@
+{
+ "anims": [
+  {
+   "key": "adam_guardia",
+   "frames": [
+    {
+     "key": "adam",
+     "frame": "adam_guardia_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "adam_lateral",
+   "frames": [
+    {
+     "key": "adam",
+     "frame": "adam_lateral_A"
+    },
+    {
+     "key": "adam",
+     "frame": "adam_lateral_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": -1
+  },
+  {
+   "key": "adam_parada",
+   "frames": [
+    {
+     "key": "adam",
+     "frame": "adam_parada_A"
+    },
+    {
+     "key": "adam",
+     "frame": "adam_parada_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "adam_celebrar",
+   "frames": [
+    {
+     "key": "adam",
+     "frame": "adam_celebrar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  }
+ ]
+}

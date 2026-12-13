@@ -1,0 +1,109 @@
+{
+ "anims": [
+  {
+   "key": "arnau_repos",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_patinar",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_patinar_A"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_patinar_B"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_patinar_C"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "arnau_passar",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_passar_A"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_xutar",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_xutar_A"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_xutar_B"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_defensar",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_caure",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_celebrar",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_celebrar_A"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  }
+ ]
+}
