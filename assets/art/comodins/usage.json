@@ -108,36 +108,6 @@
   "ms": 8671
  },
  {
-  "ts": "2026-12-13T15:08:23.716Z",
-  "character": "comodi13",
-  "kind": "sheet",
-  "target": "model_sheet",
-  "model": "gemini-nano-banana-3",
-  "ok": false,
-  "ms": 168,
-  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
- },
- {
-  "ts": "2026-12-13T15:08:24.346Z",
-  "character": "comodi14",
-  "kind": "sheet",
-  "target": "model_sheet",
-  "model": "gemini-nano-banana-3",
-  "ok": false,
-  "ms": 627,
-  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
- },
- {
-  "ts": "2026-12-13T15:08:24.541Z",
-  "character": "comodi15",
-  "kind": "sheet",
-  "target": "model_sheet",
-  "model": "gemini-nano-banana-3",
-  "ok": false,
-  "ms": 192,
-  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
- },
- {
   "ts": "2026-12-13T15:08:33.738Z",
   "character": "comodi16",
   "kind": "sheet",
@@ -145,46 +115,6 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 9195
- },
- {
-  "ts": "2026-12-13T15:08:34.553Z",
-  "character": "comodi17",
-  "kind": "sheet",
-  "target": "model_sheet",
-  "model": "gemini-nano-banana-3",
-  "ok": false,
-  "ms": 658,
-  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
- },
- {
-  "ts": "2026-12-13T15:08:34.758Z",
-  "character": "comodi18",
-  "kind": "sheet",
-  "target": "model_sheet",
-  "model": "gemini-nano-banana-3",
-  "ok": false,
-  "ms": 202,
-  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
- },
- {
-  "ts": "2026-12-13T15:08:34.967Z",
-  "character": "comodi19",
-  "kind": "sheet",
-  "target": "model_sheet",
-  "model": "gemini-nano-banana-3",
-  "ok": false,
-  "ms": 204,
-  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
- },
- {
-  "ts": "2026-12-13T15:08:35.205Z",
-  "character": "comodi20",
-  "kind": "sheet",
-  "target": "model_sheet",
-  "model": "gemini-nano-banana-3",
-  "ok": false,
-  "ms": 236,
-  "error": "402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. \",\n    \"status\": \"RESOURCE_EXHAUSTED\"\n  }\n}\n"
  },
  {
   "ts": "2026-12-13T15:23:26.360Z",
@@ -482,5 +412,455 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 9285
+ },
+ {
+  "ts": "2026-12-13T15:33:04.714Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 31275
+ },
+ {
+  "ts": "2026-12-13T15:33:24.729Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19690
+ },
+ {
+  "ts": "2026-12-13T15:33:46.057Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20636
+ },
+ {
+  "ts": "2026-12-13T15:34:08.113Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21515
+ },
+ {
+  "ts": "2026-12-13T15:34:16.535Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7814
+ },
+ {
+  "ts": "2026-12-13T15:34:25.905Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8920
+ },
+ {
+  "ts": "2026-12-13T15:34:34.185Z",
+  "character": "comodi01",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7608
+ },
+ {
+  "ts": "2026-12-13T15:35:00.676Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 26268
+ },
+ {
+  "ts": "2026-12-13T15:35:22.416Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21519
+ },
+ {
+  "ts": "2026-12-13T15:35:42.662Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19506
+ },
+ {
+  "ts": "2026-12-13T15:36:00.115Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16640
+ },
+ {
+  "ts": "2026-12-13T15:36:19.964Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19142
+ },
+ {
+  "ts": "2026-12-13T15:36:41.154Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20606
+ },
+ {
+  "ts": "2026-12-13T15:36:50.832Z",
+  "character": "comodi02",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9082
+ },
+ {
+  "ts": "2026-12-13T15:37:08.820Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17773
+ },
+ {
+  "ts": "2026-12-13T15:37:31.013Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21973
+ },
+ {
+  "ts": "2026-12-13T15:37:52.662Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20868
+ },
+ {
+  "ts": "2026-12-13T15:38:12.638Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19391
+ },
+ {
+  "ts": "2026-12-13T15:38:34.268Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20985
+ },
+ {
+  "ts": "2026-12-13T15:38:54.020Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19170
+ },
+ {
+  "ts": "2026-12-13T15:39:02.709Z",
+  "character": "comodi03",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8128
+ },
+ {
+  "ts": "2026-12-13T15:39:18.650Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15729
+ },
+ {
+  "ts": "2026-12-13T15:39:40.988Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 22138
+ },
+ {
+  "ts": "2026-12-13T15:39:50.282Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8712
+ },
+ {
+  "ts": "2026-12-13T15:39:58.726Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7909
+ },
+ {
+  "ts": "2026-12-13T15:40:26.207Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 26912
+ },
+ {
+  "ts": "2026-12-13T15:40:50.628Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 23800
+ },
+ {
+  "ts": "2026-12-13T15:40:59.766Z",
+  "character": "comodi04",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8616
+ },
+ {
+  "ts": "2026-12-13T15:41:26.699Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 26695
+ },
+ {
+  "ts": "2026-12-13T15:41:44.098Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17169
+ },
+ {
+  "ts": "2026-12-13T15:42:03.174Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18504
+ },
+ {
+  "ts": "2026-12-13T15:42:22.542Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18730
+ },
+ {
+  "ts": "2026-12-13T15:42:46.031Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 22949
+ },
+ {
+  "ts": "2026-12-13T15:42:55.334Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8745
+ },
+ {
+  "ts": "2026-12-13T15:43:06.163Z",
+  "character": "comodi05",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10432
+ },
+ {
+  "ts": "2026-12-13T15:43:15.467Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9069
+ },
+ {
+  "ts": "2026-12-13T15:43:24.133Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8452
+ },
+ {
+  "ts": "2026-12-13T15:43:32.578Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7862
+ },
+ {
+  "ts": "2026-12-13T15:43:43.456Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10334
+ },
+ {
+  "ts": "2026-12-13T15:44:05.668Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21574
+ },
+ {
+  "ts": "2026-12-13T15:44:41.548Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 35308
+ },
+ {
+  "ts": "2026-12-13T15:44:51.788Z",
+  "character": "comodi06",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9665
+ },
+ {
+  "ts": "2026-12-13T15:45:16.009Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 24033
+ },
+ {
+  "ts": "2026-12-13T15:45:25.401Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9175
+ },
+ {
+  "ts": "2026-12-13T15:45:53.652Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 27660
+ },
+ {
+  "ts": "2026-12-13T15:46:03.228Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9067
+ },
+ {
+  "ts": "2026-12-13T15:46:13.145Z",
+  "character": "comodi07",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9452
+ },
+ {
+  "ts": "2026-12-13T15:46:42.197Z",
+  "character": "comodi11",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21207
+ },
+ {
+  "ts": "2026-12-13T15:47:10.176Z",
+  "character": "comodi14",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21597
+ },
+ {
+  "ts": "2026-12-13T15:47:27.776Z",
+  "character": "comodi19",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9256
  }
 ]
