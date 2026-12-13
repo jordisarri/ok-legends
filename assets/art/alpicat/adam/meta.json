@@ -313,5 +313,24 @@
   "fps": 1,
   "loop": false,
   "label": "Retrat"
+ },
+ "cara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T20:57:40.490Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Adam: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Adam, 15-16 year old roller hockey GOALKEEPER of the Alpicat team.\nLook: Goalkeeper, chubby and heavy-set: round belly, thick limbs, round face with chubby cheeks. Hair dyed WHITE, cut in a rounded helmet-like bowl shape. Very bright, very blue eyes. In every view he wears the goalkeeper helmet with the face cage; his white hair shows at the sides and back of the helmet and his blue eyes are visible behind the cage.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey GOALKEEPER kit: BLUE long-sleeve padded jersey with BLACK collar and BLACK cuffs; BLACK padded shorts; a WHITE rink hockey goalkeeper helmet with a metal face cage; large rectangular BLUE and BLACK leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper rink hockey stick. The jersey number is large and WHITE on the back, and small and WHITE on the front of the shorts on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"10\" (white). Keep the exact digits, never mirrored.\n\nPOSE: goalkeeper crouched in the ready stance facing the viewer: knees bent, the big leg pads together on the floor, the stick in the blocker hand with the blade flat on the floor in front of the pads, the catching glove open at the side.\nFACE: focused, alert face behind the cage.\nVIEW: front view, the character facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 80% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/adam/cara_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.2282160218720808
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Porter de cara"
  }
 }

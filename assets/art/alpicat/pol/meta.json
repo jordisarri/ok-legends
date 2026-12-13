@@ -478,5 +478,168 @@
   "fps": 1,
   "loop": false,
   "label": "Retrat"
+ },
+ "esquena_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T20:53:16.707Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Pol: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Pol, 15-16 year old roller hockey player of the Alpicat team.\nLook: Very tall and EXTREMELY skinny, a beanpole: about 9 heads tall, long neck, very narrow shoulders, stick-thin arms and legs with visible knobbly knees, the jersey and shorts hang loose on him. Long narrow face with a long chin. Short dark hair (not shaved), neat with a small side parting. Calm brown eyes.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"98\" (white). Keep the exact digits, never mirrored.\n\nPOSE: skating AWAY from the viewer at speed, seen from BEHIND: the back of the jersey with the big number clearly visible, the body leaning forward, knees bent, the leg on the LEFT side of the picture pushing back, both hands on the stick in front of the body with the blade on the floor (the stick partly hidden by the body).\n\nVIEW: back view, the character seen from directly behind, facing AWAY from the viewer, the face not visible. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 92% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/esquena_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.2110360535311524
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (121%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Patinar d'esquena"
+ },
+ "patinarcara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T20:53:36.423Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Pol: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Pol, 15-16 year old roller hockey player of the Alpicat team.\nLook: Very tall and EXTREMELY skinny, a beanpole: about 9 heads tall, long neck, very narrow shoulders, stick-thin arms and legs with visible knobbly knees, the jersey and shorts hang loose on him. Long narrow face with a long chin. Short dark hair (not shaved), neat with a small side parting. Calm brown eyes.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"98\" (white). Keep the exact digits, never mirrored.\n\nPOSE: skating straight TOWARD the viewer at full speed, body leaning forward, knees bent, the leg on the LEFT side of the picture forward with the skate ahead, the leg on the RIGHT side of the picture pushing back and out to the side; both hands on the stick held low in front of the skates with the BLADE LYING FLAT ON THE FLOOR.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: front view, the character skating straight toward the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 92% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/patinarcara_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.2110360535311524
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (121%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "xutarcara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T20:53:58.875Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Pol: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Pol, 15-16 year old roller hockey player of the Alpicat team.\nLook: Very tall and EXTREMELY skinny, a beanpole: about 9 heads tall, long neck, very narrow shoulders, stick-thin arms and legs with visible knobbly knees, the jersey and shorts hang loose on him. Long narrow face with a long chin. Short dark hair (not shaved), neat with a small side parting. Calm brown eyes.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"98\" (white). Keep the exact digits, never mirrored.\n\nPOSE: loading a powerful shot TOWARD the viewer: the stick raised high behind the shoulder on the RIGHT side of the picture, the body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, mouth open shouting.\nVIEW: front view, the character facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 92% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/xutarcara_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.2110360535311524
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (121%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar de cara"
+ },
+ "regat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T20:54:08.660Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Pol: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Pol, 15-16 year old roller hockey player of the Alpicat team.\nLook: Very tall and EXTREMELY skinny, a beanpole: about 9 heads tall, long neck, very narrow shoulders, stick-thin arms and legs with visible knobbly knees, the jersey and shorts hang loose on him. Long narrow face with a long chin. Short dark hair (not shaved), neat with a small side parting. Calm brown eyes.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"98\" (white). Keep the exact digits, never mirrored.\n\nPOSE: dribbling past an opponent with a quick feint: the upper body leaning sharply toward the LEFT side of the picture while the skates cut toward the RIGHT side of the picture, one knee deeply bent, both hands on the stick, the blade flat on the floor dragging sideways in front of the skates.\nFACE: fierce, focused face: narrowed eyes, frowning brows, a confident half-smile.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 92% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/regat_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.261230743765172
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Regat"
+ },
+ "entrada_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T20:54:17.460Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Pol: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Pol, 15-16 year old roller hockey player of the Alpicat team.\nLook: Very tall and EXTREMELY skinny, a beanpole: about 9 heads tall, long neck, very narrow shoulders, stick-thin arms and legs with visible knobbly knees, the jersey and shorts hang loose on him. Long narrow face with a long chin. Short dark hair (not shaved), neat with a small side parting. Calm brown eyes.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.\nJersey number: \"98\" (white). Keep the exact digits, never mirrored.\n\nPOSE: a sliding tackle: the body very low, sliding on the floor on one hip and one knee toward the RIGHT side of the picture, the other leg stretched forward, the stick held in one hand stretched far forward with the blade flat on the floor, the other hand touching the floor for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 92% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/entrada_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.1600826149224657
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Entrada lliscant"
+ },
+ "retrat_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T20:57:52.342Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/retrat_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 391,
+     "matches": 396,
+     "scale": 0.9999911709692144,
+     "rotationDeg": 0.019687909950138766,
+     "shiftX": -0.034934691528919384,
+     "shiftY": -0.32045913919362423,
+     "changedRatio": 0.0749342822337629,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 7.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 7.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "patinarcara_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T20:58:09.074Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/alpicat/pol/patinarcara_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 941,
+     "matches": 891,
+     "scale": 0.999969084170004,
+     "rotationDeg": -0.004135633955576483,
+     "shiftX": -0.18055398862347344,
+     "shiftY": -0.1658465690567924,
+     "changedRatio": 0.01624692430163555,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
  }
 }
