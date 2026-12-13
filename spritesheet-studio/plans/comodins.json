@@ -1,7 +1,7 @@
 {
   "team": "comodins",
   "model": "gemini-nano-banana-3",
-  "maxCalls": 300,
+  "maxCalls": 340,
   "outDir": "../assets/art/comodins",
   "rawDir": "out/comodins",
   "canvas": 512,

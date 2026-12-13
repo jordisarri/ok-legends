@@ -1,0 +1,13 @@
+{
+ "model_sheet": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T15:24:00.753Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[CHARACTER MODEL SHEET]\nThe attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 17, 15-16 year old roller hockey GOALKEEPER of the Alpicat team.\nLook: Goalkeeper, tall chubby heavy-set. A buzz cut, dark brown hair. Hazel eyes. Distinctive face: a pointy nose and a sharp angular jaw. He always wears the goalkeeper helmet with the face cage; his hair shows at the sides and back and his face is visible behind the cage.\nSkin: light skin.\nKit: Generic roller hockey GOALKEEPER kit in KEY COLORS for in-game recoloring: padded long-sleeve jersey PURE GREEN #00FF00, padded shorts PURE CYAN #00FFFF, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes. A WHITE goalkeeper helmet with a metal face cage, large WHITE rectangular leg pads, big navy goalkeeper gloves, black quad roller skates with WHITE wheels, a brown wooden goalkeeper stick. Nothing else in the drawing may be magenta, cyan, yellow or green.\nNo number anywhere on the kit.\n\nLAYOUT: a clean character turnaround in a single horizontal row on a plain white background, all views the same height with feet on the same line:\n1) front view, standing neutral on the skates;\n2) three-quarter front view, turned toward the RIGHT side of the picture;\n3) back view;\n4) a larger head close-up of the face, three-quarter view.\nNo text labels, no scenery, no ball.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi17/model_sheet_v1.png"
+   }
+  ]
+ }
+}
