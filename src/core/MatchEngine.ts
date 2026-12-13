@@ -13,7 +13,7 @@ import { POOL_DEF, POOL_PORTER, resolBloqueigXut, triaBloqueigIA, avalua, clauRe
 import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
-import { TEAMS } from '../data/equips';
+import { TEAMS, RIVAL, type Equip } from '../data/equips';
 import { EQUIP, kitPropi, kitRival, kitRivalTriat, equipPorterTriat, distanciaColor } from '../data/equipament';
 import { defecte, nomEquip, type Opcions, type EquipCfg } from './ConfigEquip';
 import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota, menuBloqueigXut } from './MenuModels';
@@ -35,7 +35,7 @@ export const OPCIONS: Opcions = defecte();
 // ---------------------------------------------------------------- jugadors i consultes
 export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: EquipCfg) {
   const players = dades.players.map((d: any, i: number) => ({
-    id: idx * 10 + i, team: idx, i, role: d.role, name: cfg?.jugadors[i]?.nom || d.name, nomBase: d.name, number: cfg?.jugadors[i]?.dorsal ?? d.number, look: cfg?.jugadors[i], cara: (d as any).cara ?? 0, personality: d.personality,
+    id: idx * 10 + i, team: idx, i, role: d.role, name: cfg?.jugadors[i]?.nom || d.name, nomBase: d.name, number: cfg?.jugadors[i]?.dorsal ?? d.number, look: cfg?.jugadors[i], cara: (d as any).cara ?? 0, personality: d.personality, comodi: d.comodi, cabell: d.cabell,
     stats: { ...d.stats }, stick: (EQUIP.sticks as any)[d.stick], skates: (EQUIP.skates as any)[d.skates],
     maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(), arq: d.arq || '', ritme: 0,
     x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,
@@ -49,9 +49,11 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: 
  * Equipacions del partit. L'equip propi juga amb la 1a. El rival, si no s'ha editat, tria sol la que contrasta més (`kitRival`); si s'ha editat,
  * juga amb la seva 1a i canvia a la 2a si és massa semblant a la de l'usuari; si encara ho és, l'usuari passa a la seva 2a.
  */
-export function triaEquipacions(o: Opcions) {
+export function triaEquipacions(o: Opcions, rival: Equip = RIVAL) {
   const prim = (c: any) => kitPropi(c), sega = (c: any, k: any) => kitPropi({ ...c, ...k });
   let kit0: any = prim(o.colors);
+  // equip amb equipació pròpia (comodins): la seva, si no es confon amb la de l'usuari
+  if (!o.rival.editat && rival.kit && distanciaColor(rival.kit.shirt, kit0.shirt) >= 150) return { kit0, kit1: { ...kitRivalTriat({ ...o.rival.colors, ...rival.kit }) } };
   if (!o.rival.editat) return { kit0, kit1: { ...kitRival(kit0.shirt, kit0.keeper), hair: o.rival.colors.hair, ...equipPorterTriat(o.rival.colors) } };
   let kit1: any = kitRivalTriat(o.rival.colors);
   if (distanciaColor(kit1.shirt, kit0.shirt) < 150) {
@@ -65,7 +67,9 @@ export function nouPartit() {
   setSeed(seedFrom(CONFIG.seed));
   const { kit0, kit1 } = triaEquipacions(OPCIONS);
   const t0 = creaEquip(0, TEAMS.alpicat, kit0, nomEquip(OPCIONS, 0), OPCIONS);
-  const t1 = creaEquip(1, TEAMS.olimpic, kit1, nomEquip(OPCIONS, 1), OPCIONS.rival);
+  // els noms i dorsals que l'usuari ha editat al rival són de la Llista Negra: un altre rival (comodins) juga amb els seus
+  const propi = RIVAL === TEAMS.olimpic;
+  const t1 = creaEquip(1, RIVAL, kit1, propi ? nomEquip(OPCIONS, 1) : RIVAL.name, propi ? OPCIONS.rival : undefined);
   resetState({
     t: 0, mode: 'PATINATGE', half: 1, clock: tune.minuts_part * 60, tickT: 0, golden: false, goldenT: 0, playT: 0,
     score: [0, 0], teams: [t0, t1], players: [...t0.players, ...t1.players],

@@ -2,7 +2,7 @@
 // el magatzem (localStorage) s'injecta, de manera que es pot provar amb Vitest. Les escenes d'edició (equips i jugadors) i `nouPartit` el llegeixen.
 import { T } from '../i18n/ca';
 import { PALETA_EQUIP, PALETA_CABELL, PALETA_GUANTS, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE, KITS } from '../data/equipament';
-import { TEAMS } from '../data/equips';
+import { TEAMS, RIVAL } from '../data/equips';
 import cares from '../../data/cares.json';
 
 /** Colors d'una equipació: samarreta, pantalons i mitgetes. */
@@ -28,7 +28,7 @@ const SEGONA_PROPI: Kit3 = { shirt: KITS.away.shirt, shorts: KITS.away.shorts, s
 const SEGONA_RIVAL: Kit3 = { shirt: '#f4f1ea', shorts: '#15151c', sock: '#f4f1ea' };
 
 /** Equips base: nom per defecte i jugadors de cada plantilla (per ordre d'espai). */
-const BASE = [TEAMS.alpicat, TEAMS.olimpic] as const;
+const BASE = [TEAMS.alpicat, RIVAL] as const;
 
 /** Configuració per defecte (equipacions de l'HC Alpicat i del rival, sense cap canvi de jugador). */
 export function defecte(): Opcions {

@@ -18,14 +18,14 @@ for (const [cami, url] of Object.entries(PNGS)) {
 }
 
 /** Pose del joc → fotograma de l'atles (sense el prefix del jugador). Les que no hi són es dibuixen amb l'art de sempre. */
-const CAMP: Record<string, string> = {
+export const CAMP: Record<string, string> = {
   idle: 'repos_A', driblat: 'patinar_A', regat: 'patinar_A', defensa: 'defensar_A', cau: 'caure_A',
   corre0: 'patinar_A', corre1: 'patinar_B', corre2: 'patinar_C', corre3: 'patinar_B',
   patina_1: 'patinar_A', patina_2: 'patinar_B', patina_3: 'patinar_C',
 };
-const PORTER: Record<string, string> = { porter_ajupit: 'guardia_A', k_idle: 'guardia_A', porter_idle: 'guardia_A', k_guardes: 'lateral_A', k_dive: 'parada_B' };
+export const PORTER: Record<string, string> = { porter_ajupit: 'guardia_A', k_idle: 'guardia_A', porter_idle: 'guardia_A', k_guardes: 'lateral_A', k_dive: 'parada_B' };
 /** Cicle de patinar de la vista de joc (`patinac_00`..`11`): A-B-C-B, tres fotogrames de 12 per pas. */
-const PATINA = ['patinar_A', 'patinar_B', 'patinar_C', 'patinar_B'];
+export const PATINA = ['patinar_A', 'patinar_B', 'patinar_C', 'patinar_B'];
 
 /** Carrega els atles (BootScene.preload, via carregaImatges). */
 export function carregaAlpicat(loader: Phaser.Loader.LoaderPlugin): void {

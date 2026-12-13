@@ -11,7 +11,17 @@ export const FORM = { // [lateral 0..1, fondaria 0..1] per ordre: TANCA, ALA_ESQ
 export const FORM_ORDER = ['QUADRAT_2_2', 'ROMBE_1_2_1', 'PRESSIO_ALTA', 'CONTRAATAC'];
 
 /** Plantilles dels equips: dades a data/equips.json (el mode història hi afegirà més equips). */
-export const TEAMS: Record<string, { name: string; formation: string; estil?: string; players: any[] }> = dades.equips;
+export const TEAMS: Record<string, Equip> = dades.equips as Record<string, Equip>;
+/** Una plantilla. `kit` (equips de comodins): l'equipació pròpia de l'equip, que fa servir de rival si l'usuari no l'ha editada. */
+export interface Equip { name: string; formation: string; estil?: string; kit?: { shirt: string; shorts: string; sock: string; keeper: string }; players: any[] }
+
+/** Id de l'equip rival: `?rival=<id>` a l'adreça (dragons, aurora, legio, onix, fulgor...), o la Llista Negra per defecte. */
+export function idRival(cerca: string = (globalThis as any).location?.search ?? ''): string {
+  const r = new URLSearchParams(cerca).get('rival');
+  return r && r !== 'alpicat' && TEAMS[r] ? r : 'olimpic';
+}
+/** Plantilla de l'equip rival d'aquesta sessió. */
+export const RIVAL: Equip = TEAMS[idRival()];
 /** Arquetips defensius: pes de cada resposta (entrada, bloqueig, aguantar; porter: rebutjar, desviar, fer-se gran). */
 export const ARQUETIPS: Record<string, Record<string, number>> = dades.arquetips;
 /** Estils de joc de la IA (multiplicadors: pressió, passada, xut, paret). */

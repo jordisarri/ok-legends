@@ -28,9 +28,9 @@ describe("esperit d'equip", () => {
 });
 
 describe('tècniques, arquetips i estils a les dades', () => {
-  it('cada jugador de camp té almenys dues tècniques i cada porter, dues; totes existeixen i tenen acció base', () => {
+  it('cada jugador amb nom propi té almenys dues tècniques (els comodins, cap o més); totes existeixen i tenen acció base', () => {
     for (const t of Object.values(TEAMS)) for (const p of t.players) {
-      expect(p.sig.length, p.name).toBeGreaterThanOrEqual(2);
+      if (!p.comodi) expect(p.sig.length, p.name).toBeGreaterThanOrEqual(2);   // els comodins són jugadors estàndard: no en porten de sèrie
       for (const id of p.sig) { expect(ACT[id], id).toBeTruthy(); expect(ACT[ACT[id].base], id).toBeTruthy(); expect(ACT[id].sig).toBe(true); }
       expect(ARQUETIPS[p.arq], p.name).toBeTruthy();
     }

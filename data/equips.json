@@ -1,5 +1,5 @@
 {
- "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). El mode història hi afegirà més equips. `estils`: multiplicadors de la IA de cada estil d'equip (radi de pressió, ganes de passar, distància de xut, parets).",
+ "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). Equips del mode història fets amb comodins: `kit` = equipació pròpia (samarreta, pantalons, mitgetes, porter; #rrggbb) i, a cada jugador, `comodi` (art base d'assets/art/comodins) i `cabell` (clau de data/equips_comodins.json → cabells). `estils`: multiplicadors de la IA de cada estil d'equip (radi de pressió, ganes de passar, distància de xut, parets).",
  "arquetips": {
   "agressiu": {
    "d_entrada": 0.6,
@@ -292,6 +292,646 @@
     }
    ],
    "estil": "pressio"
+  },
+  "dragons": {
+   "name": "Dragons de Jade",
+   "formation": "ROMBE_1_2_1",
+   "estil": "toc",
+   "kit": {
+    "shirt": "#1f9e6e",
+    "shorts": "#f4f1ea",
+    "sock": "#1f9e6e",
+    "keeper": "#f2c200"
+   },
+   "players": [
+    {
+     "name": "Shen",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Tècnic",
+     "stats": {
+      "PAT": 48,
+      "REG": 46,
+      "PAS": 50,
+      "XUT": 50,
+      "BLQ": 58,
+      "ENT": 56,
+      "BLC": 70,
+      "DES": 66
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "gat",
+     "comodi": "comodi09",
+     "cabell": "negre"
+    },
+    {
+     "name": "Hiro",
+     "number": 4,
+     "role": "TANCA",
+     "personality": "Tècnic",
+     "stats": {
+      "PAT": 56,
+      "REG": 54,
+      "PAS": 60,
+      "XUT": 58,
+      "BLQ": 66,
+      "ENT": 68,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "mur",
+     "comodi": "comodi03",
+     "cabell": "natural"
+    },
+    {
+     "name": "Jun",
+     "number": 7,
+     "role": "ALA_ESQUERRE",
+     "personality": "Ràpid",
+     "stats": {
+      "PAT": 66,
+      "REG": 66,
+      "PAS": 60,
+      "XUT": 64,
+      "BLQ": 52,
+      "ENT": 52,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi06",
+     "cabell": "negre"
+    },
+    {
+     "name": "Kai",
+     "number": 11,
+     "role": "ALA_DRET",
+     "personality": "Tècnic",
+     "stats": {
+      "PAT": 66,
+      "REG": 62,
+      "PAS": 64,
+      "XUT": 60,
+      "BLQ": 54,
+      "ENT": 52,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "fibra",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi02",
+     "cabell": "marro"
+    },
+    {
+     "name": "Taro",
+     "number": 9,
+     "role": "PIVOT",
+     "personality": "Fred i calculador",
+     "stats": {
+      "PAT": 58,
+      "REG": 60,
+      "PAS": 64,
+      "XUT": 66,
+      "BLQ": 58,
+      "ENT": 64,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "agressiu",
+     "comodi": "comodi08",
+     "cabell": "natural"
+    }
+   ]
+  },
+  "aurora": {
+   "name": "Aurora Boreal",
+   "formation": "CONTRAATAC",
+   "estil": "contraatac",
+   "kit": {
+    "shirt": "#8a3fd1",
+    "shorts": "#1c2a5c",
+    "sock": "#2ec4b6",
+    "keeper": "#ff7a2a"
+   },
+   "players": [
+    {
+     "name": "Sven",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Fred i calculador",
+     "stats": {
+      "PAT": 51,
+      "REG": 49,
+      "PAS": 53,
+      "XUT": 53,
+      "BLQ": 61,
+      "ENT": 59,
+      "BLC": 73,
+      "DES": 69
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "gat",
+     "comodi": "comodi09",
+     "cabell": "ros"
+    },
+    {
+     "name": "Erik",
+     "number": 5,
+     "role": "TANCA",
+     "personality": "Contundent",
+     "stats": {
+      "PAT": 59,
+      "REG": 57,
+      "PAS": 63,
+      "XUT": 61,
+      "BLQ": 69,
+      "ENT": 71,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "mur",
+     "comodi": "comodi04",
+     "cabell": "negre"
+    },
+    {
+     "name": "Lars",
+     "number": 8,
+     "role": "ALA_ESQUERRE",
+     "personality": "Ràpid",
+     "stats": {
+      "PAT": 69,
+      "REG": 69,
+      "PAS": 63,
+      "XUT": 67,
+      "BLQ": 55,
+      "ENT": 55,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi05",
+     "cabell": "ros"
+    },
+    {
+     "name": "Nils",
+     "number": 14,
+     "role": "ALA_DRET",
+     "personality": "Ràpid",
+     "stats": {
+      "PAT": 69,
+      "REG": 65,
+      "PAS": 67,
+      "XUT": 63,
+      "BLQ": 57,
+      "ENT": 55,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "fibra",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi07",
+     "cabell": "castany_clar"
+    },
+    {
+     "name": "Björn",
+     "number": 10,
+     "role": "PIVOT",
+     "personality": "Contundent",
+     "stats": {
+      "PAT": 61,
+      "REG": 63,
+      "PAS": 67,
+      "XUT": 69,
+      "BLQ": 61,
+      "ENT": 67,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "agressiu",
+     "comodi": "comodi01",
+     "cabell": "ros"
+    }
+   ]
+  },
+  "legio": {
+   "name": "Legió d'Acer",
+   "formation": "PRESSIO_ALTA",
+   "estil": "pressio",
+   "kit": {
+    "shirt": "#7a8290",
+    "shorts": "#7a1f2b",
+    "sock": "#7a8290",
+    "keeper": "#24b070"
+   },
+   "players": [
+    {
+     "name": "Viktor",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Mur",
+     "stats": {
+      "PAT": 52,
+      "REG": 50,
+      "PAS": 54,
+      "XUT": 54,
+      "BLQ": 62,
+      "ENT": 60,
+      "BLC": 74,
+      "DES": 70
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "gat",
+     "comodi": "comodi09",
+     "cabell": "marro"
+    },
+    {
+     "name": "Kurt",
+     "number": 3,
+     "role": "TANCA",
+     "personality": "Dur",
+     "stats": {
+      "PAT": 60,
+      "REG": 58,
+      "PAS": 64,
+      "XUT": 62,
+      "BLQ": 70,
+      "ENT": 72,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "mur",
+     "comodi": "comodi03",
+     "cabell": "negre"
+    },
+    {
+     "name": "Bruno",
+     "number": 6,
+     "role": "ALA_ESQUERRE",
+     "personality": "Dur",
+     "stats": {
+      "PAT": 70,
+      "REG": 70,
+      "PAS": 64,
+      "XUT": 68,
+      "BLQ": 56,
+      "ENT": 56,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi01",
+     "cabell": "natural"
+    },
+    {
+     "name": "Drago",
+     "number": 13,
+     "role": "ALA_DRET",
+     "personality": "Físic",
+     "stats": {
+      "PAT": 70,
+      "REG": 66,
+      "PAS": 68,
+      "XUT": 64,
+      "BLQ": 58,
+      "ENT": 56,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "fibra",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi08",
+     "cabell": "marro"
+    },
+    {
+     "name": "Max",
+     "number": 15,
+     "role": "PIVOT",
+     "personality": "Físic",
+     "stats": {
+      "PAT": 62,
+      "REG": 64,
+      "PAS": 68,
+      "XUT": 70,
+      "BLQ": 62,
+      "ENT": 68,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "agressiu",
+     "comodi": "comodi04",
+     "cabell": "natural"
+    }
+   ]
+  },
+  "onix": {
+   "name": "Reial Ònix",
+   "formation": "QUADRAT_2_2",
+   "estil": "equilibrat",
+   "kit": {
+    "shirt": "#2d6cdf",
+    "shorts": "#f4f1ea",
+    "sock": "#f4f1ea",
+    "keeper": "#15151c"
+   },
+   "players": [
+    {
+     "name": "Marc Ònix",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Mur",
+     "stats": {
+      "PAT": 54,
+      "REG": 52,
+      "PAS": 56,
+      "XUT": 56,
+      "BLQ": 64,
+      "ENT": 62,
+      "BLC": 88,
+      "DES": 84
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "mur",
+     "comodi": "comodi09",
+     "cabell": "natural"
+    },
+    {
+     "name": "Iker",
+     "number": 2,
+     "role": "TANCA",
+     "personality": "Contundent",
+     "stats": {
+      "PAT": 62,
+      "REG": 60,
+      "PAS": 66,
+      "XUT": 64,
+      "BLQ": 72,
+      "ENT": 74,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "mur",
+     "comodi": "comodi05",
+     "cabell": "marro"
+    },
+    {
+     "name": "Sergi",
+     "number": 12,
+     "role": "ALA_ESQUERRE",
+     "personality": "Tècnic",
+     "stats": {
+      "PAT": 72,
+      "REG": 72,
+      "PAS": 66,
+      "XUT": 70,
+      "BLQ": 58,
+      "ENT": 58,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi06",
+     "cabell": "castany_clar"
+    },
+    {
+     "name": "Hugo",
+     "number": 17,
+     "role": "ALA_DRET",
+     "personality": "Ràpid",
+     "stats": {
+      "PAT": 72,
+      "REG": 68,
+      "PAS": 70,
+      "XUT": 66,
+      "BLQ": 60,
+      "ENT": 58,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "fibra",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi07",
+     "cabell": "negre"
+    },
+    {
+     "name": "Rubén",
+     "number": 19,
+     "role": "PIVOT",
+     "personality": "Fred i calculador",
+     "stats": {
+      "PAT": 64,
+      "REG": 66,
+      "PAS": 70,
+      "XUT": 72,
+      "BLQ": 64,
+      "ENT": 70,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "agressiu",
+     "comodi": "comodi02",
+     "cabell": "ros"
+    }
+   ]
+  },
+  "fulgor": {
+   "name": "Fulgor Carioca",
+   "formation": "CONTRAATAC",
+   "estil": "toc",
+   "kit": {
+    "shirt": "#f2c200",
+    "shorts": "#2d6cdf",
+    "sock": "#f4f1ea",
+    "keeper": "#f4f1ea"
+   },
+   "players": [
+    {
+     "name": "Caio",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Gat",
+     "stats": {
+      "PAT": 56,
+      "REG": 54,
+      "PAS": 58,
+      "XUT": 58,
+      "BLQ": 66,
+      "ENT": 64,
+      "BLC": 78,
+      "DES": 74
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "gat",
+     "comodi": "comodi09",
+     "cabell": "castany_clar"
+    },
+    {
+     "name": "Davi",
+     "number": 3,
+     "role": "TANCA",
+     "personality": "Tècnic",
+     "stats": {
+      "PAT": 64,
+      "REG": 62,
+      "PAS": 68,
+      "XUT": 66,
+      "BLQ": 74,
+      "ENT": 76,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "mur",
+     "comodi": "comodi01",
+     "cabell": "castany_clar"
+    },
+    {
+     "name": "Thiago",
+     "number": 7,
+     "role": "ALA_ESQUERRE",
+     "personality": "L’estrella",
+     "stats": {
+      "PAT": 74,
+      "REG": 74,
+      "PAS": 68,
+      "XUT": 72,
+      "BLQ": 60,
+      "ENT": 60,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi06",
+     "cabell": "ros"
+    },
+    {
+     "name": "Luan",
+     "number": 11,
+     "role": "ALA_DRET",
+     "personality": "Ràpid",
+     "stats": {
+      "PAT": 74,
+      "REG": 70,
+      "PAS": 72,
+      "XUT": 68,
+      "BLQ": 62,
+      "ENT": 60,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "fibra",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "ombra",
+     "comodi": "comodi02",
+     "cabell": "negre"
+    },
+    {
+     "name": "Rafinha",
+     "number": 10,
+     "role": "PIVOT",
+     "personality": "Tècnic",
+     "stats": {
+      "PAT": 66,
+      "REG": 68,
+      "PAS": 72,
+      "XUT": 74,
+      "BLQ": 66,
+      "ENT": 72,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [],
+     "arq": "agressiu",
+     "comodi": "comodi07",
+     "cabell": "marro"
+    }
+   ]
   }
  },
  "estils": {

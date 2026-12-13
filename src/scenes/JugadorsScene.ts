@@ -5,7 +5,7 @@ import { W, H, COL, estilText, posaCamera } from '../ui/Estil';
 import { T } from '../i18n/ca';
 import { OPCIONS, nouPartit } from '../core/MatchEngine';
 import { desa, equipDe, nomJugador, dorsalDe, dorsalRepetit, LIMITS, type JugCfg } from '../core/ConfigEquip';
-import { TEAMS } from '../data/equips';
+import { RIVAL } from '../data/equips';
 import cares from '../../data/cares.json';
 import { spriteJugador, TEX } from '../ui/VectorArt';
 import { ajustaSprite } from '../ui/Sprites';
@@ -98,7 +98,7 @@ export class JugadorsScene extends Phaser.Scene {
     hit.clear(); if (this.confirma > 0) this.confirma = Math.max(0, this.confirma - this.game.loop.delta / 1000);
     const q = this.indexs(), g = this.g, por = this.porter(); g.clear();
     boto(g, BTN_ENRERE, 0xffffff);
-    this.txt.titol.setText(`${T.jugTitol} · ${equipDe(OPCIONS, this.eq).name || (this.eq === 0 ? T.nomPerDefecte : TEAMS.olimpic.name)}`.toUpperCase());
+    this.txt.titol.setText(`${T.jugTitol} · ${equipDe(OPCIONS, this.eq).name || (this.eq === 0 ? T.nomPerDefecte : RIVAL.name)}`.toUpperCase());
     CARTES.forEach((r, i) => { boto(g, r, i === this.sel ? 0xffe14a : 0x5a6090, i === this.sel); this.cartesTxt[i].setText(`${dorsalDe(OPCIONS, this.eq, i)}\n${nomJugador(OPCIONS, this.eq, i)}`).setColor(i === this.sel ? COL.groc : COL.blanc); });
     if (!por) { boto(g, FLETXA_E, 0x7fd1ff); boto(g, FLETXA_D, 0x7fd1ff); }
     [FLETXA_E, FLETXA_D].forEach((_r, i) => void i);
