@@ -9,5 +9,121 @@
     "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/model_sheet_v1.png"
    }
   ]
+ },
+ "guardia_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:35:13.369Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Gebre: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Gebre, a 49 year old man roller hockey GOALKEEPER of the La Tempesta team.\nLook: Xavier, the goalkeeper: tall and lanky, long arms, very pale skin. Very short WHITE-BLOND almost white hair, pale ice-blue eyes, a long calm face, an icy unreadable expression. In every view he wears the goalkeeper helmet with the face cage; his pale eyes are visible behind the cage.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta GOALKEEPER kit: BLACK long-sleeve padded jersey with a small WHITE lightning-bolt crest on the left chest; BLACK padded shorts; a BLACK rink hockey goalkeeper helmet with a metal face cage; large rectangular WHITE leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper stick. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: goalkeeper ready stance: crouched, leg pads together, knees bent, the stick blade flat on the floor in front of the pads, the catching glove open at the side.\nFACE: fierce, focused eyes behind the cage.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/guardia_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Guàrdia"
+ },
+ "lateral_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:35:32.943Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Gebre: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Gebre, a 49 year old man roller hockey GOALKEEPER of the La Tempesta team.\nLook: Xavier, the goalkeeper: tall and lanky, long arms, very pale skin. Very short WHITE-BLOND almost white hair, pale ice-blue eyes, a long calm face, an icy unreadable expression. In every view he wears the goalkeeper helmet with the face cage; his pale eyes are visible behind the cage.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta GOALKEEPER kit: BLACK long-sleeve padded jersey with a small WHITE lightning-bolt crest on the left chest; BLACK padded shorts; a BLACK rink hockey goalkeeper helmet with a metal face cage; large rectangular WHITE leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper stick. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: goalkeeper shuffling sideways in a crouch: the leg on the RIGHT side of the picture steps out to the side, the other leg pushes, stick blade on the floor, glove open.\n\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/lateral_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.0511800673533096
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 6,
+  "loop": true,
+  "label": "Desplaçament lateral"
+ },
+ "parada_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:35:44.712Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Gebre: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Gebre, a 49 year old man roller hockey GOALKEEPER of the La Tempesta team.\nLook: Xavier, the goalkeeper: tall and lanky, long arms, very pale skin. Very short WHITE-BLOND almost white hair, pale ice-blue eyes, a long calm face, an icy unreadable expression. In every view he wears the goalkeeper helmet with the face cage; his pale eyes are visible behind the cage.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta GOALKEEPER kit: BLACK long-sleeve padded jersey with a small WHITE lightning-bolt crest on the left chest; BLACK padded shorts; a BLACK rink hockey goalkeeper helmet with a metal face cage; large rectangular WHITE leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper stick. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: goalkeeper about to dive: deep crouch, weight shifting toward the RIGHT side of the picture, glove reaching out, stick on the floor.\nFACE: fierce, focused eyes behind the cage, gritted teeth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/parada_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.068210060023931
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Parada"
+ },
+ "celebrar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:36:01.094Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Gebre: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Gebre, a 49 year old man roller hockey GOALKEEPER of the La Tempesta team.\nLook: Xavier, the goalkeeper: tall and lanky, long arms, very pale skin. Very short WHITE-BLOND almost white hair, pale ice-blue eyes, a long calm face, an icy unreadable expression. In every view he wears the goalkeeper helmet with the face cage; his pale eyes are visible behind the cage.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta GOALKEEPER kit: BLACK long-sleeve padded jersey with a small WHITE lightning-bolt crest on the left chest; BLACK padded shorts; a BLACK rink hockey goalkeeper helmet with a metal face cage; large rectangular WHITE leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper stick. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: CLOSE-UP from the waist up, facing the viewer (front view), raising the goalkeeper stick high above the helmet with one hand, the other glove down.\nFACE: triumphant shout behind the cage.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/celebrar_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Celebrar"
+ },
+ "retrat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:36:18.509Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Gebre: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Gebre, a 49 year old man roller hockey GOALKEEPER of the La Tempesta team.\nLook: Xavier, the goalkeeper: tall and lanky, long arms, very pale skin. Very short WHITE-BLOND almost white hair, pale ice-blue eyes, a long calm face, an icy unreadable expression. In every view he wears the goalkeeper helmet with the face cage; his pale eyes are visible behind the cage.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta GOALKEEPER kit: BLACK long-sleeve padded jersey with a small WHITE lightning-bolt crest on the left chest; BLACK padded shorts; a BLACK rink hockey goalkeeper helmet with a metal face cage; large rectangular WHITE leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper stick. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: PORTRAIT: square head-and-shoulders close-up facing the viewer, wearing the goalkeeper helmet with the face cage, the helmet big and centered (top of the helmet just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the jersey cut by the bottom edge; no stick, no gloves.\nFACE: AGGRESSIVE and intimidating: a fierce glare through the cage straight at the viewer, eyebrows sharply lowered, eyes wide open, jaw set; NOT straining, NOT squinting.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/retrat_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "cara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:36:35.412Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Gebre: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Gebre, a 49 year old man roller hockey GOALKEEPER of the La Tempesta team.\nLook: Xavier, the goalkeeper: tall and lanky, long arms, very pale skin. Very short WHITE-BLOND almost white hair, pale ice-blue eyes, a long calm face, an icy unreadable expression. In every view he wears the goalkeeper helmet with the face cage; his pale eyes are visible behind the cage.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta GOALKEEPER kit: BLACK long-sleeve padded jersey with a small WHITE lightning-bolt crest on the left chest; BLACK padded shorts; a BLACK rink hockey goalkeeper helmet with a metal face cage; large rectangular WHITE leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper stick. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: goalkeeper crouched in the ready stance facing the viewer: knees bent, the big leg pads together on the floor, the stick in the blocker hand with the blade flat on the floor in front of the pads, the catching glove open at the side.\nFACE: focused, alert face behind the cage.\nVIEW: front view, the character facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/gebre/cara_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.068210060023931
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (107%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Porter de cara"
  }
 }

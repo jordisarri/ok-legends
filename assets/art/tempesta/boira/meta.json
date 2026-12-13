@@ -9,5 +9,256 @@
     "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/model_sheet_v1.png"
    }
   ]
+ },
+ "repos_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:30:39.530Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: standing relaxed and upright on the skates, both hands on the stick, the stick blade resting on the floor in front of the skates.\n\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/repos_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Repòs"
+ },
+ "patinar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:30:57.602Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: skating forward at full speed, body leaning forward, knees bent; the leg on the RIGHT side of the picture is IN FRONT, stepping forward with the skate ahead of the body, and the leg on the LEFT side of the picture is BEHIND, stretched back and pushing; both hands on the stick, the stick held low and the BLADE LYING FLAT ON THE FLOOR in front of the skates, touching the floor at the same height as the skate wheels.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/patinar_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3061520425952429
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "passar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:31:16.524Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: preparing a pass: short backswing, the stick drawn back low beside the body toward the LEFT side of the picture, shoulders turned, knees bent, both hands on the stick.\nFACE: intense, concentrated face: narrowed eyes, tight mouth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/passar_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.2871018412523068
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 6,
+  "loop": false,
+  "label": "Passar"
+ },
+ "xutar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:31:26.147Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: loading a powerful shot: the stick raised high behind the shoulder on the LEFT side of the picture, body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, gritted teeth, mouth open shouting.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/xutar_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.2251086918283962
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "defensar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:31:41.557Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: low defensive stance, knees deeply bent, body low, the stick held in one hand stretched far forward with the blade flat on the floor toward the RIGHT side of the picture, the other arm out for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes, gritted teeth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/defensar_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.4081522085323985
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Defensar / entrar"
+ },
+ "caure_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:32:17.411Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: fallen on the floor: lying on his side with one elbow on the floor, legs bent, skates on the floor, the stick lying on the floor next to him, grimacing.\nFACE: grimacing in pain.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/caure_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.5587933317446838
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Caure"
+ },
+ "celebrar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:32:34.055Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: CLOSE-UP from the waist up, facing the viewer (front view), raising a clenched fist next to his face in triumph, the other arm down; the stick is not visible.\nFACE: triumphant fierce grin.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/celebrar_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 5,
+  "loop": true,
+  "label": "Celebrar"
+ },
+ "retrat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:32:51.892Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the jersey cut by the bottom edge; no stick, no hands.\nFACE: AGGRESSIVE and intimidating: a fierce glare straight at the viewer, eyebrows sharply lowered, eyes wide open and focused, jaw set, a defiant confident half-smirk; NOT straining, NOT squinting, NOT grimacing.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/retrat_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "esquena_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:33:27.029Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: skating AWAY from the viewer at speed, seen from BEHIND: the back of the jersey with the big number clearly visible, the body leaning forward, knees bent, the leg on the LEFT side of the picture pushing back, both hands on the stick in front of the body with the blade on the floor (the stick partly hidden by the body).\n\nVIEW: back view, the character seen from directly behind, facing AWAY from the viewer, the face not visible. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/esquena_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3061520425952429
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (131%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Patinar d'esquena"
+ },
+ "patinarcara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:33:46.443Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: skating straight TOWARD the viewer at full speed, body leaning forward, knees bent, the leg on the LEFT side of the picture forward with the skate ahead, the leg on the RIGHT side of the picture pushing back and out to the side; both hands on the stick held low in front of the skates with the BLADE LYING FLAT ON THE FLOOR.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: front view, the character skating straight toward the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/patinarcara_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3061520425952429
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (131%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "xutarcara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:34:07.288Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: loading a powerful shot TOWARD the viewer: the stick raised high behind the shoulder on the RIGHT side of the picture, the body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, mouth open shouting.\nVIEW: front view, the character facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/xutarcara_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3050775094321494
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar de cara"
+ },
+ "regat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:34:29.771Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: dribbling past an opponent with a quick feint: the upper body leaning sharply toward the LEFT side of the picture while the skates cut toward the RIGHT side of the picture, one knee deeply bent, both hands on the stick, the blade flat on the floor dragging sideways in front of the skates.\nFACE: fierce, focused face: narrowed eyes, frowning brows, a confident half-smile.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/regat_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.4328550000123461
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Regat"
+ },
+ "entrada_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:34:48.424Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Boira: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS around 45-50 years old, former champions still in great shape, classic Tsubasa adult proportions: 7 to 7.5 heads tall, square jaws, a few wrinkles, mature faces (never teenagers). Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Boira, a 47 year old WOMAN roller hockey player of the La Tempesta team.\nLook: Laia, a WOMAN: slim and agile, elegant. Long DARK BROWN hair tied in a low ponytail, a few loose strands, sharp calm green eyes, high cheekbones, a faint knowing smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: La Tempesta roller hockey kit: plain BLACK short-sleeve jersey with a small WHITE lightning-bolt crest on the left chest; BLACK shorts; black knee pads; BLACK socks; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. NO numbers anywhere, no other logos, no text.\nNo number anywhere on the kit.\n\nPOSE: a sliding tackle: the body very low, sliding on the floor on one hip and one knee toward the RIGHT side of the picture, the other leg stretched forward, the stick held in one hand stretched far forward with the blade flat on the floor, the other hand touching the floor for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 84% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/boira/entrada_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3178737767159712
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Entrada lliscant"
  }
 }
