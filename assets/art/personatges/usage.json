@@ -124,5 +124,32 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 26491
+ },
+ {
+  "ts": "2026-12-13T22:29:29.458Z",
+  "character": "portada3",
+  "kind": "sheet",
+  "target": "illus",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19054
+ },
+ {
+  "ts": "2026-12-13T22:30:24.241Z",
+  "character": "portada4",
+  "kind": "sheet",
+  "target": "illus",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 26074
+ },
+ {
+  "ts": "2026-12-13T22:31:05.274Z",
+  "character": "portada5",
+  "kind": "sheet",
+  "target": "illus",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 24217
  }
 ]
