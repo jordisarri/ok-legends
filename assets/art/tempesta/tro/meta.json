@@ -642,5 +642,63 @@
   "fps": 8,
   "loop": false,
   "label": "Xutar de cara"
+ },
+ "patinar_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T23:11:37.224Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the RIGHT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the LEFT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/tro/patinar_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 884,
+     "matches": 895,
+     "scale": 0.9998112827384854,
+     "rotationDeg": -0.016287238870592732,
+     "shiftX": -0.18808832584369684,
+     "shiftY": -0.02231646454460132,
+     "changedRatio": 0.0037768304539675416,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_E": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T23:12:14.636Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the LEFT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the RIGHT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/tempesta/tro/patinar_E_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 878,
+     "matches": 851,
+     "scale": 0.9998129460835193,
+     "rotationDeg": -0.03388575049433299,
+     "shiftX": -0.24602368170480066,
+     "shiftY": 0.09814817966069164,
+     "changedRatio": 0.006928060517544845,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
  }
 }

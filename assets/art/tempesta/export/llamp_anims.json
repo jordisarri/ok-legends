@@ -1,0 +1,199 @@
+{
+ "anims": [
+  {
+   "key": "llamp_repos",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_patinar",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_patinar_A"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_patinar_D"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_patinar_B"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_patinar_C"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_patinar_E"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "llamp_passar",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_passar_A"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_xutar",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_xutar_A"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_xutar_B"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_defensar",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_caure",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_celebrar",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_celebrar_A"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  },
+  {
+   "key": "llamp_retrat",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_esquena",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_patinarcara",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_patinarcara_A"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_patinarcara_B"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_patinarcara_C"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "llamp_xutarcara",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_xutarcara_A"
+    },
+    {
+     "key": "llamp",
+     "frame": "llamp_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_regat",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "llamp_entrada",
+   "frames": [
+    {
+     "key": "llamp",
+     "frame": "llamp_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  }
+ ]
+}

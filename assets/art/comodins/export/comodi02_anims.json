@@ -20,11 +20,19 @@
     },
     {
      "key": "comodi02",
+     "frame": "comodi02_patinar_D"
+    },
+    {
+     "key": "comodi02",
      "frame": "comodi02_patinar_B"
     },
     {
      "key": "comodi02",
      "frame": "comodi02_patinar_C"
+    },
+    {
+     "key": "comodi02",
+     "frame": "comodi02_patinar_E"
     },
     {
      "key": "comodi02",

@@ -1,0 +1,372 @@
+{
+ "frames": {
+  "gebre_cara_A": {
+   "frame": {
+    "x": 452,
+    "y": 436,
+    "w": 348,
+    "h": 378
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 50,
+    "y": 56,
+    "w": 348,
+    "h": 378
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 275.9,
+     "y": 423.9
+    }
+   }
+  },
+  "gebre_celebrar_A": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 312,
+    "h": 432
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 28,
+    "y": 16,
+    "w": 312,
+    "h": 432
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "gebre_guardia_A": {
+   "frame": {
+    "x": 802,
+    "y": 436,
+    "w": 292,
+    "h": 376
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 58,
+    "w": 292,
+    "h": 376
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 278,
+     "y": 426
+    }
+   }
+  },
+  "gebre_lateral_A": {
+   "frame": {
+    "x": 1466,
+    "y": 436,
+    "w": 328,
+    "h": 362
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 60,
+    "y": 72,
+    "w": 328,
+    "h": 362
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 294.5,
+     "y": 423.7
+    }
+   }
+  },
+  "gebre_lateral_B": {
+   "frame": {
+    "x": 2,
+    "y": 865,
+    "w": 314,
+    "h": 362
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 72,
+    "w": 314,
+    "h": 362
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 293.3,
+     "y": 424.1
+    }
+   }
+  },
+  "gebre_parada_A": {
+   "frame": {
+    "x": 1096,
+    "y": 436,
+    "w": 368,
+    "h": 369
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 40,
+    "y": 65,
+    "w": 368,
+    "h": 369
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 398.9,
+     "y": 396.9
+    }
+   }
+  },
+  "gebre_parada_B": {
+   "frame": {
+    "x": 318,
+    "y": 865,
+    "w": 415,
+    "h": 313
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 19,
+    "y": 65,
+    "w": 415,
+    "h": 313
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 426,
+     "y": 363
+    }
+   }
+  },
+  "gebre_retrat_A": {
+   "frame": {
+    "x": 316,
+    "y": 2,
+    "w": 448,
+    "h": 427
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 21,
+    "w": 448,
+    "h": 427
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "gebre_retrat_B": {
+   "frame": {
+    "x": 766,
+    "y": 2,
+    "w": 448,
+    "h": 427
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 21,
+    "w": 448,
+    "h": 427
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "gebre_retrat_C": {
+   "frame": {
+    "x": 1216,
+    "y": 2,
+    "w": 448,
+    "h": 427
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 21,
+    "w": 448,
+    "h": 427
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "gebre_retrat_D": {
+   "frame": {
+    "x": 2,
+    "y": 436,
+    "w": 448,
+    "h": 427
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 21,
+    "w": 448,
+    "h": 427
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  }
+ },
+ "meta": {
+  "app": "spritesheet-studio",
+  "version": "1",
+  "image": "gebre.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 2048
+  },
+  "scale": "0.7",
+  "character": {
+   "id": "gebre",
+   "name": "Gebre",
+   "number": "",
+   "role": "goalie"
+  },
+  "animations": {
+   "gebre_guardia": {
+    "frames": [
+     "gebre_guardia_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "gebre_lateral": {
+    "frames": [
+     "gebre_lateral_A",
+     "gebre_lateral_B"
+    ],
+    "fps": 6,
+    "loop": true
+   },
+   "gebre_parada": {
+    "frames": [
+     "gebre_parada_A",
+     "gebre_parada_B"
+    ],
+    "fps": 8,
+    "loop": false
+   },
+   "gebre_celebrar": {
+    "frames": [
+     "gebre_celebrar_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "gebre_retrat": {
+    "frames": [
+     "gebre_retrat_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "gebre_cara": {
+    "frames": [
+     "gebre_cara_A"
+    ],
+    "fps": 1,
+    "loop": false
+   }
+  }
+ }
+}

@@ -738,5 +738,67 @@
   "fps": 8,
   "loop": false,
   "label": "Xutar de cara"
+ },
+ "patinar_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T23:06:50.382Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the RIGHT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the LEFT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi07/patinar_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 745,
+     "matches": 726,
+     "scale": 0.9989682570845706,
+     "rotationDeg": 0.04765490105426814,
+     "shiftX": 0.4251475645465329,
+     "shiftY": -0.19084835360252858,
+     "changedRatio": 0.029720598977355735,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_E": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T23:07:22.153Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the LEFT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the RIGHT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi07/patinar_E_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 920,
+     "matches": 829,
+     "scale": 0.9998468544422812,
+     "rotationDeg": 0.017193215577496677,
+     "shiftX": -0.035272238383874034,
+     "shiftY": -0.2500634941306076,
+     "changedRatio": 0.01368800474517498,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
  }
 }

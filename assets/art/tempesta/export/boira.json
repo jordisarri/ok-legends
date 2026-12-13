@@ -1,0 +1,907 @@
+{
+ "frames": {
+  "boira_caure_A": {
+   "frame": {
+    "x": 1445,
+    "y": 1166,
+    "w": 270,
+    "h": 187
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 89,
+    "y": 247,
+    "w": 270,
+    "h": 187
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 290.4,
+     "y": 418.6
+    }
+   }
+  },
+  "boira_celebrar_A": {
+   "frame": {
+    "x": 268,
+    "y": 445,
+    "w": 288,
+    "h": 406
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 74,
+    "y": 42,
+    "w": 288,
+    "h": 406
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "boira_celebrar_B": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 293,
+    "h": 441
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 70,
+    "y": 7,
+    "w": 293,
+    "h": 441
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "boira_defensar_A": {
+   "frame": {
+    "x": 577,
+    "y": 1166,
+    "w": 284,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 82,
+    "y": 162,
+    "w": 284,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 358.2,
+     "y": 419.5
+    }
+   }
+  },
+  "boira_entrada_A": {
+   "frame": {
+    "x": 1130,
+    "y": 1166,
+    "w": 313,
+    "h": 192
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 68,
+    "y": 242,
+    "w": 313,
+    "h": 192
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 373,
+     "y": 404.2
+    }
+   }
+  },
+  "boira_esquena_A": {
+   "frame": {
+    "x": 620,
+    "y": 862,
+    "w": 219,
+    "h": 289
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 115,
+    "y": 145,
+    "w": 219,
+    "h": 289
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 213.6,
+     "y": 384.6
+    }
+   }
+  },
+  "boira_passar_A": {
+   "frame": {
+    "x": 1455,
+    "y": 445,
+    "w": 234,
+    "h": 309
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 107,
+    "y": 125,
+    "w": 234,
+    "h": 309
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 115.7,
+     "y": 344.1
+    }
+   }
+  },
+  "boira_passar_B": {
+   "frame": {
+    "x": 1691,
+    "y": 445,
+    "w": 218,
+    "h": 309
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 179,
+    "y": 125,
+    "w": 218,
+    "h": 309
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 388.1,
+     "y": 386.8
+    }
+   }
+  },
+  "boira_patinar_A": {
+   "frame": {
+    "x": 1299,
+    "y": 862,
+    "w": 293,
+    "h": 288
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 78,
+    "y": 146,
+    "w": 293,
+    "h": 288
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 361.9,
+     "y": 422.1
+    }
+   }
+  },
+  "boira_patinar_B": {
+   "frame": {
+    "x": 246,
+    "y": 862,
+    "w": 207,
+    "h": 290
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 164,
+    "y": 146,
+    "w": 207,
+    "h": 290
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 362.4,
+     "y": 422.2
+    }
+   }
+  },
+  "boira_patinar_C": {
+   "frame": {
+    "x": 1594,
+    "y": 862,
+    "w": 293,
+    "h": 288
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 78,
+    "y": 146,
+    "w": 293,
+    "h": 288
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 362.3,
+     "y": 422.1
+    }
+   }
+  },
+  "boira_patinar_D": {
+   "frame": {
+    "x": 2,
+    "y": 1166,
+    "w": 279,
+    "h": 288
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 92,
+    "y": 146,
+    "w": 279,
+    "h": 288
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 362.3,
+     "y": 422.2
+    }
+   }
+  },
+  "boira_patinar_E": {
+   "frame": {
+    "x": 283,
+    "y": 1166,
+    "w": 292,
+    "h": 288
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 79,
+    "y": 146,
+    "w": 292,
+    "h": 288
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 362.3,
+     "y": 422.2
+    }
+   }
+  },
+  "boira_patinarcara_A": {
+   "frame": {
+    "x": 841,
+    "y": 862,
+    "w": 197,
+    "h": 289
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 126,
+    "y": 145,
+    "w": 197,
+    "h": 289
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 280.3,
+     "y": 425
+    }
+   }
+  },
+  "boira_patinarcara_B": {
+   "frame": {
+    "x": 455,
+    "y": 862,
+    "w": 163,
+    "h": 290
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 126,
+    "y": 145,
+    "w": 163,
+    "h": 290
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 280.5,
+     "y": 425
+    }
+   }
+  },
+  "boira_patinarcara_C": {
+   "frame": {
+    "x": 1040,
+    "y": 862,
+    "w": 257,
+    "h": 289
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 66,
+    "y": 145,
+    "w": 257,
+    "h": 289
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 280.4,
+     "y": 425
+    }
+   }
+  },
+  "boira_regat_A": {
+   "frame": {
+    "x": 863,
+    "y": 1166,
+    "w": 265,
+    "h": 270
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 92,
+    "y": 164,
+    "w": 265,
+    "h": 270
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 347.1,
+     "y": 420.7
+    }
+   }
+  },
+  "boira_repos_A": {
+   "frame": {
+    "x": 558,
+    "y": 445,
+    "w": 158,
+    "h": 352
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 145,
+    "y": 82,
+    "w": 158,
+    "h": 352
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 294.5,
+     "y": 425.6
+    }
+   }
+  },
+  "boira_retrat_A": {
+   "frame": {
+    "x": 297,
+    "y": 2,
+    "w": 406,
+    "h": 418
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 21,
+    "y": 30,
+    "w": 406,
+    "h": 418
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "boira_retrat_B": {
+   "frame": {
+    "x": 705,
+    "y": 2,
+    "w": 406,
+    "h": 418
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 21,
+    "y": 30,
+    "w": 406,
+    "h": 418
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "boira_retrat_C": {
+   "frame": {
+    "x": 1113,
+    "y": 2,
+    "w": 406,
+    "h": 418
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 21,
+    "y": 30,
+    "w": 406,
+    "h": 418
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "boira_retrat_D": {
+   "frame": {
+    "x": 1521,
+    "y": 2,
+    "w": 406,
+    "h": 418
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 21,
+    "y": 30,
+    "w": 406,
+    "h": 418
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "boira_xutar_A": {
+   "frame": {
+    "x": 718,
+    "y": 445,
+    "w": 248,
+    "h": 345
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 100,
+    "y": 89,
+    "w": 248,
+    "h": 345
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 117.8,
+     "y": 96.3
+    }
+   }
+  },
+  "boira_xutar_B": {
+   "frame": {
+    "x": 1226,
+    "y": 445,
+    "w": 227,
+    "h": 311
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 121,
+    "y": 123,
+    "w": 227,
+    "h": 311
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 293.5,
+     "y": 426.6
+    }
+   }
+  },
+  "boira_xutar_C": {
+   "frame": {
+    "x": 2,
+    "y": 445,
+    "w": 264,
+    "h": 415
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 121,
+    "y": 19,
+    "w": 264,
+    "h": 415
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 362.9,
+     "y": 25.9
+    }
+   }
+  },
+  "boira_xutarcara_A": {
+   "frame": {
+    "x": 968,
+    "y": 445,
+    "w": 256,
+    "h": 322
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 96,
+    "y": 112,
+    "w": 256,
+    "h": 322
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 332.9,
+     "y": 119.6
+    }
+   }
+  },
+  "boira_xutarcara_B": {
+   "frame": {
+    "x": 2,
+    "y": 862,
+    "w": 242,
+    "h": 302
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 96,
+    "y": 136,
+    "w": 242,
+    "h": 302
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 181.1,
+     "y": 429.5
+    }
+   }
+  }
+ },
+ "meta": {
+  "app": "spritesheet-studio",
+  "version": "1",
+  "image": "boira.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 2048
+  },
+  "scale": "0.7",
+  "character": {
+   "id": "boira",
+   "name": "Boira",
+   "number": "",
+   "role": "field"
+  },
+  "animations": {
+   "boira_repos": {
+    "frames": [
+     "boira_repos_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "boira_patinar": {
+    "frames": [
+     "boira_patinar_A",
+     "boira_patinar_D",
+     "boira_patinar_B",
+     "boira_patinar_C",
+     "boira_patinar_E",
+     "boira_patinar_B"
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "boira_passar": {
+    "frames": [
+     "boira_passar_A",
+     "boira_passar_B"
+    ],
+    "fps": 6,
+    "loop": false
+   },
+   "boira_xutar": {
+    "frames": [
+     "boira_xutar_A",
+     "boira_xutar_B",
+     "boira_xutar_C"
+    ],
+    "fps": 8,
+    "loop": false
+   },
+   "boira_defensar": {
+    "frames": [
+     "boira_defensar_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "boira_caure": {
+    "frames": [
+     "boira_caure_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "boira_celebrar": {
+    "frames": [
+     "boira_celebrar_A",
+     "boira_celebrar_B"
+    ],
+    "fps": 5,
+    "loop": true
+   },
+   "boira_retrat": {
+    "frames": [
+     "boira_retrat_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "boira_esquena": {
+    "frames": [
+     "boira_esquena_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "boira_patinarcara": {
+    "frames": [
+     "boira_patinarcara_A",
+     "boira_patinarcara_B",
+     "boira_patinarcara_C",
+     "boira_patinarcara_B"
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "boira_xutarcara": {
+    "frames": [
+     "boira_xutarcara_A",
+     "boira_xutarcara_B"
+    ],
+    "fps": 8,
+    "loop": false
+   },
+   "boira_regat": {
+    "frames": [
+     "boira_regat_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "boira_entrada": {
+    "frames": [
+     "boira_entrada_A"
+    ],
+    "fps": 1,
+    "loop": false
+   }
+  }
+ }
+}

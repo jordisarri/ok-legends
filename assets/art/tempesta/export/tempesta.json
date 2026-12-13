@@ -1,0 +1,56 @@
+{
+ "team": "tempesta",
+ "frameSize": 448,
+ "characters": {
+  "ciclo": {
+   "atlas": "ciclo.json",
+   "image": "ciclo.png",
+   "anims": "ciclo_anims.json",
+   "frames": 27,
+   "size": {
+    "w": 2048,
+    "h": 2048
+   }
+  },
+  "llamp": {
+   "atlas": "llamp.json",
+   "image": "llamp.png",
+   "anims": "llamp_anims.json",
+   "frames": 27,
+   "size": {
+    "w": 2048,
+    "h": 2048
+   }
+  },
+  "tro": {
+   "atlas": "tro.json",
+   "image": "tro.png",
+   "anims": "tro_anims.json",
+   "frames": 27,
+   "size": {
+    "w": 2048,
+    "h": 2048
+   }
+  },
+  "boira": {
+   "atlas": "boira.json",
+   "image": "boira.png",
+   "anims": "boira_anims.json",
+   "frames": 27,
+   "size": {
+    "w": 2048,
+    "h": 2048
+   }
+  },
+  "gebre": {
+   "atlas": "gebre.json",
+   "image": "gebre.png",
+   "anims": "gebre_anims.json",
+   "frames": 11,
+   "size": {
+    "w": 2048,
+    "h": 2048
+   }
+  }
+ }
+}

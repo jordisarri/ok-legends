@@ -1,0 +1,199 @@
+{
+ "anims": [
+  {
+   "key": "ciclo_repos",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_patinar",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinar_A"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinar_D"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinar_B"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinar_C"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinar_E"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "ciclo_passar",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_passar_A"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_xutar",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_xutar_A"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_xutar_B"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_defensar",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_caure",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_celebrar",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_celebrar_A"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  },
+  {
+   "key": "ciclo_retrat",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_esquena",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_patinarcara",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinarcara_A"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinarcara_B"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinarcara_C"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "ciclo_xutarcara",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_xutarcara_A"
+    },
+    {
+     "key": "ciclo",
+     "frame": "ciclo_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_regat",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "ciclo_entrada",
+   "frames": [
+    {
+     "key": "ciclo",
+     "frame": "ciclo_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  }
+ ]
+}

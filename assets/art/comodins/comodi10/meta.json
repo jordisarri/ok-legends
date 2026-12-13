@@ -757,5 +757,63 @@
   "fps": 8,
   "loop": false,
   "label": "Xutar de cara"
+ },
+ "patinar_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T23:08:41.173Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the RIGHT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the LEFT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg IMPORTANT: he is MASKED. Keep the black helmet with the clear visor and the black balaclava EXACTLY as they are: the face stays pure black, NO skin, NO mouth, NO teeth, NO nose, NO wrinkles visible through the visor. Show the emotion ONLY with the shape of the two blank WHITE eyes (wider, narrower, tilted or squeezed) and with the body; the eyes stay pure white with NO pupils. Ignore any mention of the mouth, eyebrows, sweat or hair. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/patinar_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 864,
+     "matches": 828,
+     "scale": 0.9993264932376587,
+     "rotationDeg": 0.054002908330005435,
+     "shiftX": 0.3083428048063346,
+     "shiftY": -0.3567895310743313,
+     "changedRatio": 0.013408809481691137,
+     "footY": 615,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_E": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T23:09:09.078Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the LEFT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the RIGHT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg IMPORTANT: he is MASKED. Keep the black helmet with the clear visor and the black balaclava EXACTLY as they are: the face stays pure black, NO skin, NO mouth, NO teeth, NO nose, NO wrinkles visible through the visor. Show the emotion ONLY with the shape of the two blank WHITE eyes (wider, narrower, tilted or squeezed) and with the body; the eyes stay pure white with NO pupils. Ignore any mention of the mouth, eyebrows, sweat or hair. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/patinar_E_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 935,
+     "matches": 846,
+     "scale": 0.9996876488765964,
+     "rotationDeg": -0.02582414842038919,
+     "shiftX": -0.20799509914247963,
+     "shiftY": 0.050208784842122337,
+     "changedRatio": 0.009839314787286757,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
  }
 }

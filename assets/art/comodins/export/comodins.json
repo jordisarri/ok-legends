@@ -6,7 +6,7 @@
    "atlas": "comodi01.json",
    "image": "comodi01.png",
    "anims": "comodi01_anims.json",
-   "frames": 25,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -16,7 +16,7 @@
    "atlas": "comodi02.json",
    "image": "comodi02.png",
    "anims": "comodi02_anims.json",
-   "frames": 25,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -26,7 +26,7 @@
    "atlas": "comodi03.json",
    "image": "comodi03.png",
    "anims": "comodi03_anims.json",
-   "frames": 24,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -36,7 +36,7 @@
    "atlas": "comodi04.json",
    "image": "comodi04.png",
    "anims": "comodi04_anims.json",
-   "frames": 21,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -46,7 +46,7 @@
    "atlas": "comodi05.json",
    "image": "comodi05.png",
    "anims": "comodi05_anims.json",
-   "frames": 21,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -56,17 +56,17 @@
    "atlas": "comodi06.json",
    "image": "comodi06.png",
    "anims": "comodi06_anims.json",
-   "frames": 21,
+   "frames": 27,
    "size": {
     "w": 2048,
-    "h": 1024
+    "h": 2048
    }
   },
   "comodi07": {
    "atlas": "comodi07.json",
    "image": "comodi07.png",
    "anims": "comodi07_anims.json",
-   "frames": 21,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -76,7 +76,7 @@
    "atlas": "comodi08.json",
    "image": "comodi08.png",
    "anims": "comodi08_anims.json",
-   "frames": 21,
+   "frames": 27,
    "size": {
     "w": 2048,
     "h": 2048
@@ -86,10 +86,30 @@
    "atlas": "comodi09.json",
    "image": "comodi09.png",
    "anims": "comodi09_anims.json",
-   "frames": 10,
+   "frames": 11,
    "size": {
     "w": 2048,
-    "h": 1024
+    "h": 2048
+   }
+  },
+  "comodi10": {
+   "atlas": "comodi10.json",
+   "image": "comodi10.png",
+   "anims": "comodi10_anims.json",
+   "frames": 27,
+   "size": {
+    "w": 2048,
+    "h": 2048
+   }
+  },
+  "comodi11": {
+   "atlas": "comodi11.json",
+   "image": "comodi11.png",
+   "anims": "comodi11_anims.json",
+   "frames": 11,
+   "size": {
+    "w": 2048,
+    "h": 2048
    }
   }
  }

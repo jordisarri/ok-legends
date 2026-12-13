@@ -1,0 +1,78 @@
+{
+ "anims": [
+  {
+   "key": "gebre_guardia",
+   "frames": [
+    {
+     "key": "gebre",
+     "frame": "gebre_guardia_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "gebre_lateral",
+   "frames": [
+    {
+     "key": "gebre",
+     "frame": "gebre_lateral_A"
+    },
+    {
+     "key": "gebre",
+     "frame": "gebre_lateral_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": -1
+  },
+  {
+   "key": "gebre_parada",
+   "frames": [
+    {
+     "key": "gebre",
+     "frame": "gebre_parada_A"
+    },
+    {
+     "key": "gebre",
+     "frame": "gebre_parada_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "gebre_celebrar",
+   "frames": [
+    {
+     "key": "gebre",
+     "frame": "gebre_celebrar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "gebre_retrat",
+   "frames": [
+    {
+     "key": "gebre",
+     "frame": "gebre_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "gebre_cara",
+   "frames": [
+    {
+     "key": "gebre",
+     "frame": "gebre_cara_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  }
+ ]
+}

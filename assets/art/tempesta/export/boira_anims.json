@@ -1,0 +1,199 @@
+{
+ "anims": [
+  {
+   "key": "boira_repos",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "boira_patinar",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_patinar_A"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_patinar_D"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_patinar_B"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_patinar_C"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_patinar_E"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "boira_passar",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_passar_A"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "boira_xutar",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_xutar_A"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_xutar_B"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "boira_defensar",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "boira_caure",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "boira_celebrar",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_celebrar_A"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  },
+  {
+   "key": "boira_retrat",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "boira_esquena",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "boira_patinarcara",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_patinarcara_A"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_patinarcara_B"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_patinarcara_C"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "boira_xutarcara",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_xutarcara_A"
+    },
+    {
+     "key": "boira",
+     "frame": "boira_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "boira_regat",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "boira_entrada",
+   "frames": [
+    {
+     "key": "boira",
+     "frame": "boira_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  }
+ ]
+}
