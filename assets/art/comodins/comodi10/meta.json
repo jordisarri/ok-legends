@@ -269,5 +269,493 @@
   "fps": 1,
   "loop": false,
   "label": "Entrada lliscant"
+ },
+ "patinar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:05:01.860Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/patinar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 798,
+     "matches": 747,
+     "scale": 0.9997008000710427,
+     "rotationDeg": 0.03043774484820944,
+     "shiftX": 0.07641758758006031,
+     "shiftY": -0.2690305809932317,
+     "changedRatio": 0.031033507705358405,
+     "footY": 620,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:05:47.646Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/patinar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 1024,
+     "matches": 884,
+     "scale": 0.9999118686237503,
+     "rotationDeg": -0.040812712223996836,
+     "shiftX": -0.3544332265963588,
+     "shiftY": 0.09202276699044443,
+     "changedRatio": 0,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "passar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:06:06.166Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the pass: the stick swept forward low along the floor, the blade now in front of the skates pointing toward the RIGHT side of the picture, shoulders turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/passar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 730,
+     "matches": 700,
+     "scale": 0.9996938711210114,
+     "rotationDeg": 0.009040430965855533,
+     "shiftX": 0.013310876033727034,
+     "shiftY": -0.112018381791901,
+     "changedRatio": 0.18221200601184687,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 18.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 18.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 6,
+  "loop": false,
+  "label": "Passar"
+ },
+ "xutar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:06:31.306Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard, the blade striking the floor just in front of the skates, body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/xutar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 858,
+     "matches": 758,
+     "scale": 0.9996303567479862,
+     "rotationDeg": 0.0156368009759781,
+     "shiftX": 0.14737233635458583,
+     "shiftY": -0.07643415739852977,
+     "changedRatio": 0.1989196413654842,
+     "footY": 615,
+     "baseFootY": 615,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 19.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 19.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "xutar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:06:42.520Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the follow-through: the stick swung high in front of the body toward the upper RIGHT side of the picture, body fully turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/xutar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 859,
+     "matches": 826,
+     "scale": 1.0000219975869518,
+     "rotationDeg": 0.02900298270041166,
+     "shiftX": 0.0763926420116132,
+     "shiftY": -0.4850609137297667,
+     "changedRatio": 0.09674268095368929,
+     "footY": 615,
+     "baseFootY": 615,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 9.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 9.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "celebrar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:07:10.512Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head and the arms to the fist punched up high above the head, mouth wide open shouting in triumph, fierce eyes. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/celebrar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 105,
+     "matches": 155,
+     "scale": 1.0000638480356734,
+     "rotationDeg": -0.07129824762871992,
+     "shiftX": -0.5651925210586541,
+     "shiftY": 0.0684283352374741,
+     "changedRatio": 0.3276349441378382,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 32.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 32.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T22:10:55.726Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head and the arms to the fist punched up high above the head, mouth wide open shouting in triumph, fierce eyes IMPORTANT: he is MASKED. Keep the black helmet with the clear visor and the black balaclava EXACTLY as they are: the face stays pure black, NO skin, NO mouth, NO teeth, NO nose, NO wrinkles visible through the visor. Show the emotion ONLY with the shape of the two blank WHITE eyes (wider, narrower, tilted or squeezed) and with the body; the eyes stay pure white with NO pupils. Ignore any mention of the mouth, eyebrows, sweat or hair. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/celebrar_B_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 652,
+     "matches": 745,
+     "scale": 0.99995939151485,
+     "rotationDeg": -0.029455462418774274,
+     "shiftX": -0.28164805654170816,
+     "shiftY": -0.0023803185986811786,
+     "changedRatio": 0.27586962476033966,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 27.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 27.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 5,
+  "loop": true,
+  "label": "Celebrar"
+ },
+ "retrat_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:07:22.127Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/retrat_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 667,
+     "matches": 539,
+     "scale": 0.9998064658525821,
+     "rotationDeg": 0.0032009477693479903,
+     "shiftX": -0.06826562041422092,
+     "shiftY": -0.09581358733791279,
+     "changedRatio": 0.07648626935436752,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 7.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 7.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T22:11:04.776Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp Same hair, same face shape, same head position and size. IMPORTANT: he is MASKED. Keep the black helmet with the clear visor and the black balaclava EXACTLY as they are: the face stays pure black, NO skin, NO mouth, NO teeth, NO nose, NO wrinkles visible through the visor. Show the emotion ONLY with the shape of the two blank WHITE eyes (wider, narrower, tilted or squeezed) and with the body; the eyes stay pure white with NO pupils. Ignore any mention of the mouth, eyebrows, sweat or hair. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/retrat_B_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 881,
+     "matches": 781,
+     "scale": 1.000042367669028,
+     "rotationDeg": -0.008410318105790434,
+     "shiftX": -0.2006519532034366,
+     "shiftY": -0.09363096060693372,
+     "changedRatio": 0.03478871677326334,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.5% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:07:38.194Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/retrat_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 746,
+     "matches": 567,
+     "scale": 1.0000576647901331,
+     "rotationDeg": -0.0036183276303099277,
+     "shiftX": -0.194329251461014,
+     "shiftY": -0.13295153787682829,
+     "changedRatio": 0.039057792385647765,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T22:11:23.488Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout Same hair, same face shape, same head position and size. IMPORTANT: he is MASKED. Keep the black helmet with the clear visor and the black balaclava EXACTLY as they are: the face stays pure black, NO skin, NO mouth, NO teeth, NO nose, NO wrinkles visible through the visor. Show the emotion ONLY with the shape of the two blank WHITE eyes (wider, narrower, tilted or squeezed) and with the body; the eyes stay pure white with NO pupils. Ignore any mention of the mouth, eyebrows, sweat or hair. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/retrat_C_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 880,
+     "matches": 755,
+     "scale": 1.0000021755130861,
+     "rotationDeg": -0.01286624713033373,
+     "shiftX": -0.22633228057678698,
+     "shiftY": -0.09756653100697718,
+     "changedRatio": 0.03785920070916747,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:07:54.390Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/retrat_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 707,
+     "matches": 617,
+     "scale": 1.0000286187407648,
+     "rotationDeg": -0.012753137294604335,
+     "shiftX": -0.21758095825071788,
+     "shiftY": -0.097587064130882,
+     "changedRatio": 0.058129183876940604,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 5.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 5.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   },
+   {
+    "v": 2,
+    "ts": "2026-12-13T22:11:40.723Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard Same hair, same face shape, same head position and size. IMPORTANT: he is MASKED. Keep the black helmet with the clear visor and the black balaclava EXACTLY as they are: the face stays pure black, NO skin, NO mouth, NO teeth, NO nose, NO wrinkles visible through the visor. Show the emotion ONLY with the shape of the two blank WHITE eyes (wider, narrower, tilted or squeezed) and with the body; the eyes stay pure white with NO pupils. Ignore any mention of the mouth, eyebrows, sweat or hair. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/retrat_D_v2.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 846,
+     "matches": 723,
+     "scale": 0.9998596200353441,
+     "rotationDeg": -0.0144533620095628,
+     "shiftX": -0.17589364190548612,
+     "shiftY": -0.021505715128043477,
+     "changedRatio": 0.03371030097192615,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.4% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.4% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "patinarcara_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:08:09.952Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/patinarcara_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 930,
+     "matches": 867,
+     "scale": 0.9994568764666124,
+     "rotationDeg": -0.02199296591495588,
+     "shiftX": -0.13565789262518935,
+     "shiftY": 0.07465575481314267,
+     "changedRatio": 0.013220518244315178,
+     "footY": 615,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "patinarcara_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:08:33.594Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the RIGHT side of the picture is now forward with the skate ahead, and the leg on the LEFT side of the picture pushes back and out to the side; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/patinarcara_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 854,
+     "matches": 791,
+     "scale": 0.9995293492695099,
+     "rotationDeg": -0.013130644056678123,
+     "shiftX": -0.1052370501976282,
+     "shiftY": 0.00585577706480668,
+     "changedRatio": 0.014906947316440851,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "xutarcara_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:08:50.551Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard toward the viewer, the blade striking the floor just in front of the skates, the body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi10/xutarcara_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 831,
+     "matches": 701,
+     "scale": 0.9998542884286735,
+     "rotationDeg": 0.01071826255403944,
+     "shiftX": 0.004954889341568958,
+     "shiftY": -0.3062008978769285,
+     "changedRatio": 0.20751104110689028,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 20.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 20.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar de cara"
  }
 }

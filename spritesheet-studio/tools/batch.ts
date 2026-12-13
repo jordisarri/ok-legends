@@ -74,6 +74,8 @@ interface CharacterSpec {
   age?: string;
   /** Equipament propi (si no, el del pla segons el rol). */
   kit?: string;
+  /** Nota que s'afegeix a l'estat de cada fotograma derivat (p. ex. el passamuntanyes dels emmascarats: l'expressió només amb els ulls). */
+  frameNote?: string;
   /** Treu també els forats blancs tancats (entre cames i braços). No per a equipacions amb blancs grans (casc blanc). */
   enclosedHoles?: boolean;
 }
@@ -518,7 +520,7 @@ async function cmdFrames(cv: Cv, csel?: string, asel?: string) {
         const baseWhite = await readRaster(basePath(c, a));
         // S'envia la base al doble de mida: el model edita millor amb més resolució; fitToSize la torna a 512.
         const up = await sharp(await rasterToPngBuffer(baseWhite)).resize(baseWhite.width * 2, baseWhite.height * 2, { kernel: 'lanczos3' }).png().toBuffer();
-        const prompt = buildEditPrompt({ fixedParts: f.fixed, changeParts: f.change, newState: f.state });
+        const prompt = buildEditPrompt({ fixedParts: f.fixed, changeParts: f.change, newState: c.frameNote ? `${f.state} ${c.frameNote}` : f.state });
         console.log(`> ${c.id}/${a.id}_${f.letter}: edició…`);
         let buf: Buffer;
         try {

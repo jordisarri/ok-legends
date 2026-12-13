@@ -1,0 +1,191 @@
+{
+ "anims": [
+  {
+   "key": "comodi10_repos",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_patinar",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_patinar_A"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_patinar_B"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_patinar_C"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "comodi10_passar",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_passar_A"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_xutar",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_xutar_A"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_xutar_B"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_defensar",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_caure",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_celebrar",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_celebrar_A"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  },
+  {
+   "key": "comodi10_retrat",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_esquena",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_patinarcara",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_patinarcara_A"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_patinarcara_B"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_patinarcara_C"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "comodi10_xutarcara",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_xutarcara_A"
+    },
+    {
+     "key": "comodi10",
+     "frame": "comodi10_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_regat",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi10_entrada",
+   "frames": [
+    {
+     "key": "comodi10",
+     "frame": "comodi10_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  }
+ ]
+}
