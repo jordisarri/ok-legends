@@ -1,5 +1,35 @@
 {
  "frames": {
+  "adam_cara_A": {
+   "frame": {
+    "x": 1280,
+    "y": 434,
+    "w": 263,
+    "h": 331
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 93,
+    "y": 103,
+    "w": 263,
+    "h": 331
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 261.4,
+     "y": 425.4
+    }
+   }
+  },
   "adam_celebrar_A": {
    "frame": {
     "x": 2,
@@ -27,8 +57,8 @@
   },
   "adam_guardia_A": {
    "frame": {
-    "x": 904,
-    "y": 2,
+    "x": 1008,
+    "y": 434,
     "w": 270,
     "h": 335
    },
@@ -57,8 +87,8 @@
   },
   "adam_lateral_A": {
    "frame": {
-    "x": 348,
-    "y": 2,
+    "x": 452,
+    "y": 434,
     "w": 276,
     "h": 338
    },
@@ -87,8 +117,8 @@
   },
   "adam_lateral_B": {
    "frame": {
-    "x": 626,
-    "y": 2,
+    "x": 730,
+    "y": 434,
     "w": 276,
     "h": 338
    },
@@ -117,8 +147,8 @@
   },
   "adam_parada_A": {
    "frame": {
-    "x": 1176,
-    "y": 2,
+    "x": 1545,
+    "y": 434,
     "w": 309,
     "h": 329
    },
@@ -147,8 +177,8 @@
   },
   "adam_parada_B": {
    "frame": {
-    "x": 1487,
-    "y": 2,
+    "x": 2,
+    "y": 846,
     "w": 358,
     "h": 329
    },
@@ -174,6 +204,106 @@
      "y": 426.1
     }
    }
+  },
+  "adam_retrat_A": {
+   "frame": {
+    "x": 348,
+    "y": 2,
+    "w": 448,
+    "h": 410
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 38,
+    "w": 448,
+    "h": 410
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "adam_retrat_B": {
+   "frame": {
+    "x": 798,
+    "y": 2,
+    "w": 448,
+    "h": 410
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 38,
+    "w": 448,
+    "h": 410
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "adam_retrat_C": {
+   "frame": {
+    "x": 1248,
+    "y": 2,
+    "w": 448,
+    "h": 410
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 38,
+    "w": 448,
+    "h": 410
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "adam_retrat_D": {
+   "frame": {
+    "x": 2,
+    "y": 434,
+    "w": 448,
+    "h": 410
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 38,
+    "w": 448,
+    "h": 410
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
   }
  },
  "meta": {
@@ -183,7 +313,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 2048,
-   "h": 512
+   "h": 2048
   },
   "scale": "0.7",
   "character": {
@@ -219,6 +349,20 @@
    "adam_celebrar": {
     "frames": [
      "adam_celebrar_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "adam_retrat": {
+    "frames": [
+     "adam_retrat_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "adam_cara": {
+    "frames": [
+     "adam_cara_A"
     ],
     "fps": 1,
     "loop": false

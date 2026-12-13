@@ -51,6 +51,28 @@
    ],
    "frameRate": 1,
    "repeat": 0
+  },
+  {
+   "key": "comodi09_retrat",
+   "frames": [
+    {
+     "key": "comodi09",
+     "frame": "comodi09_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi09_cara",
+   "frames": [
+    {
+     "key": "comodi09",
+     "frame": "comodi09_cara_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
   }
  ]
 }

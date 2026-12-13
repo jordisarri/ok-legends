@@ -104,6 +104,72 @@
    ],
    "frameRate": 5,
    "repeat": -1
+  },
+  {
+   "key": "comodi05_retrat",
+   "frames": [
+    {
+     "key": "comodi05",
+     "frame": "comodi05_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi05_esquena",
+   "frames": [
+    {
+     "key": "comodi05",
+     "frame": "comodi05_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi05_patinarcara",
+   "frames": [
+    {
+     "key": "comodi05",
+     "frame": "comodi05_patinarcara_A"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "comodi05_xutarcara",
+   "frames": [
+    {
+     "key": "comodi05",
+     "frame": "comodi05_xutarcara_A"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "comodi05_regat",
+   "frames": [
+    {
+     "key": "comodi05",
+     "frame": "comodi05_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi05_entrada",
+   "frames": [
+    {
+     "key": "comodi05",
+     "frame": "comodi05_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
   }
  ]
 }

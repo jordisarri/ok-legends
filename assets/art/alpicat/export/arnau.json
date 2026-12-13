@@ -2,8 +2,8 @@
  "frames": {
   "arnau_caure_A": {
    "frame": {
-    "x": 985,
-    "y": 441,
+    "x": 256,
+    "y": 1157,
     "w": 283,
     "h": 197
    },
@@ -32,8 +32,8 @@
   },
   "arnau_celebrar_A": {
    "frame": {
-    "x": 271,
-    "y": 2,
+    "x": 2,
+    "y": 441,
     "w": 274,
     "h": 420
    },
@@ -82,8 +82,8 @@
   },
   "arnau_defensar_A": {
    "frame": {
-    "x": 190,
-    "y": 441,
+    "x": 1358,
+    "y": 863,
     "w": 285,
     "h": 268
    },
@@ -110,10 +110,70 @@
     }
    }
   },
+  "arnau_entrada_A": {
+   "frame": {
+    "x": 541,
+    "y": 1157,
+    "w": 289,
+    "h": 175
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 80,
+    "y": 259,
+    "w": 289,
+    "h": 175
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 360.7,
+     "y": 412.2
+    }
+   }
+  },
+  "arnau_esquena_A": {
+   "frame": {
+    "x": 211,
+    "y": 863,
+    "w": 258,
+    "h": 290
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 95,
+    "y": 144,
+    "w": 258,
+    "h": 290
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 345,
+     "y": 317.7
+    }
+   }
+  },
   "arnau_passar_A": {
    "frame": {
-    "x": 1182,
-    "y": 2,
+    "x": 1129,
+    "y": 441,
     "w": 224,
     "h": 306
    },
@@ -142,8 +202,8 @@
   },
   "arnau_passar_B": {
    "frame": {
-    "x": 1408,
-    "y": 2,
+    "x": 1355,
+    "y": 441,
     "w": 266,
     "h": 306
    },
@@ -172,8 +232,8 @@
   },
   "arnau_patinar_A": {
    "frame": {
-    "x": 477,
-    "y": 441,
+    "x": 1645,
+    "y": 863,
     "w": 252,
     "h": 266
    },
@@ -202,8 +262,8 @@
   },
   "arnau_patinar_B": {
    "frame": {
-    "x": 2,
-    "y": 441,
+    "x": 1170,
+    "y": 863,
     "w": 186,
     "h": 268
    },
@@ -232,8 +292,8 @@
   },
   "arnau_patinar_C": {
    "frame": {
-    "x": 731,
-    "y": 441,
+    "x": 2,
+    "y": 1157,
     "w": 252,
     "h": 266
    },
@@ -260,10 +320,130 @@
     }
    }
   },
+  "arnau_patinarcara_A": {
+   "frame": {
+    "x": 1623,
+    "y": 441,
+    "w": 186,
+    "h": 292
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 131,
+    "y": 142,
+    "w": 186,
+    "h": 292
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 283.4,
+     "y": 424
+    }
+   }
+  },
+  "arnau_patinarcara_B": {
+   "frame": {
+    "x": 1811,
+    "y": 441,
+    "w": 165,
+    "h": 292
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 131,
+    "y": 142,
+    "w": 165,
+    "h": 292
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 285.1,
+     "y": 423.4
+    }
+   }
+  },
+  "arnau_patinarcara_C": {
+   "frame": {
+    "x": 2,
+    "y": 863,
+    "w": 207,
+    "h": 292
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 89,
+    "y": 142,
+    "w": 207,
+    "h": 292
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 287.6,
+     "y": 421.9
+    }
+   }
+  },
+  "arnau_regat_A": {
+   "frame": {
+    "x": 909,
+    "y": 863,
+    "w": 259,
+    "h": 282
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 95,
+    "y": 152,
+    "w": 259,
+    "h": 282
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 344.8,
+     "y": 391.6
+    }
+   }
+  },
   "arnau_repos_A": {
    "frame": {
-    "x": 547,
-    "y": 2,
+    "x": 278,
+    "y": 441,
     "w": 154,
     "h": 343
    },
@@ -290,10 +470,110 @@
     }
    }
   },
+  "arnau_retrat_A": {
+   "frame": {
+    "x": 271,
+    "y": 2,
+    "w": 436,
+    "h": 436
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 6,
+    "y": 12,
+    "w": 436,
+    "h": 436
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "arnau_retrat_B": {
+   "frame": {
+    "x": 709,
+    "y": 2,
+    "w": 436,
+    "h": 436
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 6,
+    "y": 12,
+    "w": 436,
+    "h": 436
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "arnau_retrat_C": {
+   "frame": {
+    "x": 1147,
+    "y": 2,
+    "w": 436,
+    "h": 436
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 6,
+    "y": 12,
+    "w": 436,
+    "h": 436
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "arnau_retrat_D": {
+   "frame": {
+    "x": 1585,
+    "y": 2,
+    "w": 436,
+    "h": 436
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 6,
+    "y": 12,
+    "w": 436,
+    "h": 436
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
   "arnau_xutar_A": {
    "frame": {
-    "x": 960,
-    "y": 2,
+    "x": 691,
+    "y": 441,
     "w": 220,
     "h": 321
    },
@@ -322,8 +602,8 @@
   },
   "arnau_xutar_B": {
    "frame": {
-    "x": 1676,
-    "y": 2,
+    "x": 471,
+    "y": 863,
     "w": 220,
     "h": 285
    },
@@ -352,8 +632,8 @@
   },
   "arnau_xutar_C": {
    "frame": {
-    "x": 703,
-    "y": 2,
+    "x": 434,
+    "y": 441,
     "w": 255,
     "h": 334
    },
@@ -379,6 +659,66 @@
      "y": 107.2
     }
    }
+  },
+  "arnau_xutarcara_A": {
+   "frame": {
+    "x": 913,
+    "y": 441,
+    "w": 214,
+    "h": 309
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 117,
+    "y": 125,
+    "w": 214,
+    "h": 309
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 314,
+     "y": 133.6
+    }
+   }
+  },
+  "arnau_xutarcara_B": {
+   "frame": {
+    "x": 693,
+    "y": 863,
+    "w": 214,
+    "h": 283
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 117,
+    "y": 151,
+    "w": 214,
+    "h": 283
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 167.6,
+     "y": 424.8
+    }
+   }
   }
  },
  "meta": {
@@ -388,7 +728,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 2048,
-   "h": 1024
+   "h": 2048
   },
   "scale": "0.7",
   "character": {
@@ -453,6 +793,52 @@
     ],
     "fps": 5,
     "loop": true
+   },
+   "arnau_retrat": {
+    "frames": [
+     "arnau_retrat_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "arnau_esquena": {
+    "frames": [
+     "arnau_esquena_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "arnau_patinarcara": {
+    "frames": [
+     "arnau_patinarcara_A",
+     "arnau_patinarcara_B",
+     "arnau_patinarcara_C",
+     "arnau_patinarcara_B"
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "arnau_xutarcara": {
+    "frames": [
+     "arnau_xutarcara_A",
+     "arnau_xutarcara_B"
+    ],
+    "fps": 8,
+    "loop": false
+   },
+   "arnau_regat": {
+    "frames": [
+     "arnau_regat_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "arnau_entrada": {
+    "frames": [
+     "arnau_entrada_A"
+    ],
+    "fps": 1,
+    "loop": false
    }
   }
  }

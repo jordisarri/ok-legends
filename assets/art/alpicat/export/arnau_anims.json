@@ -104,6 +104,88 @@
    ],
    "frameRate": 5,
    "repeat": -1
+  },
+  {
+   "key": "arnau_retrat",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_esquena",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_patinarcara",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_patinarcara_A"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_patinarcara_B"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_patinarcara_C"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "arnau_xutarcara",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_xutarcara_A"
+    },
+    {
+     "key": "arnau",
+     "frame": "arnau_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_regat",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "arnau_entrada",
+   "frames": [
+    {
+     "key": "arnau",
+     "frame": "arnau_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
   }
  ]
 }

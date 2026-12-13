@@ -10,16 +10,19 @@ import { tune } from '../core/rt';
 export const PATINA = ['patinar_A', 'patinar_B', 'patinar_C', 'patinar_B'];
 /** Cicle de patinar de cara a la càmera: A-B-C-B. */
 export const PATINA_CARA = ['patinarcara_A', 'patinarcara_B', 'patinarcara_C', 'patinarcara_B'];
-/** Fotograma de reserva per a un d'art nou que un jugador encara no té (el més semblant de les poses de sempre). */
-const RESERVA: Record<string, string> = {
-  esquena_A: 'patinar_A', patinarcara_A: 'patinar_A', patinarcara_B: 'patinar_B', patinarcara_C: 'patinar_C',
-  xutarcara_A: 'xutar_A', xutarcara_B: 'xutar_B', regat_A: 'patinar_A', entrada_A: 'defensar_A', cara_A: 'guardia_A',
+/** Fotogrames de reserva, per ordre, per a un d'art nou que un jugador encara no té. */
+const RESERVA: Record<string, string[]> = {
+  esquena_A: ['patinar_A'], patinarcara_A: ['patinar_A'], patinarcara_B: ['patinarcara_A', 'patinar_B'], patinarcara_C: ['patinarcara_A', 'patinar_C'],
+  xutarcara_A: ['xutar_A'], xutarcara_B: ['xutarcara_A', 'xutar_B'], regat_A: ['patinar_A'], entrada_A: ['defensar_A'], cara_A: ['guardia_A'],
 };
-/** Nom complet (`<id>_<fotograma>`) del fotograma de `pose` que hi ha a `frames`, provant el de reserva si cal; null si no n'hi ha. */
+/**
+ * Nom complet (`<id>_<fotograma>`) del fotograma de `pose` que hi ha a `frames`, provant els de reserva si cal (primer la mateixa
+ * vista, perquè una animació de cara no salti al perfil a mig cicle); null si no n'hi ha cap.
+ */
 export function triaFotograma(id: string, frames: Record<string, any>, pose: string, porter: boolean): string | null {
   const f = fotogramaNou(pose, porter); if (!f) return null;
-  if (frames[`${id}_${f}`]) return `${id}_${f}`;
-  const r = RESERVA[f]; return r && frames[`${id}_${r}`] ? `${id}_${r}` : null;
+  for (const q of [f, ...(RESERVA[f] ?? [])]) if (frames[`${id}_${q}`]) return `${id}_${q}`;
+  return null;
 }
 /** Unitats d'alçada que ocupa el llenç d'un primer pla (la celebració): com un jugador sencer de l'art antic. */
 const ALCADA_PRIMER_PLA = 50;
@@ -122,6 +125,6 @@ function calculaPuntes(): Record<string, { x: number; y: number }> {
  * sense saber quin jugador la porta; null si la pose no té equivalent a l'art nou.
  */
 export function puntaMitjana(pose: string, cara = 1): { x: number; y: number } | null {
-  const f = fotogramaNou(pose, false), P = (puntes ??= calculaPuntes()), m = f ? P[f] ?? P[RESERVA[f]] : undefined;
+  const f = fotogramaNou(pose, false), P = (puntes ??= calculaPuntes()), m = f ? [f, ...(RESERVA[f] ?? [])].map(q => P[q]).find(Boolean) : undefined;
   return m ? { x: m.x * cara, y: m.y } : null;
 }

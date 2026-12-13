@@ -104,6 +104,88 @@
    ],
    "frameRate": 5,
    "repeat": -1
+  },
+  {
+   "key": "kenneth_retrat",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_esquena",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_patinarcara",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_patinarcara_A"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_patinarcara_B"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_patinarcara_C"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "kenneth_xutarcara",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_xutarcara_A"
+    },
+    {
+     "key": "kenneth",
+     "frame": "kenneth_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_regat",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "kenneth_entrada",
+   "frames": [
+    {
+     "key": "kenneth",
+     "frame": "kenneth_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
   }
  ]
 }

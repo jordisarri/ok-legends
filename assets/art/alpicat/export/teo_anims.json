@@ -104,6 +104,88 @@
    ],
    "frameRate": 5,
    "repeat": -1
+  },
+  {
+   "key": "teo_retrat",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "teo_esquena",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "teo_patinarcara",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_patinarcara_A"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_patinarcara_B"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_patinarcara_C"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "teo_xutarcara",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_xutarcara_A"
+    },
+    {
+     "key": "teo",
+     "frame": "teo_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "teo_regat",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "teo_entrada",
+   "frames": [
+    {
+     "key": "teo",
+     "frame": "teo_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
   }
  ]
 }

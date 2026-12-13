@@ -1,18 +1,18 @@
-// Retrats de l'art nou (spritesheet-studio, acció «retrat»): cara i espatlles de cada jugador de l'Alpicat i de cada comodí, en tres
-// expressions: A decidida (mirada desafiant), B sorpresa i C pànic. Són les cares de la presentació dels capitans i dels primers plans.
+// Retrats de l'art nou (spritesheet-studio, acció «retrat»): cara i espatlles de cada jugador de l'Alpicat i de cada comodí, en quatre
+// expressions: A decidida (mirada desafiant), B sorpresa, C pànic i D esforç (esgotat). Són les cares de la presentació dels capitans i dels primers plans.
 // Els comodins es pinten amb l'equipació de l'equip i el cabell de cada jugador.
 import * as Phaser from 'phaser';
 import { recolorEquip } from './Recolor';
 import { cabellComodi } from './ArtComodins';
 
-const ALP = import.meta.glob('../../assets/art/alpicat/*/*_retrat_[ABC].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const COM = import.meta.glob('../../assets/art/comodins/*/*_retrat_[ABC].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const ALP = import.meta.glob('../../assets/art/alpicat/*/*_retrat_[ABCD].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const COM = import.meta.glob('../../assets/art/comodins/*/*_retrat_[ABCD].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 /** Mida a què es dibuixen (la de les cares genèriques, perquè els primers plans les col·loquin igual). */
 const MIDA = 512;
 /** Fracció de dalt del retrat on hi ha el cabell (fins a sobre dels ulls). */
 const ZONA_CABELL = 0.4;
 
-const id = (cami: string): string => (cami.split('/').pop() as string).replace(/_retrat_([ABC])\.png$/, '_$1');
+const id = (cami: string): string => (cami.split('/').pop() as string).replace(/_retrat_([ABCD])\.png$/, '_$1');
 const RETRATS: Record<string, string> = {};
 for (const [c, u] of Object.entries(ALP)) RETRATS[`alp_${id(c)}`] = u;
 for (const [c, u] of Object.entries(COM)) RETRATS[`com_${id(c)}`] = u;

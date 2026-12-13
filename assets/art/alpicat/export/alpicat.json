@@ -6,50 +6,50 @@
    "atlas": "arnau.json",
    "image": "arnau.png",
    "anims": "arnau_anims.json",
-   "frames": 13,
+   "frames": 25,
    "size": {
     "w": 2048,
-    "h": 1024
+    "h": 2048
    }
   },
   "pol": {
    "atlas": "pol.json",
    "image": "pol.png",
    "anims": "pol_anims.json",
-   "frames": 13,
+   "frames": 25,
    "size": {
     "w": 2048,
-    "h": 1024
+    "h": 2048
    }
   },
   "teo": {
    "atlas": "teo.json",
    "image": "teo.png",
    "anims": "teo_anims.json",
-   "frames": 13,
+   "frames": 25,
    "size": {
     "w": 2048,
-    "h": 1024
+    "h": 2048
    }
   },
   "kenneth": {
    "atlas": "kenneth.json",
    "image": "kenneth.png",
    "anims": "kenneth_anims.json",
-   "frames": 13,
+   "frames": 25,
    "size": {
     "w": 2048,
-    "h": 1024
+    "h": 2048
    }
   },
   "adam": {
    "atlas": "adam.json",
    "image": "adam.png",
    "anims": "adam_anims.json",
-   "frames": 6,
+   "frames": 11,
    "size": {
     "w": 2048,
-    "h": 512
+    "h": 2048
    }
   }
  }

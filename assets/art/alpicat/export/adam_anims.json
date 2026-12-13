@@ -51,6 +51,28 @@
    ],
    "frameRate": 1,
    "repeat": 0
+  },
+  {
+   "key": "adam_retrat",
+   "frames": [
+    {
+     "key": "adam",
+     "frame": "adam_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "adam_cara",
+   "frames": [
+    {
+     "key": "adam",
+     "frame": "adam_cara_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
   }
  ]
 }

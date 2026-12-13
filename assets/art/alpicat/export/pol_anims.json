@@ -104,6 +104,88 @@
    ],
    "frameRate": 5,
    "repeat": -1
+  },
+  {
+   "key": "pol_retrat",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "pol_esquena",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "pol_patinarcara",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_patinarcara_A"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_patinarcara_B"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_patinarcara_C"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "pol_xutarcara",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_xutarcara_A"
+    },
+    {
+     "key": "pol",
+     "frame": "pol_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "pol_regat",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "pol_entrada",
+   "frames": [
+    {
+     "key": "pol",
+     "frame": "pol_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
   }
  ]
 }

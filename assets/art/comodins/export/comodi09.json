@@ -1,5 +1,35 @@
 {
  "frames": {
+  "comodi09_cara_A": {
+   "frame": {
+    "x": 1193,
+    "y": 432,
+    "w": 284,
+    "h": 311
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 82,
+    "y": 123,
+    "w": 284,
+    "h": 311
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 258.8,
+     "y": 424.8
+    }
+   }
+  },
   "comodi09_celebrar_A": {
    "frame": {
     "x": 2,
@@ -27,7 +57,7 @@
   },
   "comodi09_guardia_A": {
    "frame": {
-    "x": 317,
+    "x": 1667,
     "y": 2,
     "w": 270,
     "h": 352
@@ -57,8 +87,8 @@
   },
   "comodi09_lateral_A": {
    "frame": {
-    "x": 589,
-    "y": 2,
+    "x": 2,
+    "y": 432,
     "w": 282,
     "h": 349
    },
@@ -87,8 +117,8 @@
   },
   "comodi09_lateral_B": {
    "frame": {
-    "x": 873,
-    "y": 2,
+    "x": 286,
+    "y": 432,
     "w": 259,
     "h": 348
    },
@@ -112,8 +142,8 @@
   },
   "comodi09_parada_A": {
    "frame": {
-    "x": 1134,
-    "y": 2,
+    "x": 547,
+    "y": 432,
     "w": 290,
     "h": 348
    },
@@ -142,8 +172,8 @@
   },
   "comodi09_parada_B": {
    "frame": {
-    "x": 1426,
-    "y": 2,
+    "x": 839,
+    "y": 432,
     "w": 352,
     "h": 347
    },
@@ -169,6 +199,81 @@
      "y": 427.2
     }
    }
+  },
+  "comodi09_retrat_A": {
+   "frame": {
+    "x": 317,
+    "y": 2,
+    "w": 448,
+    "h": 421
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 27,
+    "w": 448,
+    "h": 421
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "comodi09_retrat_B": {
+   "frame": {
+    "x": 767,
+    "y": 2,
+    "w": 448,
+    "h": 421
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 27,
+    "w": 448,
+    "h": 421
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "comodi09_retrat_C": {
+   "frame": {
+    "x": 1217,
+    "y": 2,
+    "w": 448,
+    "h": 421
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 27,
+    "w": 448,
+    "h": 421
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
   }
  },
  "meta": {
@@ -178,7 +283,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 2048,
-   "h": 512
+   "h": 1024
   },
   "scale": "0.7",
   "character": {
@@ -214,6 +319,20 @@
    "comodi09_celebrar": {
     "frames": [
      "comodi09_celebrar_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "comodi09_retrat": {
+    "frames": [
+     "comodi09_retrat_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "comodi09_cara": {
+    "frames": [
+     "comodi09_cara_A"
     ],
     "fps": 1,
     "loop": false
