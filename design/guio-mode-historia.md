@@ -44,7 +44,9 @@ Ara l'Albert entrena l'**Alpicat**, un equip de poble, i una nit arriba al club 
 **Els rivals i els antagonistes**
 - **La Llista Grisa**, el club dominant. Ha guanyat el torneig moltes vegades, però mai no ha encès l'Estic de Foc. Vesteixen tot de gris, juguen amb pressió alta, i el seu cos tècnic sembla saber sempre què farà l'equip contrari. Jugadors: Zeno (porter), Ragnar (tanca), Dante (ala esquerra, capità), Orion (ala dreta), Lucian (pivot).
 - **Dante**, capità de la Llista Grisa. Va ser company d'Arnau a les categories base fins que un dia va desaparèixer: l'havien «llistat». Ara és el seu rival més directe.
-- **L'Arxiver** (Marcel Voss), el cap de la Llista. Mai no apareix fins als capítols finals; abans només es veu una mà que escriu noms a un llibre.
+- **El Titellaire**, el cap de la Llista i l'amo de la Llista Grisa. Mou jugadors, entrenadors i àrbitres amb fils que ningú no veu. Tothom el coneix només pel sobrenom; ningú no sap com es diu. Mai no apareix fins als capítols finals; abans només es veu una mà que escriu noms a un llibre.
+  - *Qui és.* Es diu **Marcel Voss**, però això no se sap fins que el detenen. De jove era un jugador amb talent que un club gran va tallar sense explicacions: el van esborrar d'un dia per l'altre. Des d'aleshores ha decidit que ningú no arribarà enlloc si ell no ho vol.
+  - *El seu secret.* La primera pàgina de la Llista porta un nom ratllat: el seu. Ell també va ser esborrat. Si mai encengués l'Estic de Foc, l'hauria de confessar davant de tothom.
 
 ---
 
@@ -55,7 +57,7 @@ Ara l'Albert entrena l'**Alpicat**, un equip de poble, i una nit arriba al club 
 3. **Qui són els antics companys de l'Albert?** Els altres quatre de La Tempesta: Llamp, Tro, Boira i Gebre. Apareixen d'un en un al llarg del torneig, sense dir qui són. Només un té un fill al torneig: el Tro és el pare de Dante.
 4. **Què és la Llista?** Cada rival que els tira un cop dur deixa caure una pàgina escrita a mà. Les pàgines es completen i mostren una llista de noms; al capítol 5 apareix el de cada jugador de l'Alpicat.
 5. **Per què el nom d'Arnau està subratllat?** Perquè el seu pare, el Llamp, era l'estrella de La Tempesta i va ser esborrat la darrera nit. Arnau ho descobreix al capítol 7.
-6. **Per què no s'ha tornat a encendre l'Estic de Foc?** Qui l'encén ha de revelar un secret davant de tothom, i el de l'Arxiver el destruiria. Per això la Llista Grisa guanya torneigs però mai no juga el Repte del Foc. És el gran gir del capítol 8.
+6. **Per què no s'ha tornat a encendre l'Estic de Foc?** Qui l'encén ha de revelar un secret davant de tothom, i el del Titellaire el destruiria (que ell també va ser esborrat). Per això la Llista Grisa guanya torneigs però mai no juga el Repte del Foc. És el gran gir del capítol 8.
 
 ---
 
@@ -101,15 +103,15 @@ Cada capítol té: **escena d'abans** (un objectiu i una decisió), **el partit*
 
 **Capítol 6: La Llista Grisa** · Rival: Llista Grisa (semifinal) · ★★★★
 - *Abans.* L'equip comença a trencar-se: Arnau vol jugar sol, Teo no parla, Pol dubta, Kenneth torna sense la mateixa força, Adam té por. Albert els tanca al pavelló i els fa entrenar sense pilota.
-- *Partit.* Primer partit de l'Esperit d'Equip. La Llista Grisa sap totes les jugades de l'Alpicat perquè l'Arxiver n'ha estat llegint les dades; només la guanyen les jugades improvisades en equip, les que no surten a cap informe.
-- *Després.* Per primera vegada riuen junts. Albert, de lluny, somriu: «Així jugàvem nosaltres». Dante, derrotat, és cridat a la llotja de l'Arxiver. En surt sense la jaqueta grisa: l'han esborrat de la Llista.
+- *Partit.* Primer partit de l'Esperit d'Equip. La Llista Grisa sap totes les jugades de l'Alpicat perquè el Titellaire n'ha estat llegint les dades; només la guanyen les jugades improvisades en equip, les que no surten a cap informe.
+- *Després.* Per primera vegada riuen junts. Albert, de lluny, somriu: «Així jugàvem nosaltres». Dante, derrotat, és cridat a la llotja del Titellaire. En surt sense la jaqueta grisa: l'han esborrat de la Llista.
 - *Pista.* Albert deixa caure la caixa. S'obre. Dins hi ha la foto de La Tempesta, sencera.
 
 **Capítol 7: La final emmascarada** · Rival: un equip sense nom, amb màscares de fusta · ★★★★★
-- *Abans.* La Llista Grisa és fora, però a l'altra semifinal ha guanyat un equip que no s'ha presentat mai: cinc jugadors de negre amb màscares de fusta, inscrits per l'Arxiver. Albert els veu escalfar i es queda blanc: reconeix la seva manera de jugar.
-- *Partit.* Són el **Tro**, la **Boira**, el **Gebre**, el **Llamp** i **Dante**, obligats per l'Arxiver per amenaça i xantatge. Dante juga al costat del seu pare sense saber-ho, i Arnau, contra el seu sense saber-ho. Juguen amb la tècnica de La Tempesta de fa trenta anys i cada jugada és un homenatge als joves.
-- *Després.* L'Alpicat guanya el torneig. Les màscares cauen. Arnau es troba cara a cara amb el seu pare. Dante, amb el seu. L'Albert, amb llàgrimes als ulls, revela la veritat: fa trenta anys, la nit que van encendre l'Estic, l'Arxiver els va oferir contractes que els separaven. Tothom va acceptar excepte el Llamp, que va ser esborrat; l'Arxiver el va fer callar amenaçant el seu fill. La Boira confessa que va ser ella qui va enviar la invitació.
-- *Pista.* L'Arxiver, des de la llotja, anuncia el Repte del Foc: l'Alpicat haurà de jugar contra l'últim equip que va encendre l'Estic. La Tempesta.
+- *Abans.* La Llista Grisa és fora, però a l'altra semifinal ha guanyat un equip que no s'ha presentat mai: cinc jugadors de negre amb màscares de fusta, inscrits pel Titellaire. Albert els veu escalfar i es queda blanc: reconeix la seva manera de jugar.
+- *Partit.* Són el **Tro**, la **Boira**, el **Gebre**, el **Llamp** i **Dante**, obligats pel Titellaire per amenaça i xantatge. Dante juga al costat del seu pare sense saber-ho, i Arnau, contra el seu sense saber-ho. Juguen amb la tècnica de La Tempesta de fa trenta anys i cada jugada és un homenatge als joves.
+- *Després.* L'Alpicat guanya el torneig. Les màscares cauen. Arnau es troba cara a cara amb el seu pare. Dante, amb el seu. L'Albert, amb llàgrimes als ulls, revela la veritat: fa trenta anys, la nit que van encendre l'Estic, el Titellaire els va oferir contractes que els separaven. Tothom va acceptar excepte el Llamp, que va ser esborrat; el Titellaire el va fer callar amenaçant el seu fill. La Boira confessa que va ser ella qui va enviar la invitació.
+- *Pista.* El Titellaire, des de la llotja, anuncia el Repte del Foc: l'Alpicat haurà de jugar contra l'últim equip que va encendre l'Estic. La Tempesta.
 
 ### Fase 4: El Repte del Foc
 
@@ -117,7 +119,7 @@ Cada capítol té: **escena d'abans** (un objectiu i una decisió), **el partit*
 - *Abans.* L'Albert es treu la jaqueta d'entrenador i es posa la samarreta negra de La Tempesta: el Repte s'ha de jugar, i només té sentit si els nois guanyen de debò. L'Alpicat jugarà **sense entrenador**. Arnau, el capità, haurà de decidir des de la pista. Dante passa la nit amb Arnau i li ensenya tot el que sap de com juguen els grans.
 - *Partit.* Final vibrant contra els mestres. Ningú no fa temps morts per ells: els canvis i la tàctica els decideixen els nois. La Tempesta juga a fons, i cada jugada seva és una lliçó. Cada gol de l'Alpicat és una cosa que l'Albert els va ensenyar.
 - *Després.* L'Alpicat guanya. Arnau encén l'Estic de Foc davant del món i, segons la tradició, ha de revelar un secret. Davant de tothom ensenya la Llista: les pàgines que els rivals han anat deixant caure.
-- *Gir final.* L'Arxiver és detingut. Arnau i el Llamp s'abracen al mig de la pista, i l'Albert, encara amb la samarreta negra, se'ls mira des del cercle central.
+- *Gir final.* El Titellaire és detingut. Quan la policia el crida pel seu nom, **Marcel Voss**, Arnau obre la Llista per la primera pàgina: hi ha el mateix nom, ratllat. Arnau i el Llamp s'abracen al mig de la pista, i l'Albert, encara amb la samarreta negra, se'ls mira des del cercle central.
 
 ---
 
@@ -145,7 +147,7 @@ Cada capítol segueix el mateix cicle de cinc moments. Tot es juga amb escenes c
 | 4 | Kenneth fa broma i tothom riu, fins que ningú no el veu coixejar. | L'Albert avisa: «Aquí el joc serà brut. Heu de saber caure». | Kenneth, lesionat, rep la visita d'una dona que no es presenta. | La dona li deixa un estic amb un llamp gravat. |
 | 5 | Adam i Marc Ònix es troben a l'hotel, en un moment de calma. | «Para com si no hi hagués res a perdre», diu Albert. | Adam para el decisiu i veu a la grada algú que l'aplaudeix. | Surt la pàgina de la Llista amb els cinc noms de l'Alpicat. |
 | 6 | Tothom discuteix a l'autocar; l'Albert para el vehicle i els fa baixar. | L'Albert els fa jugar sense pilota. «Mireu-vos.» | Per primera vegada riuen junts. Dante surt de la llotja sense la jaqueta grisa. | Albert deixa caure la caixa: la foto sencera de La Tempesta. |
-| 7 | Silenci. L'Albert, per primera vegada, explica una història. | L'equip rival porta màscares de fusta i no es presenta. | Les màscares cauen: Arnau i el seu pare, Dante i el seu. L'Albert explica la veritat de fa trenta anys. | L'Arxiver anuncia el Repte del Foc contra La Tempesta. |
+| 7 | Silenci. L'Albert, per primera vegada, explica una història. | L'equip rival porta màscares de fusta i no es presenta. | Les màscares cauen: Arnau i el seu pare, Dante i el seu. L'Albert explica la veritat de fa trenta anys. | El Titellaire anuncia el Repte del Foc contra La Tempesta. |
 | 8 | Dante passa la nit amb Arnau i li explica com juguen els grans. | No hi ha entrenador: l'Albert deixa la pissarra en blanc i se'n va al vestidor de La Tempesta. Arnau la mira i hi escriu una sola paraula: «Junts». | Arnau encén l'Estic de Foc i ensenya la Llista davant de tothom. | Arnau i el Llamp, i l'Albert amb la samarreta negra. |
 
 ### Exemples de converses
@@ -192,5 +194,5 @@ Un any després, l'Alpicat obre un nou pavelló que porta el nom de **La Tempest
 
 ## 8. Pendent de decidir
 
-- Quins retrats i quines escenes dibuixem per a cada capítol (retrats per a l'Albert, l'Arxiver, Dante i els quatre de La Tempesta, amb màscara i sense).
+- Quins retrats i quines escenes dibuixem per a cada capítol (retrats per a l'Albert, el Titellaire, Dante i els quatre de La Tempesta, amb màscara i sense).
 - Si les escenes d'abans i després són diàlegs estil visual novel o breus cinemàtiques animades.

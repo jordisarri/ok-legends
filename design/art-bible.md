@@ -27,7 +27,7 @@
 | Cap | lleugerament allargat, barbeta punxeguda |
 
 - **Porter:** les mateixes proporcions, però l'equip de protecció el fa voluminós. La silueta del porter ha de ser la més ampla de la pista.
-- **Adults (Albert, pares, l'Arxiver):** 7–7,5 caps. Mandíbula quadrada, arrugues i barba permeses. Mai tenen les proporcions exagerades dels nois.
+- **Adults (Albert, pares, el Titellaire):** 7–7,5 caps. Mandíbula quadrada, arrugues i barba permeses. Mai tenen les proporcions exagerades dels nois.
 
 ## 4. Cares
 
@@ -88,7 +88,7 @@
 | **Lucian** | pivot | elegant | ratlla al costat, castany | | guants blancs |
 | **Zeno** | porter | casc negre, reixa fosca | no es veu | ulls brillants darrere la reixa | |
 
-**Adults:** Albert (50 anys, cabells grisos curts, barba de tres dies, xandall vermell), l'Arxiver (abric llarg, ulleres rodones; només es veuen les mans fins al capítol 7).
+**Adults:** Albert (50 anys, cabells grisos curts, barba de tres dies, xandall vermell), el Titellaire (abric llarg, ulleres rodones, guants blancs de titellaire; només es veuen les mans fins al capítol 7).
 
 ## 9. Què es produeix i a quin nivell
 
