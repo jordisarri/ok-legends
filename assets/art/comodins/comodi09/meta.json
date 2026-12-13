@@ -99,5 +99,67 @@
   "fps": 1,
   "loop": false,
   "label": "Celebrar"
+ },
+ "lateral_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T16:53:02.526Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the leg pads brought back together under the body in the crouched stance, both skates on the floor at the same height, with no dust, no floor marks, no shadow and no motion effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi09/lateral_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 967,
+     "matches": 919,
+     "scale": 0.9998913026883818,
+     "rotationDeg": 0.004449414992376189,
+     "shiftX": -0.10632068627745198,
+     "shiftY": -0.23443980456062347,
+     "changedRatio": 0.005419677598665925,
+     "footY": 487,
+     "baseFootY": 487,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 6,
+  "loop": true,
+  "label": "Desplaçament lateral"
+ },
+ "parada_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T16:53:31.012Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the torso pixel-identical: same head, face, hair and jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the arms, the legs and the stick to a full stretch save: the leg pad on the RIGHT side of the picture stretched far out along the floor, the other knee down on the floor, the glove arm stretched out wide toward the RIGHT side of the picture, the stick flat on the floor, with no dust, no floor marks, no shadow and no motion effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi09/parada_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 791,
+     "matches": 833,
+     "scale": 0.999597961691172,
+     "rotationDeg": -0.007416483286788803,
+     "shiftX": -0.07135328807200135,
+     "shiftY": -0.08324814663101207,
+     "changedRatio": 0.2010222184675171,
+     "footY": 488,
+     "baseFootY": 488,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 20.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 20.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Parada"
  }
 }

@@ -1,0 +1,56 @@
+{
+ "anims": [
+  {
+   "key": "comodi09_guardia",
+   "frames": [
+    {
+     "key": "comodi09",
+     "frame": "comodi09_guardia_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi09_lateral",
+   "frames": [
+    {
+     "key": "comodi09",
+     "frame": "comodi09_lateral_A"
+    },
+    {
+     "key": "comodi09",
+     "frame": "comodi09_lateral_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": -1
+  },
+  {
+   "key": "comodi09_parada",
+   "frames": [
+    {
+     "key": "comodi09",
+     "frame": "comodi09_parada_A"
+    },
+    {
+     "key": "comodi09",
+     "frame": "comodi09_parada_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "comodi09_celebrar",
+   "frames": [
+    {
+     "key": "comodi09",
+     "frame": "comodi09_celebrar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  }
+ ]
+}

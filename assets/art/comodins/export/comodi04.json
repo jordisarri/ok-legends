@@ -1,0 +1,459 @@
+{
+ "frames": {
+  "comodi04_caure_A": {
+   "frame": {
+    "x": 1724,
+    "y": 2,
+    "w": 163,
+    "h": 107
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 47,
+    "y": 140,
+    "w": 163,
+    "h": 107
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 203.4,
+     "y": 219.6
+    }
+   }
+  },
+  "comodi04_celebrar_A": {
+   "frame": {
+    "x": 199,
+    "y": 2,
+    "w": 195,
+    "h": 241
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 27,
+    "y": 15,
+    "w": 195,
+    "h": 241
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "comodi04_celebrar_B": {
+   "frame": {
+    "x": 2,
+    "y": 2,
+    "w": 195,
+    "h": 255
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 27,
+    "y": 1,
+    "w": 195,
+    "h": 255
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "anchors": {}
+  },
+  "comodi04_defensar_A": {
+   "frame": {
+    "x": 1588,
+    "y": 2,
+    "w": 134,
+    "h": 142
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 61,
+    "y": 105,
+    "w": 134,
+    "h": 142
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 188.4,
+     "y": 234.9
+    }
+   }
+  },
+  "comodi04_passar_A": {
+   "frame": {
+    "x": 898,
+    "y": 2,
+    "w": 136,
+    "h": 163
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 60,
+    "y": 84,
+    "w": 136,
+    "h": 163
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 64.7,
+     "y": 172.5
+    }
+   }
+  },
+  "comodi04_passar_B": {
+   "frame": {
+    "x": 1036,
+    "y": 2,
+    "w": 130,
+    "h": 163
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 98,
+    "y": 84,
+    "w": 130,
+    "h": 163
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 221.7,
+     "y": 234.7
+    }
+   }
+  },
+  "comodi04_patinar_A": {
+   "frame": {
+    "x": 1285,
+    "y": 2,
+    "w": 150,
+    "h": 145
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 53,
+    "y": 102,
+    "w": 150,
+    "h": 145
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 197.3,
+     "y": 237.9
+    }
+   }
+  },
+  "comodi04_patinar_B": {
+   "frame": {
+    "x": 1168,
+    "y": 2,
+    "w": 115,
+    "h": 148
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 89,
+    "y": 102,
+    "w": 115,
+    "h": 148
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 197.1,
+     "y": 238.2
+    }
+   }
+  },
+  "comodi04_patinar_C": {
+   "frame": {
+    "x": 1437,
+    "y": 2,
+    "w": 149,
+    "h": 145
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 54,
+    "y": 102,
+    "w": 149,
+    "h": 145
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 197.1,
+     "y": 238.2
+    }
+   }
+  },
+  "comodi04_repos_A": {
+   "frame": {
+    "x": 683,
+    "y": 2,
+    "w": 90,
+    "h": 181
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 83,
+    "y": 66,
+    "w": 90,
+    "h": 181
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 167.1,
+     "y": 238
+    }
+   }
+  },
+  "comodi04_xutar_A": {
+   "frame": {
+    "x": 551,
+    "y": 2,
+    "w": 130,
+    "h": 183
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 63,
+    "y": 64,
+    "w": 130,
+    "h": 183
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 72.1,
+     "y": 71
+    }
+   }
+  },
+  "comodi04_xutar_B": {
+   "frame": {
+    "x": 775,
+    "y": 2,
+    "w": 121,
+    "h": 164
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 84,
+    "w": 121,
+    "h": 164
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 137.6,
+     "y": 224.2
+    }
+   }
+  },
+  "comodi04_xutar_C": {
+   "frame": {
+    "x": 396,
+    "y": 2,
+    "w": 153,
+    "h": 202
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 72,
+    "y": 45,
+    "w": 153,
+    "h": 202
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 256
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.953125
+   },
+   "anchors": {
+    "punta": {
+     "x": 217,
+     "y": 51.1
+    }
+   }
+  }
+ },
+ "meta": {
+  "app": "spritesheet-studio",
+  "version": "1",
+  "image": "comodi04.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2048,
+   "h": 512
+  },
+  "scale": "0.5",
+  "character": {
+   "id": "comodi04",
+   "name": "Comodí 4",
+   "number": "",
+   "role": "field"
+  },
+  "animations": {
+   "comodi04_repos": {
+    "frames": [
+     "comodi04_repos_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "comodi04_patinar": {
+    "frames": [
+     "comodi04_patinar_A",
+     "comodi04_patinar_B",
+     "comodi04_patinar_C",
+     "comodi04_patinar_B"
+    ],
+    "fps": 8,
+    "loop": true
+   },
+   "comodi04_passar": {
+    "frames": [
+     "comodi04_passar_A",
+     "comodi04_passar_B"
+    ],
+    "fps": 6,
+    "loop": false
+   },
+   "comodi04_xutar": {
+    "frames": [
+     "comodi04_xutar_A",
+     "comodi04_xutar_B",
+     "comodi04_xutar_C"
+    ],
+    "fps": 8,
+    "loop": false
+   },
+   "comodi04_defensar": {
+    "frames": [
+     "comodi04_defensar_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "comodi04_caure": {
+    "frames": [
+     "comodi04_caure_A"
+    ],
+    "fps": 1,
+    "loop": false
+   },
+   "comodi04_celebrar": {
+    "frames": [
+     "comodi04_celebrar_A",
+     "comodi04_celebrar_B"
+    ],
+    "fps": 5,
+    "loop": true
+   }
+  }
+ }
+}

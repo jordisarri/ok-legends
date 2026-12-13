@@ -1906,5 +1906,41 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 15984
+ },
+ {
+  "ts": "2026-12-13T16:52:27.997Z",
+  "character": "comodi08",
+  "kind": "frame",
+  "target": "xutar_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9939
+ },
+ {
+  "ts": "2026-12-13T16:52:45.334Z",
+  "character": "comodi08",
+  "kind": "frame",
+  "target": "celebrar_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16181
+ },
+ {
+  "ts": "2026-12-13T16:53:01.489Z",
+  "character": "comodi09",
+  "kind": "frame",
+  "target": "lateral_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15015
+ },
+ {
+  "ts": "2026-12-13T16:53:29.888Z",
+  "character": "comodi09",
+  "kind": "frame",
+  "target": "parada_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 27285
  }
 ]

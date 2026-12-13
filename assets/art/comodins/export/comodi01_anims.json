@@ -1,0 +1,109 @@
+{
+ "anims": [
+  {
+   "key": "comodi01_repos",
+   "frames": [
+    {
+     "key": "comodi01",
+     "frame": "comodi01_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi01_patinar",
+   "frames": [
+    {
+     "key": "comodi01",
+     "frame": "comodi01_patinar_A"
+    },
+    {
+     "key": "comodi01",
+     "frame": "comodi01_patinar_B"
+    },
+    {
+     "key": "comodi01",
+     "frame": "comodi01_patinar_C"
+    },
+    {
+     "key": "comodi01",
+     "frame": "comodi01_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "comodi01_passar",
+   "frames": [
+    {
+     "key": "comodi01",
+     "frame": "comodi01_passar_A"
+    },
+    {
+     "key": "comodi01",
+     "frame": "comodi01_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "comodi01_xutar",
+   "frames": [
+    {
+     "key": "comodi01",
+     "frame": "comodi01_xutar_A"
+    },
+    {
+     "key": "comodi01",
+     "frame": "comodi01_xutar_B"
+    },
+    {
+     "key": "comodi01",
+     "frame": "comodi01_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "comodi01_defensar",
+   "frames": [
+    {
+     "key": "comodi01",
+     "frame": "comodi01_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi01_caure",
+   "frames": [
+    {
+     "key": "comodi01",
+     "frame": "comodi01_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "comodi01_celebrar",
+   "frames": [
+    {
+     "key": "comodi01",
+     "frame": "comodi01_celebrar_A"
+    },
+    {
+     "key": "comodi01",
+     "frame": "comodi01_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  }
+ ]
+}
