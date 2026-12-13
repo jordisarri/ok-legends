@@ -4,8 +4,8 @@
   "maxCalls": 120,
   "outDir": "../assets/art/alpicat",
   "rawDir": "out/alpicat",
-  "canvas": 512,
-  "footBaseline": 488,
+  "canvas": 640,
+  "footBaseline": 616,
   "style": "1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.",
   "kit": "Alpicat roller hockey kit: RED short-sleeve jersey with BLACK collar and BLACK sleeve cuffs; BLACK shorts; black knee pads; black socks with one red stripe; black shin guards; black quad roller skates with white wheels; black gloves; a wooden rink hockey stick with a curved blade. The jersey number is large and WHITE on the back of the jersey, and the same number is small and WHITE on the front of the shorts, on the player's own RIGHT leg. No logos, no other text.",
   "goalieKit": "Alpicat roller hockey GOALKEEPER kit: BLUE long-sleeve padded jersey with BLACK collar and BLACK cuffs; BLACK padded shorts; a WHITE rink hockey goalkeeper helmet with a metal face cage; large rectangular BLUE and BLACK leg pads; big black goalkeeper gloves (one catching-style glove, one blocker glove); black quad roller skates with white wheels; a wooden goalkeeper rink hockey stick. The jersey number is large and WHITE on the back, and small and WHITE on the front of the shorts on the player's own RIGHT leg. No logos, no other text.",
@@ -290,5 +290,6 @@
         "expression": "triumphant shout behind the cage"
       }
     ]
-  }
+  },
+  "refHeight": 590
 }

@@ -5,7 +5,7 @@ import { triaEquipacions } from '../../src/core/MatchEngine';
 import { defecte } from '../../src/core/ConfigEquip';
 import cabells from '../../data/equips_comodins.json';
 
-const COMODINS = Object.entries(TEAMS).filter(([, e]) => e.players.some((p: any) => p.comodi));
+const COMODINS = Object.entries(TEAMS).filter(([, e]) => e.kit);   // equips fets de comodins (la Llista Negra en fa servir de provisionals, però no és un d'ells)
 
 describe('equips de comodins', () => {
   it('hi ha els cinc equips del mode història, de 5 jugadors cadascun', () => {

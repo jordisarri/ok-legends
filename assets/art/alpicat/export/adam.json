@@ -4,20 +4,20 @@
    "frame": {
     "x": 2,
     "y": 2,
-    "w": 199,
-    "h": 247
+    "w": 344,
+    "h": 430
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 11,
-    "y": 9,
-    "w": 199,
-    "h": 247
+    "x": 21,
+    "y": 18,
+    "w": 344,
+    "h": 430
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
@@ -27,151 +27,151 @@
   },
   "adam_guardia_A": {
    "frame": {
-    "x": 355,
+    "x": 904,
     "y": 2,
-    "w": 146,
-    "h": 181
+    "w": 270,
+    "h": 335
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 55,
-    "y": 66,
-    "w": 146,
-    "h": 181
+    "x": 89,
+    "y": 99,
+    "w": 270,
+    "h": 335
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 159.7,
-     "y": 240.4
+     "x": 284.7,
+     "y": 424.1
     }
    }
   },
   "adam_lateral_A": {
    "frame": {
-    "x": 203,
+    "x": 348,
     "y": 2,
-    "w": 150,
-    "h": 182
+    "w": 276,
+    "h": 338
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 53,
-    "y": 65,
-    "w": 150,
-    "h": 182
+    "x": 86,
+    "y": 96,
+    "w": 276,
+    "h": 338
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 141.3,
-     "y": 241.3
+     "x": 250.8,
+     "y": 426.1
     }
    }
   },
   "adam_lateral_B": {
    "frame": {
-    "x": 503,
+    "x": 626,
     "y": 2,
-    "w": 149,
-    "h": 181
+    "w": 276,
+    "h": 338
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 54,
-    "y": 66,
-    "w": 149,
-    "h": 181
+    "x": 86,
+    "y": 96,
+    "w": 276,
+    "h": 338
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 140.8,
-     "y": 241.3
+     "x": 254.3,
+     "y": 425.4
     }
    }
   },
   "adam_parada_A": {
    "frame": {
-    "x": 654,
+    "x": 1176,
     "y": 2,
-    "w": 167,
-    "h": 177
+    "w": 309,
+    "h": 329
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 45,
-    "y": 70,
-    "w": 167,
-    "h": 177
+    "x": 69,
+    "y": 105,
+    "w": 309,
+    "h": 329
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 119.8,
-     "y": 241.3
+     "x": 215.7,
+     "y": 426.8
     }
    }
   },
   "adam_parada_B": {
    "frame": {
-    "x": 823,
+    "x": 1487,
     "y": 2,
-    "w": 192,
-    "h": 177
+    "w": 358,
+    "h": 329
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 32,
-    "y": 70,
-    "w": 192,
-    "h": 177
+    "x": 44,
+    "y": 105,
+    "w": 358,
+    "h": 329
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 120.7,
-     "y": 241.3
+     "x": 211.7,
+     "y": 426.1
     }
    }
   }
@@ -182,10 +182,10 @@
   "image": "adam.png",
   "format": "RGBA8888",
   "size": {
-   "w": 1024,
-   "h": 256
+   "w": 2048,
+   "h": 512
   },
-  "scale": "0.5",
+  "scale": "0.7",
   "character": {
    "id": "adam",
    "name": "Adam",

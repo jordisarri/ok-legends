@@ -3,6 +3,7 @@
 // unitats lògiques, de manera que les escales (`s`) de les escenes són les mateixes que amb els vectors provisionals.
 import * as Phaser from 'phaser';
 import { recolorEquip } from './Recolor';
+import { puntaMitjana } from './ArtNou';
 import caps from '../../data/caps.json';
 import { posaCap, type Aspecte } from './CapsVector';
 import { URLS_CAPES, teCapesPng, caixaCap, tintaCapa, tintaPell } from './CapesPng';
@@ -77,6 +78,7 @@ for (const [n, v] of Object.entries(PUNTA_ANIM)) v.forEach((t, f) => { PUNTA[`an
 export const escalaExtra = (nom: string): number => ESCALA_EXTRA[nom.replace(/_v\d+$/, '')] ?? 1;
 /** Desplaçament de la pilota respecte a l'origen del sprite (peus, centre), en unitats lògiques; `cara` +1 mira a la dreta. */
 export function puntaEstic(pose: string, cara = 1): { x: number; y: number } {
+  const nou = puntaMitjana(pose, cara); if (nou) return nou;   // tots els equips fan servir l'art nou (Alpicat i comodins)
   const nv = teCap() ? poseNova(ALIAS[pose] ?? pose) : null, tc = nv ? PUNTA_CAP[nv] ?? PUNTA[nv === 'patina_cam' ? 'patina_cam_00' : nv] : undefined;   // poses manga completes: mateixa escala per a totes (sense escala extra)
   if (tc) return { x: ((tc[0] - 256) / PX) * cara, y: (tc[1] - BASE * 512) / PX };
   const n = nomPng(pose), t = n ? PUNTA[n] : undefined;

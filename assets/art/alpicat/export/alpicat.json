@@ -1,6 +1,6 @@
 {
  "team": "alpicat",
- "frameSize": 256,
+ "frameSize": 448,
  "characters": {
   "arnau": {
    "atlas": "arnau.json",
@@ -9,7 +9,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 512
+    "h": 1024
    }
   },
   "pol": {
@@ -19,7 +19,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 256
+    "h": 1024
    }
   },
   "teo": {
@@ -29,7 +29,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 512
+    "h": 1024
    }
   },
   "kenneth": {
@@ -39,7 +39,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 256
+    "h": 1024
    }
   },
   "adam": {
@@ -48,8 +48,8 @@
    "anims": "adam_anims.json",
    "frames": 6,
    "size": {
-    "w": 1024,
-    "h": 256
+    "w": 2048,
+    "h": 512
    }
   }
  }

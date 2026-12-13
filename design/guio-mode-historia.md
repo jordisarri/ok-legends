@@ -167,6 +167,10 @@ Cada capítol segueix el mateix cicle de cinc moments. Tot es juga amb escenes c
 - **Esperit d'equip.** S'activa al capítol 6 i es manté fins al final.
 - **Estils de rival.** Cada capítol usa un estil de la IA diferent: toc, contraatac, pressió, mur, físic.
 - **Dificultat.** Puja de ★ a ★★★★★ com a estadístiques i nivell de la IA. La Llista Negra de la final és la versió més forta.
+  - Estadístiques del rival sobre el perfil base de cada posició: ★ −6 · ★★ 0 · ★★★ +3 · ★★★★ +6 · ★★★★★ +10.
+  - Nivell de la IA a l'inici del partit: ★ 0 % · ★★ 20 % · ★★★ 40 % · ★★★★ 60 % · ★★★★★ 80 %; a la segona part sempre al 100 %.
+- **Tècniques dels rivals.** Només un o dos jugadors per equip en porten (Els Sis, tots): Llista Negra de gala, Dante (Canonada); Dragons de Jade, Jun (Fil de Seda); Aurora Boreal, Lars (Vent del Nord); Legió d'Acer, Max (Ariet); Reial Ònix, Marc Ònix (Mur d'Ònix, Reflex Negre); Fulgor Carioca, Thiago (Samba) i Rafinha (Fulla Seca); Llista Negra de la final, Dante (Canonada, Finta Doble) i Zeno (Muralla, Urpa).
+- **Progressió de l'Alpicat.** Tècniques: cap. 1 Arnau (Aixecada Fantasma), 2 Teo (Fuetada de Mitja Pista), 3 Pol (Passada Invisible), 4 Kenneth (Rebot de Tanca), 5 Adam (Estirada Fulminant), 6 esperit d'equip, combos i la segona tècnica de Teo, Pol, Kenneth i Adam, 8 Arnau (Cullera de Seda). Estadístiques: comencen 12 punts per sota dels valors actuals i en guanyen 2 per capítol guanyat (a la final, els valors actuals). Perdre no penalitza.
 - **Perdre.** Mai canvia la història: es repeteix el partit.
 
 ---

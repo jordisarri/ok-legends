@@ -33,7 +33,7 @@
     "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Comodí 8: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 8, 15-16 year old roller hockey player of the Alpicat team.\nLook: tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).\nNo number anywhere on the kit.\n\nPOSE: standing relaxed and upright on the skates, both hands on the stick, the stick blade resting on the floor in front of the skates.\n\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
     "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi08/repos_A_v1.png",
     "metrics": {
-     "footY": 488,
+     "footY": 615,
      "headScale": null
     },
     "warnings": []
@@ -52,8 +52,8 @@
     "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Comodí 8: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 8, 15-16 year old roller hockey player of the Alpicat team.\nLook: tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).\nNo number anywhere on the kit.\n\nPOSE: skating forward at full speed, body leaning forward, knees bent; the leg on the RIGHT side of the picture is IN FRONT, stepping forward with the skate ahead of the body, and the leg on the LEFT side of the picture is BEHIND, stretched back and pushing; both hands on the stick, the stick held low and the BLADE LYING FLAT ON THE FLOOR in front of the skates, touching the floor at the same height as the skate wheels.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
     "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi08/patinar_A_v1.png",
     "metrics": {
-     "footY": 488,
-     "headScale": 1.3628913717275404
+     "footY": 616,
+     "headScale": 1.2748300241696444
     },
     "warnings": []
    }
@@ -71,8 +71,8 @@
     "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Comodí 8: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 8, 15-16 year old roller hockey player of the Alpicat team.\nLook: tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).\nNo number anywhere on the kit.\n\nPOSE: preparing a pass: short backswing, the stick drawn back low beside the body toward the LEFT side of the picture, shoulders turned, knees bent, both hands on the stick.\nFACE: intense, concentrated face: narrowed eyes, tight mouth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
     "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi08/passar_A_v1.png",
     "metrics": {
-     "footY": 488,
-     "headScale": 1.324339930636979
+     "footY": 615,
+     "headScale": 1.2144119521220968
     },
     "warnings": []
    }
@@ -90,8 +90,8 @@
     "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Comodí 8: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 8, 15-16 year old roller hockey player of the Alpicat team.\nLook: tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).\nNo number anywhere on the kit.\n\nPOSE: loading a powerful shot: the stick raised high behind the shoulder on the LEFT side of the picture, body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, gritted teeth, mouth open shouting.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
     "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi08/xutar_A_v1.png",
     "metrics": {
-     "footY": 488,
-     "headScale": 1.2445857286785929
+     "footY": 615,
+     "headScale": 1.1598045491220321
     },
     "warnings": []
    }
@@ -109,8 +109,8 @@
     "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Comodí 8: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 8, 15-16 year old roller hockey player of the Alpicat team.\nLook: tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).\nNo number anywhere on the kit.\n\nPOSE: low defensive stance, knees deeply bent, body low, the stick held in one hand stretched far forward with the blade flat on the floor toward the RIGHT side of the picture, the other arm out for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes, gritted teeth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
     "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi08/defensar_A_v1.png",
     "metrics": {
-     "footY": 488,
-     "headScale": 1.4566094411054638
+     "footY": 616,
+     "headScale": 1.3434818625315734
     },
     "warnings": []
    }
@@ -128,7 +128,7 @@
     "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Comodí 8: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 8, 15-16 year old roller hockey player of the Alpicat team.\nLook: tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).\nNo number anywhere on the kit.\n\nPOSE: fallen on the floor: lying on his side with one elbow on the floor, legs bent, skates on the floor, the stick lying on the floor next to him, grimacing.\nFACE: grimacing in pain.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
     "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi08/caure_A_v1.png",
     "metrics": {
-     "footY": 488,
+     "footY": 616,
      "headScale": 1.3628913717275404
     },
     "warnings": [
@@ -149,7 +149,7 @@
     "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Comodí 8: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Comodí 8, 15-16 year old roller hockey player of the Alpicat team.\nLook: tall with broad shoulders. Short hair, faded shorter on the sides and a bit longer on top, very dark brown hair (almost black, the SAME very dark brown for every player). Dark eyes. An ordinary face with a strong chin.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).\nNo number anywhere on the kit.\n\nPOSE: CLOSE-UP from the waist up, facing the viewer (front view), raising a clenched fist next to his face in triumph, the other arm down; the stick is not visible.\nFACE: triumphant fierce grin.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
     "raw": "/home/user/ok-legends/spritesheet-studio/out/comodins/comodi08/celebrar_A_v1.png",
     "metrics": {
-     "footY": 511,
+     "footY": 639,
      "headScale": null
     },
     "warnings": []
@@ -170,18 +170,22 @@
     "metrics": {
      "alignOk": true,
      "aligned": true,
-     "inliers": 791,
-     "matches": 760,
-     "scale": 0.9994214046726514,
-     "rotationDeg": -0.015739397057600524,
-     "shiftX": -0.07257690423271207,
-     "shiftY": 0.08180950770576614,
-     "changedRatio": 0.011118832522585128,
-     "footY": 492,
-     "baseFootY": 488,
-     "warnings": []
+     "inliers": 728,
+     "matches": 494,
+     "scale": 1.068379234295235,
+     "rotationDeg": -0.017787145155434985,
+     "shiftX": -23.112308618828255,
+     "shiftY": -36.447760853839085,
+     "changedRatio": 0.01342203548085901,
+     "footY": 621,
+     "baseFootY": 616,
+     "warnings": [
+      "El fotograma ha canviat d'escala un 6.8%: s'ha corregit, però convé revisar-lo."
+     ]
     },
-    "warnings": []
+    "warnings": [
+     "El fotograma ha canviat d'escala un 6.8%: s'ha corregit, però convé revisar-lo."
+    ]
    }
   ],
   "fps": 8,
@@ -199,18 +203,22 @@
     "metrics": {
      "alignOk": true,
      "aligned": true,
-     "inliers": 901,
-     "matches": 816,
-     "scale": 0.999503147752478,
-     "rotationDeg": 0.007914216710059502,
-     "shiftX": 0.045162986722538934,
-     "shiftY": -0.12255552556696074,
+     "inliers": 925,
+     "matches": 602,
+     "scale": 1.0684504152319905,
+     "rotationDeg": -0.005941151013164093,
+     "shiftX": -23.06877574249648,
+     "shiftY": -36.592620589364316,
      "changedRatio": 0,
-     "footY": 488,
-     "baseFootY": 488,
-     "warnings": []
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": [
+      "El fotograma ha canviat d'escala un 6.8%: s'ha corregit, però convé revisar-lo."
+     ]
     },
-    "warnings": []
+    "warnings": [
+     "El fotograma ha canviat d'escala un 6.8%: s'ha corregit, però convé revisar-lo."
+    ]
    }
   ],
   "fps": 8,
@@ -228,21 +236,23 @@
     "metrics": {
      "alignOk": true,
      "aligned": true,
-     "inliers": 563,
-     "matches": 554,
-     "scale": 1.0002824914616453,
-     "rotationDeg": 0.010980615633035333,
-     "shiftX": -0.12564276546408976,
-     "shiftY": -0.4297587444788942,
-     "changedRatio": 0.21927184752463563,
-     "footY": 488,
-     "baseFootY": 488,
+     "inliers": 627,
+     "matches": 357,
+     "scale": 1.0894281319572439,
+     "rotationDeg": 0.004277644366537542,
+     "shiftX": -28.59474626334031,
+     "shiftY": -49.36038800907302,
+     "changedRatio": 0.23185335002728819,
+     "footY": 615,
+     "baseFootY": 615,
      "warnings": [
-      "Alguna cosa que havia de quedar quieta s'ha mogut: 21.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+      "El fotograma ha canviat d'escala un 8.9%: s'ha corregit, però convé revisar-lo.",
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 23.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
      ]
     },
     "warnings": [
-     "Alguna cosa que havia de quedar quieta s'ha mogut: 21.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     "El fotograma ha canviat d'escala un 8.9%: s'ha corregit, però convé revisar-lo.",
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 23.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
     ]
    }
   ],
@@ -261,21 +271,23 @@
     "metrics": {
      "alignOk": true,
      "aligned": true,
-     "inliers": 704,
-     "matches": 622,
-     "scale": 1.0012873221249143,
-     "rotationDeg": 0.013760822525413425,
-     "shiftX": -0.39565742975588797,
-     "shiftY": -0.8639667740021715,
-     "changedRatio": 0.23064820641913153,
-     "footY": 489,
-     "baseFootY": 488,
+     "inliers": 671,
+     "matches": 465,
+     "scale": 1.0761153852514664,
+     "rotationDeg": -0.010204962545707992,
+     "shiftX": -25.68660864564643,
+     "shiftY": -41.37909395956993,
+     "changedRatio": 0.23647459218401595,
+     "footY": 616,
+     "baseFootY": 615,
      "warnings": [
-      "Alguna cosa que havia de quedar quieta s'ha mogut: 23.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+      "El fotograma ha canviat d'escala un 7.6%: s'ha corregit, però convé revisar-lo.",
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 23.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
      ]
     },
     "warnings": [
-     "Alguna cosa que havia de quedar quieta s'ha mogut: 23.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     "El fotograma ha canviat d'escala un 7.6%: s'ha corregit, però convé revisar-lo.",
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 23.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
     ]
    }
   ],
@@ -294,21 +306,23 @@
     "metrics": {
      "alignOk": true,
      "aligned": true,
-     "inliers": 569,
-     "matches": 643,
-     "scale": 0.9998809483862756,
-     "rotationDeg": 0.11268354377039767,
-     "shiftX": 0.6956103504492698,
-     "shiftY": -1.1438962616025443,
-     "changedRatio": 0.19045799443201047,
-     "footY": 487,
-     "baseFootY": 488,
+     "inliers": 556,
+     "matches": 515,
+     "scale": 1.0735436940128238,
+     "rotationDeg": 0.04359119228360984,
+     "shiftX": -24.327486839218484,
+     "shiftY": -40.603661172420395,
+     "changedRatio": 0.20782486048936039,
+     "footY": 615,
+     "baseFootY": 615,
      "warnings": [
-      "Alguna cosa que havia de quedar quieta s'ha mogut: 19.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+      "El fotograma ha canviat d'escala un 7.4%: s'ha corregit, però convé revisar-lo.",
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 20.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
      ]
     },
     "warnings": [
-     "Alguna cosa que havia de quedar quieta s'ha mogut: 19.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     "El fotograma ha canviat d'escala un 7.4%: s'ha corregit, però convé revisar-lo.",
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 20.8% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
     ]
    }
   ],
@@ -327,21 +341,21 @@
     "metrics": {
      "alignOk": true,
      "aligned": true,
-     "inliers": 159,
-     "matches": 251,
-     "scale": 0.9975884023981276,
-     "rotationDeg": -0.019336474589636523,
-     "shiftX": 0.37519755097898655,
-     "shiftY": -0.2591982294033189,
-     "changedRatio": 0.3799389420536605,
-     "footY": 510,
-     "baseFootY": 511,
+     "inliers": 150,
+     "matches": 274,
+     "scale": 0.9977847160378985,
+     "rotationDeg": 0.02963724235802584,
+     "shiftX": 0.6666358854517717,
+     "shiftY": -0.9005424297460526,
+     "changedRatio": 0.39192238267148016,
+     "footY": 637,
+     "baseFootY": 639,
      "warnings": [
-      "Alguna cosa que havia de quedar quieta s'ha mogut: 38.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 39.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
      ]
     },
     "warnings": [
-     "Alguna cosa que havia de quedar quieta s'ha mogut: 38.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 39.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
     ]
    }
   ],

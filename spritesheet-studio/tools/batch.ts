@@ -75,6 +75,8 @@ interface Plan {
   rawDir: string;
   canvas: number;
   footBaseline: number;
+  /** Alçada en píxels d'un personatge de heightPct 100 a la pose de referència (per defecte 0.9 × footBaseline). */
+  refHeight?: number;
   style: string;
   kit: string;
   goalieKit: string;
@@ -365,7 +367,7 @@ async function finishBase(cv: Cv, c: CharacterSpec, a: ActionSpec, raw: Buffer) 
     // perquè les poses amb l'estic aixecat o les cames obertes hi càpiguen a la mateixa escala.
     const b = inkBounds(white.data, white.width, white.height);
     if (b) {
-      const target = (c.heightPct / 100) * 0.9 * plan.footBaseline;
+      const target = (c.heightPct / 100) * (plan.refHeight ?? 0.9 * plan.footBaseline);
       ({ white, warnings } = await normalizeBase(raw, target / b.h));
     }
   } else {

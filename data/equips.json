@@ -1,5 +1,5 @@
 {
- "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). Equips del mode història fets amb comodins: `kit` = equipació pròpia (samarreta, pantalons, mitgetes, porter; #rrggbb) i, a cada jugador, `comodi` (art base d'assets/art/comodins) i `cabell` (clau de data/equips_comodins.json → cabells). `estils`: multiplicadors de la IA de cada estil d'equip (radi de pressió, ganes de passar, distància de xut, parets).",
+ "_desc": "Plantilles dels equips (dades, no codi): nom, formació, estil de joc de la IA (`estil`: equilibrat | pressio | contraatac | toc) i jugadors. Cada jugador té estadístiques (PAT patinatge, REG regat, PAS passada, XUT xut, BLQ bloqueig, ENT entrada; porter: BLC blocar, DES desviar), tècniques amb nom (`sig`, ids de data/accions.json) i arquetip defensiu (`arq`: agressiu = entra sovint, mur = bloqueja, ombra = aguanta; porter: mur = rebutja, gat = desvia, sortidor = es fa gran). Equips del mode història fets amb comodins: `kit` = equipació pròpia (samarreta, pantalons, mitgetes, porter; #rrggbb) i, a cada jugador, `comodi` (art base d'assets/art/comodins) i `cabell` (clau de data/equips_comodins.json → cabells). La Llista Negra fa servir comodins de manera provisional fins que tingui art propi. `estils`: multiplicadors de la IA de cada estil d'equip (radi de pressió, ganes de passar, distància de xut, parets).",
  "arquetips": {
   "agressiu": {
    "d_entrada": 0.6,
@@ -188,7 +188,9 @@
       "sig_zeno",
       "sig_zeno2"
      ],
-     "arq": "mur"
+     "arq": "mur",
+     "comodi": "comodi09",
+     "cabell": "natural"
     },
     {
      "cara": 2,
@@ -213,7 +215,9 @@
       "sig_ragnar",
       "sig_ragnar2"
      ],
-     "arq": "agressiu"
+     "arq": "agressiu",
+     "comodi": "comodi08",
+     "cabell": "ros"
     },
     {
      "cara": 0,
@@ -238,7 +242,9 @@
       "sig_dante",
       "sig_dante2"
      ],
-     "arq": "ombra"
+     "arq": "ombra",
+     "comodi": "comodi05",
+     "cabell": "negre"
     },
     {
      "cara": 3,
@@ -263,7 +269,9 @@
       "sig_orion",
       "sig_orion2"
      ],
-     "arq": "ombra"
+     "arq": "ombra",
+     "comodi": "comodi03",
+     "cabell": "marro"
     },
     {
      "cara": 4,
@@ -288,7 +296,9 @@
       "sig_lucian",
       "sig_lucian2"
      ],
-     "arq": "mur"
+     "arq": "mur",
+     "comodi": "comodi04",
+     "cabell": "marro"
     }
    ],
    "estil": "pressio"
@@ -368,7 +378,9 @@
      "stick": "freixe",
      "skates": "tova88",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_jun"
+     ],
      "arq": "ombra",
      "comodi": "comodi06",
      "cabell": "negre"
@@ -496,7 +508,9 @@
      "stick": "freixe",
      "skates": "tova88",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_lars"
+     ],
      "arq": "ombra",
      "comodi": "comodi05",
      "cabell": "ros"
@@ -670,7 +684,9 @@
      "stick": "carboni",
      "skates": "mixta92",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_max"
+     ],
      "arq": "agressiu",
      "comodi": "comodi04",
      "cabell": "natural"
@@ -706,7 +722,10 @@
      "stick": "fibra",
      "skates": "tova88",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_marc",
+      "sig_marc2"
+     ],
      "arq": "mur",
      "comodi": "comodi09",
      "cabell": "natural"
@@ -880,7 +899,9 @@
      "stick": "freixe",
      "skates": "tova88",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_thiago"
+     ],
      "arq": "ombra",
      "comodi": "comodi06",
      "cabell": "ros"
@@ -926,7 +947,9 @@
      "stick": "carboni",
      "skates": "mixta92",
      "maxStamina": 500,
-     "sig": [],
+     "sig": [
+      "sig_rafinha"
+     ],
      "arq": "agressiu",
      "comodi": "comodi07",
      "cabell": "marro"

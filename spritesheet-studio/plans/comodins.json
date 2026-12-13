@@ -4,8 +4,8 @@
   "maxCalls": 240,
   "outDir": "../assets/art/comodins",
   "rawDir": "out/comodins",
-  "canvas": 512,
-  "footBaseline": 488,
+  "canvas": 640,
+  "footBaseline": 616,
   "style": "1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Teenager of 15-16 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.",
   "kit": "Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin).",
   "goalieKit": "Generic roller hockey GOALKEEPER kit in KEY COLORS for in-game recoloring: padded long-sleeve jersey PURE GREEN #00FF00, padded shorts PURE CYAN #00FFFF, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes. A WHITE goalkeeper helmet with a metal face cage, large WHITE rectangular leg pads, big navy goalkeeper gloves, black quad roller skates with WHITE wheels, a brown wooden goalkeeper stick. Nothing else in the drawing may be magenta, cyan, yellow or green.",
@@ -342,5 +342,6 @@
         "expression": "triumphant shout behind the cage"
       }
     ]
-  }
+  },
+  "refHeight": 590
 }

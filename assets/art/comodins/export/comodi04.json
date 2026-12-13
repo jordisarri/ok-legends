@@ -2,52 +2,52 @@
  "frames": {
   "comodi04_caure_A": {
    "frame": {
-    "x": 1724,
-    "y": 2,
-    "w": 163,
-    "h": 107
+    "x": 1271,
+    "y": 449,
+    "w": 280,
+    "h": 184
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 47,
-    "y": 140,
-    "w": 163,
-    "h": 107
+    "x": 84,
+    "y": 250,
+    "w": 280,
+    "h": 184
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 203.4,
-     "y": 219.6
+     "x": 356.1,
+     "y": 387.2
     }
    }
   },
   "comodi04_celebrar_A": {
    "frame": {
-    "x": 199,
+    "x": 342,
     "y": 2,
-    "w": 195,
-    "h": 241
+    "w": 338,
+    "h": 420
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 27,
-    "y": 15,
-    "w": 195,
-    "h": 241
+    "x": 49,
+    "y": 28,
+    "w": 338,
+    "h": 420
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
@@ -59,20 +59,20 @@
    "frame": {
     "x": 2,
     "y": 2,
-    "w": 195,
-    "h": 255
+    "w": 338,
+    "h": 445
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 27,
-    "y": 1,
-    "w": 195,
-    "h": 255
+    "x": 49,
+    "y": 3,
+    "w": 338,
+    "h": 445
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
@@ -82,301 +82,301 @@
   },
   "comodi04_defensar_A": {
    "frame": {
-    "x": 1588,
-    "y": 2,
-    "w": 134,
-    "h": 142
+    "x": 1021,
+    "y": 449,
+    "w": 248,
+    "h": 265
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 61,
-    "y": 105,
-    "w": 134,
-    "h": 142
+    "x": 100,
+    "y": 169,
+    "w": 248,
+    "h": 265
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 188.4,
-     "y": 234.9
+     "x": 338.9,
+     "y": 414.2
     }
    }
   },
   "comodi04_passar_A": {
    "frame": {
-    "x": 898,
+    "x": 1601,
     "y": 2,
-    "w": 136,
-    "h": 163
-   },
-   "rotated": false,
-   "trimmed": true,
-   "spriteSourceSize": {
-    "x": 60,
-    "y": 84,
-    "w": 136,
-    "h": 163
-   },
-   "sourceSize": {
-    "w": 256,
-    "h": 256
-   },
-   "pivot": {
-    "x": 0.5,
-    "y": 0.953125
-   },
-   "anchors": {
-    "punta": {
-     "x": 64.7,
-     "y": 172.5
-    }
-   }
-  },
-  "comodi04_passar_B": {
-   "frame": {
-    "x": 1036,
-    "y": 2,
-    "w": 130,
-    "h": 163
+    "w": 252,
+    "h": 302
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
     "x": 98,
-    "y": 84,
-    "w": 130,
-    "h": 163
+    "y": 132,
+    "w": 252,
+    "h": 302
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 221.7,
-     "y": 234.7
+     "x": 105.9,
+     "y": 296.5
+    }
+   }
+  },
+  "comodi04_passar_B": {
+   "frame": {
+    "x": 2,
+    "y": 449,
+    "w": 240,
+    "h": 302
+   },
+   "rotated": false,
+   "trimmed": true,
+   "spriteSourceSize": {
+    "x": 172,
+    "y": 132,
+    "w": 240,
+    "h": 302
+   },
+   "sourceSize": {
+    "w": 448,
+    "h": 448
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.9625
+   },
+   "anchors": {
+    "punta": {
+     "x": 403.9,
+     "y": 412
     }
    }
   },
   "comodi04_patinar_A": {
    "frame": {
-    "x": 1285,
-    "y": 2,
-    "w": 150,
-    "h": 145
+    "x": 457,
+    "y": 449,
+    "w": 280,
+    "h": 268
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 53,
-    "y": 102,
-    "w": 150,
-    "h": 145
+    "x": 84,
+    "y": 166,
+    "w": 280,
+    "h": 268
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 197.3,
-     "y": 237.9
+     "x": 355.3,
+     "y": 420
     }
    }
   },
   "comodi04_patinar_B": {
    "frame": {
-    "x": 1168,
-    "y": 2,
-    "w": 115,
-    "h": 148
+    "x": 244,
+    "y": 449,
+    "w": 211,
+    "h": 273
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 89,
-    "y": 102,
-    "w": 115,
-    "h": 148
+    "x": 153,
+    "y": 166,
+    "w": 211,
+    "h": 273
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 197.1,
-     "y": 238.2
+     "x": 355.2,
+     "y": 419.6
     }
    }
   },
   "comodi04_patinar_C": {
    "frame": {
-    "x": 1437,
-    "y": 2,
-    "w": 149,
-    "h": 145
+    "x": 739,
+    "y": 449,
+    "w": 280,
+    "h": 268
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 54,
-    "y": 102,
-    "w": 149,
-    "h": 145
+    "x": 84,
+    "y": 166,
+    "w": 280,
+    "h": 268
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 197.1,
-     "y": 238.2
+     "x": 354.8,
+     "y": 419.9
     }
    }
   },
   "comodi04_repos_A": {
    "frame": {
-    "x": 683,
+    "x": 1209,
     "y": 2,
-    "w": 90,
-    "h": 181
+    "w": 165,
+    "h": 335
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 83,
-    "y": 66,
-    "w": 90,
-    "h": 181
+    "x": 142,
+    "y": 99,
+    "w": 165,
+    "h": 335
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 167.1,
-     "y": 238
+     "x": 298.4,
+     "y": 419.5
     }
    }
   },
   "comodi04_xutar_A": {
    "frame": {
-    "x": 551,
+    "x": 969,
     "y": 2,
-    "w": 130,
-    "h": 183
+    "w": 238,
+    "h": 341
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 63,
-    "y": 64,
-    "w": 130,
-    "h": 183
+    "x": 105,
+    "y": 93,
+    "w": 238,
+    "h": 341
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 72.1,
-     "y": 71
+     "x": 120.3,
+     "y": 100.6
     }
    }
   },
   "comodi04_xutar_B": {
    "frame": {
-    "x": 775,
+    "x": 1376,
     "y": 2,
-    "w": 121,
-    "h": 164
+    "w": 223,
+    "h": 305
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 72,
-    "y": 84,
-    "w": 121,
-    "h": 164
+    "x": 121,
+    "y": 131,
+    "w": 223,
+    "h": 305
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 137.6,
-     "y": 224.2
+     "x": 242.7,
+     "y": 394.3
     }
    }
   },
   "comodi04_xutar_C": {
    "frame": {
-    "x": 396,
+    "x": 682,
     "y": 2,
-    "w": 153,
-    "h": 202
+    "w": 285,
+    "h": 376
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 72,
-    "y": 45,
-    "w": 153,
-    "h": 202
+    "x": 121,
+    "y": 58,
+    "w": 285,
+    "h": 376
    },
    "sourceSize": {
-    "w": 256,
-    "h": 256
+    "w": 448,
+    "h": 448
    },
    "pivot": {
     "x": 0.5,
-    "y": 0.953125
+    "y": 0.9625
    },
    "anchors": {
     "punta": {
-     "x": 217,
-     "y": 51.1
+     "x": 393.5,
+     "y": 71
     }
    }
   }
@@ -388,9 +388,9 @@
   "format": "RGBA8888",
   "size": {
    "w": 2048,
-   "h": 512
+   "h": 1024
   },
-  "scale": "0.5",
+  "scale": "0.7",
   "character": {
    "id": "comodi04",
    "name": "Comodí 4",

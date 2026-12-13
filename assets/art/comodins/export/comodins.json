@@ -1,6 +1,6 @@
 {
  "team": "comodins",
- "frameSize": 256,
+ "frameSize": 448,
  "characters": {
   "comodi01": {
    "atlas": "comodi01.json",
@@ -9,7 +9,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 512
+    "h": 1024
    }
   },
   "comodi02": {
@@ -19,7 +19,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 256
+    "h": 1024
    }
   },
   "comodi03": {
@@ -29,7 +29,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 256
+    "h": 1024
    }
   },
   "comodi04": {
@@ -39,7 +39,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 512
+    "h": 1024
    }
   },
   "comodi05": {
@@ -49,7 +49,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 512
+    "h": 1024
    }
   },
   "comodi06": {
@@ -59,7 +59,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 512
+    "h": 1024
    }
   },
   "comodi07": {
@@ -69,7 +69,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 256
+    "h": 1024
    }
   },
   "comodi08": {
@@ -79,7 +79,7 @@
    "frames": 13,
    "size": {
     "w": 2048,
-    "h": 256
+    "h": 1024
    }
   },
   "comodi09": {
@@ -88,8 +88,8 @@
    "anims": "comodi09_anims.json",
    "frames": 6,
    "size": {
-    "w": 1024,
-    "h": 256
+    "w": 2048,
+    "h": 512
    }
   }
  }
