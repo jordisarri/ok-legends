@@ -2969,5 +2969,32 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 16446
+ },
+ {
+  "ts": "2026-12-13T21:59:37.461Z",
+  "character": "comodi10",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 20040
+ },
+ {
+  "ts": "2026-12-13T21:59:48.414Z",
+  "character": "comodi10",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9988
+ },
+ {
+  "ts": "2026-12-13T22:00:04.672Z",
+  "character": "comodi10",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15966
  }
 ]
