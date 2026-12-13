@@ -76,6 +76,10 @@ export class Narrator {
     const parla = !complet && Math.floor(state.t * 8) % 2 === 0;
     const clauPng = arb ? 'parla_arbitre' : 'parla_comentarista';
     if (arb && this.scene.textures.exists('arbitre_xiula_a')) { this.spr.setTexture('arbitre_xiula_a'); this.spr.setScale((TSUBASA ? 70 : 108) / 640); if (!TSUBASA) this.spr.setPosition(62, 624); }   // l'àrbitre xiula amb la mà alçada
+    else if (!arb && this.scene.textures.exists('pers_comentarista_A')) {   // el comentarista de l'art nou: boca tancada, parlant (alterna) o cridant si està eufòric
+      const lletra = parla ? (this.emocio(c) === 'euforic' ? 'C' : 'B') : 'A';
+      this.spr.setTexture(`pers_comentarista_${lletra}`); this.spr.setScale((TSUBASA ? 70 : 108) / 640); if (!TSUBASA) this.spr.setPosition(62, 624);
+    }
     else if (this.scene.textures.exists(clauPng)) { this.spr.setTexture(clauPng, parla || (arb && complet) ? 1 + Math.floor(state.t * 8) % 7 : 0); this.spr.setScale((TSUBASA ? 70 : 108) / 128); if (!TSUBASA) this.spr.setPosition(62, 624); }   // retrat manga amb animació de parlar
     else this.spr.setTexture(arb ? spriteArbitre(this.scene, parla || complet) : spriteNarrador(this.scene, parla, this.emocio(c)));
     this.marca.setVisible(false);

@@ -30,7 +30,7 @@ export class EscenesGuio {
     this.et = scene.add.text(W / 2, 0, '', estilText(16, COL.groc)).setOrigin(0.5).setDepth(DEPTH + 2);
     for (let i = 0; i < 2; i++) { this.noms.push(scene.add.text(0, 0, '', estilText(8, COL.blanc)).setOrigin(0.5).setDepth(DEPTH + 2)); this.ports.push(scene.add.image(0, 0, '__DEFAULT').setDepth(DEPTH + 1).setVisible(false)); }
     this.spr = scene.add.sprite(41, 629, spriteNarrador(scene, false), 0).setOrigin(0.5, 1).setScale(2.0 / TEX).setDepth(DEPTH + 2);
-    this.mostra(false);
+    this.visible = true; this.mostra(false);   // comença amagat (mostra no fa res si l'estat no canvia)
   }
   private mostra(v: boolean): void {
     if (v === this.visible) return; this.visible = v;
@@ -82,7 +82,8 @@ export class EscenesGuio {
     finestra(g, 6, 550, 70, 84); finestra(g, 82, 550, 272, 84);
     this.spr.setVisible(true).setPosition(41, 629);
     const clau = 'parla_comentarista', parla = text.length < c.linies[0].length;
-    if (this.scene.textures.exists(clau)) this.spr.setTexture(clau, parla ? 1 + Math.floor(state.t * 8) % 7 : 0).setScale(70 / 128);
+    if (this.scene.textures.exists('pers_comentarista_A')) this.spr.setTexture(`pers_comentarista_${parla && Math.floor(state.t * 8) % 2 === 0 ? 'B' : 'A'}`).setScale(70 / 640);   // el comentarista de l'art nou
+    else if (this.scene.textures.exists(clau)) this.spr.setTexture(clau, parla ? 1 + Math.floor(state.t * 8) % 7 : 0).setScale(70 / 128);
     this.tx.setText(text).setPosition(96, 560).setWordWrapWidth(246);
   }
 }

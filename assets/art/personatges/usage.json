@@ -1,0 +1,110 @@
+[
+ {
+  "ts": "2026-12-13T22:19:19.461Z",
+  "character": "comentarista",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8048
+ },
+ {
+  "ts": "2026-12-13T22:19:28.121Z",
+  "character": "titellaire",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8520
+ },
+ {
+  "ts": "2026-12-13T22:19:36.634Z",
+  "character": "albert",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8378
+ },
+ {
+  "ts": "2026-12-13T22:19:47.570Z",
+  "character": "comentarista",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9802
+ },
+ {
+  "ts": "2026-12-13T22:19:57.146Z",
+  "character": "titellaire",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9253
+ },
+ {
+  "ts": "2026-12-13T22:20:03.893Z",
+  "character": "albert",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 6415
+ },
+ {
+  "ts": "2026-12-13T22:20:13.852Z",
+  "character": "comentarista",
+  "kind": "frame",
+  "target": "retrat_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8317
+ },
+ {
+  "ts": "2026-12-13T22:20:23.618Z",
+  "character": "comentarista",
+  "kind": "frame",
+  "target": "retrat_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7946
+ },
+ {
+  "ts": "2026-12-13T22:20:33.927Z",
+  "character": "titellaire",
+  "kind": "frame",
+  "target": "retrat_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8832
+ },
+ {
+  "ts": "2026-12-13T22:20:44.576Z",
+  "character": "titellaire",
+  "kind": "frame",
+  "target": "retrat_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9178
+ },
+ {
+  "ts": "2026-12-13T22:20:55.489Z",
+  "character": "albert",
+  "kind": "frame",
+  "target": "retrat_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9389
+ },
+ {
+  "ts": "2026-12-13T22:21:09.718Z",
+  "character": "albert",
+  "kind": "frame",
+  "target": "retrat_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 12747
+ }
+]

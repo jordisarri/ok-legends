@@ -102,7 +102,8 @@ export class Obertura {
       finestra(g, 6, 550, 70, 84); finestra(g, 82, 550, 272, 84);
       const med = this.tx.frase.setText(fr).height, parla = n < fr.length && Math.floor(t * 8) % 2 === 0;
       put('frase', fr.slice(0, n), 96, Math.max(556, 616 - med), { a: cf });
-      if (this.scene.textures.exists('parla_comentarista')) this.com.setVisible(true).setTexture('parla_comentarista', parla ? 1 + Math.floor(t * 8) % 7 : 0).setScale(70 / 128).setPosition(41, 629);
+      if (this.scene.textures.exists('pers_comentarista_A')) this.com.setVisible(true).setTexture(`pers_comentarista_${parla && Math.floor(t * 8) % 2 === 0 ? 'B' : 'A'}`).setScale(70 / 640).setPosition(41, 629);   // el comentarista de l'art nou
+      else if (this.scene.textures.exists('parla_comentarista')) this.com.setVisible(true).setTexture('parla_comentarista', parla ? 1 + Math.floor(t * 8) % 7 : 0).setScale(70 / 128).setPosition(41, 629);
       if (n > this.ultimLletres && n % 3 === 0) so('text');
       this.ultimLletres = n;
     }

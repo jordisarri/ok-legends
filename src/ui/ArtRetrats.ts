@@ -17,9 +17,13 @@ const RETRATS: Record<string, string> = {};
 for (const [c, u] of Object.entries(ALP)) RETRATS[`alp_${id(c)}`] = u;
 for (const [c, u] of Object.entries(COM)) RETRATS[`com_${id(c)}`] = u;
 
+/** Retrats dels personatges que no juguen (assets/art/personatges: comentarista, titellaire, albert): `pers_<id>_<A|B|C>` (A repòs, B parlant, C cridant). */
+const PERS = import.meta.glob('../../assets/art/personatges/*/*_retrat_[ABC].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+
 /** Carrega els retrats (BootScene.preload). */
 export function carregaRetrats(loader: Phaser.Loader.LoaderPlugin): void {
   for (const [k, u] of Object.entries(RETRATS)) loader.image(`retrat_${k}`, u);
+  for (const [c, u] of Object.entries(PERS)) loader.image(`pers_${id(c)}`, u);
 }
 
 /** Variant del retrat de cada expressió dels primers plans (la que no hi sigui fa servir la decidida). */

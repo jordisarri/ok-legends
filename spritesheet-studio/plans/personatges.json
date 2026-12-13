@@ -1,0 +1,105 @@
+{
+  "team": "personatges",
+  "teamName": "Torneig de l'Estic de Foc",
+  "model": "gemini-nano-banana-3",
+  "maxCalls": 40,
+  "outDir": "../assets/art/personatges",
+  "rawDir": "out/personatges",
+  "canvas": 640,
+  "footBaseline": 616,
+  "style": "1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS with classic Tsubasa adult proportions, mature faces. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.",
+  "kit": "",
+  "goalieKit": "",
+  "skin": "light warm skin tone, the SAME skin tone for every player of the team",
+  "refHeight": 590,
+  "characters": [
+    {
+      "id": "comentarista",
+      "name": "the TV commentator",
+      "role": "field",
+      "number": "",
+      "heightPct": 86,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER character (a teenage player): copy ONLY its art style and line weight. Do NOT copy his face, hair, age or kit: follow the description below.",
+      "age": "a 40 year old TV sports COMMENTATOR (not a player)",
+      "look": "neat short BLACK hair with a side parting, big ROUND glasses, a friendly enthusiastic face.",
+      "kit": "A RED blazer, a white shirt and a dark navy tie. No hockey kit, no stick, no microphone in the portrait."
+    },
+    {
+      "id": "titellaire",
+      "name": "the Puppeteer",
+      "role": "field",
+      "number": "",
+      "heightPct": 86,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER character (a teenage player): copy ONLY its art style and line weight. Do NOT copy his face, hair, age or kit: follow the description below.",
+      "age": "a 55 year old man, the VILLAIN (not a player)",
+      "look": "thin and tall, slicked-back silver-grey hair, small ROUND glasses with a cold glint, a narrow pale face with a thin cruel smile, sharp cheekbones.",
+      "kit": "A long dark-grey coat with a high collar over a black shirt, and WHITE puppeteer gloves. No hockey kit, no stick."
+    },
+    {
+      "id": "albert",
+      "name": "Albert, the coach",
+      "role": "field",
+      "number": "",
+      "heightPct": 86,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER character (a teenage player): copy ONLY its art style and line weight. Do NOT copy his face, hair, age or kit: follow the description below.",
+      "age": "a 50 year old man, the COACH of the Alpicat team (not playing)",
+      "look": "SHORT neatly cut GREY hair, a three-day grey stubble beard, deep-set grey eyes with a far-away look, crow's feet, a quiet ironic half smile.",
+      "kit": "A RED tracksuit jacket with black details, zipped up. No stick."
+    }
+  ],
+  "actions": {
+    "field": [
+      {
+        "id": "retrat",
+        "label": "Retrat",
+        "fps": 1,
+        "loop": false,
+        "closeup": true,
+        "pose": "PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the clothes cut by the bottom edge; no stick, no hands",
+        "expression": "the character's OWN typical expression described in Look, looking straight at the viewer, mouth CLOSED",
+        "framing": "square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+        "protect": [
+          0.22,
+          0.36,
+          0.78,
+          0.82
+        ],
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "the SAME face, talking: mouth half OPEN as in mid-sentence, the rest identical."
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "the SAME face, SHOUTING with strong emotion: mouth wide open, eyes wide, eyebrows raised; the same hair, glasses and clothes."
+          }
+        ],
+        "sequence": [
+          "A"
+        ]
+      }
+    ],
+    "goalie": []
+  }
+}

@@ -1,0 +1,94 @@
+{
+ "model_sheet": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:19:28.254Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[CHARACTER MODEL SHEET]\nThe attached image is ANOTHER character (a teenage player): copy ONLY its art style and line weight. Do NOT copy his face, hair, age or kit: follow the description below.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS with classic Tsubasa adult proportions, mature faces. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): the Puppeteer, a 55 year old man, the VILLAIN (not a player) roller hockey player of the Torneig de l'Estic de Foc team.\nLook: thin and tall, slicked-back silver-grey hair, small ROUND glasses with a cold glint, a narrow pale face with a thin cruel smile, sharp cheekbones.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: A long dark-grey coat with a high collar over a black shirt, and WHITE puppeteer gloves. No hockey kit, no stick.\nNo number anywhere on the kit.\n\nLAYOUT: a clean character turnaround in a single horizontal row on a plain white background, all views the same height with feet on the same line:\n1) front view, standing neutral on the skates;\n2) three-quarter front view, turned toward the RIGHT side of the picture;\n3) back view;\n4) a larger head close-up of the face, three-quarter view.\nNo text labels, no scenery, no ball.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/titellaire/model_sheet_v1.png"
+   }
+  ]
+ },
+ "retrat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:19:57.475Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of the Puppeteer: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS with classic Tsubasa adult proportions, mature faces. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): the Puppeteer, a 55 year old man, the VILLAIN (not a player) roller hockey player of the Torneig de l'Estic de Foc team.\nLook: thin and tall, slicked-back silver-grey hair, small ROUND glasses with a cold glint, a narrow pale face with a thin cruel smile, sharp cheekbones.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: A long dark-grey coat with a high collar over a black shirt, and WHITE puppeteer gloves. No hockey kit, no stick.\nNo number anywhere on the kit.\n\nPOSE: PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the clothes cut by the bottom edge; no stick, no hands.\nFACE: the character's OWN typical expression described in Look, looking straight at the viewer, mouth CLOSED.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/titellaire/retrat_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:20:35.216Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to the SAME face, talking: mouth half OPEN as in mid-sentence, the rest identical. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/titellaire/retrat_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 866,
+     "matches": 877,
+     "scale": 0.9999014260414931,
+     "rotationDeg": -0.020502258204933524,
+     "shiftX": -0.2195279962249147,
+     "shiftY": -0.016795049387777365,
+     "changedRatio": 0.006245966146863484,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-13T22:20:45.883Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to the SAME face, SHOUTING with strong emotion: mouth wide open, eyes wide, eyebrows raised; the same hair, glasses and clothes. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/titellaire/retrat_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 543,
+     "matches": 560,
+     "scale": 0.9997120030610783,
+     "rotationDeg": -0.034808458842026824,
+     "shiftX": -0.20726055325853399,
+     "shiftY": 0.08185760736676939,
+     "changedRatio": 0.030985329310165434,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 3.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 3.1% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ }
+}

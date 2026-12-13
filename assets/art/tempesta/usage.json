@@ -52,5 +52,185 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 28936
+ },
+ {
+  "ts": "2026-12-13T22:18:19.929Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17552
+ },
+ {
+  "ts": "2026-12-13T22:18:37.561Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16706
+ },
+ {
+  "ts": "2026-12-13T22:18:56.468Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18032
+ },
+ {
+  "ts": "2026-12-13T22:19:16.085Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18724
+ },
+ {
+  "ts": "2026-12-13T22:19:40.604Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 23743
+ },
+ {
+  "ts": "2026-12-13T22:19:57.929Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16692
+ },
+ {
+  "ts": "2026-12-13T22:20:14.903Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16683
+ },
+ {
+  "ts": "2026-12-13T22:21:00.292Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "esquena_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 45071
+ },
+ {
+  "ts": "2026-12-13T22:21:19.049Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "patinarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18110
+ },
+ {
+  "ts": "2026-12-13T22:21:38.316Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "xutarcara_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 18647
+ },
+ {
+  "ts": "2026-12-13T22:21:56.693Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "regat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17792
+ },
+ {
+  "ts": "2026-12-13T22:22:24.395Z",
+  "character": "ciclo",
+  "kind": "pose",
+  "target": "entrada_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 26905
+ },
+ {
+  "ts": "2026-12-13T22:22:46.417Z",
+  "character": "llamp",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21183
+ },
+ {
+  "ts": "2026-12-13T22:23:06.236Z",
+  "character": "llamp",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19553
+ },
+ {
+  "ts": "2026-12-13T22:23:14.394Z",
+  "character": "llamp",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7339
+ },
+ {
+  "ts": "2026-12-13T22:23:32.848Z",
+  "character": "llamp",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17551
+ },
+ {
+  "ts": "2026-12-13T22:23:49.707Z",
+  "character": "llamp",
+  "kind": "pose",
+  "target": "defensar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 15942
+ },
+ {
+  "ts": "2026-12-13T22:24:06.983Z",
+  "character": "llamp",
+  "kind": "pose",
+  "target": "caure_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16448
+ },
+ {
+  "ts": "2026-12-13T22:24:15.500Z",
+  "character": "llamp",
+  "kind": "pose",
+  "target": "celebrar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7951
+ },
+ {
+  "ts": "2026-12-13T22:24:32.400Z",
+  "character": "llamp",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 16603
  }
 ]
