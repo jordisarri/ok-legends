@@ -1,7 +1,7 @@
 {
   "team": "comodins",
   "model": "gemini-nano-banana-3",
-  "maxCalls": 420,
+  "maxCalls": 520,
   "outDir": "../assets/art/comodins",
   "rawDir": "out/comodins",
   "canvas": 640,
@@ -127,6 +127,41 @@
       "refNote": "The attached image is ANOTHER player: copy ONLY its art style and line weight. Do NOT copy its face, hair, body shape, kit colors or number: follow the description below. Never give him spiky hair swept back.",
       "look": "Goalkeeper, medium height, sturdy build. Short plain hair, very dark brown hair (almost black, the SAME very dark brown for every player). Brown eyes. An ordinary face. He always wears the white goalkeeper helmet with the face cage.",
       "enclosedHoles": true
+    },
+    {
+      "id": "comodi10",
+      "name": "Emmascarat",
+      "role": "field",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg",
+        "../assets/art/referencia/casc/casc_lateral.jpg",
+        "../assets/art/referencia/casc/casc_darrere.jpg",
+        "../assets/art/referencia/casc/casc_dalt.jpg"
+      ],
+      "refNote": "The FIRST attached image is ANOTHER player: copy ONLY its art style and line weight, nothing of its face, hair or kit. The OTHER attached images are photos of the helmet he wears: copy its shape (rounded matte black shell with vents and ridges, black chin strap, a clear transparent full visor with a clear plastic cage over the mouth), redrawn in the same anime style, with NO logos, NO text, NO brand and NO yellow parts.",
+      "age": "an adult veteran (about 45 years old)",
+      "look": "athletic adult build, broad shoulders, upright confident stance. He is MASKED and anonymous: a matte BLACK roller hockey helmet with a CLEAR transparent visor and clear face cage, and under it a tight BLACK balaclava that covers the whole head, face, ears and neck. Through the visor the face is pure black: no skin, no hair, no nose, no mouth, no eyebrows; ONLY two WHITE eyes (blank white almond shapes with no pupils, glowing slightly) in the black face. A thin BLACK long-sleeve undershirt under the jersey covers the arms: no skin visible anywhere.",
+      "enclosedHoles": true,
+      "kit": "Generic roller hockey kit in KEY COLORS for in-game recoloring: jersey PURE MAGENTA #FF00FF (short sleeves), shorts PURE CYAN #00FFFF, socks PURE YELLOW #FFFF00, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes, NO trims. Navy gloves, dark grey knee pads and shin guards, black quad roller skates with WHITE wheels, a brown wooden rink hockey stick with a curved blade. Nothing else in the drawing may be magenta, cyan, yellow or green (not the hair, eyes, wheels, gloves, stick or skin). The helmet is matte BLACK (not a key color)."
+    },
+    {
+      "id": "comodi11",
+      "name": "Emmascarat porter",
+      "role": "goalie",
+      "number": "",
+      "heightPct": 92,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg",
+        "../assets/art/referencia/casc/casc_lateral.jpg",
+        "../assets/art/referencia/casc/casc_darrere.jpg",
+        "../assets/art/referencia/casc/casc_dalt.jpg"
+      ],
+      "refNote": "The FIRST attached image is ANOTHER player: copy ONLY its art style and line weight, nothing of its face, hair or kit. The OTHER attached images are photos of the helmet he wears: copy its shape (rounded matte black shell with vents and ridges, black chin strap, a clear transparent full visor with a clear plastic cage over the mouth), redrawn in the same anime style, with NO logos, NO text, NO brand and NO yellow parts.",
+      "age": "an adult veteran (about 45 years old)",
+      "look": "solid adult build, calm still stance. He is MASKED and anonymous: a matte BLACK roller hockey helmet with a CLEAR transparent visor and clear face cage, and under it a tight BLACK balaclava that covers the whole head, face, ears and neck. Through the visor the face is pure black: no skin, no hair, no nose, no mouth, no eyebrows; ONLY two WHITE eyes (blank white almond shapes with no pupils, glowing slightly) in the black face. A thin BLACK long-sleeve undershirt under the jersey covers the arms: no skin visible anywhere.",
+      "kit": "Generic roller hockey GOALKEEPER kit in KEY COLORS for in-game recoloring: padded long-sleeve jersey PURE GREEN #00FF00, padded shorts PURE CYAN #00FFFF, each shaded only with a flat darker shade of the same hue; NO numbers, NO logos, NO stripes. The matte BLACK helmet with the clear visor and clear face cage described above (NOT white), large WHITE rectangular leg pads, big navy goalkeeper gloves, black quad roller skates with WHITE wheels, a brown wooden goalkeeper stick. Nothing else in the drawing may be magenta, cyan, yellow or green."
     }
   ],
   "actions": {

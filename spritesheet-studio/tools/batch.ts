@@ -70,6 +70,10 @@ interface CharacterSpec {
   look: string;
   /** To de pell propi (si no, el comú del pla). */
   skin?: string;
+  /** Edat i tipus (si no, un noi de 15-16 anys). */
+  age?: string;
+  /** Equipament propi (si no, el del pla segons el rol). */
+  kit?: string;
   /** Treu també els forats blancs tancats (entre cames i braços). No per a equipacions amb blancs grans (casc blanc). */
   enclosedHoles?: boolean;
 }
@@ -280,12 +284,12 @@ async function callGemini(
 // ---------- Prompts ----------
 
 function kitFor(c: CharacterSpec) {
-  return c.role === 'goalie' ? plan.goalieKit : plan.kit;
+  return c.kit ?? (c.role === 'goalie' ? plan.goalieKit : plan.kit);
 }
 
 function identityBlock(c: CharacterSpec): string {
   return [
-    `CHARACTER (must stay 100% consistent): ${c.name}, 15-16 year old roller hockey ${c.role === 'goalie' ? 'GOALKEEPER' : 'player'} of the Alpicat team.`,
+    `CHARACTER (must stay 100% consistent): ${c.name}, ${c.age ?? '15-16 year old'} roller hockey ${c.role === 'goalie' ? 'GOALKEEPER' : 'player'} of the Alpicat team.`,
     `Look: ${c.look}`,
     `Skin: ${c.skin ?? plan.skin}.`,
     `Kit: ${kitFor(c)}`,
