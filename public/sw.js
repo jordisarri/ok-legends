@@ -16,6 +16,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  // L'estudi de sprites (spritesheet-studio/) es publica al mateix lloc i té el seu propi service worker.
+  if (new URL(req.url).pathname.startsWith(new URL('spritesheet-studio/', self.registration.scope).pathname)) return;
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then((r) => { const c = r.clone(); caches.open(VERSIO).then((m) => m.put('./', c)); return r; })

@@ -1,43 +1,4 @@
-mkdir -p .github/workflows spritesheet-studio/public spritesheet-studio/src/types spritesheet-studio/src/lib spritesheet-studio/src/components
-
-cat << 'EOF' > .github/workflows/deploy-spritesheet-studio.yml
-name: Deploy Spritesheet Studio
-on:
-  push:
-    branches: [main, master]
-    paths: ['spritesheet-studio/**', '.github/workflows/deploy-spritesheet-studio.yml']
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-        working-directory: spritesheet-studio
-      - run: npm run build
-        working-directory: spritesheet-studio
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: spritesheet-studio/dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-EOF
+mkdir -p spritesheet-studio/public spritesheet-studio/src/types spritesheet-studio/src/lib spritesheet-studio/src/components
 
 cat << 'EOF' > spritesheet-studio/.gitignore
 node_modules
