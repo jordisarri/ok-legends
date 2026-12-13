@@ -731,6 +731,62 @@
       "foul": 0,
       "verb": "fa la Fulla Seca",
       "hint": "Rafinha: xut que cau de sobte"
+    },
+    "sig_tro": {
+      "base": "d_entrada",
+      "sig": true,
+      "cat": "DEFENSE",
+      "kind": "def",
+      "name": "Tronada",
+      "stat": "ENT",
+      "cost": 150,
+      "mult": 1.4,
+      "foul": 0.2,
+      "verb": "fa la Tronada",
+      "hint": "Tro: una entrada que ressona a tota la pista"
+    },
+    "sig_boira": {
+      "base": "regat",
+      "sig": true,
+      "cat": "DRIBBLE",
+      "kind": "dribble",
+      "name": "Boira Baixa",
+      "stat": [
+        "REG",
+        "PAT"
+      ],
+      "cost": 150,
+      "mult": 1.4,
+      "foul": 0,
+      "verb": "s'esvaeix amb la Boira Baixa",
+      "hint": "Boira: desapareix i torna a sortir on no l'esperes"
+    },
+    "sig_gebre": {
+      "base": "k_bloca",
+      "sig": true,
+      "cat": "GOALKEEPER",
+      "kind": "keeper",
+      "name": "Glaçada",
+      "stat": "BLC",
+      "cost": 150,
+      "mult": 1.4,
+      "foul": 0,
+      "verb": "ho glaça tot amb la Glaçada",
+      "hint": "Gebre: la pilota es queda gelada als guants"
+    },
+    "sig_llamp": {
+      "base": "x_slap",
+      "sig": true,
+      "cat": "SHOOT",
+      "kind": "shot",
+      "name": "Cop de Llamp",
+      "stat": "XUT",
+      "cost": 190,
+      "mult": 1.42,
+      "foul": 0,
+      "verb": "deixa anar el Cop de Llamp",
+      "hint": "Llamp: el xut que va guanyar l'Estic de Foc",
+      "effect": "XUT_ATURADOR"
     }
   },
   "counter": {

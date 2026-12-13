@@ -4,7 +4,7 @@ import { TEAMS, idRival } from '../../src/data/equips';
 import { triaEquipacions } from '../../src/core/MatchEngine';
 import cabells from '../../data/equips_comodins.json';
 
-const COMODINS = Object.entries(TEAMS).filter(([id, e]) => e.kit && id !== 'olimpic');   // equips fets de comodins (la Llista Grisa en fa servir de provisionals, però no és un d'ells)
+const COMODINS = Object.entries(TEAMS).filter(([id, e]) => e.kit && id !== 'olimpic' && id !== 'tempesta');   // equips fets de comodins (la Llista Grisa en fa servir de provisionals i La Tempesta té els seus emmascarats: no en són)
 
 describe('equips de comodins', () => {
   it('hi ha els cinc equips del mode història, de 5 jugadors cadascun', () => {
@@ -41,6 +41,22 @@ describe('equips de comodins', () => {
   it('cada equip de comodins té una combinació de samarreta, pantalons i mitgetes única', () => {
     const kits = COMODINS.map(([, e]) => `${e.kit!.shirt}${e.kit!.shorts}${e.kit!.sock}`);
     expect(new Set(kits).size).toBe(kits.length);
+  });
+});
+
+describe('La Tempesta (emmascarats)', () => {
+  const t = TEAMS.tempesta;
+  it('juga amb 5: un porter emmascarat i quatre jugadors de camp emmascarats, tots iguals', () => {
+    expect(t.players).toHaveLength(5);
+    for (const p of t.players) expect(p.comodi).toBe(p.role === 'PORTER' ? 'comodi11' : 'comodi10');
+  });
+  it('tots porten tècnica pròpia i van tot de negre', () => {
+    for (const p of t.players) expect((p as any).sig.length).toBeGreaterThan(0);
+    expect(t.kit).toEqual({ shirt: '#1a1a21', shorts: '#1a1a21', sock: '#1a1a21', keeper: '#1a1a21' });
+  });
+  it('els jugadors es diuen pel sobrenom de temporal i els dorsals no es repeteixen', () => {
+    expect(t.players.map((p: any) => p.name).sort()).toEqual(['Boira', 'Gebre', 'Llamp', 'Torb', 'Tro']);
+    expect(new Set(t.players.map((p: any) => p.number)).size).toBe(5);
   });
 });
 

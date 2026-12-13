@@ -961,6 +961,145 @@
      "cabell": "marro"
     }
    ]
+  },
+  "tempesta": {
+   "name": "La Tempesta",
+   "formation": "ROMBE_1_2_1",
+   "estil": "pressio",
+   "kit": {
+    "shirt": "#1a1a21",
+    "shorts": "#1a1a21",
+    "sock": "#1a1a21",
+    "keeper": "#1a1a21"
+   },
+   "players": [
+    {
+     "name": "Gebre",
+     "number": 1,
+     "role": "PORTER",
+     "personality": "Mur",
+     "stats": {
+      "PAT": 56,
+      "REG": 54,
+      "PAS": 58,
+      "XUT": 58,
+      "BLQ": 68,
+      "ENT": 66,
+      "BLC": 78,
+      "DES": 74
+     },
+     "stick": "fibra",
+     "skates": "tova88",
+     "maxStamina": 500,
+     "sig": [
+      "sig_gebre"
+     ],
+     "arq": "gat",
+     "comodi": "comodi11",
+     "cabell": "natural"
+    },
+    {
+     "name": "Tro",
+     "number": 5,
+     "role": "TANCA",
+     "personality": "Dur",
+     "stats": {
+      "PAT": 66,
+      "REG": 68,
+      "PAS": 68,
+      "XUT": 76,
+      "BLQ": 76,
+      "ENT": 78,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [
+      "sig_tro"
+     ],
+     "arq": "agressiu",
+     "comodi": "comodi10",
+     "cabell": "natural"
+    },
+    {
+     "name": "Torb",
+     "number": 8,
+     "role": "ALA_ESQUERRE",
+     "personality": "L’estrella",
+     "stats": {
+      "PAT": 76,
+      "REG": 74,
+      "PAS": 68,
+      "XUT": 80,
+      "BLQ": 60,
+      "ENT": 61,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "carboni",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [
+      "sig_dante",
+      "sig_dante2"
+     ],
+     "arq": "ombra",
+     "comodi": "comodi10",
+     "cabell": "natural"
+    },
+    {
+     "name": "Llamp",
+     "number": 11,
+     "role": "ALA_DRET",
+     "personality": "L’estrella",
+     "stats": {
+      "PAT": 78,
+      "REG": 72,
+      "PAS": 70,
+      "XUT": 64,
+      "BLQ": 62,
+      "ENT": 60,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "dura95",
+     "maxStamina": 500,
+     "sig": [
+      "sig_llamp"
+     ],
+     "arq": "ombra",
+     "comodi": "comodi10",
+     "cabell": "natural"
+    },
+    {
+     "name": "Boira",
+     "number": 6,
+     "role": "PIVOT",
+     "personality": "Ràpid",
+     "stats": {
+      "PAT": 64,
+      "REG": 68,
+      "PAS": 70,
+      "XUT": 72,
+      "BLQ": 68,
+      "ENT": 82,
+      "BLC": 0,
+      "DES": 0
+     },
+     "stick": "freixe",
+     "skates": "mixta92",
+     "maxStamina": 500,
+     "sig": [
+      "sig_boira"
+     ],
+     "arq": "ombra",
+     "comodi": "comodi10",
+     "cabell": "natural"
+    }
+   ]
   }
  },
  "estils": {

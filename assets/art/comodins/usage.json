@@ -2906,5 +2906,59 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 11595
+ },
+ {
+  "ts": "2026-12-13T21:57:05.026Z",
+  "character": "comodi10",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9465
+ },
+ {
+  "ts": "2026-12-13T21:57:28.893Z",
+  "character": "comodi11",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 23725
+ },
+ {
+  "ts": "2026-12-13T21:58:07.594Z",
+  "character": "comodi10",
+  "kind": "pose",
+  "target": "repos_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 26688
+ },
+ {
+  "ts": "2026-12-13T21:58:25.874Z",
+  "character": "comodi10",
+  "kind": "pose",
+  "target": "patinar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 17953
+ },
+ {
+  "ts": "2026-12-13T21:58:35.294Z",
+  "character": "comodi10",
+  "kind": "pose",
+  "target": "passar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8484
+ },
+ {
+  "ts": "2026-12-13T21:58:59.130Z",
+  "character": "comodi10",
+  "kind": "pose",
+  "target": "xutar_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 22837
  }
 ]
