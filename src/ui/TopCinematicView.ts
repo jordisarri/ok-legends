@@ -119,7 +119,7 @@ export class TopCinematicView {
   private invers(c: any, clau: string, nx: number, y: number): void { impacteInvers(this.ctxEsp(), c, this.N(nx), y, this.dir === 1 ? -0.35 : Math.PI + 0.35, clau); }
   /** Dibuixa un jugador a la vista (x i terra en píxels de la pantalla). */
   private sp(id: string, p: any, pose: string, x: number, yb: number, s: number, flip = false, o: any = {}): void {
-    if (!o.fixa) s = ESC_Y(yb) * (o.zoom ?? 1);                                    // proporció uniforme amb l'entorn (o.fixa: porters a la porteria i vistes especials)
+    if (!o.fixa) s = ESC_Y(yb) * (o.zoom ?? 1) * (p.keeper ? 0.62 : 1);                                    // proporció uniforme amb l'entorn (o.fixa: porters a la porteria i vistes especials)
     pose = this.poseCine(id, pose);
     if (p.keeper && !/^(porter|k_|kf)/.test(pose) && this.tex('porter_ajupit')) pose = 'porter_ajupit';   // el porter surt sempre com a porter (ajupit), mai amb les poses de camp
     const clau = spriteJugador(this.scene, p, this.kit(p), pose), cd = ((this.scene.textures.get(clau) as any).customData || {}) as { u?: number; ox?: number; oy?: number };
@@ -1363,15 +1363,15 @@ export class TopCinematicView {
     const d = c.d, S = this.S, g = S.gBack, gF = S.gFront, o = S.ox, t = state.t, dir = this.dir, win = !!d.win && !d.foul, q = dilata(p), frz = p > 0.3 && p < 0.4;
     const zf = 1 + 0.2 * seg(p, 0.4, 1), PX = 200, PY = 262, zx = (x: number): number => PX + (x - PX) * zf, zy = (y: number): number => PY + (y - PY) * zf;
     const pos = (qq: number): { x: number; y: number } => ({ x: lerp(105, 292, win ? qq : qq * 0.55), y: 326 - (win ? 30 * Math.sin(Math.PI * seg(qq, 0.3, 0.78)) : 0) });
-    const sil = frz ? 0x000000 : undefined;
+    const sil = frz ? 0x000000 : undefined, kD = d.def?.keeper ? 0.6 : 1, kA = d.def?.keeper ? 1.1 : 1;   // porter: el seu PNG és molt més gran que el del jugador; es compensa perquè es vegin de la mateixa mida
     if (frz) { g.fillStyle(0xffffff, 1); g.fillRect(o - 300, -300, W + 2 * 300, TOP_H + 2 * 300); radials(g, o, this.N(210), 262, 44, 20, t, 0x000000, 0.9, 0, 520); }
     else { this.pista(frz ? 0 : p < 0.3 ? 70 : 22); if (p < 0.3) liniesDirR(gF, o, angDir(dir, 0.04), 20, t, 0xffffff, 0.5, 1600, 230, 4); else radials(gF, o, this.N(210), 262, 30, 110, t, 0xffffff, 0.22, 0, 480); }
     const A = pos(q), pose = q > 0.22 ? 'regat' : 'driblat', fant = win ? 0x7fd1ff : 0xff7a5a;
     if (!frz) for (let i = 4; i >= 1; i--) { const qi = dilata(Math.max(0, p - i * 0.05)), Gp = pos(qi), mov = Math.min(1, (q - qi) * 9); if (mov > 0.05) this.sprN('ag' + i, d.att, pose, zx(Gp.x), zy(Gp.y), 3.9 * zf, 1, { z: 40 - i, tint: fant, alpha: (0.55 - i * 0.1) * mov }); }
     const xd = win ? lerp(240, 150, ease(seg(q, 0.15, 1))) : lerp(240, 205, ease(seg(q, 0.15, 0.7)));
-    this.ombraPeus(zx(xd), zy(322), 120 * zf); this.ombraPeus(zx(A.x), zy(326), 90 * zf);
-    this.sprN('def', d.def, this.anim('intercepta', seg(q, 0.05, 0.7), 'entrada'), zx(xd), zy(322), 3.9 * zf, -1, { z: 50, tint: sil });
-    this.sprN('att', d.att, pose, zx(A.x), zy(A.y), 3.9 * zf, 1, { z: 55, tint: sil, angle: win ? -6 * Math.sin(Math.PI * seg(q, 0.3, 0.8)) : 0 });
+    this.ombraPeus(zx(xd), zy(322), 120 * zf * kD); this.ombraPeus(zx(A.x), zy(326), 90 * zf);
+    this.sprN('def', d.def, this.anim('intercepta', seg(q, 0.05, 0.7), 'entrada'), zx(xd), zy(322), 3.9 * zf * kD, -1, { z: 50, tint: sil });
+    this.sprN('att', d.att, pose, zx(A.x), zy(A.y), 3.9 * zf * kA, 1, { z: 55, tint: sil, angle: win ? -6 * Math.sin(Math.PI * seg(q, 0.3, 0.8)) : 0 });
     if (!frz) { const tp = this.punta(pose, A.x, A.y, 3.9), bs = 2.4 * (3.9 * zf / 3.6); this.bnEstic(zx(tp.x), zy(tp.y), bs); }
     if (p >= 0.3) this.impacte(c, 'jug', 210, 262, win ? 0.9 : 1.1, win ? [0xffffff, 0x7fd1ff, 0xffe14a] : [0xffffff, 0xff7a5a, 0xffe14a]);
     vinyetaR(S, frz ? 0 : 0.5);
@@ -1387,12 +1387,12 @@ export class TopCinematicView {
     S.ratlles(40 + 190 * pan, dir * sg, t);
     liniesDirR(gF, o, angDir(dir, sg > 0 ? 0.05 : Math.PI + 0.05), 28, t, 0xffffff, 0.55 * pan + 0.1, 1800, 300, 6);
     const who = win ? d.att : d.def, lost = win ? d.def : d.att, w = seg(p, 0, 0.55);
-    const hx = win ? lerp(110, 238, ease(w)) : lerp(290, 150, ease(w)), pa = this.cadencia(4), s = lerp(4.6, 3.7, e), yb = lerp(338, 324, e);
+    const hx = win ? lerp(110, 238, ease(w)) : lerp(290, 150, ease(w)), pa = this.cadencia(4), kw = who?.keeper ? 0.6 : 1, kl = lost?.keeper ? 0.6 : 1, s = lerp(4.6, 3.7, e) * kw, yb = lerp(338, 324, e);
     if (pan > 0.2) for (let i = 1; i <= 3; i++) this.sprN('rg' + i, who, pa, hx - sg * i * 36 * pan, yb, s, sg, { z: 40 - i, alpha: 0.3 * pan, tint: win ? 0x7fd1ff : 0xff7a5a });
     this.ombraPeus(hx, yb, s * 24);
     this.sprN('att', who, pa, hx, yb, s, sg, { z: 55, angle: -4 * sg });
     const tp = this.punta(pa, hx, yb, s, sg); this.bnEstic(tp.x, tp.y, 2.4 * (s / 3.6));
-    const lx = win ? lerp(235, 62, ease(seg(p, 0, 0.8))) : lerp(150, 262, ease(seg(p, 0, 0.8))), ls = lerp(3.8, 2.4, e);   // el que perd queda enrere i s'empetiteix
+    const lx = win ? lerp(235, 62, ease(seg(p, 0, 0.8))) : lerp(150, 262, ease(seg(p, 0, 0.8))), ls = lerp(3.8, 2.4, e) * kl;   // el que perd queda enrere i s'empetiteix
     this.ombraPeus(lx, 326, ls * 24);
     this.sprN('def', lost, 'cau', lx, 326, ls, win ? -1 : 1, { z: 45 });
     const kk = ease(seg(p, 0.3, 0.55)), FXc = win ? 78 : 282;   // requadre en diagonal amb la cara de qui ho ha perdut

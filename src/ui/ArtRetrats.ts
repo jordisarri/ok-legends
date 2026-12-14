@@ -30,7 +30,8 @@ export function carregaRetrats(loader: Phaser.Loader.LoaderPlugin): void {
 }
 
 /** Variant del retrat de cada expressió dels primers plans (la que no hi sigui fa servir la decidida). */
-const VARIANT: Record<string, string> = { decidida: 'A', esforc: 'D', sorpresa: 'B', panic: 'C' };
+/** Només dues cares durant el partit: decidida (agressiva) i sorpresa. Les d'esforç (esgotat) i pànic no s'usen: es confonien amb el cansament i no s'entenien. */
+const VARIANT: Record<string, string> = { decidida: 'A', esforc: 'A', sorpresa: 'B', panic: 'B' };
 
 /**
  * Nom del retrat d'un jugador amb l'expressió `expr` (`retrat:<clau>:<cabell>`) per a `texturaExpressio`, o null si no en té:
