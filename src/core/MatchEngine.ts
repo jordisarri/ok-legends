@@ -18,6 +18,7 @@ import { TEAMS, RIVAL, type Equip } from '../data/equips';
 import { EQUIP, kitPropi, kitRivalTriat, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE } from '../data/equipament';
 import { statsRival, ambOfset, type ConfigPartit } from './Historia';
 import { defecte, nomEquip, type Opcions, type EquipCfg } from './ConfigEquip';
+import { momentPendent, marcaMoment, registraXutMoment } from './MomentsClau';
 import { obrePlantejament, factorRecuperaPlantejament } from './Plantejament';
 import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota, menuBloqueigXut } from './MenuModels';
 
@@ -244,6 +245,7 @@ export function pasPartit(dt: number) {
   if (s.mode !== 'PATINATGE') return;
   comprovaGuio(); if (s.mode !== 'PATINATGE') return;   // esdeveniments de guió (core/EsdevenimentsGuio.ts)
   comprovaHistoria(); if (s.mode !== 'PATINATGE') return;   // regles del capítol del mode història (core/ReglesHistoria.ts)
+  if (tune.moments_max > 0) { const mc = momentPendent(); if (mc) { marcaMoment(mc.m); iniciaBanner({ clau: mc.m, dur: tune.moments_dur_s, color: '#ffcf33', jug: mc.jug }); return; } }   // moment clau (core/MomentsClau.ts): títol, retrat i frase
   // rellotge continu: baixa segon a segon mentre es patina (queda aturat durant duels, cinemàtiques i menús)
   if (s.golden) { s.goldenT += dt; if (s.goldenT >= tune.golden_cap) acabaPartit(); }
   else { s.clock = Math.max(0, s.clock - dt * tune.minuts_part * 60 / tune.durada_part_s); if (s.clock <= 0) acabaPart(); }
@@ -406,7 +408,7 @@ export function reiniciaAmbPorter(k: Jugador) {
 }
 export function iniciaBanner(o: any) {
   state.mode = 'CINEMATICA';
-  state.cine = { kind: 'banner', t: 0, dur: o.dur || 2.4, clau: o.clau, color: o.color || '#fff', despres: o.despres, jugs: o.jugs, guanya: o.guanya };
+  state.cine = { kind: 'banner', t: 0, dur: o.dur || 2.4, clau: o.clau, color: o.color || '#fff', despres: o.despres, jugs: o.jugs, guanya: o.guanya, jug: o.jug };
   emet('BANNER', { clau: o.clau });
 }
 /**
@@ -542,7 +544,7 @@ export function llancaJugada(d: Duel, ajusta?: (d: Duel) => void) {
   { // esperit d'equip: l'equip que el té encès juga aquesta jugada amb bonus (valorsDuel el llegeix de l'equip) i en gasta una
     const ta = state.teams[d.att.team], td = d.def ? state.teams[d.def.team] : null;
     d.esperitAtt = ta.esperitJugades > 0; d.esperitDef = !!td && td.esperitJugades > 0;
-    avalua(d); registraJugada(d);
+    avalua(d); registraJugada(d); registraXutMoment(d);
     if (d.esperitAtt) ta.esperitJugades--; if (d.esperitDef && td) td.esperitJugades--;
   }
   if (ajusta) ajusta(d);

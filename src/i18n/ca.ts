@@ -64,7 +64,17 @@ export const T: any = {
     bullyPrem: { t: 'PREM PREM PREM!', s: 'Prem el botó tan de pressa com puguis per quedar-te la bola' },
     bullyGuanyat: { t: 'BULLY GUANYAT!', s: 'La bola és teva' },
     bullyPerdut: { t: 'BULLY PERDUT', s: 'La bola és del rival' },
+    // moments clau (core/MomentsClau.ts): `j` és el jugador del retrat
+    remuntada: { t: 'REMUNTADA!', s: (a: number, b: number, n0: string, n1: string) => `Ningú s'ho creia: ${n0} ${a}, ${n1} ${b}. Ara són ells els que tremolen.` },
+    ultimMinut: { t: 'ÚLTIM MINUT', s: (a: number, b: number) => a === b ? 'Empat i un minut. Qualsevol jugada pot ser l\'última.' : a > b ? 'Un minut per aguantar. Cada pilota val or.' : 'Un minut i un gol per sota. Ara o mai!' },
+    porterMur: { t: 'UN MUR!', s: (_a: number, _b: number, _n0: string, _n1: string, j?: string) => `${j ?? 'El porter'} ho atura tot. Caldrà provar alguna cosa diferent.` },
   },
+  /** Records del flashback abans d'un xut especial (es tria per jugador, sense atzar). */
+  records: [
+    (n: string) => `Tantes tardes sol al pavelló d'Alpicat... ${n} ho ha repetit mil vegades.`,
+    (n: string) => `Ningú no hi era quan ${n} l'assajava. Avui tothom la veurà.`,
+    (n: string) => `Cent xuts cada vespre, fins que la paret tremolava. ${n} se'n recorda.`,
+  ],
   halftimeTitle: 'DESCANS', halftimeSub: 'Final de la 1a part', halftimeKey: 'Enter o toca: segona part',
   halftimeTip: 'A la 2a part el rival aprieta de debò!',
   fin: { victoria: 'VICTÒRIA!', derrota: 'DERROTA', empat: 'EMPAT' },

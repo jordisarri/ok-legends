@@ -73,9 +73,14 @@
 ## Bloc 4 — Història
 - [x] **Narrador amb context:** ja hi ha `ui/Frases.ts` amb variants condicionals. Cal revisar la varietat i afegir una FET (frase per tècnica): les 38 tècniques amb nom tenen `frase` a data/accions.json; obre la jugada (atacant) o surt al pla del defensor/porter.
   frase pròpia per a cada tècnica especial.
-- [ ] **Moments clau** (màxim 2–3 per partit, només text i retrat): remuntada, últim minut, estrella cansada, ratxa del
+- [x] **Moments clau** (màxim 2–3 per partit, només text i retrat): remuntada, últim minut, estrella cansada, ratxa del
   porter, el rival que llegeix la teva jugada. **Flashback** d'1 s en sèpia abans d'una tècnica especial, reaprofitant
   art existent.
+  FET: `core/MomentsClau.ts` — remuntada, últim minut i porter imbatible (3 aturades seguides), com a molt `moments_max` (3) per partit
+  i `moments_interval_s` entre ells; bàner amb el jugador i frase del narrador. L'estrella cansada ja era el tall de cansament
+  (core/EsdevenimentsGuio.ts) i el rival que et llegeix ja surt a la pista («X t'ha llegit»). Flashback: pla `record` (1 s) al primer
+  xut especial de l'usuari de cada partit, pista buida en sèpia amb el jugador i un record del narrador (`flashback` = 0 el treu).
+  Evidència: `2026-12-14_moment-remuntada.jpg`, `2026-12-14_moment-ultim-minut.jpg`, `2026-12-14_flashback-sepia.jpg`.
 - Mode història «El Torneig de l'Estic de Foc»: ja existeix (8 capítols, novel·la visual, desat a `okl_historia`).
   - S'han de guanyar tots els partits; si en perds un, el repeteixes (ja és així).
   - FET: escenes de derrota connectades («Un altre cop», ampliades amb text): en perdre surt l'escena i es torna a jugar el mateix partit, sense tocar el desat. Evidència: `2026-12-14_escena-derrota.jpg`.

@@ -1141,5 +1141,40 @@
     "max": 2,
     "step": 0.1,
     "desc": "Intensitat del filtre de cel·luloide de les cinemàtiques (to crema, negres trencats, vinyeta i gra). 0 = sense filtre"
+  },
+  "moments_max": {
+    "value": 3,
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "desc": "Moments clau per partit com a màxim (remuntada, últim minut, porter imbatible). 0 = cap"
+  },
+  "moments_interval_s": {
+    "value": 90,
+    "min": 0,
+    "max": 600,
+    "step": 10,
+    "desc": "Segons de joc mínims entre dos moments clau"
+  },
+  "moments_dur_s": {
+    "value": 2.8,
+    "min": 1,
+    "max": 6,
+    "step": 0.1,
+    "desc": "Durada del bàner d'un moment clau"
+  },
+  "moments_aturades": {
+    "value": 3,
+    "min": 2,
+    "max": 6,
+    "step": 1,
+    "desc": "Aturades seguides del porter rival per al moment «un mur»"
+  },
+  "flashback": {
+    "value": 1,
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "desc": "Flashback en sèpia d'1 s abans del primer xut especial de l'usuari a cada partit (0 = cap)"
   }
 }

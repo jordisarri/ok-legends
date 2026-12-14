@@ -104,6 +104,7 @@ function frases(d: Duel, emo: Map<string, Emocio>): string[] {
   if (d.plans) { // xut per plans: una frase (o cap) per pla, segons la clau de data/plans.json
     const f: Record<string, () => string> = {
       crit: () => F('crit', cA), fa: xut, bolaVa: () => F('bolaVa', cA), porterResp: respon, porterEspera: () => F('porterEspera', cD, cP), bloca: () => F('blocaVa', cD, { b: bl }),
+      record: () => { const n = d.att.name as string, h = [...n].reduce((a, ch) => a + ch.charCodeAt(0), 0); return T.records[h % T.records.length](n); },
       noArriba: () => d.noArriba ? F('noArribaDef', cD, { n: d.noArriba.name }) : '', arbitre: arbit, final,
     };
     r = d.plans.map((q: { narra: ClauNarra }) => f[q.narra]?.() ?? '');

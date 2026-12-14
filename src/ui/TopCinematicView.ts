@@ -828,7 +828,8 @@ export class TopCinematicView {
     if (c.kind === 'shot' && (pl.pla === 'bloca' || (pl.pla === 'resultat' && c.d.res === 'blocat'))) return this.plaBloca(c, pl.pla === 'bloca' ? p : 1 + p);   // xut tallat per un jugador de camp
     if (c.kind === 'shot' && pl.pla === 'resultat' && c.d.res === 'goal') { this.plaXarxa(c, 1 + p); if (this.congelat(c)) this.fotoFixa(); return; }   // gol: la pilota continua rodant a la xarxa estirada (després d'un instant congelat)
     if (c.kind === 'shot') {
-      if (pl.pla === 'cara') this.plaCara(c, p);
+      if (pl.pla === 'record') this.plaRecord(c, p);
+      else if (pl.pla === 'cara') this.plaCara(c, p);
       else if (pl.pla === 'no_arriba') this.plaNoArriba(c, p);
       else if (pl.pla === 'porter_cara') this.plaPorterCara(c, p);
       else if (pl.pla === 'xarxa') this.plaXarxa(c, p);
@@ -875,7 +876,7 @@ export class TopCinematicView {
       else if (d.res === 'goal') { so('estrelles'); f.tCongela = state.t; f.congelaFins = state.t + tune.gol_congela_s; J?.congela(tune.gol_congela_s); }   // congelat final d'episodi: la imatge del gol queda quieta un instant else if (d.res === 'anul') so('buzzer');
       else if (d.pal) so('fusta'); else if (d.res === 'blocat') so(d.blocat === 'queda' ? 'ding' : 'parada'); else if (d.res === 'save' || d.res === 'rebound') so('parada'); else if (d.res !== 'fora') so('baix');   // 'fora': el so de fusta el fa l'escena quan la pilota xoca contra la tanca
     } else if (pl.pla === 'arbitre') so('xiulet');
-    else if (pl.pla !== 'porter' && pl.pla !== 'silenci') so('whoosh');   // el silenci abans del xut no sona
+    else if (pl.pla !== 'porter' && pl.pla !== 'silenci' && pl.pla !== 'record') so('whoosh');   // el silenci abans del xut no sona
   }
   /** Fons de línies verticals verdes que corren (el cos va «a tota velocitat»); `v` px/s. */
   private liniesVerticals(v: number): void {
@@ -1063,6 +1064,22 @@ export class TopCinematicView {
    * Silenci abans del xut (estil anime dels 80): la postura carregada queda quieta, la imatge s'enfosqueix una mica i no sona res.
    * Després, el cop (`insert_bota`) arriba amb més força. Ex.: guió del xut normal: … cama → silenci (0,5 s) → insert_bota → …
    */
+  /**
+   * Flashback (pla `record`): el mateix jugador entrenant sol a la pista buida, en sèpia, amb la vinyeta fosca i una fosa a blanc
+   * a l'entrada i a la sortida. Només art existent (fons de pista i sprite del jugador).
+   */
+  private plaRecord(c: any, p: number): void {
+    const S = this.S, g = S.gTop, o = S.ox, M = 300, att = c.d.att;   // gTop: per sobre del sprite del jugador
+    S.fons('pista', { scroll: p * 30, public_ms: 1e9 });
+    this.sp('att', att, p < 0.55 ? 'idle' : (this.tex('xut_front_carrega') ? 'xut_front_carrega' : 'idle'), W / 2 + lerp(-14, 14, p), 300, 0, false, { zoom: 1.25 });
+    g.fillStyle(0x6b4423, 0.5); g.fillRect(o - M, -M, W + 2 * M, TOP_H + 2 * M);    // to sèpia
+    g.fillStyle(0xf2dcae, 0.22); g.fillRect(o - M, -M, W + 2 * M, TOP_H + 2 * M);   // paper vell
+    for (let i = 0; i < 14; i++) { g.lineStyle(5, 0x2a1a0c, 0.035 * (14 - i)); g.strokeRect(o + i * 5, i * 5, W - i * 10, TOP_H - i * 10); }   // vinyeta marcada
+    const fr = Math.floor(state.t * 8);
+    for (let i = 0; i < 3; i++) { const x = hashN(fr * 17 + i * 5.3) * W; g.fillStyle(0xfff4dc, 0.18); g.fillRect(o + x, 0, 1, TOP_H); }   // ratllades de pel·lícula vella
+    const blanc = Math.max(1 - seg(p, 0, 0.18), seg(p, 0.82, 1));                  // fosa a blanc: entra i surt del record
+    if (blanc > 0) { g.fillStyle(0xffffff, 0.85 * blanc); g.fillRect(o - M, -M, W + 2 * M, TOP_H + 2 * M); }
+  }
   private plaSilenci(c: any, p: number): void {
     this.plaCos(c, 0.77);   // la postura carregada, just abans del tremolor del cop
     const g = this.S.gFront; g.fillStyle(0x05070f, tune.silenci_fosc * ease(Math.min(1, p * 3))); g.fillRect(this.S.ox - 300, -300, W + 600, TOP_H + 600);
@@ -1688,8 +1705,11 @@ export class TopCinematicView {
       this.sp('att', a, 'idle', 150 + ox + (joc ? Math.sin(t * 40) * c.puls * 2 : 0), yb, s); this.sp('def', r, 'idle', 270 + ox, yb, s, true);   // 'idle' té el cap en PNG
       const bx = joc ? 210 + toc * 56 + Math.sin(t * 16) * 2 : guanya ? (guanya === a ? 150 + 56 : 270 - 56) : 210 + Math.sin(t * 16) * 3;
       this.bola(bx, yb + 2, 2.4);
+    } else if (c.jug) { // moment clau: el jugador en gran, sota el títol
+      S.fons('pista', { scroll: 0 });
+      this.sp('jug', c.jug, c.jug.keeper ? this.posePorter('base', true) : 'idle', W / 2, 330 + Math.sin(t * 2) * 1.5, 0, false, { zoom: 1.6 });
     } else S.fons('color', { color: 0x0a0f2c });
-    const y0 = jugs ? 40 : 130;
+    const y0 = jugs || c.jug ? 40 : 130;
     S.gFront.fillStyle(parseInt(c.color.replace('#', ''), 16) || 0xffffff, 0.9); S.gFront.fillRect(S.ox, y0, W, 70);
     S.text('tit', Bn.t, W / 2, y0 + 35, 16, COL.blanc, { z: 4000, s: Math.min(1, 15 / Math.max(15, Bn.t.length)) * rebot(seg(t, 0, 0.3)) });
     if (c.kind === 'bully') { // la tira de força: el teu color a l'esquerra, el del rival a la dreta; la marca blanca és qui va guanyant

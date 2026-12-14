@@ -93,7 +93,7 @@ describe("plans del defensor, del xut especial i de l'àrbitre", () => {
   it('un xut especial amb un rival de camp a prop té el pla no_arriba (i el porter no el fa sortir mai com a defensor)', () => {
     const d = jugadaReal('x_slap', 'k_bloca'); d.def = state.players.find((p: any) => p.team === 1 && p.keeper)!; d.att.x = 10; d.att.y = 12; Object.assign(state.players.find((p: any) => p.team === 1 && !p.keeper)!, { x: 12, y: 12 });
     const llarga = plansXut(d), p = llarga.map(q => q.pla);
-    expect(p).toEqual(['cara', 'cos', 'cama', 'carrega', 'silenci', 'insert_bota', 'cel', 'no_arriba', 'porter_cara', 'porter', 'resultat']);   // càrrega d'energia, impacte, pilota, defensa projectat, cara del porter i estirada
+    expect(p).toEqual(['cara', 'record', 'cos', 'cama', 'carrega', 'silenci', 'insert_bota', 'cel', 'no_arriba', 'porter_cara', 'porter', 'resultat']);   // càrrega d'energia, impacte, pilota, defensa projectat, cara del porter i estirada
     expect(duradaTotal(plansXut(d))).toBeLessThan(duradaTotal(llarga));   // el segon cop del partit és la versió curta
     expect(plansXut(d).map(q => q.pla)).toEqual(['cara', 'cos', 'carrega', 'silenci', 'insert_bota', 'cel', 'no_arriba', 'porter_cara', 'porter', 'resultat']);
     expect(duradaTotal(llarga)).toBeLessThan(13);
@@ -188,5 +188,17 @@ describe('narrador: frase pròpia de cada tècnica', () => {
     const d = { ...xut('sig_teo', 'save'), defAct: 'sig_zeno' }; d.plans = plansXut(d);
     const fr = guio(d), ip = d.plans.findIndex((q: any) => q.pla === 'porter');
     expect(fr[0]).toBe(ACT.sig_teo.frase); expect(fr[ip]).toBe(ACT.sig_zeno.frase);
+  });
+});
+
+describe('flashback en sèpia abans del primer xut especial', () => {
+  it("només als xuts especials de l'usuari, amb el record del jugador, i es pot desactivar", () => {
+    const d = jugadaReal('x_slap', 'k_bloca'); const p = plansXut(d), i = p.findIndex(q => q.pla === 'record');
+    expect(i).toBe(1); expect(p[i].dur).toBeGreaterThanOrEqual(0.9);
+    d.plans = p; expect(guio(d)[i]).toContain(d.att.name);
+    const r = jugadaReal('x_slap', 'k_bloca'); r.att = state.players.find((q: any) => q.team === 1 && !q.keeper)!;
+    expect(plansXut(r).map(q => q.pla)).not.toContain('record');
+    const f0 = CONFIG.flashback.value; CONFIG.flashback.value = 0;
+    try { expect(plansXut(jugadaReal('x_slap', 'k_bloca')).map(q => q.pla)).not.toContain('record'); } finally { CONFIG.flashback.value = f0; }
   });
 });

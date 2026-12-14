@@ -8,6 +8,7 @@ import { rng, state, tune } from './rt';
 
 /** Tipus de pla que sap dibuixar el visor superior. */
 export type TipusPla =
+  | 'record'   // flashback en sèpia (només al primer xut especial de l'usuari): el jugador entrenant sol al pavelló buit
   | 'cara' | 'cos' | 'aixeca' | 'no_arriba' | 'bloca' | 'insert_bota' | 'sorpresa' | 'cel' | 'porter_cara' | 'porter' | 'xarxa' | 'cama' | 'ull_porter' | 'carrega'   // xut (carrega: només als especials, primer pla de la pala que carrega energia just abans del cop; (xarxa: només si és gol, la pilota entra a la xarxa en primer pla; cama: contrapicat de la cama que arma el xut; ull_porter: primer pla dels ulls del porter, només si hi ha porter)
   | 'paret_ordres' | 'paret_passa' | 'paret_rep' | 'paret_esprint'   // paret tàctica (ui/PlansParet.ts): ordres, primera passada, retorn del company, esprint
   | 'busca' | 'passa' | 'cel_passada' | 'camp' | 'vol'                // passada (camp = vista de dalt amb la graderia inclinada)
@@ -19,7 +20,7 @@ export type TipusPla =
   | 'celebra' | 'cara_gol' | 'grada';                                // celebració del gol
 /** Clau de la frase del narrador d'un pla (veure ui/Guio.ts); buida = sense frase nova. */
 export type ClauNarra = '' | 'crit' | 'fa' | 'bolaVa' | 'porterResp' | 'porterEspera' | 'noArriba' | 'mira' | 'passa' | 'vaPer' | 'avanca' | 'troba'
-  | 'defensa' | 'bloca' | 'pilotaBusca' | 'pilotaDisputa' | 'arbitre' | 'final';
+  | 'defensa' | 'bloca' | 'pilotaBusca' | 'pilotaDisputa' | 'arbitre' | 'final' | 'record';
 /** Un pla d'una jugada: tipus, durada (s, ja amb el ritme aplicat) i clau de la frase del narrador (buida = sense frase nova). */
 export interface Pla { pla: TipusPla; dur: number; narra: ClauNarra }
 
@@ -49,7 +50,7 @@ function rivalDeCampProper(p: Jugador): Jugador | null {
 function teDefensor(d: Duel): boolean { return !!d.def && !d.def.keeper && !!d.defAct && (ACT[d.defAct]?.kind === 'def' || String(d.defAct).startsWith('d_')); }
 /** Treu de la llista els plans condicionals que aquesta jugada no necessita. */
 function filtra(llista: Pla[], d: Duel): Pla[] {
-  return llista.filter(q => q.pla === 'defensor' || q.pla === 'camp' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : q.pla === 'xarxa' ? d.res === 'goal' : (q.pla === 'porter' || q.pla === 'porter_cara') ? !d.portaBuida : q.pla === 'sorpresa' ? (d.res === 'goal' || xutEspecial(d)) && !d.portaBuida && !!(d.noArriba || (d.def && d.def.keeper)) : true);   // porta buida: el porter ja ha estat superat i no surt
+  return llista.filter(q => q.pla === 'record' ? d.att.team === 0 && tune.flashback > 0 : q.pla === 'defensor' || q.pla === 'camp' ? teDefensor(d) : q.pla === 'no_arriba' ? !!d.noArriba : q.pla === 'xarxa' ? d.res === 'goal' : (q.pla === 'porter' || q.pla === 'porter_cara') ? !d.portaBuida : q.pla === 'sorpresa' ? (d.res === 'goal' || xutEspecial(d)) && !d.portaBuida && !!(d.noArriba || (d.def && d.def.keeper)) : true);   // porta buida: el porter ja ha estat superat i no surt
 }
 
 /**

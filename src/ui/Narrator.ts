@@ -39,7 +39,7 @@ export class Narrator {
     if (c.d) { const g = guio(c.d); return g[Math.min(g.length - 1, c.beat)]; }
     if (c.kind === 'goal') return c.frase ??= fraseCom('golMarcador', { ...contextJugada({ att: c.scorer }, c.team), a: c.scorer ? c.scorer.name : '' });   // una sola vegada per gol: el marcador ja és el nou
     if (c.clau === 'descans' || c.clau === 'final') return c.frase ??= fraseCom(c.clau, contextJugada({ att: state.teams[0].players[0] }, 0));
-    const x = T.banner[c.clau].s; return typeof x === 'function' ? x(state.score[0], state.score[1], state.teams[0].name, state.teams[1].name) : x;
+    const x = T.banner[c.clau].s; return typeof x === 'function' ? (x as any)(state.score[0], state.score[1], state.teams[0].name, state.teams[1].name, c.jug?.name) : x;
   }
 
   /** L'àrbitre només surt en un quadre (com el comentarista) quan xiula: l'inici de la sacada o una falta. Mai a la pista. */
