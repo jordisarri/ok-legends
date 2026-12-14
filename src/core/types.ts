@@ -51,6 +51,10 @@ export interface Jugador {
   id: number; team: number; name: string; keeper?: boolean; x: number; y: number; vx: number; vy: number;
   stamina: number; maxStamina: number; stats: Record<string, number>; sig: string[];
   out?: boolean; bench?: boolean; red?: boolean; susp?: number; blue: number; stun: number; slot?: number | null;
+  /** Lloc a la formació (0 darrere, 1-2 ales, 3 davant) si no és el del seu `slot` (data/equips.json: `pos`; p. ex. Kenneth juga darrere). */
+  pos?: number;
+  /** Capità de l'equip (data/equips.json: `capita`). */
+  capita?: boolean;
   [k: string]: any;
 }
 /** Duel (o jugada) en curs entre un atacant i, si n'hi ha, un defensor o porter. */

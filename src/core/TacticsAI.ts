@@ -23,7 +23,7 @@ export const estilIA = (t: number, clau: string): number => (ESTILS[state.teams[
 
 /** Posició base d'un jugador segons la formació, on és la bola i si el seu equip té possessió. */
 export function posicioBase(p: Jugador, sacada?: boolean) {
-  const f = (FORM as any)[state.teams[p.team].formation][p.slot == null ? 0 : p.slot];
+  const f = (FORM as any)[state.teams[p.team].formation][p.pos ?? (p.slot == null ? 0 : p.slot)];   // `pos`: el lloc de la formació si no és el del seu ordre (Kenneth, darrere)
   let d = f[1] + (fondariaBola(p.team) - 0.5) * 0.5 + (teBola(p.team) ? 0.06 : 0);
   if (sacada) d = 0.1 + f[1] * 0.4;   // a la sacada cadascú és a la seva meitat, amb la forma de la formació comprimida (el rombe es veu rombe)
   d = clamp(d, 0.1, 0.92);

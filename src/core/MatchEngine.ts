@@ -43,7 +43,7 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: 
     stats: { ...d.stats }, stick: (EQUIP.sticks as any)[d.stick], skates: (EQUIP.skates as any)[d.skates],
     maxStamina: d.maxStamina, stamina: d.maxStamina, sig: d.sig.slice(), arq: d.arq || '', ritme: 0,
     x: 10, y: 20, vx: 0, vy: 0, hd: idx === 0 ? -Math.PI / 2 : Math.PI / 2,
-    keeper: d.role === 'PORTER', slot: i >= 1 && i <= tune.jugadors_pista ? i - 1 : null,
+    keeper: d.role === 'PORTER', slot: i >= 1 && i <= tune.jugadors_pista ? i - 1 : null, pos: typeof d.pos === 'number' ? d.pos : undefined, capita: !!d.capita,
     blue: 0, susp: 0, out: false, red: false, bench: i === 5 || i > tune.jugadors_pista, stun: 0, noPick: 0, act: 0, hold: 0,
     skin: '#d9a273', // tots els jugadors tenen la mateixa cara i pell; només l'estrella (ala esquerra) es distingeix pel cabell
   }));

@@ -4,7 +4,7 @@ import { OBERTURA, faseObertura, exprCapita, tensioCapitans, lletresVistes, capi
 import { T } from '../../src/i18n/ca';
 
 const eq = { players: [
-  { name: 'Adam', number: 1, role: 'PORTER', keeper: true }, { name: 'Teo', number: 2, role: 'TANCA' }, { name: 'Arnau', number: 3, role: 'ALA_ESQUERRE' },
+  { name: 'Adam', number: 1, role: 'PORTER', keeper: true }, { name: 'Teo', number: 2, role: 'TANCA' }, { name: 'Arnau', number: 3, role: 'ALA_ESQUERRE', capita: true },
   { name: 'Pol', number: 4, role: 'ALA_DRET' }, { name: 'Kenneth', number: 5, role: 'PIVOT' },
 ] };
 
@@ -26,16 +26,16 @@ describe('obertura de la retransmissió', () => {
     const tot = JSON.stringify([T.obertura.directe, T.obertura.canal, T.obertura.alineacio, T.obertura.capita('X'), T.obertura.salta, T.obertura.frase('Alpicat', 'Llista Grisa')]);
     expect(tot).not.toMatch(/!!|pavell|piiit|goool/i);
   });
-  it('el capità és el pivot; l\'alineació porta el porter primer', () => {
-    expect(capita(eq).name).toBe('Kenneth'); expect(capita({ players: [eq.players[0], eq.players[1]] }).name).toBe('Teo');
+  it('el capità és el marcat a les dades (l\'Arnau a l\'Alpicat), si no el pivot; l\'alineació porta el porter primer', () => {
+    expect(capita(eq).name).toBe('Arnau'); expect(capita({ players: [eq.players[0], eq.players[1]] }).name).toBe('Teo');
     const a = alineacio(eq); expect(a[0]).toEqual({ dorsal: '1', nom: 'ADAM' }); expect(a).toHaveLength(5);
   });
   it('si els dos capitans comparteixen cara, el rival en tria un altre', () => {
     const b = { players: [{ name: 'Zeno', role: 'PORTER', keeper: true }, { name: 'Ragnar', role: 'TANCA' }, { name: 'Lucian', role: 'PIVOT' }] };
     const cara = (j: { name: string }) => (j.name === 'Ragnar' ? 'altra' : 'igual');
-    expect(capitans(eq, b, cara).map(j => j.name)).toEqual(['Kenneth', 'Ragnar']);
-    expect(capitans(eq, b, () => 'igual').map(j => j.name)).toEqual(['Kenneth', 'Lucian']);
-    expect(capitans(eq, b, j => (j.name === 'Lucian' ? 'a' : 'b')).map(j => j.name)).toEqual(['Kenneth', 'Lucian']);
+    expect(capitans(eq, b, cara).map(j => j.name)).toEqual(['Arnau', 'Ragnar']);
+    expect(capitans(eq, b, () => 'igual').map(j => j.name)).toEqual(['Arnau', 'Lucian']);
+    expect(capitans(eq, b, j => (j.name === 'Lucian' ? 'a' : 'b')).map(j => j.name)).toEqual(['Arnau', 'Lucian']);
   });
   it('el negre s\'aixeca i els colors vius es respecten', () => {
     expect(colorFonsEquip('#000000')).toBe(0x20242f); expect(colorFonsEquip('#e03030')).toBe(0xe03030); expect(colorFonsEquip('x')).toBe(0x20242f);

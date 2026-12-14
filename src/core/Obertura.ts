@@ -22,10 +22,10 @@ export function tensioCapitans(t: number): boolean { return t >= OBERTURA.tensaI
 /** Nombre de lletres de la frase que ja s'han escrit al segon `t`. */
 export function lletresVistes(frase: string, t: number): number { return Math.max(0, Math.min(frase.length, Math.floor((t - OBERTURA.fraseIni) * OBERTURA.cps))); }
 
-type Jug = { name: string; number?: number; role?: string; keeper?: boolean };
-/** Capità de l'equip: el pivot (el davanter referent); si no n'hi ha, el primer jugador de camp. */
+type Jug = { name: string; number?: number; role?: string; keeper?: boolean; capita?: boolean };
+/** Capità de l'equip: el marcat amb `capita` a data/equips.json (l'Arnau a l'Alpicat); si no n'hi ha, el pivot; si no, el primer jugador de camp. */
 export function capita<J extends Jug>(eq: { players: J[] }): J {
-  return eq.players.find(p => p.role === 'PIVOT' && !p.keeper) ?? eq.players.find(p => !p.keeper) ?? eq.players[0];
+  return eq.players.find(p => p.capita && !p.keeper) ?? eq.players.find(p => p.role === 'PIVOT' && !p.keeper) ?? eq.players.find(p => !p.keeper) ?? eq.players[0];
 }
 /**
  * Els dos capitans que es mostren: el de cada equip és el pivot, però l'art de cares és limitat i dos jugadors poden compartir cara; si passa, el
