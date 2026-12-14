@@ -224,7 +224,7 @@ KENNETH (parla): Llavors els obligues. Però això ja ho saps fer tu.
 
 ## cap2.abans · Vestidor dels Dragons | fons: pavello_buit | musica: misteri
 
-> Dues hores abans del partit. El pavelló és buit i el Teo s'entrena sol, plantat a la línia de defensa.
+> Dues hores abans del partit. El pavelló és buit i el Teo s'entrena sol, plantat al mig de la pista.
 > Un home gran amb xandall verd jade se l'està mirant des de la banda.
 VETERA (parla): Noi. Qui t'ha ensenyat a plantar-te així? Amb el pes a la cama de darrere?
 TEO (sorpresa): Ningú. Ho faig així i prou.
@@ -438,7 +438,7 @@ TEO (neutral): O algú paga.
 ALBERT (parla): Aquí el joc serà brut. Molt. Heu de saber caure.
 ARNAU (sorpresa): Saber caure?
 ALBERT (parla): Caure, aixecar-se, i no tornar el cop. Si torneu el cop, l'àrbitre sí que xiularà. A vosaltres.
-KENNETH (parla): Tranquils. Jo soc el pivot. Els cops, cap a mi.
+KENNETH (parla): Tranquils. Jo tanco darrere. Els cops, cap a mi.
 ALBERT (neutral): Kenneth. Si et fa mal, m'ho dius.
 KENNETH (parla): No em farà mal res, entrenador. Tinc mil acudits i un genoll de ferro.
 > L'Albert no somriu.
@@ -480,7 +480,7 @@ ARNAU (neutral): Demà li ho preguntarem. Tots junts. No ens podrà dir que no.
 
 ## cap4.arnau · Arnau | fons: hotel | musica: calma
 
-ARNAU (neutral): Albert. Si el Kenneth no pot jugar, jo puc fer de pivot.
+ARNAU (neutral): Albert. Si el Kenneth no pot jugar, jo puc jugar darrere.
 ALBERT (parla): Tu ets ala, Arnau.
 ARNAU (crida): Puc fer el que calgui!
 ALBERT (parla): Ja ho sé. Per això ets ala. Allà és on cal que hi siguis.
@@ -509,8 +509,8 @@ ALBERT (trist): Era jo. Ara no ho sé.
 
 KENNETH (trist): Albert. Tres setmanes, diu el metge.
 ALBERT (neutral): Ho sé.
-KENNETH (trist): No vull ser el pivot que es va lesionar a la fase de grups.
-ALBERT (parla): Seràs el pivot que va tornar. Hi ha gent que espera tota la vida per tornar.
+KENNETH (trist): No vull ser el defensa que es va lesionar a la fase de grups.
+ALBERT (parla): Seràs el defensa que va tornar. Hi ha gent que espera tota la vida per tornar.
 KENNETH (neutral): Tu ho dius per experiència?
 ALBERT (neutral): Dic que el gel es fon. Posa-te'n més.
 
@@ -736,7 +736,7 @@ POL (parla): Les nostres. Les dels rivals les continuo apuntant. No soc boig.
 
 KENNETH (parla): He jugat tot el partit. El genoll ha aguantat.
 ALBERT (parla): Has jugat diferent. Menys cops i més cap.
-KENNETH (neutral): Perquè el genoll no em deixa fer cops. Al final, la lesió m'ha fet millor pivot.
+KENNETH (neutral): Perquè el genoll no em deixa fer cops. Al final, la lesió m'ha fet millor defensa.
 ALBERT (parla): Totes les lesions ensenyen alguna cosa. Algunes tarden trenta anys.
 KENNETH (neutral): Tu parles d'una altra lesió, oi?
 ALBERT (trist): Parlo d'una que encara no s'ha curat.
@@ -1009,7 +1009,7 @@ ARNAU (parla): Fa una hora que dius el mateix, entrenador.
 > El Llamp li corregeix la posició del canell. Al costat, el Dante, amb la samarreta de l'Alpicat.
 DANTE (parla): Creuat, no. Encara xutes creuat quan estàs cansat.
 LLAMP (parla): Té raó. Escolta'l. Ell ha llegit el llibre.
-> El Teo i el Tro, a la defensa, sense dir-se res, plantats igual. El Kenneth explica un acudit a la Boira.
+> El Teo i el Tro, sense dir-se res, plantats igual. El Kenneth explica un acudit a la Boira.
 > El Gebre, darrere la porteria, li diu alguna cosa a l'Adam a cau d'orella. L'Adam assenteix.
 > Al vestidor, a la paret, la foto de La Tempesta, sencera. I al costat, una altra.
 [imatge: foto_epileg]
