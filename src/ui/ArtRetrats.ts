@@ -84,8 +84,13 @@ export function retratEscena(scene: Phaser.Scene, clau: string | null, expr: str
 /** Fons (`assets/art/historia/fons/<clau>.png`, 9:16) i imatges (`.../imatges/<clau>.png`) de les escenes: textures `hfons_<clau>` i `himg_<clau>`. */
 const HFONS = import.meta.glob('../../assets/art/historia/fons/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const HIMG = import.meta.glob('../../assets/art/historia/imatges/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-/** Carrega els fons i les imatges de les escenes del mode història (els que encara no existeixen es dibuixen provisionals). */
-export function carregaHistoria(loader: Phaser.Loader.LoaderPlugin): void {
-  for (const [c, u] of Object.entries(HFONS)) loader.image('hfons_' + (c.split('/').pop() as string).replace('.png', ''), u);
-  for (const [c, u] of Object.entries(HIMG)) loader.image('himg_' + (c.split('/').pop() as string).replace('.png', ''), u);
+/** Claus de textura de les imatges d'una escena que encara no són a la memòria: fons `hfons_<c>`, imatge `himg_<c>`, plans de cinemàtica `himg_cine_<c>_<n>`. */
+export function carregaEscenaHistoria(loader: Phaser.Loader.LoaderPlugin, textures: Phaser.Textures.TextureManager, fons: string[], imatges: string[], cines: string[]): string[] {
+  const nous: string[] = [];
+  const posa = (k: string, u: string | undefined): void => { if (u && !textures.exists(k) && !nous.includes(k)) { loader.image(k, u); nous.push(k); } };
+  const url = (m: Record<string, string>, c: string): string | undefined => m[Object.keys(m).find(r => r.endsWith('/' + c + '.png')) ?? ''];
+  for (const c of fons) posa('hfons_' + c, url(HFONS, c));
+  for (const c of imatges) posa('himg_' + c, url(HIMG, c));
+  for (const c of cines) for (let n = 1; url(HIMG, `cine_${c}_${n}`); n++) posa(`himg_cine_${c}_${n}`, url(HIMG, `cine_${c}_${n}`));
+  return nous;   // les imatges es carreguen només quan cal (cada una pesa uns 4 MB a la GPU) i l'escena les allibera en sortir
 }

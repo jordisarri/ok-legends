@@ -10,7 +10,7 @@ import { taps, pressed, hit, enganxaPunter } from '../input';
 import { dins, textEn, type Rect } from '../ui/Menus';
 import { Focus } from '../ui/Focus';
 import { musicaEscena, musicaPas } from '../ui/Sfx';
-import { retratEscena } from '../ui/ArtRetrats';
+import { retratEscena, carregaEscenaHistoria } from '../ui/ArtRetrats';
 import { parseGuio, type Escena, type Ordre, type Parla } from '../core/GuioParser';
 import { sessio, avanca, guarda } from '../core/HistoriaSessio';
 import { marcaConversa, type Moment } from '../core/Historia';
@@ -26,7 +26,7 @@ type Banda = 'E' | 'D';
 
 export class EscenaScene extends Phaser.Scene {
   private id = ''; private conversa = false; private moment: Moment = 'cami'; private esc: Escena | null = null;
-  private acabada = false; private cine: string[] = []; private cineI = 0;   // plans de la cinemàtica en curs
+  private acabada = false; private carregades: string[] = []; private cine: string[] = []; private cineI = 0;   // plans de la cinemàtica en curs
   private idx = 0; private espera: 'tap' | 'opcio' | 'res' = 'tap';
   private fons?: Phaser.GameObjects.Container; private imatge?: Phaser.GameObjects.Container; private g!: Phaser.GameObjects.Graphics;
   private nomT!: Phaser.GameObjects.Text; private textT!: Phaser.GameObjects.Text; private pasT!: Phaser.GameObjects.Text; private saltaT!: Phaser.GameObjects.Text;
@@ -38,6 +38,14 @@ export class EscenaScene extends Phaser.Scene {
 
   init(d: { id: string; conversa?: boolean }): void { this.id = d.id; this.conversa = !!d.conversa; this.moment = sessio.progres?.moment ?? 'cami'; }
 
+  /** Carrega només les imatges d'aquesta escena (fons, il·lustracions i plans de cinemàtica) i les allibera en sortir. */
+  preload(): void {
+    const e = GUIO.escenes[this.id]; if (!e) return;
+    const fons = [e.fons ?? 'vestidor'], imatges: string[] = [], cines: string[] = [];
+    for (const o of e.ordres) { if (o.t === 'fons') fons.push(o.clau); else if (o.t === 'imatge' && o.clau) imatges.push(o.clau); else if (o.t === 'cine') cines.push(o.clau); }
+    this.carregades = carregaEscenaHistoria(this.load, this.textures, fons, imatges, cines);
+    this.events.once('shutdown', () => { for (const k of this.carregades) if (this.textures.exists(k)) this.textures.remove(k); });
+  }
   create(): void {
     escena.nom = 'escena'; posaCamera(this.cameras.main, 0, 0, W, H, 0, 0); this.cameras.main.setBackgroundColor(0x05060f);
     this.idx = 0; this.n = 0; this.plena = ''; this.banda = { E: null, D: null }; this.parlant = null; this.opcions = []; this.opT = []; this.fons = this.imatge = undefined; this.cine = []; this.cineI = 0; this.acabada = false; this.caixa = false;

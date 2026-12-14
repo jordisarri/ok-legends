@@ -53,7 +53,7 @@ export class MatchScene extends Phaser.Scene {
   }
 
   create(): void {
-    escena.nom = 'play'; this.acc = 0; this.ovl = '';
+    escena.nom = 'play'; this.acc = 0; this.ovl = ''; this.sortint = false;
     nouPartit(this.cfg); sacadaOficial(0, 'inici');
     this.cameras.main.setBackgroundColor(0x000000); posaCamera(this.cameras.main, 0, 0, W, H, 0, 0);
     this.add.rectangle(0, 352, W, 288, TSUBASA ? 0x000000 : 0x070a24).setOrigin(0).setDepth(0);
@@ -62,6 +62,7 @@ export class MatchScene extends Phaser.Scene {
     this.juice = new Juice(this); (this.top as any).juice = this.juice;
     this.bottom = new BottomRadarView(this); this.menu = new TacticalMenu(this); this.narr = new Narrator(this); this.guio = new EscenesGuio(this, this.top);
     this.ovG = this.add.graphics().setDepth(1000);
+    this.ovT = [];   // cada create() fa textos nous: els del partit anterior ja són destruïts
     for (let i = 0; i < 14; i++) this.ovT.push(this.add.text(FX0 + W / 2, 0, '', estilUI(13)).setOrigin(0.5).setDepth(1010));
     this.ovTit = this.add.text(FX0 + W / 2, 0, '', estilText(20, COL.blanc, { fontSize: '46px', strokeThickness: 6 })).setOrigin(0.5).setDepth(1010);
     this.ovG.setPosition(FX0, 0);
@@ -73,7 +74,9 @@ export class MatchScene extends Phaser.Scene {
   }
 
   // ---------------------------------------------------------------- bucle
+  private sortint = false;
   update(_t: number, dtMs: number): void {
+    if (this.sortint) return;   // ja s'ha demanat el canvi d'escena: no es dibuixa sobre objectes que es destrueixen
     this.acc += Math.min(dtMs / 1000, 0.25);
     while (this.acc >= STEP) { this.pas(STEP); this.acc -= STEP; }
     this.dibuixa(dtMs / 1000);
@@ -163,7 +166,7 @@ export class MatchScene extends Phaser.Scene {
   private mostraCapa(c: '' | 'pause' | 'halftime' | 'results'): void { this.ovl = c; this.ovT0 = state.t; escena.nom = c === '' ? 'play' : c; taps.length = 0; clics.length = 0; if (c === 'results') so('gol'); }
   private entradaCapa(): void {
     const tp = taps[taps.length - 1], toca = taps.length > 0; taps.length = 0;
-    if (this.ovl === 'pause' && this.cfg && tp && tp.y >= 372 && tp.y <= 404) { so('clic'); hit.clear(); this.scene.start('historia'); return; }   // abandona: torna al mapa sense perdre res
+    if (this.ovl === 'pause' && this.cfg && tp && tp.y >= 372 && tp.y <= 404) { so('clic'); hit.clear(); this.sortint = true; this.scene.start('historia'); return; }   // abandona: torna al mapa sense perdre res
     if (this.ovl === 'pause' && (toca || pressed('KeyP') || pressed('Escape'))) this.mostraCapa('');
     else if (this.ovl === 'halftime' && (toca || pressed('Enter'))) { this.mostraCapa(''); so('xiulet'); }
     else if (this.ovl === 'results' && (toca || pressed('Enter')) && this.cfg && state.gained === 'victoria') this.guanyaCapitol();
@@ -173,7 +176,7 @@ export class MatchScene extends Phaser.Scene {
   /** Victòria en un partit de capítol: el progrés avança (si no és una rejugada) i es torna al mapa. */
   private guanyaCapitol(): void {
     if (!this.rejugada && sessio.progres) guarda(seguent(sessio.progres));
-    so('clic'); hit.clear(); this.scene.start('historia');
+    so('clic'); hit.clear(); this.sortint = true; this.scene.start('historia');
   }
   private dibuixaCapa(): void {
     const g = this.ovG; g.clear(); const t = this.ovT;
