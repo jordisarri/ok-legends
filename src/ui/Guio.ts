@@ -29,8 +29,19 @@ function resol(d: Duel): Res {
   const sig = [d.res, d.win, d.foul, d.parada, d.desvia, d.pal, d.after, d.opcio, d.pas, d.sacada, d.bully, d.reflexos, d.blocat, d.guanyador && d.guanyador.name].join('|');
   const m = memo.get(d);
   if (m && m.sig === sig && m.plans === d.plans) return m;
-  const emo = new Map<string, Emocio>(), fr = frases(d, emo), r = { sig, plans: d.plans, fr, emo: fr.map(f => emo.get(f)) };
+  const emo = new Map<string, Emocio>(), fr = fraseTecnica(d, frases(d, emo)), r = { sig, plans: d.plans, fr, emo: fr.map(f => emo.get(f)) };
   memo.set(d, r); return r;
+}
+
+/**
+ * Frase pròpia de cada tècnica amb nom (`frase` a data/accions.json): la de l'atacant substitueix la primera frase de la jugada; la del
+ * defensor o del porter, la del pla de la seva resposta (`defensor` o `porter`). Ex.: Fuetada de Mitja Pista → «Teo arma el braç des de mitja pista. Ve la Fuetada!».
+ */
+function fraseTecnica(d: Duel, fr: string[]): string[] {
+  const fa = ACT[d.atkAct]?.frase, fd = d.defAct ? ACT[d.defAct]?.frase : null;
+  if (fa && fr.length) fr[0] = fa;
+  if (fd) { const i = d.plans ? d.plans.findIndex((q: any) => q.pla === 'defensor' || q.pla === 'porter') : -1; if (i > 0) fr[i] = fd; }
+  return fr;
 }
 
 function frases(d: Duel, emo: Map<string, Emocio>): string[] {

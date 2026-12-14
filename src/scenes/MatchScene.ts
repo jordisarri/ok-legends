@@ -26,7 +26,7 @@ import { escena } from '../escena';
 import { Obertura } from '../ui/Obertura';
 import { ControlObertura } from '../core/Obertura';
 import { sessio, guarda } from '../core/HistoriaSessio';
-import { configPartit, seguent, type ConfigPartit } from '../core/Historia';
+import { configPartit, seguent, HISTORIA, type ConfigPartit } from '../core/Historia';
 
 export const STEP = 1 / 60;
 const FX0 = 3000;
@@ -49,13 +49,14 @@ export class MatchScene extends Phaser.Scene {
   private bullyG!: Phaser.GameObjects.Graphics; private bullyT!: Phaser.GameObjects.Text;
   /** Cert si el dit actual ha començat sobre un botó (llavors no és joystick). */
   /** Mode història: configuració del capítol (undefined al partit amistós), capítol que es juga i si és una rejugada (no canvia el progrés). */
-  private cfg: ConfigPartit | undefined; private rejugada = false;
+  private cfg: ConfigPartit | undefined; private rejugada = false; private capJugat = 0;
   constructor() { super('match'); }
   init(d?: { historia?: boolean; capitol?: number }): void {
     const p = sessio.progres; this.cfg = undefined; this.rejugada = false;
     if (d?.historia && p) {
       this.rejugada = d.capitol !== undefined && d.capitol !== p.capitol || p.moment !== 'partit';
-      this.cfg = configPartit({ ...p, capitol: d.capitol ?? p.capitol });
+      this.capJugat = d.capitol ?? p.capitol;
+      this.cfg = configPartit({ ...p, capitol: this.capJugat });
     }
   }
 
@@ -181,8 +182,14 @@ export class MatchScene extends Phaser.Scene {
     if (this.ovl === 'pause' && (toca || pressed('KeyP') || pressed('Escape'))) this.mostraCapa('');
     else if (this.ovl === 'halftime' && (toca || pressed('Enter'))) { this.mostraCapa(''); so('xiulet'); }
     else if (this.ovl === 'results' && (toca || pressed('Enter')) && this.cfg && state.gained === 'victoria') this.guanyaCapitol();
+    else if (this.ovl === 'results' && (toca || pressed('Enter')) && this.cfg) this.perdCapitol();
     else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(this.cfg); iniciPartit(); this.ctlObert = new ControlObertura(); this.mostraCapa(''); }
     state.t += STEP;
+  }
+  /** Derrota en un partit de capítol: l'escena «Un altre cop» (la del darrer capítol, si és el cas) i es torna a jugar el mateix partit. */
+  private perdCapitol(): void {
+    const h = HISTORIA, id = this.capJugat >= h.capitols.length ? h.derrota_final : h.derrota;
+    so('clic'); hit.clear(); this.sortint = true; this.scene.start('escena', { id, derrota: this.capJugat });
   }
   /** Victòria en un partit de capítol: el progrés avança (si no és una rejugada) i es torna al mapa. */
   private guanyaCapitol(): void {

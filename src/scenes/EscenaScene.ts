@@ -1,6 +1,7 @@
 // Novel·la visual del mode història: fons a pantalla completa, un o dos retrats, caixa de diàleg a baix amb el text lletra a lletra,
 // opcions, il·lustracions i efectes. Llegeix les escenes de data/historia/dialegs.ca.md (core/GuioParser.ts). Un toc o Enter avança;
 // SALTA (o Esc) salta l'escena sencera després de confirmar. `dades.conversa`: conversa opcional (es marca com a vista i torna al mapa).
+// `dades.derrota`: escena de derrota (data/historia.json `derrota`, `derrota_final`); en acabar es torna a jugar el capítol indicat.
 import * as Phaser from 'phaser';
 import dialegs from '../../data/historia/dialegs.ca.md?raw';
 import { W, H, COL, PAL, estilText, panellTallat, posaCamera } from '../ui/Estil';
@@ -36,7 +37,9 @@ export class EscenaScene extends Phaser.Scene {
   private confirmaSalt = 0; private t = 0; private musica: string | null = null; private fosa?: Phaser.GameObjects.Rectangle;
   constructor() { super('escena'); }
 
-  init(d: { id: string; conversa?: boolean }): void { this.id = d.id; this.conversa = !!d.conversa; this.moment = sessio.progres?.moment ?? 'cami'; }
+  /** Capítol a rejugar després d'una escena de derrota (`dades.derrota`), o null. */
+  private derrota: number | null = null;
+  init(d: { id: string; conversa?: boolean; derrota?: number }): void { this.id = d.id; this.conversa = !!d.conversa; this.derrota = d.derrota ?? null; this.moment = sessio.progres?.moment ?? 'cami'; }
 
   /** Carrega només les imatges d'aquesta escena (fons, il·lustracions i plans de cinemàtica) i les allibera en sortir. */
   preload(): void {
@@ -87,6 +90,7 @@ export class EscenaScene extends Phaser.Scene {
     if (this.acabada) return; this.acabada = true;
     musicaEscena(null);
     if (this.conversa) { if (sessio.progres) guarda(marcaConversa(sessio.progres, this.id)); this.scene.start('historia'); return; }
+    if (this.derrota != null) { hit.clear(); taps.length = 0; this.scene.start('match', { historia: true, capitol: this.derrota }); return; }   // derrota: es torna a jugar el mateix partit, sense tocar el progrés
     const encadena = this.moment === 'proleg' || this.moment === 'cami' || this.moment === 'abans';
     hit.clear(); taps.length = 0;
     const p = avanca();

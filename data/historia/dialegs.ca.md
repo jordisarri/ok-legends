@@ -1028,8 +1028,16 @@ ALBERT (parla): Que aguantin.
 
 ## derrota · Un altre cop | fons: vestidor | musica: calma
 
+TEO (trist): Ens han passat per sobre.
+ALBERT (neutral): No. Ens han llegit. Que no és el mateix.
+POL (trist): I ara què?
+ALBERT (parla): Ara bevem aigua, ens lliguem bé els patins i hi tornem. Variant més. Que no sàpiguen mai què farem.
 ALBERT (neutral): Un altre cop.
 
 ## derrota_cap8 · Un altre cop | fons: vestidor | musica: calma
 
+POL (trist): Era la final...
+ARNAU (neutral): Encara ho és. Ningú ha apagat els llums.
+TEO (neutral): Sense entrenador, i ara sense marcador a favor.
+ARNAU (parla): Llavors, com sempre. Pressió quan toca, paciència quan toca.
 ARNAU (neutral): Un altre cop. Junts.

@@ -235,7 +235,8 @@
       "foul": 0,
       "verb": "fa l’Aixecada Fantasma",
       "hint": "Arnau: gairebé imparable",
-      "effect": "AIXECADA_IMPARABLE"
+      "effect": "AIXECADA_IMPARABLE",
+      "frase": "Arnau aixeca la pilota per sobre l'estic del rival... l'Aixecada Fantasma!"
     },
     "sig_teo": {
       "base": "x_slap",
@@ -249,7 +250,8 @@
       "foul": 0,
       "verb": "fa la Fuetada de Mitja Pista",
       "hint": "Teo: potència des de lluny",
-      "effect": "XUT_ATURADOR"
+      "effect": "XUT_ATURADOR",
+      "frase": "Teo arma el braç des de mitja pista. Ve la Fuetada!"
     },
     "sig_kenneth": {
       "base": "p_tanca",
@@ -264,7 +266,8 @@
       "verb": "fa el Rebot de Tanca",
       "hint": "Kenneth: la tanca fa la passada",
       "effect": "REBOT_TANCA",
-      "bank": true
+      "bank": true,
+      "frase": "Kenneth la juga contra la tanca: el Rebot de Tanca! La tanca fa la passada!"
     },
     "sig_adam": {
       "base": "k_desvia",
@@ -278,7 +281,8 @@
       "foul": 0,
       "verb": "fa l’Estirada Fulminant",
       "hint": "Adam: arriba a tot",
-      "effect": "REFUS_DIRIGIT"
+      "effect": "REFUS_DIRIGIT",
+      "frase": "Adam vola d'un pal a l'altre: Estirada Fulminant!"
     },
     "sig_ragnar": {
       "base": "ganxo",
@@ -295,7 +299,8 @@
       "foul": 0,
       "verb": "fa el Ganxo Olímpic",
       "hint": "Ragnar: el seu ganxo marca",
-      "effect": "AIXECADA_IMPARABLE"
+      "effect": "AIXECADA_IMPARABLE",
+      "frase": "Ragnar enganxa la pilota amb el seu Ganxo Olímpic!"
     },
     "sig_dante": {
       "base": "x_slap",
@@ -309,7 +314,8 @@
       "foul": 0,
       "verb": "fa la Canonada",
       "hint": "Dante: tir de molt lluny",
-      "effect": "XUT_ATURADOR"
+      "effect": "XUT_ATURADOR",
+      "frase": "Dante carrega des de molt lluny... Canonada!"
     },
     "x_aixeca": {
       "cat": "SHOOT",
@@ -376,7 +382,8 @@
       "combo": [
         "Pol",
         "Arnau"
-      ]
+      ],
+      "frase": "Pol busca Arnau d'una sola mirada: comença el Doble Llamp!"
     },
     "x_combo_llamp": {
       "base": "x_slap",
@@ -390,7 +397,8 @@
       "foul": 0,
       "verb": "acaba el Doble Llamp",
       "hint": "La rematada de la combinació",
-      "effect": "XUT_ATURADOR"
+      "effect": "XUT_ATURADOR",
+      "frase": "Arnau la rep i no la toca: la rebenta de primera! Doble Llamp!"
     },
     "combo_martell": {
       "base": "p_rasa",
@@ -408,7 +416,8 @@
       "combo": [
         "Kenneth",
         "Teo"
-      ]
+      ],
+      "frase": "Kenneth la deixa morta per a Teo: Mur i Martell!"
     },
     "x_combo_martell": {
       "base": "x_slap",
@@ -422,7 +431,8 @@
       "foul": 0,
       "verb": "descarrega el Martell",
       "hint": "La rematada de la combinació",
-      "effect": "XUT_ATURADOR"
+      "effect": "XUT_ATURADOR",
+      "frase": "Teo arriba llançat i hi posa el martell!"
     },
     "combo_pinca": {
       "base": "p_rasa",
@@ -440,7 +450,8 @@
       "combo": [
         "Orion",
         "Dante"
-      ]
+      ],
+      "frase": "Orion obre i Dante tanca: la Pinça Olímpica!"
     },
     "x_combo_pinca": {
       "base": "x_slap",
@@ -454,7 +465,8 @@
       "foul": 0,
       "verb": "tanca la Pinça Olímpica",
       "hint": "La rematada de la combinació",
-      "effect": "XUT_ATURADOR"
+      "effect": "XUT_ATURADOR",
+      "frase": "Dante remata la pinça sense pensar-s'ho!"
     },
     "sig_adam2": {
       "base": "k_gran",
@@ -467,7 +479,8 @@
       "mult": 1.35,
       "foul": 0,
       "verb": "aixeca el Mur de Ponent",
-      "hint": "Adam: es fa enorme davant del xutador"
+      "hint": "Adam: es fa enorme davant del xutador",
+      "frase": "Adam es fa enorme sota els pals: el Mur de Ponent!"
     },
     "sig_teo2": {
       "base": "d_entrada",
@@ -480,7 +493,8 @@
       "mult": 1.4,
       "foul": 0.15,
       "verb": "fa el Tall de Destral",
-      "hint": "Teo: entrada seca que s’endú la pilota"
+      "hint": "Teo: entrada seca que s’endú la pilota",
+      "frase": "Teo entra sec, com una destral, i s'endú la pilota!"
     },
     "sig_arnau2": {
       "base": "x_cullera",
@@ -494,7 +508,8 @@
       "foul": 0,
       "verb": "fa la Cullera de Seda",
       "hint": "Arnau: aixecada a l’escaire",
-      "desbloqueig": "guio"
+      "desbloqueig": "guio",
+      "frase": "Arnau la pica amb la cullera, suau com la seda, cap a l'escaire!"
     },
     "sig_pol": {
       "base": "p_aixecada",
@@ -507,7 +522,8 @@
       "mult": 1.45,
       "foul": 0,
       "verb": "fa la Passada Invisible",
-      "hint": "Pol: ningú la veu venir"
+      "hint": "Pol: ningú la veu venir",
+      "frase": "Pol mira a la dreta i la passa a l'esquerra: la Passada Invisible!"
     },
     "sig_pol2": {
       "base": "ganxo",
@@ -520,7 +536,8 @@
       "mult": 1.35,
       "foul": 0,
       "verb": "fa el Ballarí",
-      "hint": "Pol: gira sobre un patí i marxa"
+      "hint": "Pol: gira sobre un patí i marxa",
+      "frase": "Pol gira sobre un sol patí: el Ballarí!"
     },
     "sig_kenneth2": {
       "base": "d_entrada",
@@ -533,7 +550,8 @@
       "mult": 1.4,
       "foul": 0.04,
       "verb": "roba amb Guant Blanc",
-      "hint": "Kenneth: robatori net, gairebé sense falta"
+      "hint": "Kenneth: robatori net, gairebé sense falta",
+      "frase": "Kenneth hi posa el Guant Blanc: neta, sense tocar-lo!"
     },
     "sig_zeno": {
       "base": "k_bloca",
@@ -546,7 +564,8 @@
       "mult": 1.35,
       "foul": 0,
       "verb": "aixeca la Muralla",
-      "hint": "Zeno: ho rebutja tot"
+      "hint": "Zeno: ho rebutja tot",
+      "frase": "Zeno aixeca la Muralla. Per aquí no passa res!"
     },
     "sig_zeno2": {
       "base": "k_desvia",
@@ -559,7 +578,8 @@
       "mult": 1.3,
       "foul": 0,
       "verb": "treu l’Urpa",
-      "hint": "Zeno: desviació a mà canviada"
+      "hint": "Zeno: desviació a mà canviada",
+      "frase": "Zeno treu l'Urpa amb la mà canviada!"
     },
     "sig_ragnar2": {
       "base": "d_entrada",
@@ -572,7 +592,8 @@
       "mult": 1.4,
       "foul": 0.2,
       "verb": "descarrega el Martell Nòrdic",
-      "hint": "Ragnar: entrada demolidora"
+      "hint": "Ragnar: entrada demolidora",
+      "frase": "Ragnar baixa el Martell Nòrdic!"
     },
     "sig_dante2": {
       "base": "regat",
@@ -585,7 +606,8 @@
       "mult": 1.35,
       "foul": 0,
       "verb": "fa la Finta Doble",
-      "hint": "Dante: dues fintes seguides"
+      "hint": "Dante: dues fintes seguides",
+      "frase": "Dante fa una finta... i una altra! La Finta Doble!"
     },
     "sig_orion": {
       "base": "regat",
@@ -598,7 +620,8 @@
       "mult": 1.35,
       "foul": 0,
       "verb": "surt com un Llampec",
-      "hint": "Orion: canvi de ritme imparable"
+      "hint": "Orion: canvi de ritme imparable",
+      "frase": "Orion canvia de ritme com un llampec!"
     },
     "sig_lucian": {
       "base": "d_bloqueig",
@@ -611,7 +634,8 @@
       "mult": 1.4,
       "foul": 0,
       "verb": "tanca amb Pany i Clau",
-      "hint": "Lucian: no passa res per la seva zona"
+      "hint": "Lucian: no passa res per la seva zona",
+      "frase": "Lucian tanca la seva zona amb pany i clau!"
     },
     "sig_lucian2": {
       "base": "x_slap",
@@ -625,7 +649,8 @@
       "foul": 0,
       "verb": "descarrega el Cop de Maça",
       "hint": "Lucian: potència bruta",
-      "effect": "XUT_ATURADOR"
+      "effect": "XUT_ATURADOR",
+      "frase": "Lucian hi va amb tota la força: Cop de Maça!"
     },
     "sig_orion2": {
       "base": "p_tanca",
@@ -639,7 +664,8 @@
       "foul": 0,
       "verb": "fa la Carambola",
       "hint": "Orion: passada a dues tanques",
-      "bank": true
+      "bank": true,
+      "frase": "Orion la fa rebotar a dues tanques: Carambola!"
     },
     "sig_jun": {
       "base": "p_rasa",
@@ -652,7 +678,8 @@
       "mult": 1.3,
       "foul": 0,
       "verb": "fa el Fil de Seda",
-      "hint": "Jun: passada rasa que travessa línies"
+      "hint": "Jun: passada rasa que travessa línies",
+      "frase": "Jun la passa rasa, entre totes les línies: el Fil de Seda!"
     },
     "sig_lars": {
       "base": "regat",
@@ -665,7 +692,8 @@
       "mult": 1.32,
       "foul": 0,
       "verb": "surt com el Vent del Nord",
-      "hint": "Lars: arrencada que ho deixa tot enrere"
+      "hint": "Lars: arrencada que ho deixa tot enrere",
+      "frase": "Lars arrenca i bufa el Vent del Nord!"
     },
     "sig_max": {
       "base": "d_entrada",
@@ -678,7 +706,8 @@
       "mult": 1.38,
       "foul": 0.25,
       "verb": "fa l'Ariet",
-      "hint": "Max: entrada dura, a cops de força"
+      "hint": "Max: entrada dura, a cops de força",
+      "frase": "Max entra com un ariet!"
     },
     "sig_marc": {
       "base": "k_bloca",
@@ -691,7 +720,8 @@
       "mult": 1.38,
       "foul": 0,
       "verb": "aixeca el Mur d'Ònix",
-      "hint": "Marc Ònix: no deixa ni un forat"
+      "hint": "Marc Ònix: no deixa ni un forat",
+      "frase": "Marc Ònix tapa la porteria: el Mur d'Ònix!"
     },
     "sig_marc2": {
       "base": "k_desvia",
@@ -704,7 +734,8 @@
       "mult": 1.35,
       "foul": 0,
       "verb": "treu el Reflex Negre",
-      "hint": "Marc Ònix: desviada impossible"
+      "hint": "Marc Ònix: desviada impossible",
+      "frase": "Reflex Negre del Marc Ònix! Impossible!"
     },
     "sig_thiago": {
       "base": "ganxo",
@@ -717,7 +748,8 @@
       "mult": 1.35,
       "foul": 0,
       "verb": "balla la Samba",
-      "hint": "Thiago: ganxo amb ritme"
+      "hint": "Thiago: ganxo amb ritme",
+      "frase": "Thiago balla amb la pilota: Samba!"
     },
     "sig_rafinha": {
       "base": "x_cullera",
@@ -730,7 +762,8 @@
       "mult": 1.38,
       "foul": 0,
       "verb": "fa la Fulla Seca",
-      "hint": "Rafinha: xut que cau de sobte"
+      "hint": "Rafinha: xut que cau de sobte",
+      "frase": "Rafinha la colpeja de cullera... i cau com una Fulla Seca!"
     },
     "sig_tro": {
       "base": "d_entrada",
@@ -743,7 +776,8 @@
       "mult": 1.4,
       "foul": 0.2,
       "verb": "fa la Tronada",
-      "hint": "Tro: una entrada que ressona a tota la pista"
+      "hint": "Tro: una entrada que ressona a tota la pista",
+      "frase": "Tro entra i ressona tota la pista: Tronada!"
     },
     "sig_boira": {
       "base": "regat",
@@ -759,7 +793,8 @@
       "mult": 1.4,
       "foul": 0,
       "verb": "s'esvaeix amb la Boira Baixa",
-      "hint": "Boira: desapareix i torna a sortir on no l'esperes"
+      "hint": "Boira: desapareix i torna a sortir on no l'esperes",
+      "frase": "Boira desapareix... i torna a sortir on ningú no l'espera!"
     },
     "sig_gebre": {
       "base": "k_bloca",
@@ -772,7 +807,8 @@
       "mult": 1.4,
       "foul": 0,
       "verb": "ho glaça tot amb la Glaçada",
-      "hint": "Gebre: la pilota es queda gelada als guants"
+      "hint": "Gebre: la pilota es queda gelada als guants",
+      "frase": "Gebre glaça la pilota als guants!"
     },
     "sig_llamp": {
       "base": "x_slap",
@@ -786,7 +822,8 @@
       "foul": 0,
       "verb": "deixa anar el Cop de Llamp",
       "hint": "Llamp: el xut que va guanyar l'Estic de Foc",
-      "effect": "XUT_ATURADOR"
+      "effect": "XUT_ATURADOR",
+      "frase": "Cop de Llamp! El xut que va guanyar l'Estic de Foc!"
     },
     "sig_ciclo": {
       "base": "p_aixecada",
@@ -799,7 +836,8 @@
       "mult": 1.45,
       "foul": 0,
       "verb": "obre l'Ull del Cicló",
-      "hint": "Cicló: al centre de la tempesta, ho veu tot"
+      "hint": "Cicló: al centre de la tempesta, ho veu tot",
+      "frase": "Cicló, al centre de la tempesta, ho veu tot!"
     }
   },
   "counter": {

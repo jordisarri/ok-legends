@@ -71,12 +71,13 @@
 - [x] **Congelat final d'episodi** al gol, i animació limitada amb *holds* a les postures clau. FET (congelat): al gol la imatge queda quieta `gol_congela_s` (0,9 s) amb to càlid i marc clar. Evidència: `2026-12-14_gol-congelat.png`. Animació limitada: pendent.
 
 ## Bloc 4 — Història
-- [ ] **Narrador amb context:** ja hi ha `ui/Frases.ts` amb variants condicionals. Cal revisar la varietat i afegir una
+- [x] **Narrador amb context:** ja hi ha `ui/Frases.ts` amb variants condicionals. Cal revisar la varietat i afegir una FET (frase per tècnica): les 38 tècniques amb nom tenen `frase` a data/accions.json; obre la jugada (atacant) o surt al pla del defensor/porter.
   frase pròpia per a cada tècnica especial.
 - [ ] **Moments clau** (màxim 2–3 per partit, només text i retrat): remuntada, últim minut, estrella cansada, ratxa del
   porter, el rival que llegeix la teva jugada. **Flashback** d'1 s en sèpia abans d'una tècnica especial, reaprofitant
   art existent.
 - Mode història «El Torneig de l'Estic de Foc»: ja existeix (8 capítols, novel·la visual, desat a `okl_historia`).
   - S'han de guanyar tots els partits; si en perds un, el repeteixes (ja és així).
-  - Pendents: connectar les escenes de derrota que ja estan escrites, i fer playtest humà de la dificultat.
+  - FET: escenes de derrota connectades («Un altre cop», ampliades amb text): en perdre surt l'escena i es torna a jugar el mateix partit, sense tocar el desat. Evidència: `2026-12-14_escena-derrota.jpg`.
+  - Pendent: playtest humà de la dificultat.
   - L'arc «Copa del Segrià» que es va proposar queda **descartat**.

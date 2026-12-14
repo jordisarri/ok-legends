@@ -178,3 +178,15 @@ describe('plans de la paret tàctica', () => {
     const f = guio(d); expect(f).toHaveLength(d.plans.length); expect(f[0]).toContain('Biel'); expect(f[f.length - 1].length).toBeGreaterThan(0);
   });
 });
+
+describe('narrador: frase pròpia de cada tècnica', () => {
+  it('cada tècnica amb nom té la seva frase', () => {
+    for (const k of Object.keys(ACT)) if (ACT[k].sig) expect(typeof ACT[k].frase, k).toBe('string');
+  });
+  it("la tècnica de l'atacant obre la jugada amb la seva frase, i la del porter surt al pla del porter", () => {
+    setSeed(1); nouPartit();
+    const d = { ...xut('sig_teo', 'save'), defAct: 'sig_zeno' }; d.plans = plansXut(d);
+    const fr = guio(d), ip = d.plans.findIndex((q: any) => q.pla === 'porter');
+    expect(fr[0]).toBe(ACT.sig_teo.frase); expect(fr[ip]).toBe(ACT.sig_zeno.frase);
+  });
+});
