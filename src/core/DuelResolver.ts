@@ -5,6 +5,7 @@ import { nivellIA, forcaAtacIA } from './TacticsAI';
 import { lerp, dist, emet, clamp } from './util';
 import { efectiva, factorEnergia, rivalProper, rivalALiniaDeXut } from './consultes';
 import { ACT, COUNTER } from '../data/accions';
+import { bonusLectura } from './ReglesHistoria';
 
 // Resolució matemàtica dels duels atac contra defensa (fórmules del GDD, apartat 4.3), faltes i
 // targetes. Port: src/core/DuelResolver.ts.
@@ -48,6 +49,7 @@ export function valorsDuel(d: Duel): { vatk: number; vdef: number } {
     const D = ACT[d.defAct];
     vdef = valorStat(def, D.stat) * D.mult * factorEnergia(def) * fDist * (def.team === 1 ? lerp(0.9, 1, nivellIA()) : 1);
     if (state.teams?.[def.team]?.esperitJugades > 0) vdef *= 1 + tune.esperit_bonus;
+    vdef *= bonusLectura(d);   // mode història (cap. 6): el rival ha llegit les jugades que l'usuari repeteix
     if (d.special && A.kind === 'dribble') vdef *= 0.85;
     if ((D.base || d.defAct) === 'k_gran' && A.kind === 'shot') { // fer-se gran: el millor a boca de canó, el pitjor contra un xut llunyà col·locat
       const dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));

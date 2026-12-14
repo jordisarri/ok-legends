@@ -81,8 +81,8 @@ export class EscenesGuio {
     } else this.nom.setText('');
     finestra(g, 6, 550, 70, 84); finestra(g, 82, 550, 272, 84);
     this.spr.setVisible(true).setPosition(41, 629);
-    const clau = 'parla_comentarista', parla = text.length < c.linies[0].length;
-    if (this.scene.textures.exists('pers_comentarista_A')) this.spr.setTexture(`pers_comentarista_${parla && Math.floor(state.t * 8) % 2 === 0 ? 'B' : 'A'}`).setScale(70 / 640);   // el comentarista de l'art nou
+    const clau = 'parla_comentarista', parla = text.length < c.linies[0].length, base = c.parlant ?? 'comentarista';   // qui parla: el comentarista o l'Albert (consells i lesió)
+    if (this.scene.textures.exists(`pers_${base}_A`)) this.spr.setTexture(`pers_${base}_${parla && Math.floor(state.t * 8) % 2 === 0 ? 'B' : 'A'}`).setScale(70 / 640);   // el comentarista de l'art nou
     else if (this.scene.textures.exists(clau)) this.spr.setTexture(clau, parla ? 1 + Math.floor(state.t * 8) % 7 : 0).setScale(70 / 128);
     this.tx.setText(text).setPosition(96, 560).setWordWrapWidth(246);
   }

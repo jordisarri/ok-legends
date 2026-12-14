@@ -55,9 +55,12 @@ export class Hud {
       const w = 74, bx = dreta ? x0 - w : x0, ences = (tm.esperitJugades || 0) > 0, fe = ences ? 1 : clampN((tm.esperit || 0) / 100, 0, 1);
       const tx = dreta ? x0 - 4 : x0 - 1; franja(g, tx - 1, 3, 7, 13, 0xffffff, 0.9, 2); franja(g, tx, 4, 5, 11, kit, 1, 2);   // etiqueta inclinada del color de l'equip
       // esperit: ranura fina amb degradat taronja (bateg groc quan hi ha bonus)
+      const senseEsperit = i === 0 && state.historia && !state.historia.esperit;   // capítols 1-5: l'Alpicat encara no té esperit d'equip
+      if (!senseEsperit) {
       g.fillStyle(0x000000, 0.7); g.fillRect(bx, 18, w, 4); g.fillStyle(0xffffff, 0.14); g.fillRect(bx + 0.5, 18.5, w - 1, 3);
       const col = ences ? (Math.floor(t * 8) % 2 ? PAL.groc : PAL.taronja) : PAL.taronja, fw = (w - 1) * fe;
       g.fillStyle(barreja(col, 0xffffff, 0.15), 1); g.fillRect(dreta ? bx + w - 0.5 - fw : bx + 0.5, 18.5, fw, 3); g.fillStyle(0xffffff, 0.3); g.fillRect(dreta ? bx + w - 0.5 - fw : bx + 0.5, 18.5, fw, 1);
+      }
       // faltes: punts (omplerts en vermell) fins al proper lliure directe
       const prox = proximaFalta(tm.fouls), base = prox - (prox === tune.free_hit_from ? tune.free_hit_from : tune.free_hit_every), n = Math.max(1, prox - base), plens = clampN(tm.fouls - base, 0, n);
       for (let k = 0; k < n; k++) {

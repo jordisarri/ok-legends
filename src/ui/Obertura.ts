@@ -6,6 +6,7 @@ import { W, COL, PAL, estilText, estilUI, franja, panellTallat, finestra, rebot,
 import { texturaExpressio } from './Sprites';
 import { so } from './Sfx';
 import { T } from '../i18n/ca';
+import { capitaIndicat } from '../core/ReglesHistoria';
 import { OBERTURA, faseObertura, exprCapita, tensioCapitans, lletresVistes, capitans, alineacio, colorFonsEquip } from '../core/Obertura';
 
 const D = 2000;                                     // profunditat: per sobre de tot el partit
@@ -70,6 +71,7 @@ export class Obertura {
       // línies de tensió que apareixen quan la cara es torna desafiadora
       if (tensa && !R) { g.lineStyle(3, 0xffffff, 0.16 * (1 - xoc * 0.3)); for (let i = 0; i < 9; i++) { const y = 20 + i * 38 + ((t * 40) % 38); g.lineBetween(0, y, W, y - 30); } }
       const caps = capitans(eq[0], eq[1], (j: any) => this.top.nomExpressio(j, 'decidida'));
+      caps[0] = capitaIndicat(eq[0], caps[0]);   // mode història: el capítol pot indicar un altre capità (el braçalet del Pol)
       // bust dels dos capitans: entren pels costats; cara serena i després tensa
       for (const i of [0, 1]) {
         const cp = caps[i], e = ent(i * 0.15), dx = (1 - e) * (i === 0 ? -200 : 200), sac = !R && xoc > 0 && xoc < 1 ? Math.sin(xoc * 40) * 3 * (1 - xoc) : 0;
@@ -98,7 +100,7 @@ export class Obertura {
 
       }
       // comentarista: la frase s'escriu lletra a lletra amb el retrat que parla (com a Narrator)
-      const fr = T.obertura.frase(nom(0), nom(1)), n = lletresVistes(fr, t), cf = Math.min(1, Math.max(0, (t - OBERTURA.fraseIni + 0.3) / 0.3));
+      const fr = this.state.historia ? T.historia.obertura[`cap${this.state.historia.capitol}`] : T.obertura.frase(nom(0), nom(1)), n = lletresVistes(fr, t), cf = Math.min(1, Math.max(0, (t - OBERTURA.fraseIni + 0.3) / 0.3));
       finestra(g, 6, 550, 70, 84); finestra(g, 82, 550, 272, 84);
       const med = this.tx.frase.setText(fr).height, parla = n < fr.length && Math.floor(t * 8) % 2 === 0;
       put('frase', fr.slice(0, n), 96, Math.max(556, 616 - med), { a: cf });

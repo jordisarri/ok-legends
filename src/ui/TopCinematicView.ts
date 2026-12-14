@@ -1617,9 +1617,20 @@ export class TopCinematicView {
   /** Tall d'un esdeveniment de guió: cansament (la cara normal, amb suor i respiració), xoc de rivals (dues cares) o tècnica desbloquejada (cara decidida i franja amb el nom). */
   private cineGuio(c: any): void {
     if (c.tipus === 'xoc') return this.cineXoc(c);
-    const p = Math.min(1, c.t / c.dur), jug = c.jug, cans = c.tipus === 'cansament', lado = cans ? 1 : -1, e = ease(p);
-    this.bandaCara(jug, p, this.colorEquip(jug, PAL.caraXutador), 'idle', 1.7, -38.9, 'decidida', { lado, entrada: cans ? 'whip' : 'contrast' });
+    if (c.tipus === 'consell' || c.tipus === 'llegit') return this.cineConsell(c);
+    const p = Math.min(1, c.t / c.dur), jug = c.jug, cans = c.tipus === 'cansament' || c.tipus === 'lesio', lado = cans ? 1 : -1, e = ease(p);
+    this.bandaCara(jug, p, this.colorEquip(jug, PAL.caraXutador), 'idle', 1.7, -38.9, c.tipus === 'lesio' ? 'esforc' : 'decidida', { lado, entrada: cans ? 'whip' : 'contrast' });   // la lesió, amb la cara d'esforç
     if (cans) decoraCansament(this.S, 180 - 26 * lado - 12 * lado * e, 177, p, c.t); else franjaTecnica(this.S, c, p);
+  }
+  /** Consell de l'Albert (tutorial) o avís del comentarista (jugades llegides): el retrat de qui parla en gran sobre un fons fosc. */
+  private cineConsell(c: any): void {
+    const S = this.S, t = c.t, e = ease(seg(t, 0, 0.3)), base = c.parlant ?? 'comentarista', parla = Math.floor(t * 8) % 2 === 0 && t < c.dur - 0.4;
+    S.fons('color', { color: 0x0a0f2c });
+    liniesRadials(S.gBack, S.ox, 180, 176, t, { n: 22, r0: 90, r1: 420, col: 0x1d2a66, a: 0.5, gruix: 0.05, seed: 3 });
+    const k = `pers_${base}_${parla ? 'B' : 'A'}`;
+    if (this.scene.textures.exists(k)) S.sprite('consell', k, undefined, 180 + (1 - e) * 60, 230, { ox: 0.5, oy: 0.5, s: 0.95 * lerp(0.9, 1, e), z: 55 });
+    S.text('consEt', String(c.etiqueta), W / 2, 36, 12, COL.groc, { z: 4000, s: rebot(seg(t, 0, 0.3)) });
+    vinyeta(S.gFront, S.ox, 0.4);
   }
   /** Xoc de rivals: pantalla partida en diagonal amb els colors dels dos equips i les dues cares enfrontades; la que parla és la més gran. */
   private cineXoc(c: any): void {

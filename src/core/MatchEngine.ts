@@ -4,6 +4,7 @@ import { T } from '../i18n/ca';
 import { defensaPorteriaY, atacPorteriaY, avant } from './types';
 import { clamp, lerp, dist, pick, emet } from './util';
 import { comprovaGuio, comprovaXoc, pasGuio, saltaGuio } from './EsdevenimentsGuio';
+import { comprovaHistoria, comprovaHistoriaDuel, comprovaHistoriaDefensa, registraJugada } from './ReglesHistoria';
 import { rivalALiniaDeXut, rivalTallaPassada, jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola } from './consultes';
 export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola }; // compatibilitat
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
@@ -76,7 +77,7 @@ export function nouPartit(cfg?: ConfigPartit) {
     ctrl: null, target: null, duel: null, cine: null, menu: null, duelCool: 0, introT: 0, cineSpeed: 1,
     scroll: 0, gained: '', winner: null, sceneReq: null, lastShooter: null, fxq: [],
     stats: { xuts: [0, 0], duelsGuanyats: [0, 0], robades: [0, 0] },
-    historia: cfg ? { capitol: cfg.capitol, regles: cfg.regles, tecnicaNova: cfg.tecnicaNova, esperit: cfg.esperit } : null, iaInici: cfg?.iaInici ?? 0,
+    historia: cfg ? { capitol: cfg.capitol, regles: cfg.regles, tecnicaNova: cfg.tecnicaNova, protagonistaTots: cfg.protagonista === 'tots', esperit: cfg.esperit } : null, iaInici: cfg?.iaInici ?? 0,
     vistes: {},   // tècniques ja vistes en aquest partit (la cinemàtica llarga només surt el primer cop)
   });
   sacada(0);
@@ -235,6 +236,7 @@ export function pasPartit(dt: number) {
   temporitzadorsTargetes(dt);
   if (s.mode !== 'PATINATGE') return;
   comprovaGuio(); if (s.mode !== 'PATINATGE') return;   // esdeveniments de guió (core/EsdevenimentsGuio.ts)
+  comprovaHistoria(); if (s.mode !== 'PATINATGE') return;   // regles del capítol del mode història (core/ReglesHistoria.ts)
   // rellotge continu: baixa segon a segon mentre es patina (queda aturat durant duels, cinemàtiques i menús)
   if (s.golden) { s.goldenT += dt; if (s.goldenT >= tune.golden_cap) acabaPartit(); }
   else { s.clock = Math.max(0, s.clock - dt * tune.minuts_part * 60 / tune.durada_part_s); if (s.clock <= 0) acabaPart(); }
@@ -274,7 +276,7 @@ export function iniciaCaraAPorter(att: Jugador, porter: Jugador): void {
   emet('DUEL', { att, def: porter, manual: false });
   llegeixRival(d);
   empenyMenu(menuPorteria(d));
-  comprovaXoc(att, porter);   // primer duel de l'estrella contra el porter: diàleg abans de triar
+  if (!comprovaXoc(att, porter)) comprovaHistoriaDuel(att, true);   // primer duel de l'estrella contra el porter: diàleg abans de triar (o consell del tutorial)
 }
 /**
  * Pilota solta (rebot, fora) o passada del rival en vol: quan el jugador que controla l'usuari i un rival són a menys de
@@ -448,7 +450,7 @@ export function iniciaDuel(att: Jugador, def: Jugador | null, manual?: boolean, 
   const d: Duel = { kind: 'dribble', att, def, atkAct: null, defAct: null, target: null, manual, special: null, phase: 1, forcat, embranzida: att.ritme || 0 };
   state.duel = d; state.mode = 'DUEL'; state.menu = { stack: [] }; state.introT = 0.45;
   emet('DUEL', { att, def, manual });
-  if (att.team === 0) { llegeixRival(d); empenyMenu(menuAtac(d)); comprovaXoc(att, def); return; }
+  if (att.team === 0) { llegeixRival(d); empenyMenu(menuAtac(d)); if (!comprovaXoc(att, def)) comprovaHistoriaDuel(att); return; }
   planificaAtacIA(d);
   atacantDecideix(d);
 }
@@ -490,7 +492,7 @@ export function continuaDefensa(d: Duel) {
   if (d.blocat) { d.defAct = null; llancaJugada(d); return; }   // xut tallat: el porter no hi intervé
   if (att.team === 1) { // l'usuari defensa: veu què prepara el rival (tira de torns del GDD)
     if (!d.def) { llancaJugada(d); return; }
-    empenyMenu(d.kind === 'shot' ? menuPorter(d) : menuDefensa(d));
+    empenyMenu(d.kind === 'shot' ? menuPorter(d) : menuDefensa(d)); comprovaHistoriaDefensa();
   } else {
     if (d.special && d.kind === 'dribble') d.defAct = 'k_bloca';
     else if (d.kind === 'shot') d.defAct = d.porterPrevist || triaDefensaIA(d.def, d.atkAct, POOL_PORTER);   // el porter fa el que ja tenia pensat (i que l'usuari ha pogut llegir)
@@ -517,7 +519,7 @@ export function llancaJugada(d: Duel, ajusta?: (d: Duel) => void) {
   { // esperit d'equip: l'equip que el té encès juga aquesta jugada amb bonus (valorsDuel el llegeix de l'equip) i en gasta una
     const ta = state.teams[d.att.team], td = d.def ? state.teams[d.def.team] : null;
     d.esperitAtt = ta.esperitJugades > 0; d.esperitDef = !!td && td.esperitJugades > 0;
-    avalua(d);
+    avalua(d); registraJugada(d);
     if (d.esperitAtt) ta.esperitJugades--; if (d.esperitDef && td) td.esperitJugades--;
   }
   if (ajusta) ajusta(d);
@@ -633,6 +635,7 @@ export function aplicaResultat(d: Duel) {
  */
 export function sumaEsperit(equip: number, n: number): void {
   const t = state.teams[equip]; if (!t || n <= 0) return;
+  if (equip === 0 && state.historia && !state.historia.esperit) return;   // mode història: l'Alpicat no té esperit d'equip fins al capítol 6
   t.esperit = Math.min(100, (t.esperit || 0) + n);
   if (t.esperit >= 100) { t.esperit = 0; t.esperitJugades = tune.esperit_jugades; emet('ESPERIT', { equip }); }
 }

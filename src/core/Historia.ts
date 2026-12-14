@@ -33,7 +33,7 @@ export interface Progres {
 }
 /** El que necessita `nouPartit` per jugar un capítol (vegeu pla §1.3). */
 export interface ConfigPartit {
-  capitol: number; rival: string; estrelles: number; ofsetRival: number; iaInici: number; ofsetPropi: number;
+  capitol: number; rival: string; estrelles: number; protagonista: string; ofsetRival: number; iaInici: number; ofsetPropi: number;
   tecniquesPropi: string[]; tecnicaNova: string[]; esperit: boolean; regles: Regles;
 }
 
@@ -108,7 +108,7 @@ export function tecniquesPropi(num: number, h: Historia = HISTORIA): string[] {
 export function configPartit(p: Progres, h: Historia = HISTORIA): ConfigPartit {
   const c = capitolDe(p, h), d = h.dificultat[String(c.estrelles)];
   return {
-    capitol: c.num, rival: c.rival, estrelles: c.estrelles, ofsetRival: d.ofset_stats, iaInici: d.ia_inici,
+    capitol: c.num, rival: c.rival, estrelles: c.estrelles, protagonista: c.protagonista, ofsetRival: d.ofset_stats, iaInici: d.ia_inici,
     ofsetPropi: ofsetPropi(p.guanyats.filter(n => n < c.num).length, h), tecniquesPropi: tecniquesPropi(c.num, h),
     tecnicaNova: c.tecnica_nova, esperit: !!c.regles.esperit, regles: c.regles,
   };

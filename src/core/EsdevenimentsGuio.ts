@@ -43,7 +43,9 @@ export function estatGuio(): EstatGuio {
  * Ex.: `tecnicaBloquejada('sig_arnau2')` → true fins al minut clau si l'usuari va perdent.
  */
 export function tecnicaBloquejada(id: string): boolean {
-  if (!guioActiu() || ACT[id]?.desbloqueig !== 'guio') return false;
+  if (!guioActiu()) return false;
+  if (state.historia) return !!state.historia.tecnicaNova?.includes(id) && !(state.guio?.desbloquejades || []).includes(id);   // mode història: la tècnica nova del capítol es revela durant el partit (core/ReglesHistoria.ts)
+  if (ACT[id]?.desbloqueig !== 'guio') return false;
   return !(state.guio?.desbloquejades || []).includes(id);
 }
 
@@ -52,7 +54,7 @@ export function estrella(): Jugador | null {
   return jugadorsPista(0).find((p: Jugador) => p.role === 'ALA_ESQUERRE') || null;
 }
 
-const respectaPausa = (g: EstatGuio): boolean => state.playT - g.ultim >= tune.guio_pausa_s;
+export const respectaPausa = (g: EstatGuio): boolean => state.playT - g.ultim >= tune.guio_pausa_s;
 /** Fracció d'energia 0..1. */
 export const fraccioEnergia = (p: Jugador): number => (p.maxStamina > 0 ? p.stamina / p.maxStamina : 1);
 
@@ -84,7 +86,7 @@ export function xocPendent(att: Jugador | null, def: Jugador | null): boolean {
  * `tecnica_desavantatge` gols), l'estrella té una tècnica bloquejada pel guió. Torna l'estrella i l'id de la tècnica, o null. No modifica res.
  */
 export function tecnicaPerDesbloquejar(): { jug: Jugador; id: string } | null {
-  if (!guioActiu() || state.mode !== 'PATINATGE') return null;
+  if (!guioActiu() || state.mode !== 'PATINATGE' || state.historia) return null;   // en història la tècnica la revela ReglesHistoria
   const g = estatGuio(); if (g.tecnica || !respectaPausa(g)) return null;
   if (state.half !== 2 || state.golden || state.clock > tune.tecnica_clock_min * 60) return null;
   if (state.score[1] - state.score[0] < tune.tecnica_desavantatge) return null;
@@ -97,7 +99,7 @@ export function tecnicaPerDesbloquejar(): { jug: Jugador; id: string } | null {
 const tria = <F>(llista: F[], p: Jugador): F => llista[Math.abs(p.id) % llista.length];
 
 /** Obre el tall com a cinemàtica `guio`; `despres` torna al mode d'abans. */
-function obreTall(c: any, mode: string): void {
+export function obreTall(c: any, mode: string): void {
   const g = estatGuio(); g.ultim = state.playT;
   state.mode = 'CINEMATICA';
   state.cine = { kind: 'guio', t: 0, linia: 0, ...c, despres: () => { state.mode = mode; } };
@@ -119,11 +121,11 @@ export function iniciaXoc(att: Jugador, def: Jugador): void {
 }
 
 /** Tècnica desbloquejada: l'estrella la guanya (i, si `tecnica_omple_energia`, té l'energia per fer-la servir) i es mostra el pla de revelació. */
-export function iniciaTecnica(p: Jugador, id: string): void {
+export function iniciaTecnica(p: Jugador, id: string, mode = 'PATINATGE'): void {
   const g = estatGuio(); g.tecnica = true; g.desbloquejades.push(id);
   if (tune.tecnica_omple_energia >= 1) p.stamina = Math.max(p.stamina, Math.min(p.maxStamina, ACT[id].cost));
   const nom = ACT[id].name;
-  obreTall({ tipus: 'tecnica', jug: p, dur: tune.tecnica_dur_s, durLinia: tune.tecnica_dur_s, nLinies: 1, etiqueta: T.esdGuio.tecnica.etiqueta, titol: nom, accio: id, linies: [tria<(n: string, t: string) => string>(T.esdGuio.tecnica.frases, p)(p.name, nom)] }, 'PATINATGE');
+  obreTall({ tipus: 'tecnica', jug: p, dur: tune.tecnica_dur_s, durLinia: tune.tecnica_dur_s, nLinies: 1, etiqueta: T.esdGuio.tecnica.etiqueta, titol: nom, accio: id, linies: [tria<(n: string, t: string) => string>(T.esdGuio.tecnica.frases, p)(p.name, nom)] }, mode);
 }
 
 /**

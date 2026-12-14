@@ -205,9 +205,10 @@ export class MatchScene extends Phaser.Scene {
     } else if (this.ovl === 'halftime') {
       panellTallat(g, 24, 130 + dy, 312, 360, { accent: PAL.blau, cut: 14, alfa: ent });
       franjaDegradat(g, 34, 142 + dy, 292, 56, barreja(PAL.blau, 0x000000, 0.55), 0x0a1030, 0.9 * ent, 14);
-      titol(T.halftimeTitle, 172, COL.blau); plaqueta(214);
+      const sense = state.historia?.regles?.sense_entrenador;   // cap. 8: sense entrenador, l'Arnau davant la pissarra en blanc
+      titol(sense ? T.historia.junts : T.halftimeTitle, 172, COL.blau); plaqueta(214);
       franja(g, 52, 300 + dy, 256, 2, PAL.groc, 0.8 * ent, 2);
-      put(3, T.halftimeTip, W / 2, 348, COL.groc, 15); t[3].setWordWrapWidth(250).setAlign('center');
+      put(3, sense ? T.historia.juntsTip : state.historia ? T.historia.descans[`cap${state.historia.capitol}`] : T.halftimeTip, W / 2, 348, COL.groc, 15); t[3].setWordWrapWidth(250).setAlign('center');
       pastilla(T.halftimeKey, 420, 4);
     } else {
       const gn = state.gained, cc = gn === 'victoria' ? PAL.verd : gn === 'derrota' ? PAL.roig : PAL.groc, col = gn === 'victoria' ? COL.verd : gn === 'derrota' ? COL.roig : COL.groc;
