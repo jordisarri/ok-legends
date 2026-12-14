@@ -49,7 +49,9 @@ test('mode història: continuar una partida desada porta al mapa, a l\'escena i 
   expect(await escena()).toBe('historia');
   await pas('Enter');                       // CONTINUAR → escena «cap2.abans»
   expect(await escena()).toBe('escena');
-  await pas('Enter');                       // fi de l'escena → partit
+  await pas('Enter');                       // una línia de diàleg
+  expect(await escena()).toBe('escena');
+  await pas('Escape'); await pas('Escape'); // SALTA demana confirmació: segona tecla → fi de l'escena → partit
   expect(await escena()).toBe('play');
   const h = await page.evaluate(() => (window.game!.state as { historia: { capitol: number }; teams: { name: string }[] }));
   expect(h.historia.capitol).toBe(2); expect(h.teams[1].name).toBe('Dragons de Jade');

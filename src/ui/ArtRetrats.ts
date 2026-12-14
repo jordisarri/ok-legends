@@ -4,8 +4,11 @@
 import * as Phaser from 'phaser';
 import { recolorEquip } from './Recolor';
 import { cabellComodi } from './ArtComodins';
+import { TEAMS } from '../data/equips';
+import { kitRivalTriat, COLORS_RIVAL_DEFECTE } from '../data/equipament';
+import { EXPRESSIONS } from '../core/GuioParser';
 
-const ALP = import.meta.glob(['../../assets/art/alpicat/*/*_retrat_[ABCD].png', '../../assets/art/tempesta/*/*_retrat_[ABCD].png'], { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const ALP = import.meta.glob(['../../assets/art/alpicat/*/*_retrat_[ABCD].png', '../../assets/art/tempesta/*/*_retrat_[ABCD].png', '../../assets/art/llista/*/*_retrat_[ABCD].png'], { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 const COM = import.meta.glob('../../assets/art/comodins/*/*_retrat_[ABCD].png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 /** Mida a què es dibuixen (la de les cares genèriques, perquè els primers plans les col·loquin igual). */
 const MIDA = 512;
@@ -51,4 +54,38 @@ export function texturaRetrat(scene: Phaser.Scene, nom: string, kit: any): strin
   if (com) { const d = c.getImageData(0, 0, MIDA, MIDA); recolorEquip(d.data, { shirt: kit.shirt, shorts: kit.shorts, sock: kit.sock, keeper: kit.keeper, hair, zonaCabell: ZONA_CABELL }); c.putImageData(d, 0, 0); }
   (scene.textures.addCanvas(k, cv) as any).customData = { u: 1 };
   return k;
+}
+
+/** Equipació amb què es pinten els retrats dels comodins de les escenes que no són d'un equip concret (La Tempesta emmascarada: tot negre). */
+const KIT_NEGRE = { shirt: '#1a1a21', shorts: '#1a1a21', sock: '#1a1a21', keeper: '#1a1a21' };
+
+/**
+ * Textura del retrat d'un personatge de les escenes del mode història (`clau` del repartiment de dialegs.ca.md) amb l'expressió `expr`
+ * (neutral, parla, crida, sorpresa, esforc, trist). Formes de `clau`: `alpicat:<id>`, `tempesta:<id>`, `llista:<id>` (retrats dels jugadors),
+ * `pers:<id>` (personatges), `comodins:<comodiNN>` (emmascarat, tot negre) i `jugador:<equip>:<nom>` (un jugador amb comodí d'un equip, amb el seu cabell i equipació).
+ * Si l'expressió no existeix per a aquell personatge, fa servir la A. Torna null si el personatge encara no té art.
+ */
+export function retratEscena(scene: Phaser.Scene, clau: string | null, expr: string): string | null {
+  if (!clau) return null;
+  const v = EXPRESSIONS[expr] ?? 'A', [tipus, a, b] = clau.split(':');
+  const prova = (f: (x: string) => string | null): string | null => { for (const x of [v, 'A']) { const k = f(x); if (k) return k; } return null; };
+  const tex = (k: string): string | null => (scene.textures.exists(k) ? k : null);
+  if (tipus === 'alpicat' || tipus === 'tempesta' || tipus === 'llista') return prova(x => tex(`retrat_alp_${a}_${x}`));
+  if (tipus === 'pers') return prova(x => tex(`pers_${a}_${x}`));
+  if (tipus === 'comodins') return prova(x => texturaRetrat(scene, `retrat:com_${a}_${x}:natural`, KIT_NEGRE));
+  if (tipus === 'jugador') {
+    const eq = TEAMS[a], p = eq?.players.find((q: any) => q.name === b); if (!eq || !p?.comodi) return null;
+    const kit = kitRivalTriat({ ...COLORS_RIVAL_DEFECTE, ...eq.kit });
+    return prova(x => texturaRetrat(scene, `retrat:com_${p.comodi}_${x}:${p.cabell ?? 'natural'}`, kit));
+  }
+  return null;
+}
+
+/** Fons (`assets/art/historia/fons/<clau>.png`, 9:16) i imatges (`.../imatges/<clau>.png`) de les escenes: textures `hfons_<clau>` i `himg_<clau>`. */
+const HFONS = import.meta.glob('../../assets/art/historia/fons/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const HIMG = import.meta.glob('../../assets/art/historia/imatges/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+/** Carrega els fons i les imatges de les escenes del mode història (els que encara no existeixen es dibuixen provisionals). */
+export function carregaHistoria(loader: Phaser.Loader.LoaderPlugin): void {
+  for (const [c, u] of Object.entries(HFONS)) loader.image('hfons_' + (c.split('/').pop() as string).replace('.png', ''), u);
+  for (const [c, u] of Object.entries(HIMG)) loader.image('himg_' + (c.split('/').pop() as string).replace('.png', ''), u);
 }

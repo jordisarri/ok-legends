@@ -286,5 +286,43 @@
   "proleg": "proleg",
   "epileg": "epileg",
   "derrota": "derrota",
-  "derrota_final": "derrota_cap8"
+  "derrota_final": "derrota_cap8",
+  "recursos": {
+    "fons": [
+      "club",
+      "autocar",
+      "tren",
+      "avio",
+      "vestidor",
+      "hotel",
+      "pavello_buit",
+      "infermeria",
+      "llotja",
+      "grada",
+      "pista_final",
+      "pavello_nou"
+    ],
+    "imatges": [
+      "invitacio",
+      "pagina_llista",
+      "llista_primera_pagina",
+      "foto_tempesta",
+      "foto_tempesta_tallada",
+      "estic_llamp",
+      "ma_titellaire",
+      "estic_apagat",
+      "estic_ences",
+      "foto_epileg"
+    ],
+    "cinematiques": [
+      "cascs",
+      "estic"
+    ],
+    "musiques": [
+      "calma",
+      "misteri",
+      "tensio",
+      "emocio"
+    ]
+  }
 }

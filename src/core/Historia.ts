@@ -21,6 +21,7 @@ export interface Historia {
   dificultat: Record<string, { ofset_stats: number; ia_inici: number }>;
   alpicat: { ofset_inicial: number; guany_per_capitol: number; ofset_maxim: number };
   referencia: { rival: string; estrelles: number };
+  recursos: { fons: string[]; imatges: string[]; cinematiques: string[]; musiques: string[] };
   capitols: Capitol[]; proleg: string; epileg: string; derrota: string; derrota_final: string;
 }
 export const HISTORIA: Historia = dadesJson as unknown as Historia;

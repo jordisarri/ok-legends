@@ -66,6 +66,8 @@ export const T: any = {
     titol: 'EL TORNEIG', capitol: 'CAPÍTOL', continuar: 'CONTINUAR', converses: 'CONVERSES', rejuga: 'REJUGA', abandona: 'ABANDONA',
     tornaHi: 'Enter o toca: torna-hi', continuaKey: 'Enter o toca: continua', abandonaKey: 'toca aquí: abandona',
     segurNova: 'SEGUR? S’ESBORRARÀ', tocaContinua: 'toca per continuar', acabada: 'HISTÒRIA ACABADA',
+    salta: 'SALTA', segurSalta: 'SEGUR?', cinematica: 'CINEMÀTICA', sensePersonatge: '?',
+    llocs: { club: 'CLUB D’ALPICAT', autocar: 'L’AUTOCAR', tren: 'EL TREN', avio: 'L’AVIÓ', vestidor: 'EL VESTIDOR', hotel: 'L’HOTEL', pavello_buit: 'EL PAVELLÓ BUIT', infermeria: 'LA INFERMERIA', llotja: 'LA LLOTJA', grada: 'LA GRADA', pista_final: 'LA PISTA', pavello_nou: 'PAVELLÓ LA TEMPESTA' },
     jugadors: { arnau: 'ARNAU', teo: 'TEO', pol: 'POL', kenneth: 'KENNETH', adam: 'ADAM' },
   },
   stats: { xuts: 'Xuts', duels: 'Duels guanyats', robades: 'Boles robades', faltes: 'Faltes' },

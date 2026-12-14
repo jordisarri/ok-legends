@@ -53,12 +53,16 @@ export function so(nom: string): void { if (ac && !mut) SONS[nom]?.(); }
  * Música de fons sintetitzada: baix i arpegi en bucle que canvien segons el moment (`partit` tranquil, `perill` ràpid i tens als últims segons
  * o amb un xut a punt, `gol` fanfàrria curta). El volum és `musica_volum` (0 la desactiva) i la tecla M la silencia amb la resta de sons.
  */
-type Escena = 'partit' | 'perill' | 'gol';
+type Escena = 'partit' | 'perill' | 'gol' | 'calma' | 'misteri' | 'tensio' | 'emocio';   // les quatre últimes: escenes del mode història
 let musica: { escena: Escena; pas: number; prox: number } | null = null;
 const NOTES: Record<Escena, { bpm: number; arp: number[]; baix: number[] }> = {
   partit: { bpm: 104, arp: [0, 7, 12, 7, 3, 10, 15, 10], baix: [0, 0, 5, 3] },
   perill: { bpm: 142, arp: [0, 3, 7, 3, 0, 3, 8, 3], baix: [0, 0, -2, -2] },
   gol:    { bpm: 132, arp: [0, 4, 7, 12, 7, 12, 16, 19], baix: [0, 5, 7, 12] },
+  calma:   { bpm: 84, arp: [0, 4, 7, 4, 2, 7, 11, 7], baix: [0, 0, 7, 5] },
+  misteri: { bpm: 72, arp: [0, 3, 6, 3, 0, 3, 7, 10], baix: [0, 0, -4, -2] },
+  tensio:  { bpm: 120, arp: [0, 1, 7, 1, 0, 3, 8, 3], baix: [0, 0, -1, -1] },
+  emocio:  { bpm: 76, arp: [0, 7, 12, 16, 12, 7, 9, 14], baix: [0, 9, 5, 7] },
 };
 const freq = (semis: number, base = 196): number => base * Math.pow(2, semis / 12);
 function nota(f: number, t: number, dur: number, tipus: OscillatorType, vol: number): void {
@@ -68,6 +72,7 @@ function nota(f: number, t: number, dur: number, tipus: OscillatorType, vol: num
   o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.02);
 }
 /** Canvia l'escena musical (`null` l'atura). Cal cridar-ho cada fotograma amb l'escena actual: només reinicia el bucle si canvia. */
+export type EscenaMusical = Escena;
 export function musicaEscena(escena: Escena | null): void {
   if (!escena || tune.musica_volum <= 0) { musica = null; return; }
   if (!musica || musica.escena !== escena) musica = { escena, pas: 0, prox: ac ? ac.currentTime + 0.05 : 0 };

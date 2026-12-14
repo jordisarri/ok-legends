@@ -40,6 +40,8 @@ export class TitleScene extends Phaser.Scene {
     else this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);
     // només desenvolupament: ?historia=cap3 salta al capítol 3 (els anteriors, guanyats)
     const salt = import.meta.env.DEV ? /^cap([1-8])$/.exec(new URLSearchParams(location.search).get('historia') ?? '') : null;
+    const veure = import.meta.env.DEV ? new URLSearchParams(location.search).get('escena') : null;   // només desenvolupament: ?escena=cap1.cami obre aquesta escena
+    if (veure) { this.scene.start('escena', { id: veure, conversa: true }); return; }
     if (salt) { vesAlMoment(this, saltaACapitol(+salt[1])); return; }
     this.segurNova = false; this.pant = 'principal'; this.etiq = []; this.mostra('principal');
     enganxaPunter(this); taps.length = 0;
