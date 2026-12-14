@@ -6,7 +6,9 @@ import type { Rect } from './Menus';
 
 export interface Item { r: Rect; act?: () => void }
 export class Focus {
-  private i = 0;
+  private i: number;
+  /** `inici`: botó que té el focus en començar (per defecte el primer). */
+  constructor(inici = 0) { this.i = inici; }
   /** Cal cridar-ho a cada `update`, abans de processar els `taps`. Torna fals si s'està escrivint en un camp de text (no es navega). */
   update(items: Item[]): boolean {
     if (!items.length) return false;

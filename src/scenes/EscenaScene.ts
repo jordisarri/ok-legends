@@ -26,7 +26,7 @@ type Banda = 'E' | 'D';
 
 export class EscenaScene extends Phaser.Scene {
   private id = ''; private conversa = false; private moment: Moment = 'cami'; private esc: Escena | null = null;
-  private cine: string[] = []; private cineI = 0;   // plans de la cinemàtica en curs
+  private acabada = false; private cine: string[] = []; private cineI = 0;   // plans de la cinemàtica en curs
   private idx = 0; private espera: 'tap' | 'opcio' | 'res' = 'tap';
   private fons?: Phaser.GameObjects.Container; private imatge?: Phaser.GameObjects.Container; private g!: Phaser.GameObjects.Graphics;
   private nomT!: Phaser.GameObjects.Text; private textT!: Phaser.GameObjects.Text; private pasT!: Phaser.GameObjects.Text; private saltaT!: Phaser.GameObjects.Text;
@@ -40,7 +40,7 @@ export class EscenaScene extends Phaser.Scene {
 
   create(): void {
     escena.nom = 'escena'; posaCamera(this.cameras.main, 0, 0, W, H, 0, 0); this.cameras.main.setBackgroundColor(0x05060f);
-    this.idx = 0; this.n = 0; this.plena = ''; this.banda = { E: null, D: null }; this.parlant = null; this.opcions = []; this.opT = []; this.fons = this.imatge = undefined; this.cine = []; this.cineI = 0; this.caixa = false;
+    this.idx = 0; this.n = 0; this.plena = ''; this.banda = { E: null, D: null }; this.parlant = null; this.opcions = []; this.opT = []; this.fons = this.imatge = undefined; this.cine = []; this.cineI = 0; this.acabada = false; this.caixa = false;
     this.esc = GUIO.escenes[this.id] ?? null; this.t = 0; this.confirmaSalt = 0; this.musica = null;
     this.g = this.add.graphics().setDepth(10);
     this.nomT = this.add.text(CAIXA.x + 16, CAIXA.y + 14, '', estilText(7, COL.groc)).setDepth(11);
@@ -76,6 +76,7 @@ export class EscenaScene extends Phaser.Scene {
   private narra(text: string): void { this.parlant = null; this.narracio = true; this.caixa = true; this.nomT.setText(''); this.escriu(text); this.espera = 'tap'; }
   private escriu(t: string): void { this.plena = t; this.n = 0; this.textT.setText(''); }
   private fi(): void {
+    if (this.acabada) return; this.acabada = true;
     musicaEscena(null);
     if (this.conversa) { if (sessio.progres) guarda(marcaConversa(sessio.progres, this.id)); this.scene.start('historia'); return; }
     const encadena = this.moment === 'proleg' || this.moment === 'cami' || this.moment === 'abans';
@@ -175,6 +176,7 @@ export class EscenaScene extends Phaser.Scene {
 
   // ---------------------------------------------------------------- bucle
   update(_t: number, dtMs: number): void {
+    if (this.acabada) return;   // l'escena ja ha ordenat el canvi: un segon toc no ha de tocar objectes que es destrueixen
     const dt = dtMs / 1000; this.t += dt; this.confirmaSalt = Math.max(0, this.confirmaSalt - dt);
     if (this.musica) { musicaEscena(this.musica as any); musicaPas(); }
     if (!this.esc) { if (taps.length || pressed('Enter') || pressed('Space') || pressed('Escape')) { taps.length = 0; this.fi(); } return; }

@@ -61,7 +61,7 @@ export class TitleScene extends Phaser.Scene {
       this.etiq.push(textEn(this, rs[i], o.text, o.off ? COL.gris : COL.blanc, i === 0 && p === 'principal' ? 9 : 8).setDepth(3));
       if (o.off && p !== 'historia') this.etiq.push(this.add.text(rs[i].x + rs[i].w - 10, rs[i].y + rs[i].h / 2, T.menuAviat, estilText(6, COL.gris)).setOrigin(1, 0.5).setDepth(3));
     });
-    this.foc = new Focus();
+    this.foc = new Focus(p === 'historia' && !hiHaDesat() ? 1 : 0);   // sense partida desada, el focus comença a NOVA PARTIDA (CONTINUAR no val)
   }
   /** CONTINUAR: porta al mapa del torneig amb la partida desada. */
   private continuaHistoria(): void { if (continua()) { so('clic'); hit.clear(); taps.length = 0; this.scene.start('historia'); } }
