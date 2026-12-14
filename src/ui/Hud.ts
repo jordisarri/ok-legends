@@ -25,8 +25,8 @@ export class Hud {
     const tit = { fontFamily: FONT_TITOL, strokeThickness: 3 }, plac = { fontFamily: FONT_TITOL, strokeThickness: 0, shadow: { offsetX: 0, offsetY: 0, color: '#0000', blur: 0 } };
     this.n0 = f(12, COL.blanc, 0, tit); this.n1 = f(12, COL.blanc, 1, tit);
     this.score = f(22, COL.blanc, 0.5, { strokeThickness: 4 }).setVisible(false);   // es manté per al pic del gol; els números són a les plaques
-    this.gol0 = f(19, '#2a1d12', 0.5, plac); this.gol1 = f(19, '#2a1d12', 0.5, plac); this.clock = f(12, COL.blanc, 0, { strokeThickness: 3 }); this.part = f(10, COL.groc, 1);
-    this.f0 = f(9, COL.gris, 0); this.f1 = f(9, COL.gris, 1);
+    this.gol0 = f(19, '#2a1d12', 0.5, plac); this.gol1 = f(19, '#2a1d12', 0.5, plac); this.clock = f(16, COL.blanc, 0, { strokeThickness: 3 }); this.part = f(13, COL.groc, 1);
+    this.f0 = f(13, COL.blanc, 0); this.f1 = f(13, COL.blanc, 1);   // les faltes s'han de llegir al mòbil: mida gran i blanc
   }
   /** Pic d'escala del resultat quan hi ha gol. */
   cop(): void { this.punch = 1; }
@@ -45,9 +45,10 @@ export class Hud {
     // fons de la franja: el marcador del pavelló, una caixa fosca amb el cantell de fusta a baix
     g.fillStyle(0x1d1b19, 1); g.fillRect(0, 0, W, alt); g.fillStyle(FUSTA.vora, 1); g.fillRect(0, alt - 3, W, 3); g.fillStyle(0xffffff, 0.08); g.fillRect(0, 0, W, 1);
     // dues plaques crema amb els gols i el rellotge entremig (vermell als últims segons)
-    placa(g, cx - 48, 3, 28, 27); placa(g, cx + 20, 3, 28, 27);
-    this.gol0.setPosition(cx - 34, 16); this.gol1.setPosition(cx + 34, 16);
-    this.clock.setOrigin(0.5, 0.5).setPosition(cx, 11); this.part.setOrigin(0.5, 0.5).setPosition(cx, 26);
+    placa(g, cx - 51, 3, 28, 27); placa(g, cx + 23, 3, 28, 27);   // plaques una mica separades: el rellotge i la part, grans, hi caben entremig
+    this.gol0.setPosition(cx - 37, 16); this.gol1.setPosition(cx + 37, 16);
+    this.clock.setOrigin(0.5, 0.5).setPosition(cx, 10.5); this.part.setOrigin(0.5, 0.5).setPosition(cx, 27);
+    this.part.setScale(Math.min(1, 44 / Math.max(1, this.part.width)));   // «Superioritat» o «Gol d'or» s'encongeixen per no tocar les plaques
     // blocs d'equip: etiqueta inclinada del color de la samarreta, nom, barra d'esperit i faltes (punts fins al proper lliure directe)
     for (const [i, tm] of [t0, t1].entries()) {
       const dreta = i === 1, kit = HEX(tm.kit.shirt), x0 = dreta ? W - MARGE : MARGE;

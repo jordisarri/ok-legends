@@ -5,7 +5,7 @@
 import * as Phaser from 'phaser';
 import { TSUBASA } from '../look';
 import { panellFusta } from './Fusta';
-import { COL, MARGE, BAIX_Y, estilText, estilUI, finestra, barra, botoTallat, franja } from './Estil';
+import { COL, TEXT_MIN, MARGE, BAIX_Y, estilText, estilUI, finestra, barra, botoTallat, franja } from './Estil';
 import { state, tune } from '../core/rt';
 import { rivalProper, dist, jugadorsPista } from '../core/MatchEngine';
 import { rivalTallaPassada, companysEleccio } from '../core/consultes';
@@ -52,6 +52,7 @@ export class BottomRadarView {
   private t(id: string, x: number, y: number, s: string, px = 12, col: string = COL.blanc, ox = 0, oy = 0.5): void {
     let o = this.txt.get(id);
     if (!o) { o = this.scene.add.text(0, 0, '', estilUI(px, col)).setDepth(60); this.txt.set(id, o); }
+    px = Math.max(TEXT_MIN, px);   // mai per sota de la mida mínima llegible al mòbil
     if ((o as any)._k !== s + col + px) { o.setText(s); o.setColor(col); o.setFontSize(px); (o as any)._k = s + col + px; }
     o.setPosition(x, y).setOrigin(ox, oy).setVisible(s !== '').setAlpha(this.entra);
   }

@@ -3,7 +3,7 @@
 // tauló amb un rètol pintat del color de la categoria, el pronòstic en una placa crema i el cost d'energia; la triada té la vora groga.
 // Entra i surt amb un lliscament suau. Mostra només el MODEL que construeix el nucli (core/MenuModels.ts); no decideix res de la partida.
 import * as Phaser from 'phaser';
-import { COL, COLOR_CAT, MARGE, BAIX_Y, PAL, FONT_TITOL, estilUI, finestra, barra, barraCost, franja, barreja, surt, cssDe, fp } from './Estil';
+import { COL, TEXT_MIN, COLOR_CAT, MARGE, BAIX_Y, PAL, FONT_TITOL, estilUI, finestra, barra, barraCost, franja, barreja, surt, cssDe, fp } from './Estil';
 import { FUSTA, PINTURA, TINTA, taulo, retol, placa, voraTriada } from './Fusta';
 import { state } from '../core/rt';
 import { botonsMenu, menuActual, escullBoto } from '../core/MenuModels';
@@ -72,7 +72,7 @@ export class TacticalMenu {
     items.forEach((it: any, i: number) => {
       const pron = !!it.pron, lloc = (pron ? X0 + WF - 100 : X0 + WF - 56) - (X0 + 4 + this.fh - 2 + 6);   // ample lliure per a l'etiqueta
       const f = this.scene.add.text(0, 0, String(it.label), estilUI(gran - 2, it.enabled === false ? TINTA.apagat : TINTA.text, { fontFamily: FONT_TITOL, strokeThickness: 3 })).setOrigin(0, 0.5).setDepth(90);
-      for (let px = gran; f.width > lloc && px > 10; px--) f.setFontSize(px);   // etiquetes llargues: la lletra s'encongeix per no xocar amb el pronòstic ni el cost
+      for (let px = gran; f.width > lloc && px > TEXT_MIN - 1; px--) f.setFontSize(px);   // etiquetes llargues: la lletra s'encongeix per no xocar amb el pronòstic ni el cost
       this.fila.push(f);
       if (it.pron) this.cap.push(this.scene.add.text(0, 0, `${Math.round(it.pron.p * 100)}%`, estilUI(12, ['#a3261f', '#8a5a00', '#2f6b1f'][it.pron.nivell], { fontFamily: FONT_TITOL, strokeThickness: 0, shadow: { offsetX: 0, offsetY: 0, color: '#0000', blur: 0 } })).setOrigin(0.5, 0.5).setDepth(90).setData('fila', i));   // pronòstic en una placa crema: vermell difícil, ocre igualat, verd favorable
       if (it.desc) this.cap.push(this.scene.add.text(0, 0, String(it.desc), estilUI(10, '#efe2c4')).setOrigin(0, 0.5).setDepth(90).setData('desc', i));   // explicació curta sota l'etiqueta (p. ex. el pro i el contra d'un plantejament)
@@ -145,8 +145,8 @@ export class TacticalMenu {
       placa(g, XL + 2, Y0 + 10, 30, 24);   // placa del dorsal, amb el número pintat del color de la samarreta
       this.esq[3].setText(String(p.number ?? '')).setFontFamily(FONT_TITOL).setColor(cl ? '#2a1d12' : cssDe(kit)).setStroke(TINTA.vora, cl ? 0 : 0).setShadow(0, 0, '#0000', 0).setFontSize(15).setOrigin(0.5).setPosition(XL + 17, Y0 + 21 + desl).setAlpha(alfa);
       this.esq[0].setText(String(p.name).slice(0, 10)).setFontFamily(FONT_TITOL).setFontSize(14).setOrigin(0, 0.5).setPosition(XL + 38, Y0 + 22 + desl).setAlpha(alfa);
-      this.esq[1].setText(T.energy).setFontSize(11).setOrigin(0, 0.5).setPosition(XL + 6, Y0 + 44 + desl).setColor(COL.blau).setAlpha(alfa);
-      this.esq[4].setText(String(Math.round(p.stamina))).setFontSize(11).setOrigin(1, 0.5).setPosition(XL + WL - 6, Y0 + 44 + desl).setColor(costSel > p.stamina ? COL.roig : COL.blanc).setAlpha(alfa);
+      this.esq[1].setText(T.energy).setFontSize(TEXT_MIN).setOrigin(0, 0.5).setPosition(XL + 6, Y0 + 44 + desl).setColor(COL.blau).setAlpha(alfa);
+      this.esq[4].setText(String(Math.round(p.stamina))).setFontSize(TEXT_MIN).setOrigin(1, 0.5).setPosition(XL + WL - 6, Y0 + 44 + desl).setColor(costSel > p.stamina ? COL.roig : COL.blanc).setAlpha(alfa);
       barraCost(g, XL + 4, Y0 + 52, WL - 8, 11, p.stamina, p.maxStamina, actiu ? costSel : 0, this.t);
       this.estadistiques(p, g, desl, actiu, alfa);
     }
@@ -171,14 +171,14 @@ export class TacticalMenu {
     const files = this.files, rival = this.rival, XR = XL + WL - 8, XM = XL + 56;
     // capçalera de columnes: «TU» (el jugador que actua) i el nom del rival, damunt dels seus números
     if (rival) { g.fillStyle(FUSTA.vora, 0.55); g.fillRect(XL + 2, Y0 + 70, WL - 4, 15); }
-    this.esq[2].setText(rival ? T.tu : '').setFontSize(10).setColor(COL.blau).setOrigin(1, 0.5).setPosition(XM, Y0 + 78 + desl).setAlpha(alfa);
-    this.est[18].setText(rival ? rival.name.slice(0, 8) : '').setFontSize(10).setColor(COL.groc).setOrigin(1, 0.5).setPosition(XR, Y0 + 78 + desl).setAlpha(alfa);
+    this.esq[2].setText(rival ? T.tu : '').setFontSize(TEXT_MIN).setColor(COL.blau).setOrigin(1, 0.5).setPosition(XM, Y0 + 78 + desl).setAlpha(alfa);
+    this.est[18].setText(rival ? rival.name.slice(0, 8) : '').setFontSize(TEXT_MIN).setColor(COL.groc).setOrigin(1, 0.5).setPosition(XR, Y0 + 78 + desl).setAlpha(alfa);
     this.est.forEach((t, i) => { if (i < 18) t.setText(''); });
     files.forEach(([nom, mine, theirs], i) => {
       const y = Y0 + 90 + i * 34, a = Math.round(mine), b = theirs == null ? null : Math.round(theirs);
       const colA = b == null ? COL.blanc : a > b ? COL.verd : a < b ? COL.roig : COL.blanc, colB = b == null ? COL.blanc : b > a ? COL.verd : b < a ? COL.roig : COL.blanc;   // cada número en verd si guanya i en vermell si perd (també el del rival)
       g.fillStyle(FUSTA.vora, 0.5); g.fillRect(XL + 6, y + 31, WL - 12, 1);
-      this.est[i * 3].setText(nom).setFontSize(11).setColor(COL.gris).setOrigin(0, 0.5).setPosition(XL + 8, y + 5 + desl).setAlpha(alfa);
+      this.est[i * 3].setText(nom).setFontSize(TEXT_MIN).setColor(COL.gris).setOrigin(0, 0.5).setPosition(XL + 8, y + 5 + desl).setAlpha(alfa);
       const ta = this.est[i * 3 + 1].setText(String(a)).setFontFamily(FONT_TITOL).setFontSize(15).setColor(colA).setOrigin(1, 0.5).setPosition(XM, y + 21 + desl).setAlpha(alfa);
       const tb = this.est[i * 3 + 2].setText(b == null ? '' : String(b)).setFontFamily(FONT_TITOL).setFontSize(15).setColor(colB).setOrigin(1, 0.5).setPosition(XR, y + 21 + desl).setAlpha(alfa);
       if (b != null && a !== b) { // forma, no només color: triangle amunt (guanyes) o avall (perds) al costat de cada número
