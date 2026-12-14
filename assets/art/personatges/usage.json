@@ -196,5 +196,68 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 10126
+ },
+ {
+  "ts": "2026-12-14T11:19:00.573Z",
+  "character": "laia",
+  "kind": "frame",
+  "target": "retrat_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9262
+ },
+ {
+  "ts": "2026-12-14T11:19:15.216Z",
+  "character": "xavier",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 12097
+ },
+ {
+  "ts": "2026-12-14T11:19:26.063Z",
+  "character": "xavier",
+  "kind": "frame",
+  "target": "retrat_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9050
+ },
+ {
+  "ts": "2026-12-14T11:19:37.814Z",
+  "character": "xavier",
+  "kind": "frame",
+  "target": "retrat_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9951
+ },
+ {
+  "ts": "2026-12-14T11:19:47.595Z",
+  "character": "vetera",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7349
+ },
+ {
+  "ts": "2026-12-14T11:19:56.949Z",
+  "character": "vetera",
+  "kind": "frame",
+  "target": "retrat_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 7494
+ },
+ {
+  "ts": "2026-12-14T11:20:07.400Z",
+  "character": "vetera",
+  "kind": "frame",
+  "target": "retrat_C",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 8410
  }
 ]

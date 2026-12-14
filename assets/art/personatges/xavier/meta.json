@@ -9,5 +9,86 @@
     "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/xavier/model_sheet_v1.png"
    }
   ]
+ },
+ "retrat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:19:15.574Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Xavier, civilian clothes: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS with classic Tsubasa adult proportions, mature faces. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Xavier, civilian clothes, a man of 48 roller hockey player of the Torneig de l'Estic de Foc team.\nLook: Short chestnut-brown hair with grey strands at the temples, a calm weathered face, blue eyes.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: A dark winter jacket zipped up, jeans, boots.\nNo number anywhere on the kit.\n\nPOSE: PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the clothes cut by the bottom edge; no stick, no hands.\nFACE: the character's OWN typical expression described in Look, looking straight at the viewer, mouth CLOSED.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/xavier/retrat_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:19:27.650Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to the SAME face, talking: mouth half OPEN as in mid-sentence, the rest identical. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/xavier/retrat_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 917,
+     "matches": 947,
+     "scale": 0.9998809346308744,
+     "rotationDeg": 0.0049657935326659075,
+     "shiftX": -0.09211367049316911,
+     "shiftY": -0.13367798031217998,
+     "changedRatio": 0.002057779866163294,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:19:39.260Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to the SAME face, SHOUTING with strong emotion: mouth wide open, eyes wide, eyebrows raised; the same hair, glasses and clothes. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/xavier/retrat_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 518,
+     "matches": 571,
+     "scale": 0.9996555202215096,
+     "rotationDeg": 0.002627625053586947,
+     "shiftX": 0.016272083282236564,
+     "shiftY": -0.20433826990891818,
+     "changedRatio": 0.0490008434438461,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 4.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 4.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
  }
 }

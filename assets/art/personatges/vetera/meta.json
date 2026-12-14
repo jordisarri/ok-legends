@@ -9,5 +9,86 @@
     "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/vetera/model_sheet_v1.png"
    }
   ]
+ },
+ "retrat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:19:47.990Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of The veteran of the Dragons: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS with classic Tsubasa adult proportions, mature faces. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): The veteran of the Dragons, a man of 70, old and wiry but upright roller hockey player of the Torneig de l'Estic de Foc team.\nLook: White hair gathered back in a small ponytail, deep wrinkles, bright sharp dark eyes, a gentle proud smile.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: A jade-green tracksuit jacket zipped up, matching trousers. No stick.\nNo number anywhere on the kit.\n\nPOSE: PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the clothes cut by the bottom edge; no stick, no hands.\nFACE: the character's OWN typical expression described in Look, looking straight at the viewer, mouth CLOSED.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/vetera/retrat_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:19:58.796Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to the SAME face, talking: mouth half OPEN as in mid-sentence, the rest identical. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/vetera/retrat_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 1012,
+     "matches": 929,
+     "scale": 0.9999305674369802,
+     "rotationDeg": 0.009607888074742225,
+     "shiftX": -0.09963788407299685,
+     "shiftY": -0.19613650782937903,
+     "changedRatio": 0.0003370723394692983,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:20:08.784Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to the SAME face, SHOUTING with strong emotion: mouth wide open, eyes wide, eyebrows raised; the same hair, glasses and clothes. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/vetera/retrat_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 438,
+     "matches": 478,
+     "scale": 0.9996684006224146,
+     "rotationDeg": 0.01539761341853666,
+     "shiftX": 0.02880324879909382,
+     "shiftY": -0.08612844695971973,
+     "changedRatio": 0.05729235039288862,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 5.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 5.7% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
  }
 }
