@@ -18,6 +18,7 @@ import { FiguresScene } from './scenes/FiguresScene';
 import { MatchScene, STEP } from './scenes/MatchScene';
 import { HistoriaScene } from './scenes/HistoriaScene';
 import { EscenaScene } from './scenes/EscenaScene';
+import { CreditsScene } from './scenes/CreditsScene';
 import { W, H, Z } from './ui/Estil';
 
 enganxaTeclat();
@@ -38,7 +39,7 @@ const game = new Phaser.Game({
   input: { keyboard: false },
   audio: { noAudio: true }, // el so és Web Audio sintetitzat (ui/Sfx.ts)
   banner: false,
-  scene: [BootScene, TitleScene, EquipsScene, JugadorsScene, MatchScene, FiguresScene, HistoriaScene, EscenaScene],
+  scene: [BootScene, TitleScene, EquipsScene, JugadorsScene, MatchScene, FiguresScene, HistoriaScene, EscenaScene, CreditsScene],
 });
 
 // window.game.step(): un fotograma de Phaser amb el temps avançat exactament un pas.

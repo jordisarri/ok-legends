@@ -26,6 +26,7 @@ type Banda = 'E' | 'D';
 
 export class EscenaScene extends Phaser.Scene {
   private id = ''; private conversa = false; private moment: Moment = 'cami'; private esc: Escena | null = null;
+  private cine: string[] = []; private cineI = 0;   // plans de la cinemàtica en curs
   private idx = 0; private espera: 'tap' | 'opcio' | 'res' = 'tap';
   private fons?: Phaser.GameObjects.Container; private imatge?: Phaser.GameObjects.Container; private g!: Phaser.GameObjects.Graphics;
   private nomT!: Phaser.GameObjects.Text; private textT!: Phaser.GameObjects.Text; private pasT!: Phaser.GameObjects.Text; private saltaT!: Phaser.GameObjects.Text;
@@ -39,7 +40,7 @@ export class EscenaScene extends Phaser.Scene {
 
   create(): void {
     escena.nom = 'escena'; posaCamera(this.cameras.main, 0, 0, W, H, 0, 0); this.cameras.main.setBackgroundColor(0x05060f);
-    this.idx = 0; this.n = 0; this.plena = ''; this.banda = { E: null, D: null }; this.parlant = null; this.opcions = []; this.opT = []; this.fons = this.imatge = undefined; this.caixa = false;
+    this.idx = 0; this.n = 0; this.plena = ''; this.banda = { E: null, D: null }; this.parlant = null; this.opcions = []; this.opT = []; this.fons = this.imatge = undefined; this.cine = []; this.cineI = 0; this.caixa = false;
     this.esc = GUIO.escenes[this.id] ?? null; this.t = 0; this.confirmaSalt = 0; this.musica = null;
     this.g = this.add.graphics().setDepth(10);
     this.nomT = this.add.text(CAIXA.x + 16, CAIXA.y + 14, '', estilText(7, COL.groc)).setDepth(11);
@@ -63,7 +64,7 @@ export class EscenaScene extends Phaser.Scene {
       else if (o.t === 'musica') this.setMusica(o.clau);
       else if (o.t === 'efecte') this.efecte(o.clau);
       else if (o.t === 'imatge') { this.treuImatge(); if (o.clau) { this.mostraImatge(o.clau, false); this.espera = 'tap'; return; } }
-      else if (o.t === 'cine') { this.treuImatge(); this.mostraImatge(o.clau, true); this.espera = 'tap'; return; }
+      else if (o.t === 'cine') { this.treuImatge(); this.iniciaCine(o.clau); this.espera = 'tap'; return; }
       else if (o.t === 'opcions') { this.mostraOpcions(o); return; }
     }
   }
@@ -80,6 +81,7 @@ export class EscenaScene extends Phaser.Scene {
     const encadena = this.moment === 'proleg' || this.moment === 'cami' || this.moment === 'abans';
     hit.clear(); taps.length = 0;
     const p = avanca();
+    if (this.moment === 'epileg') { this.scene.start('credits'); return; }   // després de l'epíleg, els crèdits
     if (encadena) vesAlMoment(this, p); else this.scene.start('historia');
   }
 
@@ -102,6 +104,22 @@ export class EscenaScene extends Phaser.Scene {
     c.add(this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.92));
     if (this.textures.exists(k)) { const im = this.add.image(W / 2, H / 2 - 20, k); im.setScale(Math.min((W - 24) / im.width, (H - 120) / im.height)); c.add(im); }
     else c.add(this.add.text(W / 2, H / 2 - 20, `${cine ? T.historia.cinematica + ': ' : ''}${clau.replace(/_/g, ' ').toUpperCase()}`, estilText(10, COL.groc, { wordWrap: { width: 280 }, align: 'center' })).setOrigin(0.5));
+    this.imatge = c; this.caixa = false; this.nomT.setText(''); this.textT.setText(''); this.plena = ''; this.parlant = null; this.dimBandes();
+  }
+  /** Cinemàtica especial: els plans `himg_cine_<clau>_1..n` un darrere l'altre (un toc per passar), amb zoom lent i un flaix entre plans; el tercer pla fa tremolar la pantalla. Sense art, el marcador de sempre. */
+  private iniciaCine(clau: string): void {
+    this.cine = []; this.cineI = 0;
+    for (let i = 1; this.textures.exists(`himg_cine_${clau}_${i}`); i++) this.cine.push(`himg_cine_${clau}_${i}`);
+    if (!this.cine.length) { this.mostraImatge(clau, true); return; }
+    this.mostraPla();
+  }
+  private mostraPla(): void {
+    this.treuImatge();
+    const c = this.add.container(0, 0).setDepth(8), k = this.cine[this.cineI];
+    c.add(this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 1));
+    const im = this.add.image(W / 2, H / 2, k); const base = Math.max(W / im.width, H / im.height); im.setScale(base); c.add(im);
+    this.tweens.add({ targets: im, scale: base * 1.12, duration: 9000, ease: 'Sine.easeOut' });   // Ken Burns
+    if (this.cineI === 2) this.cameras.main.shake(600, 0.014);
     this.imatge = c; this.caixa = false; this.nomT.setText(''); this.textT.setText(''); this.plena = ''; this.parlant = null; this.dimBandes();
   }
   private treuImatge(): void { this.imatge?.destroy(); this.imatge = undefined; }
@@ -179,6 +197,8 @@ export class EscenaScene extends Phaser.Scene {
   /** Un toc: acaba la línia que s'està escrivint o passa a la següent. */
   private avancaToc(): void {
     if (this.n < this.plena.length) { this.n = this.plena.length; this.textT.setText(this.plena); return; }
+    if (this.imatge && this.cine.length > this.cineI + 1) { this.cineI++; this.efecte('flaix'); this.mostraPla(); return; }   // següent pla de la cinemàtica
+    this.cine = [];
     if (this.imatge) { this.treuImatge(); this.caixa = true; }
     this.seguent();
   }

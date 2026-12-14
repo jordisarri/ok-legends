@@ -178,5 +178,23 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 9196
+ },
+ {
+  "ts": "2026-12-14T11:30:34.130Z",
+  "character": "cine_cascs_1",
+  "kind": "sheet",
+  "target": "illus",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 21748
+ },
+ {
+  "ts": "2026-12-14T11:30:54.443Z",
+  "character": "cine_cascs_2",
+  "kind": "sheet",
+  "target": "illus",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 19537
  }
 ]

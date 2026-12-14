@@ -98,6 +98,7 @@ export const T: any = {
       cap7: 'Juguen com ho fèiem nosaltres. Jugueu-los com si fossin els millors del món.',
       cap8: 'Junts.',
     },
+    credits: { titol: 'EL TORNEIG DE L’ESTIC DE FOC', linies: ['', 'UN JOC DE L’ALPICAT', '', 'ART', 'Il·lustrat amb Gemini', 'amb l’estudi d’sprites del joc', '', 'MOTOR', 'Phaser i TypeScript', '', 'MÚSICA I SONS', 'Sintetitzats al navegador', '', '', 'GRÀCIES PER JUGAR', '', 'FI'], tocaPerSortir: 'TOCA PER SORTIR' },
     salta: 'SALTA', segurSalta: 'SEGUR?', cinematica: 'CINEMÀTICA', sensePersonatge: '?',
     llocs: { club: 'CLUB D’ALPICAT', autocar: 'L’AUTOCAR', tren: 'EL TREN', avio: 'L’AVIÓ', vestidor: 'EL VESTIDOR', hotel: 'L’HOTEL', pavello_buit: 'EL PAVELLÓ BUIT', infermeria: 'LA INFERMERIA', llotja: 'LA LLOTJA', grada: 'LA GRADA', pista_final: 'LA PISTA', pavello_nou: 'PAVELLÓ LA TEMPESTA' },
     jugadors: { arnau: 'ARNAU', teo: 'TEO', pol: 'POL', kenneth: 'KENNETH', adam: 'ADAM' },
