@@ -1,7 +1,8 @@
 # Pla d'implementació: mode història «El Torneig de l'Estic de Foc»
 
 Pla escrit amb Opus per implementar-lo amb Sonnet. Font del guió: `design/guio-mode-historia.md` (v3).
-Font dels diàlegs: `data/historia/dialegs.ca.md` (el joc el llegeix directament; es pot editar a mà).
+Font dels diàlegs: `data/historia/dialegs.ca.md` (escrit sencer: pròleg, 8 capítols × 4 moments, 40 converses
+opcionals, epíleg i derrota; 76 escenes). El joc el llegeix directament; es pot editar a mà.
 
 Estat de partida (2026-12-14): el motor de partit és complet i hi ha els 8 rivals a `data/equips.json`
 (`fulgor`, `dragons`, `aurora`, `legio`, `onix`, `olimpic` = Llista Grisa, `tempesta`, `tempesta_final`).
@@ -19,8 +20,8 @@ Al menú, CONTINUAR i NOVA PARTIDA del mode història surten apagats («AVIAT»)
    localització del mode història (un fitxer per idioma: `dialegs.<lang>.md`).
 3. **L'estructura** (capítols, rivals, dificultat, regles especials, quines escenes té cada moment) és a
    `data/historia.json`. Cap valor de joc al codi.
-4. **Perdre mai canvia la trama**: el partit es repeteix. Després d'una derrota només surt l'Albert amb una línia
-   («Un altre cop.») i el botó de tornar-hi.
+4. **Perdre mai canvia la trama**: el partit es repeteix. Després d'una derrota només surt l'escena `derrota` (l'Albert:
+   «Un altre cop.»; al cap. 8, `derrota_cap8` amb l'Arnau, perquè no hi ha entrenador) i el botó de tornar-hi.
 5. **Art del Dante: el de la portada** (`assets/art/personatges/illus/portada3.png`, el jugador de gris de la dreta).
    Personatge de nivell A (animacions completes i retrats A-D), com els de l'Alpicat.
 6. **Zeno** (porter de la Llista Grisa): fa servir el cos del porter emmascarat (`comodi11`) amb l'equipació grisa
@@ -239,7 +240,7 @@ Opcional (si hi ha crèdit): regenerar `tempesta/ciclo` retrats amb `refs` = `pe
 perquè el Cicló i l'Albert siguin clarament la mateixa cara (ara s'assemblen però el Cicló té més barba).
 
 ### 6.4 Fons (il·lustracions 9:16, ordre `illus <nom> --prompt … --aspect 9:16`, sortida 720×1280 → `assets/art/historia/fons/`)
-`autocar` (interior, finestres, paisatge) · `tren` · `avio` (opcional) · `vestidor` · `hotel` (habitació de nit) ·
+`club` (pròleg: pavelló de poble de nit, petit i vell) · `autocar` (interior, finestres, paisatge) · `tren` · `avio` (opcional) · `vestidor` · `hotel` (habitació de nit) ·
 `pavello_buit` (pista de nit, llums de guàrdia) · `infermeria` · `llotja` (llotja VIP fosca, vidre) · `grada` ·
 `pista_final` (pavelló ple, l'Estic de Foc en un pedestal al centre) · `pavello_nou` (epíleg: façana amb «LA TEMPESTA»).
 Prompts: estil de `plans/portada.txt` (anime esportiu 80-90), **sense personatges**, il·luminació segons l'escena,

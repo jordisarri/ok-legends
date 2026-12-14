@@ -141,7 +141,7 @@ Cada capítol segueix el mateix cicle de cinc moments. Tot es juga amb escenes c
 
 | Cap. | El camí | Vestidor abans | Vestidor després | La nit |
 |---|---|---|---|---|
-| 1 | Arriben al primer pavelló en autocar. Pol llegeix a veu alta la invitació; Teo la mira amb desconfiança. | L'Albert no dóna instruccions tàctiques, només una: «Aguanteu». | Arnau llença el casc. «Què fas aquí, Albert? Sembla que ja saps com acaba.» | Albert, sol, recull el paper que ha deixat caure Dante: «A. Tenas». |
+| 1 | Arriben al primer pavelló en autocar. Pol llegeix a veu alta la invitació; Teo la mira amb desconfiança. | L'Albert no dóna instruccions tàctiques, només una: «Aguanteu». | Arnau llença els guants. «Què fas aquí, Albert? Sembla que ja saps com acaba.» | Albert, sol, recull el paper que ha deixat caure Dante: «A. Tenas». |
 | 2 | Un tren llarg. Teo no parla; Kenneth li ofereix un entrepà. | Albert diu a Teo: «Aquí ets el que més hi ha de veure». | Teo pregunta qui era el Tro. L'Albert canvia de tema. | Teo busca «el Tro» als diaris vells de l'hotel i no en troba res. |
 | 3 | Pol no dorm i parla amb Adam sobre la por de fallar. | L'Albert li posa el braçalet de capità aquest cop. | Pol troba la foto de La Tempesta. | La foto té una banda tallada, i Pol no la tanca al calaix. |
 | 4 | Kenneth fa broma i tothom riu, fins que ningú no el veu coixejar. | L'Albert avisa: «Aquí el joc serà brut. Heu de saber caure». | Kenneth, lesionat, rep la visita d'una dona que no es presenta. | La dona li deixa un estic amb un llamp gravat. |
@@ -192,7 +192,9 @@ Un any després, l'Alpicat obre un nou pavelló que porta el nom de **La Tempest
 
 ---
 
-## 8. Pendent de decidir
+## 8. Decisions preses
 
-- Quins retrats i quines escenes dibuixem per a cada capítol (retrats per a l'Albert, el Titellaire, Dante i els quatre de La Tempesta, amb màscara i sense).
-- Si les escenes d'abans i després són diàlegs estil visual novel o breus cinemàtiques animades.
+- Escenes entre partits: novel·la visual (fons, retrats, caixa de diàleg) i dues cinemàtiques (treure's els cascs al cap. 7,
+  encendre l'Estic al cap. 8). Diàlegs complets a `data/historia/dialegs.ca.md`; pla d'implementació a
+  `production/pla-mode-historia.md`.
+- Dante: l'art de la portada. La dona del cap. 4 és la Boira (Laia) i l'home gran del cap. 5 és el Gebre (Xavier), de paisà.
