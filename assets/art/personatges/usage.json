@@ -151,5 +151,50 @@
   "model": "gemini-nano-banana-3",
   "ok": true,
   "ms": 24217
+ },
+ {
+  "ts": "2026-12-14T11:17:58.061Z",
+  "character": "laia",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 12016
+ },
+ {
+  "ts": "2026-12-14T11:18:08.254Z",
+  "character": "xavier",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9315
+ },
+ {
+  "ts": "2026-12-14T11:18:18.446Z",
+  "character": "vetera",
+  "kind": "sheet",
+  "target": "model_sheet",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 9265
+ },
+ {
+  "ts": "2026-12-14T11:18:37.858Z",
+  "character": "laia",
+  "kind": "pose",
+  "target": "retrat_A",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10730
+ },
+ {
+  "ts": "2026-12-14T11:18:49.582Z",
+  "character": "laia",
+  "kind": "frame",
+  "target": "retrat_B",
+  "model": "gemini-nano-banana-3",
+  "ok": true,
+  "ms": 10126
  }
 ]

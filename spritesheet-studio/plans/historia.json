@@ -1,0 +1,62 @@
+{
+  "team": "historia",
+  "teamName": "Torneig de l'Estic de Foc",
+  "model": "gemini-nano-banana-3",
+  "maxCalls": 200,
+  "outDir": "../assets/art/historia",
+  "rawDir": "out/historia",
+  "canvas": 640,
+  "footBaseline": 616,
+  "style": "1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS with classic Tsubasa adult proportions, mature faces. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.",
+  "kit": "",
+  "goalieKit": "",
+  "skin": "light warm skin tone, the SAME skin tone for every player of the team",
+  "refHeight": 590,
+  "characters": [],
+  "actions": {
+    "field": [
+      {
+        "id": "retrat",
+        "label": "Retrat",
+        "fps": 1,
+        "loop": false,
+        "closeup": true,
+        "pose": "PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the clothes cut by the bottom edge; no stick, no hands",
+        "expression": "the character's OWN typical expression described in Look, looking straight at the viewer, mouth CLOSED",
+        "framing": "square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+        "protect": [
+          0.22,
+          0.36,
+          0.78,
+          0.82
+        ],
+        "frames": [
+          {
+            "letter": "B",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "the SAME face, talking: mouth half OPEN as in mid-sentence, the rest identical."
+          },
+          {
+            "letter": "C",
+            "fixed": [
+              "torso"
+            ],
+            "change": [
+              "head"
+            ],
+            "state": "the SAME face, SHOUTING with strong emotion: mouth wide open, eyes wide, eyebrows raised; the same hair, glasses and clothes."
+          }
+        ],
+        "sequence": [
+          "A"
+        ]
+      }
+    ],
+    "goalie": []
+  }
+}

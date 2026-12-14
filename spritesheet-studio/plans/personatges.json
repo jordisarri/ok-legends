@@ -2,7 +2,7 @@
   "team": "personatges",
   "teamName": "Torneig de l'Estic de Foc",
   "model": "gemini-nano-banana-3",
-  "maxCalls": 40,
+  "maxCalls": 80,
   "outDir": "../assets/art/personatges",
   "rawDir": "out/personatges",
   "canvas": 640,
@@ -54,6 +54,48 @@
       "age": "a 50 year old man, the COACH of the Alpicat team (not playing)",
       "look": "SHORT neatly cut GREY hair, a three-day grey stubble beard, deep-set grey eyes with a far-away look, crow's feet, a quiet ironic half smile.",
       "kit": "A RED tracksuit jacket with black details, zipped up. No stick."
+    },
+    {
+      "id": "laia",
+      "name": "Laia, civilian clothes",
+      "role": "field",
+      "number": "",
+      "heightPct": 86,
+      "refs": [
+        "../assets/art/tempesta/boira/model_sheet.png"
+      ],
+      "refNote": "The attached model sheet is the SAME PERSON (Laia) in her hockey kit: keep her face, hair and body exactly, but dress her in civilian winter clothes as described below. No stick, no skates.",
+      "age": "a woman of about 30",
+      "look": "The same face and hair as the reference.",
+      "kit": "A dark long coat with the hood down, a thick scarf, dark trousers, boots."
+    },
+    {
+      "id": "xavier",
+      "name": "Xavier, civilian clothes",
+      "role": "field",
+      "number": "",
+      "heightPct": 86,
+      "refs": [
+        "../assets/art/tempesta/gebre/model_sheet.png"
+      ],
+      "refNote": "The attached model sheet is the SAME PERSON (Xavier) wearing a helmet and hockey kit. Keep his body type and the blue eyes, but he is now WITHOUT helmet: invent his face as described below. No stick, no skates.",
+      "age": "a man of 48",
+      "look": "Short chestnut-brown hair with grey strands at the temples, a calm weathered face, blue eyes.",
+      "kit": "A dark winter jacket zipped up, jeans, boots."
+    },
+    {
+      "id": "vetera",
+      "name": "The veteran of the Dragons",
+      "role": "field",
+      "number": "",
+      "heightPct": 86,
+      "refs": [
+        "../assets/art/referencia/arnau/full-model.jpg"
+      ],
+      "refNote": "The attached image is ANOTHER character (a teenage player): copy ONLY its art style and line weight. Do NOT copy his face, hair, age or kit.",
+      "age": "a man of 70, old and wiry but upright",
+      "look": "White hair gathered back in a small ponytail, deep wrinkles, bright sharp dark eyes, a gentle proud smile.",
+      "kit": "A jade-green tracksuit jacket zipped up, matching trousers. No stick."
     }
   ],
   "actions": {

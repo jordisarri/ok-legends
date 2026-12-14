@@ -1,0 +1,13 @@
+{
+ "model_sheet": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:18:08.410Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[CHARACTER MODEL SHEET]\nThe attached model sheet is the SAME PERSON (Xavier) wearing a helmet and hockey kit. Keep his body type and the blue eyes, but he is now WITHOUT helmet: invent his face as described below. No stick, no skates.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. ADULTS with classic Tsubasa adult proportions, mature faces. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Xavier, civilian clothes, a man of 48 roller hockey player of the Torneig de l'Estic de Foc team.\nLook: Short chestnut-brown hair with grey strands at the temples, a calm weathered face, blue eyes.\nSkin: light warm skin tone, the SAME skin tone for every player of the team.\nKit: A dark winter jacket zipped up, jeans, boots.\nNo number anywhere on the kit.\n\nLAYOUT: a clean character turnaround in a single horizontal row on a plain white background, all views the same height with feet on the same line:\n1) front view, standing neutral on the skates;\n2) three-quarter front view, turned toward the RIGHT side of the picture;\n3) back view;\n4) a larger head close-up of the face, three-quarter view.\nNo text labels, no scenery, no ball.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/personatges/xavier/model_sheet_v1.png"
+   }
+  ]
+ }
+}
