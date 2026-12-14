@@ -382,17 +382,17 @@
   },
   "arnau_patinarcara_A": {
    "frame": {
-    "x": 1623,
-    "y": 441,
-    "w": 186,
+    "x": 464,
+    "y": 1427,
+    "w": 236,
     "h": 292
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 131,
+    "x": 123,
     "y": 142,
-    "w": 186,
+    "w": 236,
     "h": 292
    },
    "sourceSize": {
@@ -405,24 +405,24 @@
    },
    "anchors": {
     "punta": {
-     "x": 283.4,
-     "y": 424
+     "x": 350.0,
+     "y": 424.0
     }
    }
   },
   "arnau_patinarcara_B": {
    "frame": {
-    "x": 1811,
-    "y": 441,
-    "w": 165,
+    "x": 464,
+    "y": 1427,
+    "w": 236,
     "h": 292
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 131,
+    "x": 123,
     "y": 142,
-    "w": 165,
+    "w": 236,
     "h": 292
    },
    "sourceSize": {
@@ -435,24 +435,24 @@
    },
    "anchors": {
     "punta": {
-     "x": 285.1,
-     "y": 423.4
+     "x": 350.0,
+     "y": 424.0
     }
    }
   },
   "arnau_patinarcara_C": {
    "frame": {
-    "x": 2,
-    "y": 863,
-    "w": 207,
+    "x": 464,
+    "y": 1427,
+    "w": 236,
     "h": 292
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 89,
+    "x": 123,
     "y": 142,
-    "w": 207,
+    "w": 236,
     "h": 292
    },
    "sourceSize": {
@@ -465,8 +465,8 @@
    },
    "anchors": {
     "punta": {
-     "x": 287.6,
-     "y": 421.9
+     "x": 350.0,
+     "y": 424.0
     }
    }
   },
