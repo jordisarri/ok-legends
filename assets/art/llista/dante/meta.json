@@ -1,0 +1,13 @@
+{
+ "model_sheet": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:03:46.882Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[CHARACTER MODEL SHEET]\nThe attached image is Dante himself, drawn in the target style: copy his FACE, long platinum-blond hair combed back, RED eyes, thin scar on the cheek and cold half-smile exactly, and his grey kit. Draw him as a full-body character. No number anywhere.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nLAYOUT: a clean character turnaround in a single horizontal row on a plain white background, all views the same height with feet on the same line:\n1) front view, standing neutral on the skates;\n2) three-quarter front view, turned toward the RIGHT side of the picture;\n3) back view;\n4) a larger head close-up of the face, three-quarter view.\nNo text labels, no scenery, no ball.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/model_sheet_v1.png"
+   }
+  ]
+ }
+}
