@@ -385,7 +385,7 @@ export class TopCinematicView {
     if (d.def && !d.def.keeper) { // encontre: l'atacant al mig i els defensors d'esquena a la càmera, a baix, grans i tallats (com a Tsubasa); n'hi caben un o dos
       this.camN(0, 1, 180, TOP_H / 2);
       const ax = 140, ay = 286 + Math.sin(t * 3) * 1.5, z = tune.duel_atacant_zoom;   // el portador de la pilota, més gran que l'escala de l'entorn: és el protagonista del duel
-      this.spn('att', d.att, 'idle', ax, ay, 0, 1, { zoom: z }); { const q = this.punta('idle', ax, ay, 0); this.bnEstic(ax + (q.x - ax) * z, ay + (q.y - ay) * z, 2.6 * z); }
+      this.spn('att', d.att, 'idle', ax, ay, 0, 1, { zoom: z }); { const q = this.punta('idle', ax, ay, 0); this.bnEstic(ax + (q.x - ax) * z, ay + (q.y - ay) * z, 2.6 * z, 790); }   // la pilota és més lluny que els defensors d'esquena (z 800): queda darrere seu
       const grans: [any, number][] = d.def2 ? [[d.def, 228], [d.def2, 330]] : [[d.def, 262]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
       grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, d.def2 ? 5.2 : 6.4, this.N(nx) > this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
     } else if (d.kind === 'shot' && d.def && d.def.keeper && d.att.team === 1) { // el rival xuta i l'usuari decideix com para: primer pla de la cara del porter (el menú porta el seu nom), no del xutador
@@ -738,11 +738,12 @@ export class TopCinematicView {
     // ---- pilota: des de l'estic (darrere) o des de la càmera (davant) fins a la porteria, en un sol vol continu
     const t0 = puntaEstic('esq_xut0', fl ? -1 : 1), P0 = davant ? { x: CX + 34, y: TOP_H + 30, s: 9 } : { x: sx + t0.x * ss, y: syb + t0.y * ss, s: 2.8 };
     const vol = (u: number) => { const w = davant ? 1 - Math.pow(1 - u, 2.2) : u; return { x: lerp(P0.x, tx, w), y: lerp(P0.y, ty, w) - (davant ? 26 : 12) * Math.sin(Math.PI * u), s: lerp(P0.s, 2.8, w) }; };
-    const volAnim = (u: number, estira: number) => { const q = vol(u), q2 = vol(Math.min(1, u + 0.03)); this.bolaAnime(q.x, q.y, q.s, Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI, estira); };
-    if (b <= 1) { this.bola(P0.x, P0.y, 2.8, 900); porter(0); }
+    const zB = davant ? 900 : 780;   // des de darrere, la pilota sempre és més lluny que el xutador d'esquena (z 800): mai per davant del seu cos
+    const volAnim = (u: number, estira: number) => { const q = vol(u), q2 = vol(Math.min(1, u + 0.03)); this.bolaAnime(q.x, q.y, q.s, Math.atan2(q2.y - q.y, q2.x - q.x) * 180 / Math.PI, estira, 0, zB); };
+    if (b <= 1) { this.bola(P0.x, P0.y, 2.8, zB); porter(0); }
     else if (b === 2) { // al cop s'aixafa; després surt cap a la porteria
       const u = Math.min(1, seg(p, 0.1, 1)) * 0.5, q = vol(u);
-      if (p < 0.1) this.bolaAnime(q.x, q.y, q.s, 0, 0, 1); else volAnim(u, 0.7); porter(0);
+      if (p < 0.1) this.bolaAnime(q.x, q.y, q.s, 0, 0, 1, zB); else volAnim(u, 0.7); porter(0);
     } else if (b === 3) {
       const u = davant ? p : 0.5 + 0.5 * p; volAnim(u, lerp(0.8, 0.2, p)); porter(seg(p, 0.05, 1));
       if (davant) { if (p < 0.35) this.liniesConc(CX, 176, lerp(40, 150, p / 0.35), 0.7 * (1 - p / 0.35)); this.tallSurt(seg(p, 0, 0.16)); }
@@ -777,7 +778,7 @@ export class TopCinematicView {
       if (k < 1) { this.bolaAnime(tx, ty, 3.2, 0, 0, 1 - k); return; }
     }
     if (erra) { gF.fillStyle(0xfff3b0, 0.28 * (1 - p * 0.6)); gF.fillCircle(o + bx, by - 4.5 * bs * BOLA_K, 5.5 * bs * BOLA_K * 1.5); }   // halo: la pilota que supera el porter es veu clarament, darrere seu
-    this.bola(bx, by, bs, erra ? 200 : 900);
+    this.bola(bx, by, bs, erra ? 200 : 790);   // mai per davant del xutador d'esquena (z 800)
   }
 
   /**
@@ -1380,12 +1381,47 @@ export class TopCinematicView {
   /** Dispatcher dels plans del regat (excepte `estrelles`). */
   private regatPla(c: any, pl: Pla, p: number): void {
     const d = c.d;
+    if (d.def?.keeper && !d.foul) { this.regatPorter(c, pl, p); this.entraTall(c, p); return; }   // regatejar el porter: davant la seva porteria, no al mig de la pista
     if (pl.pla === 'troba') this.regatTroba(c, p);
     else if (pl.pla === 'avanca') this.regatAvanca(c, p);
     else if (pl.pla === 'jugada') this.regatJugada(c, p);
     else if (!d.foul && d.res !== 'embolicada' && d.def) this.regatResultat(c, p);
     else this.cineRegat(c, 3, p);   // falta o embolicada: l'escena de sempre
     this.entraTall(c, p);
+  }
+  /**
+   * Regat al porter, com el xut des de darrere: l'atacant d'esquena en primer pla i la porteria al fons, amb el porter a la boca.
+   * avança/troba: la porteria s'apropa i el porter surt a tapar i es fa gran; jugada: l'atacant fa la finta cap a un costat i el porter
+   * s'hi llança amb l'estic; resultat: si guanya, el porter queda estirat a terra i l'atacant encara la porteria buida; si perd, el
+   * porter es queda la pilota al guant. La pilota és sempre més lluny que l'atacant d'esquena (z 780 < 800).
+   */
+  private regatPorter(c: any, pl: Pla, p: number): void {
+    const d = c.d, att = d.att, kp = d.def, S = this.S, t = state.t, e = ease(p), win = !!d.win;
+    const fase = pl.pla === 'avanca' ? 0 : pl.pla === 'troba' ? 1 : pl.pla === 'jugada' ? 2 : 3;
+    const av = fase === 0 ? 0.5 * e : fase === 1 ? 0.5 + 0.5 * e : 1;   // la porteria s'apropa mentre l'atacant hi va
+    if (TSUBASA) S.fons('pista', { scroll: 0, flux: fase < 2 ? -90 : fase === 3 && win ? -60 * (1 - e) : 0 }); else this.decoratFrontVector(Math.min(fase, 2));
+    const CX = 180, gw = lerp(70, 150, av), gh = lerp(40, 84, av), gb = lerp(190, 214, av);
+    this.porteriaFront(CX, gw, gh, gb);
+    const side = att.id % 2 ? 1 : -1;   // costat de la finta (fix per a cada atacant)
+    // ---- porter: surt de la boca i es fa gran; a la jugada es llança cap a la pilota (si perd l'atacant) o cap a l'altre costat (si guanya)
+    const surt = fase === 0 ? 0 : fase === 1 ? 0.45 * e : 0.45 + 0.55 * (fase === 2 ? ease(seg(p, 0, 0.5)) : 1);
+    const cap = win ? -side : side, llanca = fase === 2 ? ease(seg(p, 0.35, 1)) : fase === 3 ? 1 : 0;
+    const poseK = fase <= 1 ? this.posePorter(surt > 0.2 ? 'cos' : 'base', true) : fase === 2 ? this.posePorter(llanca > 0.1 ? 'estic' : 'cos', true) : this.posePorter(win ? 'cama' : 'braç', true);
+    const kBase = poseK === this.posePorter('base', true) ? 1.45 : 1.0;   // ajupit omple la boca; dret o llançant-se, a la mida d'un jugador (com al xut)
+    const ks = ((kBase * gh * PX) / 450) * lerp(1, 1.25, surt), ky = lerp(gb - 2, 262, surt), kx = CX + cap * 34 * llanca + (fase <= 1 ? Math.sin(t * 3) * 3 : 0);
+    const estirat = fase === 3 && win ? 62 * cap * ease(seg(p, 0, 0.3)) : fase === 2 ? 10 * cap * llanca : 0;   // si el driblen, acaba estirat a terra
+    this.sp('por', kp, poseK, kx, ky + (estirat ? Math.abs(estirat) * 0.12 : 0), ks, cap < 0, { fixa: true, z: 400, angle: estirat });
+    // ---- atacant d'esquena: avança, fa la finta cap a `side` i, si guanya, se'n va cap a la porteria buida (es fa petit)
+    const finta = fase === 2 ? ease(seg(p, 0.2, 0.8)) : fase === 3 ? 1 : 0, fuig = fase === 3 && win ? ease(seg(p, 0.15, 1)) : 0;
+    const ax = lerp(150 + side * 78 * finta, CX + side * 30, fuig), ay = lerp(340, 262, fuig) + (fase < 2 ? Math.sin(t * 9) * 2 : 0), as = lerp(2.8, 1.7, fuig);
+    const fl = side < 0;
+    this.sp('att', att, 'esquena', ax, ay, as, fl, { z: 800, fixa: true });   // sempre d'esquena: mirem la porteria per sobre de la seva espatlla
+    // ---- pilota: a l'estic de l'atacant o, si el porter guanya, al seu guant
+    if (fase === 3 && !win) { const q = this.contacte(poseK, ks, cap); this.bola(kx + q.x, ky + q.y + 4, 2.6, 790); }
+    else { const tp = puntaEstic('esquena', fl ? -1 : 1); this.bola(ax + tp.x * as, ay + tp.y * as, 2.8 * (as / 2.8), 780); }   // a la fulla de l'estic de la pose d'esquena, arran de terra
+    // ---- càmera recta que s'acosta, com al xut des de darrere
+    const zoom = fase === 0 ? lerp(1.0, 1.1, e) : fase === 1 ? lerp(1.1, 1.25, e) : 1.25 + 0.1 * (fase === 3 ? e : 0);
+    S.camera({ roll: 0, zoom, dx: (fase >= 2 ? 180 + side * 10 * finta : lerp(165, 175, av)) - W / 2, dy: (fase >= 2 ? 262 : lerp(250, 280, av)) - TOP_H / 2 });
   }
   /** Primer pla de peus i pilota: el portador avança amb el cap fora del quadre, línies al sentit del moviment i una ombra al fons que s'hi acosta. */
   private regatAvanca(c: any, p: number): void {
@@ -1455,7 +1491,7 @@ export class TopCinematicView {
     this.ombraPeus(hx, yb, s * 24);
     this.sprN('att', who, pa, hx, yb, s, sg, { z: 55, angle: -4 * sg });
     const tp = this.punta(pa, hx, yb, s, sg); this.bnEstic(tp.x, tp.y, 2.4 * (s / 3.6));
-    const lx = win ? lerp(235, 62, ease(seg(p, 0, 0.8))) : lerp(150, 262, ease(seg(p, 0, 0.8))), ls = lerp(3.8, 2.4, e) * kl;   // el que perd queda enrere i s'empetiteix
+    const lx = win ? lerp(235, 62, ease(seg(p, 0, 0.8))) : lerp(150, 262, ease(seg(p, 0, 0.8))), ls = lerp(4.2, 3.7, e) * kl;   // el que perd queda enrere, a terra, però de la mida de qui se l'endú (no minúscul)
     this.ombraPeus(lx, 326, ls * 24);
     this.sprN('def', lost, 'cau', lx, 326, ls, win ? -1 : 1, { z: 45 });
     const kk = ease(seg(p, 0.3, 0.55)), FXc = win ? 78 : 282;   // requadre en diagonal amb la cara de qui ho ha perdut

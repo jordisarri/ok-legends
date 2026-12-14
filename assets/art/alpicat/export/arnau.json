@@ -722,18 +722,18 @@
   },
   "arnau_xutarcara_A": {
    "frame": {
-    "x": 913,
-    "y": 441,
-    "w": 214,
-    "h": 309
+    "x": 2,
+    "y": 1427,
+    "w": 229,
+    "h": 345
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 117,
-    "y": 125,
-    "w": 214,
-    "h": 309
+    "x": 110,
+    "y": 89,
+    "w": 229,
+    "h": 345
    },
    "sourceSize": {
     "w": 448,
@@ -745,24 +745,24 @@
    },
    "anchors": {
     "punta": {
-     "x": 314,
-     "y": 133.6
+     "x": 313.0,
+     "y": 90.0
     }
    }
   },
   "arnau_xutarcara_B": {
    "frame": {
-    "x": 693,
-    "y": 863,
-    "w": 214,
+    "x": 233,
+    "y": 1427,
+    "w": 229,
     "h": 283
    },
    "rotated": false,
    "trimmed": true,
    "spriteSourceSize": {
-    "x": 117,
+    "x": 110,
     "y": 151,
-    "w": 214,
+    "w": 229,
     "h": 283
    },
    "sourceSize": {
@@ -775,8 +775,8 @@
    },
    "anchors": {
     "punta": {
-     "x": 167.6,
-     "y": 424.8
+     "x": 162.0,
+     "y": 420.0
     }
    }
   }
