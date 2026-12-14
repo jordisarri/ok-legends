@@ -58,17 +58,17 @@
   comença amb la cara del xutador i, abans de l'aturada, la cara del porter. Sense imatges noves (plans `cara` i
   `porter_cara` existents). L'ull del porter surt del xut normal. Xut normal: ~5,9 s sense gol, ~7,1 s amb gol.
   Evidència: `2026-12-14_xut-normal-cara-xutador.jpg`, `2026-12-14_xut-normal-cara-porter.jpg`.
-- [ ] **Pressupost d'efectes:** màxim 1 efecte fort per jugada.
+- [x] **Pressupost d'efectes:** màxim 1 efecte fort per jugada. FET (al cop): sacsejada, vibració i parada llarga només a l'especial; el xut normal, una parada curta; passades, regats, bloqueig i pilota disputada sense sacsejada ni flaix.
   - Flaix només al gol i a l'especial.
   - Sacsejada i vibració només al gol, al pal i a l'especial.
   - Fora el paquet d'aturada, sacsejada, flaix i vibració de passades i regats.
   - Cal tornar a fer l'inventari d'efectes sobre el codi nou (`TopCinematicView`, `Cam*`, `Plans*`, `Juice`).
 - [ ] Gol sense efectes duplicats, xarxa amb *hold* en lloc de tremolor perpetu, halo i fantasmes de la pilota només a
   l'especial, i línies de concentració només als plans clau.
-- [ ] **Silenci abans del xut:** 0,4–0,6 s quiet i lleugerament enfosquit.
-- [ ] **Filtre cel·lulosa** a tota la cinemàtica: saturació al 70–80 %, negres trencats, blancs crema, gra i vinyeta
+- [x] **Silenci abans del xut:** 0,4–0,6 s quiet i lleugerament enfosquit. FET: pla `silenci` (0,5 s, postura carregada, enfosquit `silenci_fosc`, sense so) abans del cop a tots els xuts. Evidència: `2026-12-14_silenci-abans-xut.png`.
+- [x] **Filtre cel·lulosa** a tota la cinemàtica: saturació al 70–80 %, negres trencats, blancs crema, gra i vinyeta FET (capa): to crema, negres trencats, vinyeta i gra a 12 fps (`cellula`). La dessaturació real queda pendent.
   suaus.
-- [ ] **Congelat final d'episodi** al gol, i animació limitada amb *holds* a les postures clau.
+- [x] **Congelat final d'episodi** al gol, i animació limitada amb *holds* a les postures clau. FET (congelat): al gol la imatge queda quieta `gol_congela_s` (0,9 s) amb to càlid i marc clar. Evidència: `2026-12-14_gol-congelat.png`. Animació limitada: pendent.
 
 ## Bloc 4 — Història
 - [ ] **Narrador amb context:** ja hi ha `ui/Frases.ts` amb variants condicionals. Cal revisar la varietat i afegir una

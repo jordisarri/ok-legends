@@ -1120,5 +1120,26 @@
     "max": 1,
     "step": 0.05,
     "desc": "Probabilitat que el rival es prepari la contra d'una jugada repetida (llavors la pista diu «t'ha llegit»)"
+  },
+  "silenci_fosc": {
+    "value": 0.3,
+    "min": 0,
+    "max": 0.8,
+    "step": 0.05,
+    "desc": "Foscor (opacitat) del pla de silenci abans del xut"
+  },
+  "gol_congela_s": {
+    "value": 0.9,
+    "min": 0,
+    "max": 2.5,
+    "step": 0.1,
+    "desc": "Segons que la imatge del gol queda congelada (to càlid i marc clar) abans que la pilota continuï a la xarxa"
+  },
+  "cellula": {
+    "value": 1,
+    "min": 0,
+    "max": 2,
+    "step": 0.1,
+    "desc": "Intensitat del filtre de cel·luloide de les cinemàtiques (to crema, negres trencats, vinyeta i gra). 0 = sense filtre"
   }
 }

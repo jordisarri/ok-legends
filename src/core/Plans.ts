@@ -15,6 +15,7 @@ export type TipusPla =
   | 'avanca' | 'troba' | 'estrelles' | 'jugada'                     // regat
   | 'defensor'                                                       // passada i regat: la resposta del defensor (entrada, bloqueig o marcatge)
   | 'resultat' | 'arbitre'                                           // el resultat; i, si hi ha falta, el pla de l'àrbitre que xiula
+  | 'silenci'                                                        // xut: un instant quiet i fosc just abans del cop (bloc 3)
   | 'celebra' | 'cara_gol' | 'grada';                                // celebració del gol
 /** Clau de la frase del narrador d'un pla (veure ui/Guio.ts); buida = sense frase nova. */
 export type ClauNarra = '' | 'crit' | 'fa' | 'bolaVa' | 'porterResp' | 'porterEspera' | 'noArriba' | 'mira' | 'passa' | 'vaPer' | 'avanca' | 'troba'
