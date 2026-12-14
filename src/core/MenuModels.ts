@@ -110,12 +110,21 @@ export function menuXutar(d: Duel, on: (id: string) => void = alTriarAtac(d)) {
   const esp = jugadesDe(d).filter((id: string) => ACT[id].cat === 'SHOOT'), k = porterDe(1 - d.att.team), lluny = !d.special && xutLlunya(d.att);
   const items = XUTS.map((id: string) => botoAccio(d, id, on)).concat(esp.map((id: string) => ({ ...botoAccio(d, id, on), ...(esp.length > 1 ? { label: ACT[id].name } : {}) })));
   if (lluny) XUTS.concat(esp).forEach((id: string, i: number) => { if (!esPotent(id)) { items[i].enabled = false; items[i].sub = T.massaLluny; items[i].pron = null; } });   // de lluny només arriba el xut potent
-  return { title: T.menuTitolXutar, sub: k && d.tellPorter ? T.tell(k.name, ACT[d.tellPorter].name) : `${d.att.name} #${d.att.number}`, actor: d.att, accent: 'SHOOT', items };
+  return { title: T.menuTitolXutar, sub: k && d.tellPorter ? textPista(k, d.tellPorter, d.porterLlegit) : `${d.att.name} #${d.att.number}`, actor: d.att, accent: 'SHOOT', items };
 }
 /** Cert si el xut `id` és potent: la fuetada (`x_slap`) o una tècnica basada en ella. Els únics que arriben de lluny. */
 export const esPotent = (id: string): boolean => (ACT[id].base || id) === 'x_slap' || ACT[id].effect === 'XUT_ATURADOR';
 /** Cert si `p` és més lluny de la porteria rival que `xut_lluny_dist`: només pot xutar potent. Ex.: a mitja pista (17 m) → cert. */
 export const xutLlunya = (p: Jugador): boolean => Math.hypot(p.x - 10, p.y - atacPorteriaY(p.team)) > tune.xut_lluny_dist;
+/**
+ * Text de la pista del rival: si t'ha llegit (repeteixes jugada), «Orion t'ha llegit: Entrada?»; si no, amb el seu arquetip,
+ * «Orion (ombra) prepara: Aguantar?», perquè l'usuari aprengui el patró de cada jugador.
+ */
+export function textPista(p: Jugador, accio: string, llegit = false): string {
+  if (llegit) return T.tellLlegit(p.name, ACT[accio].name);
+  const arq = T.arquetips[p.arq];
+  return arq ? T.tellArq(p.name, arq, ACT[accio].name) : T.tell(p.name, ACT[accio].name);
+}
 /** Botó «Xutar >» que obre `menuXutar`. */
 const botoXutar = (d: Duel, on?: (id: string) => void) => ({ label: T.menuXutar, sub: '', enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuXutar(d, on)) });
 /** Submenú «Tècniques» quan el jugador en té més d'una (si no, la tècnica surt directament al menú). */
@@ -124,7 +133,7 @@ export function submenuTecniques(d: Duel, on: (id: string) => void) {
 }
 export function menuLlista(d: Duel, ids: string[], titol: string, accent: string) {
   const xut = ids.some(id => ACT[id].kind === 'shot'), k = porterDe(1 - d.att.team);
-  return { title: titol, sub: xut && k && d.tellPorter ? T.tell(k.name, ACT[d.tellPorter].name) : `${d.att.name} #${d.att.number}`, actor: d.att, accent, items: ids.map((id: string) => botoAccio(d, id, alTriarAtac(d))) };
+  return { title: titol, sub: xut && k && d.tellPorter ? textPista(k, d.tellPorter, d.porterLlegit) : `${d.att.name} #${d.att.number}`, actor: d.att, accent, items: ids.map((id: string) => botoAccio(d, id, alTriarAtac(d))) };
 }
 /**
  * Menú d'atac. Depèn de si tens un rival a sobre:
@@ -150,7 +159,7 @@ export function menuAtac(d: Duel) {
     items.push(...tecniques);
     if (d.manual && !d.def) items.push({ label: T.menuAvancar, sub: '', enabled: true, accent: '', on: tancaMenu });
   }
-  return { title: a.name, sub: marcat && o && d.tell ? T.tell(o.name, ACT[d.tell].name) : '', actor: a, accent: marcat ? 'DEFENSE' : 'DRIBBLE', headline: '', items };
+  return { title: a.name, sub: marcat && o && d.tell ? textPista(o, d.tell, d.defLlegit) : '', actor: a, accent: marcat ? 'DEFENSE' : 'DRIBBLE', headline: '', items };
 }
 /** Submenú «Jugades >» amb una llista concreta de tècniques (quan n'hi ha més d'una). */
 function submenuJugades(d: Duel, ids: string[], on: (id: string) => void) {

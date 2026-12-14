@@ -135,8 +135,11 @@ describe('narració: una jugada es veu sencera sense esperar cap clic', () => {
     expect(state.mode).toBe('PATINATGE'); expect(state.cine).toBeNull();
   });
   it('un clic al beat del resultat el salta', () => {
-    nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1]; state.duelCool = 0;
-    iniciaDuel(att, def, false); state.duel.atkAct = 'regat'; state.duel.kind = 'dribble'; atacantDecideix(state.duel);
+    for (let ll = 1; ll < 50; ll++) {   // una llavor amb un regat net (sense embolicada ni falta, que obren una altra escena)
+      nou(1); setSeed(ll); const att = state.teams[0].players[2], def = state.teams[1].players[1]; state.duelCool = 0;
+      iniciaDuel(att, def, false); state.duel.atkAct = 'regat'; state.duel.kind = 'dribble'; atacantDecideix(state.duel);
+      if (state.cine?.d && state.cine.d.res !== 'embolicada' && !state.cine.d.foul) break;
+    }
     for (let i = 0; i < 600 && state.cine && state.cine.beat < state.cine.nBeats - 1; i++) pasPartit(1 / 60);
     expect(state.cine.beat).toBe(state.cine.nBeats - 1); avancaCinematica(); expect(state.mode).toBe('PATINATGE');
   });
@@ -239,8 +242,11 @@ describe("pilota en vol: la narració no atura l'escena", () => {
     const b0 = state.cine.beat; avancaCinematica(); expect(state.cine.beat).toBe(b0); expect(state.cine.forcaText).toBe(true);
   });
   it("el botó SALTA porta un xut al pla del resultat, i un altre SALTA acaba la jugada", () => {
-    nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
-    iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
+    for (let ll = 1; ll < 50; ll++) {   // una llavor sense gol (el gol obre la celebració)
+      nou(1); setSeed(ll); const att = state.teams[0].players[2]; state.duelCool = 0;
+      iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
+      if (state.cine?.d && state.cine.d.res !== 'goal' && state.cine.d.res !== 'anul') break;
+    }
     const res = state.cine.d.plans.findIndex((q: any) => q.pla === 'resultat');
     saltaCinematica(); expect(state.cine.beat).toBe(res); expect(state.mode).toBe('CINEMATICA');
     saltaCinematica(); expect(state.mode).not.toBe('CINEMATICA');

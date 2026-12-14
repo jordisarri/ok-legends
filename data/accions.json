@@ -331,7 +331,7 @@
       "name": "Paret",
       "stat": "PAS",
       "cost": 50,
-      "mult": 1.1,
+      "mult": 1.0,
       "foul": 0,
       "verb": "fa la paret",
       "hint": "Passa i te la tornen: bona contra una entrada",
@@ -804,14 +804,14 @@
   },
   "counter": {
     "regat": {
-      "d_entrada": -10,
-      "d_bloqueig": 10,
+      "d_entrada": -20.0,
+      "d_bloqueig": 20.0,
       "d_marcatge": 0
     },
     "ganxo": {
       "d_entrada": 0,
-      "d_bloqueig": -10,
-      "d_marcatge": 10
+      "d_bloqueig": -20.0,
+      "d_marcatge": 20.0
     },
     "conduir": {
       "d_entrada": -10,
@@ -820,8 +820,8 @@
     },
     "passada_forcada": {
       "d_entrada": 0,
-      "d_bloqueig": -10,
-      "d_marcatge": 10
+      "d_bloqueig": -20.0,
+      "d_marcatge": 20.0
     },
     "xut_forcat": {
       "k_bloca": 5,
@@ -874,9 +874,9 @@
       "k_gran": -15
     },
     "paret": {
-      "d_entrada": 10,
+      "d_entrada": 20.0,
       "d_bloqueig": 0,
-      "d_marcatge": -10
+      "d_marcatge": -20.0
     },
     "p_remat": {
       "d_entrada": 10,

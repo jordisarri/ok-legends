@@ -150,12 +150,31 @@ export function objectiuPassada(c: Jugador) {
  * Ex.: `preveuDefensaIA(ragnar, POOL_DEF)` → 'd_entrada' el 60 % de les vegades.
  */
 export function preveuDefensaIA(def: Jugador, pool: string[]): string {
+  const ll = respostaLlegida(def, pool); if (ll) return ll;   // l'usuari repeteix jugada: el rival l'ha llegida
   const sg = def.sig.find((s: string) => ACT[s].kind === ACT[pool[0]].kind && def.stamina >= ACT[s].cost);
   if (sg && rng() < tune.ai_prob_signatura) return sg;
   const pesos = ARQUETIPS[def.arq] || {}, w = pool.map(a => pesos[a] ?? 1 / pool.length), tot = w.reduce((x, y) => x + y, 0);
   let r = rng() * tot;
   for (let i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i]; }
   return pool[pool.length - 1];
+}
+/**
+ * Jugada base que l'usuari repeteix: la que surt almenys `ai_adapta_rep` cops entre les darreres `ai_adapta_finestra` (només del mateix tipus:
+ * regats/passades contra defensors, xuts contra porters), o null. Ex.: regat, regat, regat, paret → 'regat'.
+ */
+export function jugadaRepetida(kind: 'camp' | 'porter'): string | null {
+  const h = (state.histAtac || []).filter((a: string) => (ACT[a].kind === 'shot') === (kind === 'porter')).slice(-tune.ai_adapta_finestra), n: Record<string, number> = {};
+  for (const a of h) n[a] = (n[a] || 0) + 1;
+  let m: string | null = null; for (const a in n) if (n[a] >= tune.ai_adapta_rep && (!m || n[a] > n[m])) m = a;
+  return m;
+}
+/** Si l'usuari repeteix jugada, el defensor rival (equip 1) es prepara la contra amb probabilitat `ai_adapta_prob`. Torna la resposta o null. */
+function respostaLlegida(def: Jugador, pool: string[]): string | null {
+  if (def.team !== 1) return null;
+  const rep = jugadaRepetida(def.keeper ? 'porter' : 'camp'); if (!rep || rng() >= tune.ai_adapta_prob) return null;
+  let millor = pool[0], bv = 1e9;
+  for (const a of pool) { const v = (COUNTER[rep] || {})[a] || 0; if (v < bv) { bv = v; millor = a; } }
+  return millor;
 }
 /** El rival tria com defensa: amb una probabilitat creixent encerta la contra, si no, a l'atzar. */
 export function triaDefensaIA(def: Jugador | null, atkId: string, pool: string[]) {

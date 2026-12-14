@@ -44,13 +44,13 @@
   simulació: la revisió antiga apuntava el regat, la fuetada, `k_bloca` i l'entrada com a dominants. Al joc, des de mitja
   pista el pronòstic marca: Xut normal 1 %, Xut fort 48 %, Xut col·locat 5 %. El fort és clarament dominant.
 - [x] **L'especial és una opció més** (dins de «Xutar»). Es pot triar quan hi ha prou energia.
-- [ ] **Pistes del rival:** ja existeixen (`llegeixRival`, `tell_*`, «Orion prepara: Aguantar?»). Cal revisar-ne la
+- [x] **Pistes del rival:** ja existeixen (`llegeixRival`, `tell_*`, «Orion prepara: Aguantar?»). Cal revisar-ne la FET: la pista diu l'arquetip («Orion (ombra) prepara: Aguantar?»).
   fiabilitat per personalitat (Zeno no enganya, Dante sí) i com es veuen al visor.
 - [x] **Decisió tàctica** a l'inici del partit, a la mitja part i després d'encaixar un gol: Pressió alta, Bloc baix o FET: core/Plantejament.ts + data/plantejaments.json.
   Contraatac.
 - [x] **L'energia (FRZ) compta:** les accions bàsiques també en gasten i la FRZ del rival es veu. L'energia es gasta i FET: l'energia del rival es veu al panell del duel.
   també es recupera durant el partit: aturat o sense pilota, a cada sacada, i s'omple al descans.
-- [ ] IA amb patrons llegibles: tendències per jugador i adaptació si repeteixes. Al capítol 6 ja hi ha «el rival
+- [x] IA amb patrons llegibles: tendències per jugador i adaptació si repeteixes. Al capítol 6 ja hi ha «el rival FET: a tots els partits, si repeteixes jugada (3 de les 4 darreres) el rival es prepara la contra i la pista diu «t'ha llegit». Contra ±20 i variància 0,25: el cicle es compleix contra tots els defensors.
   llegeix les jugades repetides».
 
 ## Bloc 3 — Cinemàtiques estil anime dels 80

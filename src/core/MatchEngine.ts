@@ -9,11 +9,11 @@ import { rivalALiniaDeXut, rivalTallaPassada, jugadorsPista, porterDe, efectiva,
 export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, fondariaBola }; // compatibilitat
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
-import { velocitatIA, nivellIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA, preveuDefensaIA } from './TacticsAI';
+import { jugadaRepetida, velocitatIA, nivellIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA, preveuDefensaIA } from './TacticsAI';
 import { POOL_DEF, POOL_PORTER, resolBloqueigXut, triaBloqueigIA, avalua, clauResultat, decideixFalta, nombreBeats, alcadaXut, puntRebotTanca } from './DuelResolver';
 import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
-import { ACT } from '../data/accions';
+import { ACT, COUNTER } from '../data/accions';
 import { TEAMS, RIVAL, type Equip } from '../data/equips';
 import { EQUIP, kitPropi, kitRivalTriat, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE } from '../data/equipament';
 import { statsRival, ambOfset, type ConfigPartit } from './Historia';
@@ -483,14 +483,17 @@ export function llegeixRival(d: Duel): void {
   const att = d.att, pOk = clamp(tune.tell_base + (Math.max(efectiva(att, 'REG'), efectiva(att, 'PAS')) - 65) * tune.tell_per_punt - tune.tell_ia * nivellIA(), tune.tell_min, tune.tell_max);
   const veu = (real: string, pool: string[]): string => { if (rng() < pOk) return real; const altres = pool.filter(a => a !== real); return altres[Math.floor(rng() * altres.length)] || real; };
   d.defPrevista = null; d.defPrevistaDe = null; d.tell = null;
-  if (d.def && !d.def.keeper) { d.defPrevistaDe = d.def; d.defPrevista = preveuDefensaIA(d.def, POOL_DEF); d.tell = veu(d.defPrevista, POOL_DEF); }
+  d.defLlegit = false; d.porterLlegit = false;
+  const llegida = (p: Jugador, prev: string, pool: string[]) => { const r = jugadaRepetida(p.keeper ? 'porter' : 'camp'); return p.team === 1 && !!r && prev === pool.reduce((m, a) => (((COUNTER[r] || {})[a] || 0) < ((COUNTER[r] || {})[m] || 0) ? a : m), pool[0]); };
+  if (d.def && !d.def.keeper) { d.defPrevistaDe = d.def; d.defPrevista = preveuDefensaIA(d.def, POOL_DEF); d.defLlegit = llegida(d.def, d.defPrevista, POOL_DEF); d.tell = d.defLlegit ? d.defPrevista : veu(d.defPrevista, POOL_DEF); }   // si t'ha llegit, ho veus clar
   const k = porterDe(1 - att.team);
-  d.porterPrevist = k && !k.out ? preveuDefensaIA(k, POOL_PORTER) : null; d.tellPorter = d.porterPrevist ? veu(d.porterPrevist, POOL_PORTER) : null;
+  d.porterPrevist = k && !k.out ? preveuDefensaIA(k, POOL_PORTER) : null; d.porterLlegit = !!d.porterPrevist && llegida(k!, d.porterPrevist, POOL_PORTER); d.tellPorter = d.porterPrevist ? (d.porterLlegit ? d.porterPrevist : veu(d.porterPrevist, POOL_PORTER)) : null;
 }
 /** L'atacant ha triat: paga l'energia i fixa el defensor. El rival respon sol o li toca a l'usuari. */
 export function atacantDecideix(d: Duel) {
   const A = ACT[d.atkAct], att = d.att;
   att.stamina = Math.max(0, att.stamina - A.cost);
+  if (att.team === 0) { const b = A.base || d.atkAct; if (COUNTER[b]) (state.histAtac ??= []).push(b); }   // el rival recorda les jugades de l'usuari (TacticsAI.jugadaRepetida)
   if (A.kind === 'shot') {
     d.def = porterDe(1 - att.team);
     // un rival de camp enmig del xutador i la porteria pot desviar el xut o quedar-se la pilota abans que arribi al porter

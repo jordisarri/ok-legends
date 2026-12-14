@@ -43,7 +43,7 @@
     "step": 0.1
   },
   "variance": {
-    "value": 0.12,
+    "value": 0.25,
     "min": 0,
     "max": 0.3,
     "step": 0.01
@@ -1099,5 +1099,26 @@
     "max": 1,
     "step": 1,
     "desc": "1: l'usuari tria el plantejament (Pressió alta, Bloc baix, Contraatac) a l'inici, al descans i després d'encaixar. 0: no es pregunta"
+  },
+  "ai_adapta_finestra": {
+    "value": 4,
+    "min": 2,
+    "max": 10,
+    "step": 1,
+    "desc": "Darreres jugades de l'usuari que el rival recorda"
+  },
+  "ai_adapta_rep": {
+    "value": 3,
+    "min": 2,
+    "max": 10,
+    "step": 1,
+    "desc": "Cops que s'ha de repetir una jugada (dins la finestra) perquè el rival la llegeixi"
+  },
+  "ai_adapta_prob": {
+    "value": 0.6,
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "desc": "Probabilitat que el rival es prepari la contra d'una jugada repetida (llavors la pista diu «t'ha llegit»)"
   }
 }

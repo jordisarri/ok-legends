@@ -126,7 +126,10 @@ export const T: any = {
   menuTitolTecnica: 'Jugades', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
   esperitCrit: 'ESPERIT D’EQUIP!',
   embranzida: (n: number) => `Embranzida +${n} %`, embranzidaCrit: 'EMBRANZIDA!', avisRival: '!',
-  tell: (n: string, acc: string) => `${n} prepara: ${acc}?`, passadaTall: (n: string) => `${n} és a la línia de passada!`, menuTecniques: 'Jugades >',
+  tell: (n: string, acc: string) => `${n} prepara: ${acc}?`,
+  tellArq: (n: string, arq: string, acc: string) => `${n} (${arq}) prepara: ${acc}?`,
+  tellLlegit: (n: string, acc: string) => `${n} t'ha llegit: ${acc}?`,
+  arquetips: { agressiu: 'agressiu', mur: 'mur', ombra: 'ombra', gat: 'gat', sortidor: 'sortidor' } as Record<string, string>, passadaTall: (n: string) => `${n} és a la línia de passada!`, menuTecniques: 'Jugades >',
   /** Pronòstic en tres nivells de les opcions dels menús. */
   pronostic: { dificil: '▲ Difícil', igualat: '◆ Igualat', favorable: '● Favorable' },
   /** Menú del jugador de camp que és a la línia d'un xut rival. */

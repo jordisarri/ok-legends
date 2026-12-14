@@ -97,3 +97,28 @@ describe('equilibri pedra-paper-tisora i xut de lluny', () => {
     expect(menuXutar(d).items.slice(0, 3).every((i: any) => i.enabled)).toBe(true);
   });
 });
+
+describe('patrons llegibles del rival', () => {
+  it("la pista diu l'arquetip del defensor", () => {
+    const { def } = duel();
+    expect(menuActual().sub).toContain(`(${T.arquetips[def.arq]})`);
+  });
+  it("si repeteixes la mateixa jugada, el rival la llegeix: es prepara la contra i la pista diu «t'ha llegit»", () => {
+    const p0 = CONFIG.ai_adapta_prob.value; CONFIG.ai_adapta_prob.value = 1;
+    try {
+      const { d } = duel(); state.histAtac = ['regat', 'regat', 'regat'];
+      iniciaDuel(d.att, d.def, false);
+      const d2 = state.duel;
+      expect(d2.defPrevista).toBe('d_entrada'); expect(d2.tell).toBe('d_entrada'); expect(d2.defLlegit).toBe(true);
+      expect(menuActual().sub).toContain("t'ha llegit");
+    } finally { CONFIG.ai_adapta_prob.value = p0; }
+  });
+  it('si vas variant, el rival no et llegeix', () => {
+    const p0 = CONFIG.ai_adapta_prob.value; CONFIG.ai_adapta_prob.value = 1;
+    try {
+      const { d } = duel(); state.histAtac = ['regat', 'paret', 'regat', 'passada_forcada'];
+      iniciaDuel(d.att, d.def, false);
+      expect(state.duel.defLlegit).toBe(false); expect(menuActual().sub).not.toContain("t'ha llegit");
+    } finally { CONFIG.ai_adapta_prob.value = p0; }
+  });
+});
