@@ -7,8 +7,9 @@ export const FORM = { // [lateral 0..1, fondaria 0..1] per ordre: TANCA, ALA_ESQ
   ROMBE_1_2_1:  [[.50, .22], [.20, .50], [.80, .50], [.50, .78]],
   PRESSIO_ALTA: [[.35, .45], [.25, .65], [.75, .65], [.55, .80]],
   CONTRAATAC:   [[.50, .25], [.20, .60], [.80, .60], [.50, .88]],
+  BLOC_BAIX:    [[.40, .14], [.22, .30], [.78, .30], [.50, .46]],   // tothom a prop de la pròpia porteria (plantejament «Bloc baix»)
 };
-export const FORM_ORDER = ['QUADRAT_2_2', 'ROMBE_1_2_1', 'PRESSIO_ALTA', 'CONTRAATAC'];
+export const FORM_ORDER = ['QUADRAT_2_2', 'ROMBE_1_2_1', 'PRESSIO_ALTA', 'CONTRAATAC', 'BLOC_BAIX'];
 
 /** Plantilles dels equips: dades a data/equips.json (el mode història hi afegirà més equips). */
 export const TEAMS: Record<string, Equip> = dades.equips as Record<string, Equip>;

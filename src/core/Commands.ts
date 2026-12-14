@@ -11,9 +11,10 @@ import type { Jugador } from './types';
 
 /**
  * Comanda d'un jugador. `tipus`: 'atac' (acció d'atac; `objectiu` = id del company si és una passada), 'defensa' (resposta del defensor o del
- * porter) o 'bloqueig' (`accio`: 'desvia' | 'queda' | 'deixa'). `jugador` és l'id del jugador que actua.
+ * porter), 'bloqueig' (`accio`: 'desvia' | 'queda' | 'deixa') o 'plantejament' (`accio`: id de data/plantejaments.json, quan el menú
+ * de plantejament és obert; `jugador` no compta). `jugador` és l'id del jugador que actua.
  */
-export interface Comanda { tipus: 'atac' | 'defensa' | 'bloqueig'; jugador: number; accio: string; objectiu?: number }
+export interface Comanda { tipus: 'atac' | 'defensa' | 'bloqueig' | 'plantejament'; jugador: number; accio: string; objectiu?: number }
 export interface ResultatComanda { ok: boolean; motiu?: string }
 const no = (motiu: string): ResultatComanda => ({ ok: false, motiu });
 const jug = (id: number): Jugador | undefined => state.players.find((p: Jugador) => p.id === id);
@@ -36,6 +37,11 @@ export function accionsDefensa(d: any): string[] {
  */
 export function executa(c: Comanda): ResultatComanda {
   const d = state.duel;
+  if (c.tipus === 'plantejament') {
+    const it = state.mode === 'DUEL' && !d && state.menu?.stack?.[0]?.plantejament ? state.menu.stack[0].items.find((i: any) => i.id === c.accio) : null;
+    if (!it) return no('no hi ha cap plantejament per triar, o aquest no existeix');
+    it.on(); return { ok: true };
+  }
   if (state.mode !== 'DUEL' || !d) return no('no hi ha cap duel obert');
   const p = jug(c.jugador); if (!p) return no('jugador desconegut');
   if (c.tipus === 'bloqueig') {

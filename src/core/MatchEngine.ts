@@ -18,6 +18,7 @@ import { TEAMS, RIVAL, type Equip } from '../data/equips';
 import { EQUIP, kitPropi, kitRivalTriat, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE } from '../data/equipament';
 import { statsRival, ambOfset, type ConfigPartit } from './Historia';
 import { defecte, nomEquip, type Opcions, type EquipCfg } from './ConfigEquip';
+import { obrePlantejament, factorRecuperaPlantejament } from './Plantejament';
 import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota, menuBloqueigXut } from './MenuModels';
 
 // Màquina d'estats del partit: PATINATGE (temps real al radar), DUEL (temps congelat, menú JRPG)
@@ -85,7 +86,8 @@ export function nouPartit(cfg?: ConfigPartit) {
 
 // ---------------------------------------------------------------- posicions i possessió
 export function donaBola(p: Jugador) {
-  const b = state.ball; if (!p.keeper) state.lastShooter = p; /* l'últim jugador de camp amb la pilota és el golejador si entra sola */ b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
+  const b = state.ball; if (b.lastTeam !== p.team) { state.recuperacioEquip = p.team; state.recuperacioT = state.t; }   // recuperació de la pilota (plantejament «Contraatac»)
+  if (!p.keeper) state.lastShooter = p; /* l'últim jugador de camp amb la pilota és el golejador si entra sola */ b.carrier = p; b.recv = null; b.skate = false; b.lastTeam = p.team; b.vx = b.vy = 0; p.act = 0;
   state.rebotTanca = null; state.menuOferit = false; // possessió nova: es tornarà a oferir el menú
   state.duelCool = Math.max(state.duelCool || 0, tune.pickup_cool); // després de rebre la bola, 1-2 s de patinatge abans de res més
   if (p.team === 0 && !p.keeper) donaGracia(tune.gracia_possessio_s);
@@ -135,6 +137,11 @@ export function sacadaOficial(equip: number, motiu: string = 'inici'): void {
     state.calma = tune.calma_sacada_s; // un instant de calma després de la sacada (sense interrupcions); després tothom es mou
   } };
   emet('XIULET_SACADA', { equip, motiu });
+}
+
+/** Comença el partit: el menú de plantejament (si `plantejament_menu`) i després la sacada inicial de l'equip de l'usuari. */
+export function iniciPartit(): void {
+  if (tune.plantejament_menu > 0) obrePlantejament('inici', () => sacadaOficial(0, 'inici')); else sacadaOficial(0, 'inici');
 }
 
 /** Qui controla l'usuari: el portador si l'equip té la bola, si no el jugador més proper a la bola. */
@@ -224,7 +231,7 @@ export function pasPartit(dt: number) {
     p.stun = Math.max(0, p.stun - dt); p.noPick = Math.max(0, p.noPick - dt);
     if (p !== c && p.ritme) p.ritme = Math.max(0, p.ritme - dt / tune.ritme_baixa_s);
     const patina = Math.hypot(p.vx, p.vy) > 1; // la FRZ baixa lentament en patinar i es recupera quan s'atura
-    p.stamina = clamp(p.stamina + (patina ? -tune.frz_patinar : tune.frz_recupera) * dt, 0, p.maxStamina);
+    p.stamina = clamp(p.stamina + (patina ? -tune.frz_patinar : tune.frz_recupera * factorRecuperaPlantejament(p.team)) * dt, 0, p.maxStamina);
   }
   pasBola(dt);
   if (s.mode !== 'PATINATGE') return;
@@ -388,7 +395,8 @@ export function golMarcat(equip: number, perPati: boolean) {
   const plansG = plansGol();   // celebració per plans (celebra, cara del golejador, graderia) o, amb plans_gol a 0, la imatge única antiga
   state.cine = { kind: 'goal', t: 0, dur: plansG ? duradaTotal(plansG) : tune.plans_gol_fallback_s, plans: plansG, team: equip, scorer: state.lastShooter && state.lastShooter.team === equip ? state.lastShooter : (jugadorsPista(equip)[0] ?? state.teams[equip].players[0]), despres: () => {
     if (state.golden) { acabaPartit(); return; }
-    sacadaOficial(1 - equip, 'gol');
+    if (equip === 1 && tune.plantejament_menu > 0) obrePlantejament('gol', () => sacadaOficial(0, 'gol'));   // ens han marcat: es pot canviar el plantejament
+    else sacadaOficial(1 - equip, 'gol');
   } };
 }
 export function reiniciaAmbPorter(k: Jugador) {
@@ -440,7 +448,8 @@ export function acabaPart() {
       state.half = 2; state.clock = tune.minuts_part * 60; for (const p of state.players) p.stamina = p.maxStamina; // el descans recupera tota la FRZ
       state.teams[0].fouls = 0; state.teams[1].fouls = 0;
       state.teams[1].formation = 'PRESSIO_ALTA'; // el rival aprieta a la 2a part
-      sacadaOficial(1, 'segona'); state.sceneReq = 'halftime';
+      if (tune.plantejament_menu > 0) obrePlantejament('segona', () => sacadaOficial(1, 'segona')); else sacadaOficial(1, 'segona');
+      state.sceneReq = 'halftime';
     } });
   } else if (state.score[0] === state.score[1]) { // empat: gol d'or
     state.golden = true; state.goldenT = 0;

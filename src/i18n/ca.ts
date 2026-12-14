@@ -30,7 +30,14 @@ export const T: any = {
   freeDribble: 'Arrencar i driblar el porter >', freeDribbleSub: 'Ganxo o aixecada contra el porter',
   freeShoot: 'Xut directe >', freeShootSub: 'Tria el tipus de xut',
   tacticsTitle: 'TÀCTICA DE L’EQUIP',
-  formations: { QUADRAT_2_2: 'Quadrat 2-2', ROMBE_1_2_1: 'Rombe 1-2-1', PRESSIO_ALTA: 'Pressió alta', CONTRAATAC: 'Contraatac' },
+  formations: { QUADRAT_2_2: 'Quadrat 2-2', ROMBE_1_2_1: 'Rombe 1-2-1', PRESSIO_ALTA: 'Pressió alta', CONTRAATAC: 'Contraatac', BLOC_BAIX: 'Bloc baix' },
+  // Plantejament (core/Plantejament.ts): decisió tàctica a l'inici, al descans i després d'encaixar
+  plantejament: {
+    titol: 'Plantejament', inici: 'Com sortim?', segona: 'Segona part: com la juguem?', gol: 'Ens han marcat. Canviem?', actual: 'Ara',
+    PRESSIO_ALTA: { nom: 'Pressió alta', sub: 'Defenses millor amunt · cansa molt' },
+    BLOC_BAIX: { nom: 'Bloc baix', sub: 'Tanques la porteria · ataques menys' },
+    CONTRAATAC: { nom: 'Contraatac', sub: 'Ràpid en recuperar · defenses pitjor' },
+  } as Record<string, any>,
   roles: { PORTER: 'Porter', TANCA: 'Tanca', ALA_DRET: 'Ala dret', ALA_ESQUERRE: 'Ala esquerre', PIVOT: 'Pivot' },
   // text del resultat de cada jugada (clau que dona el nucli: clauResultat)
   // Paret tàctica (ui/PlansParet.ts): la vinyeta partida amb els dos bustos creuant ordres. Un parell de paraules cadascú, sense exclamacions.
@@ -45,6 +52,7 @@ export const T: any = {
   // banners a pantalla completa: títol i subtítol
   bullyBoto: 'PREM!',
   saltaCine: '▶▶',
+  massaLluny: 'Massa lluny: només xut potent',
   banner: {
     anul: { t: 'GOL ANUL·LAT!', s: 'Regla del patí: lliure indirecte per al rival' },
     descans: { t: 'DESCANS', s: 'Final de la 1a part' },
@@ -113,7 +121,7 @@ export const T: any = {
   cap: 'Cap', suspes: 'Suspès', fora: 'Fora',
   /** Nom de l'opció d'una tècnica especial al menú (el nom propi surt només quan s'executa). */
   especial: { SHOOT: 'Xut especial', DRIBBLE: 'Regat especial', PASS: 'Passada especial', GOALKEEPER: 'Parada especial', DEFENSE: 'Defensa especial' },
-  menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuDriblar: 'Driblar >', menuPassarPorteria: 'Passar', menuTitolCara: 'Cara a cara amb el porter', energiaGratis: 'sense cost', menuXutarSub: 'Ras, de pala o de cullera',
+  menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuDriblar: 'Driblar >', menuPassarPorteria: 'Passar', menuTitolCara: 'Cara a cara amb el porter', energiaGratis: 'sense cost', menuXutarSub: 'Ràpid, potent, de cullera o especial',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
   menuTitolTecnica: 'Jugades', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'Alpicat', estad: { velocitat: 'VELOCITAT', regat: 'REGAT', passada: 'PASSADA', xut: 'XUT', defensa: 'DEFENSA', parada: 'PARADA', reflexos: 'REFLEXOS' } as Record<string, string>,
   esperitCrit: 'ESPERIT D’EQUIP!',

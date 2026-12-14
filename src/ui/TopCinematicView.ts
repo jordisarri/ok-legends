@@ -356,8 +356,8 @@ export class TopCinematicView {
     const t = state.t;
     if (d.def && !d.def.keeper) { // encontre: l'atacant al mig i els defensors d'esquena a la càmera, a baix, grans i tallats (com a Tsubasa); n'hi caben un o dos
       this.camN(0, 1, 180, TOP_H / 2);
-      const ax = 140, ay = 268 + Math.sin(t * 3) * 1.5;
-      this.spn('att', d.att, 'idle', ax, ay, 0, 1); { const q = this.punta('idle', ax, ay, 0); this.bnEstic(q.x, q.y, 2.6); }
+      const ax = 140, ay = 286 + Math.sin(t * 3) * 1.5, z = tune.duel_atacant_zoom;   // el portador de la pilota, més gran que l'escala de l'entorn: és el protagonista del duel
+      this.spn('att', d.att, 'idle', ax, ay, 0, 1, { zoom: z }); { const q = this.punta('idle', ax, ay, 0); this.bnEstic(ax + (q.x - ax) * z, ay + (q.y - ay) * z, 2.6 * z); }
       const grans: [any, number][] = d.def2 ? [[d.def, 228], [d.def2, 330]] : [[d.def, 262]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
       grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, d.def2 ? 5.2 : 6.4, this.N(nx) > this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
     } else if (d.kind === 'shot' && d.def && d.def.keeper && d.att.team === 1) { // el rival xuta i l'usuari decideix com para: primer pla de la cara del porter (el menú porta el seu nom), no del xutador

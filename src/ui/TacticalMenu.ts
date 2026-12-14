@@ -74,6 +74,7 @@ export class TacticalMenu {
       for (let px = gran; f.width > lloc && px > 10; px--) f.setFontSize(px);   // etiquetes llargues: la lletra s'encongeix per no xocar amb el pronòstic ni el cost
       this.fila.push(f);
       if (it.pron) this.cap.push(this.scene.add.text(0, 0, `${Math.round(it.pron.p * 100)}%`, estilUI(11, [COL.roig, COL.groc, COL.verd][it.pron.nivell])).setOrigin(1, 0.5).setDepth(90).setData('fila', i));   // pronòstic: vermell difícil, groc igualat, verd favorable
+      if (it.desc) this.cap.push(this.scene.add.text(0, 0, String(it.desc), estilUI(10, '#aab3d9')).setOrigin(0, 0.5).setDepth(90).setData('desc', i));   // explicació curta sota l'etiqueta (p. ex. el pro i el contra d'un plantejament)
       const c = /Energia (\d+)/.exec(it.sub || '');
       this.cost.push(this.scene.add.text(0, 0, c ? c[1] : '', estilUI(13, it.enabled === false ? '#ff8a9a' : COL.groc)).setOrigin(1, 0.5).setDepth(90));
     });
@@ -135,7 +136,7 @@ export class TacticalMenu {
         g.fillStyle(en ? PAL.groc : PAL.roig, 1); fp(g, [{ x: ccx + 11, y: cy - 6 }, { x: ccx + 5, y: cy + 1 }, { x: ccx + 9, y: cy + 1 }, { x: ccx + 7, y: cy + 7 }, { x: ccx + 14, y: cy - 1 }, { x: ccx + 10, y: cy - 1 }], true);
       }
       const f = this.fila[i], c = this.cost[i];
-      f?.setPosition(x + 6 + chip + 7, y + h / 2 + 0.5 + desl).setAlpha(alfa); c?.setPosition(X0 + WF - 12, y + h / 2 + 0.5 + desl).setAlpha(alfa);
+      f?.setPosition(x + 6 + chip + 7, y + h / 2 + 0.5 + desl - (it.desc ? 7 : 0)).setAlpha(alfa); c?.setPosition(X0 + WF - 12, y + h / 2 + 0.5 + desl).setAlpha(alfa);
       const clau = `${sel}${en}${actiu}`; // els colors només es refresquen quan canvia la fila
       if (f && (f as any)._k !== clau) {
         (f as any)._k = clau; f.setColor(en ? '#ffffff' : '#6f77a0').setStroke('#05070f', sel ? 4 : 3);
@@ -143,8 +144,9 @@ export class TacticalMenu {
       }
     });
     this.cap.forEach((t, i) => {
-      const f = t.getData('fila'); t.setAlpha(alfa);
-      if (f != null) t.setPosition(X0 + WF - 52, Y0 + YF + f * FILA + (FILA - 4) / 2 + 0.5 + desl);
+      const f = t.getData('fila'), dsc = t.getData('desc'); t.setAlpha(alfa);
+      if (dsc != null) t.setPosition(X0 + 4 + 6 + (FILA - 6) + 7, Y0 + YF + dsc * FILA + (FILA - 4) / 2 + 9 + desl);
+      else if (f != null) t.setPosition(X0 + WF - 52, Y0 + YF + f * FILA + (FILA - 4) / 2 + 0.5 + desl);
       else t.setPosition(X0 + 14, Y0 + [8, 30][i] + desl);
     });
 
@@ -173,11 +175,10 @@ export class TacticalMenu {
       const atacNivell = (j: any) => (v(j, 'REG') + v(j, 'PAS') + v(j, 'XUT')) / 3;
       const contra = (j: any) => (j.keeper ? parada(j) : defensa(j));
       type Fila = [string, number, number | null];
-      let files: Fila[];
-      if (p.keeper) files = [[T.estad.parada, parada(p), rival ? v(rival, 'XUT') : null], [T.estad.reflexos, v(p, 'DES'), rival ? v(rival, 'XUT') : null]];
-      else files = atac
-        ? [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.regat, v(p, 'REG'), rival ? contra(rival) : null], [T.estad.passada, v(p, 'PAS'), rival ? contra(rival) : null], [T.estad.xut, v(p, 'XUT'), rival ? contra(rival) : null]]
-        : [[T.estad.velocitat, v(p, 'PAT'), rival ? v(rival, 'PAT') : null], [T.estad.defensa, defensa(p), rival ? atacNivell(rival) : null]];
+      const energia: Fila = [T.energy.toUpperCase(), p.stamina, rival && !rival.keeper ? rival.stamina : null];   // l'energia del rival a la vista: un rival cansat defensa pitjor (factorEnergia)
+      const files: Fila[] = p.keeper ? [[T.estad.parada, parada(p), rival ? v(rival, 'XUT') : null], [T.estad.reflexos, v(p, 'DES'), rival ? v(rival, 'XUT') : null]] : atac
+        ? [rival && !rival.keeper ? energia : [T.estad.velocitat, v(p, 'PAT'), null], [T.estad.regat, v(p, 'REG'), rival ? contra(rival) : null], [T.estad.passada, v(p, 'PAS'), rival ? contra(rival) : null], [T.estad.xut, v(p, 'XUT'), rival ? contra(rival) : null]]
+        : [rival ? energia : [T.estad.velocitat, v(p, 'PAT'), null], [T.estad.defensa, defensa(p), rival ? atacNivell(rival) : null]];
       this.files = files; this.rival = rival;
     }
     const files = this.files, rival = this.rival, XR = XL + WL - 8, XM = XL + 56;

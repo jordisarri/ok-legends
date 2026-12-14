@@ -332,9 +332,9 @@
     "desc": "Metres a porteria a partir dels quals un xut comença a perdre força"
   },
   "dist_slap_llunya": {
-    "value": 16,
+    "value": 8,
     "min": 8,
-    "max": 24,
+    "max": 30,
     "step": 1,
     "desc": "Metres a partir dels quals la fuetada perd força"
   },
@@ -346,14 +346,14 @@
     "desc": "Penalització per metre en xuts normals llunyans"
   },
   "penal_distancia_slap": {
-    "value": 0.01,
+    "value": 0.08,
     "min": 0,
     "max": 0.04,
     "step": 0.005,
     "desc": "Penalització per metre en la fuetada llunyana"
   },
   "penal_distancia_max": {
-    "value": 1.4,
+    "value": 2.0,
     "min": 1,
     "max": 2,
     "step": 0.05,
@@ -566,7 +566,7 @@
     "desc": "Mig angle (graus) del con de davant del portador: el duel automàtic només s'obre si el rival és dins duel_radius I dins aquest con (cap on patina, o cap a l'atac si està quiet). 180 = qualsevol direcció (comportament antic)"
   },
   "fora_base": {
-    "value": 0.11,
+    "value": 0.12,
     "min": 0,
     "max": 0.3,
     "step": 0.01,
@@ -1078,5 +1078,26 @@
     "max": 3,
     "step": 0.1,
     "desc": "Segons mínims patinant després d'una jugada o menú abans que un rival a tocar pugui obrir un altre menú (evita que es reobri al mateix instant)"
+  },
+  "xut_lluny_dist": {
+    "value": 12,
+    "min": 6,
+    "max": 25,
+    "step": 0.5,
+    "desc": "Metres a porteria a partir dels quals només es pot xutar potent (fuetada o tècniques basades en ella): el xut ràpid i el de cullera no hi arriben"
+  },
+  "duel_atacant_zoom": {
+    "value": 1.5,
+    "min": 1,
+    "max": 2.5,
+    "step": 0.05,
+    "desc": "Ampliació del jugador que porta la pilota al visor del duel (sobre l'escala de l'entorn)"
+  },
+  "plantejament_menu": {
+    "value": 1,
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "desc": "1: l'usuari tria el plantejament (Pressió alta, Bloc baix, Contraatac) a l'inici, al descans i després d'encaixar. 0: no es pregunta"
   }
 }

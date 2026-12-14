@@ -5,7 +5,9 @@ import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { nouPartit, donaBola, iniciaDuel, atacantDecideix } from '../../src/core/MatchEngine';
 import { probExit, valorsDuel, POOL_DEF, POOL_PORTER } from '../../src/core/DuelResolver';
 import { preveuDefensaIA } from '../../src/core/TacticsAI';
-import { menuActual, botonsMenu, pronosticAccio, triaCompany, menuTipusPassada } from '../../src/core/MenuModels';
+import { menuActual, botonsMenu, pronosticAccio, triaCompany, menuTipusPassada, menuAtac, tornaEnrere, menuXutar } from '../../src/core/MenuModels';
+import { COUNTER } from '../../src/data/accions';
+import { T } from '../../src/i18n/ca';
 import { ACT } from '../../src/data/accions';
 import './sense-guio';
 
@@ -38,17 +40,31 @@ describe('lectura del rival i pronòstic', () => {
     const compta = (arq: string): number => { const j: any = { ...state.teams[1].players[1], arq, sig: [] }; let n = 0; for (let i = 0; i < 300; i++) if (preveuDefensaIA(j, POOL_DEF) === 'd_entrada') n++; return n; };
     expect(compta('agressiu')).toBeGreaterThan(compta('mur') * 1.8);
   });
-  it("el pronòstic segueix la taula de contres: el regat és millor contra el bloqueig que contra una entrada, i el ganxo és més fort contra l'entrada que contra qui aguanta", () => {
+  it("el pronòstic segueix la taula de contres: el regat és millor contra el bloqueig que contra una entrada, i la passada forçada és més forta contra qui aguanta que contra el bloqueig", () => {
     const { def, d } = duel();
     expect(probExit(d, 'regat', 'd_bloqueig', def)).toBeGreaterThan(probExit(d, 'regat', 'd_entrada', def));
-    expect(valorsDuel({ ...d, atkAct: 'ganxo', defAct: 'd_entrada', def }).vatk).toBeGreaterThan(valorsDuel({ ...d, atkAct: 'ganxo', defAct: 'd_marcatge', def }).vatk);
+    expect(valorsDuel({ ...d, atkAct: 'passada_forcada', defAct: 'd_marcatge', def }).vatk).toBeGreaterThan(valorsDuel({ ...d, atkAct: 'passada_forcada', defAct: 'd_bloqueig', def }).vatk);
     const pr = pronosticAccio(d, 'regat')!; expect(pr.p).toBeGreaterThanOrEqual(0); expect(pr.p).toBeLessThanOrEqual(1); expect([0, 1, 2]).toContain(pr.nivell);
   });
-  it('el menú marcat ofereix regat i ganxo, i el de xutar el xut de cullera', () => {
+  it('el menú marcat ofereix regat, passar i xutar (sense ganxo), i el de xutar el xut col·locat', () => {
     const { d } = duel();
     const noms = botonsMenu(menuActual()).map((b: any) => b.label);
-    expect(noms).toContain(ACT.regat.name); expect(noms).toContain(ACT.ganxo.name);
+    expect(noms).toContain(ACT.regat.name); expect(noms).not.toContain(ACT.ganxo.name); expect(noms).toContain(T.menuXutar);
     expect(pronosticAccio(d, 'x_cullera')).not.toBeNull();
+  });
+  it("sense cap rival a prop, el menú d'atac no ofereix regat ni paret", () => {
+    const { att, d } = duel();
+    const noms = botonsMenu(menuAtac({ ...d, att, def: null, manual: true, special: null } as any)).map((b: any) => b.label);
+    expect(noms).not.toContain(ACT.regat.name); expect(noms).not.toContain(ACT.paret.name); expect(noms).not.toContain(ACT.ganxo.name);
+  });
+  it("«Xutar» obre un submenú amb xut normal, fort, col·locat i l'especial del jugador, i amb Enrere es torna al menú d'atac", () => {
+    const { att, d } = duel(); att.sig = ['sig_teo'];
+    const atac = menuActual(); const xutar = atac.items.find((b: any) => b.label === T.menuXutar); expect(xutar).toBeTruthy();
+    xutar.on();
+    const noms = botonsMenu(menuActual()).map((b: any) => b.label);
+    expect(noms).toEqual([ACT.x_ras.name, ACT.x_slap.name, ACT.x_cullera.name, T.especial.SHOOT, T.back]);
+    expect(noms.slice(0, 3)).toEqual(['Xut ràpid', 'Xut potent', 'Xut de cullera']);
+    tornaEnrere(); expect(menuActual()).toBe(atac);
   });
   it('amb un rival a la línia de passada es tria com fer-la (rasa, aixecada o a la tanca); amb el camí net surt directa', () => {
     const { att, def, d } = duel(); const comp = state.teams[0].players[3];
@@ -59,5 +75,25 @@ describe('lectura del rival i pronòstic', () => {
     const b = duel(); const c2 = state.teams[0].players[3]; c2.x = 4; c2.y = 16; b.def.x = 16; b.def.y = 13;
     state.eligeixCompany = { d: b.d, id: 'p_rasa' }; triaCompany(c2); expect(state.mode).toBe('CINEMATICA'); expect(b.att).toBeDefined();
     expect(CONFIG.tell_base.value).toBeGreaterThan(0.5); expect(att).toBeDefined();
+  });
+});
+
+describe('equilibri pedra-paper-tisora i xut de lluny', () => {
+  it('cada resposta té una jugada que la guanya i una que hi perd (cicle sense opcions dominants)', () => {
+    const t = (a: string, x: string) => (COUNTER[a] || {})[x] || 0;
+    for (const x of ['d_entrada', 'd_bloqueig', 'd_marcatge']) expect(['regat', 'paret', 'passada_forcada'].map(a => t(a, x)).reduce((p, q) => p + q, 0)).toBe(0);
+    for (const k of ['k_bloca', 'k_desvia', 'k_gran']) expect(['x_ras', 'x_slap', 'x_cullera'].map(a => t(a, k)).reduce((p, q) => p + q, 0)).toBe(0);
+    for (const a of ['regat', 'paret', 'passada_forcada', 'x_ras', 'x_slap', 'x_cullera']) { const v = Object.values(COUNTER[a]) as number[]; expect(Math.max(...v)).toBeGreaterThan(0); expect(Math.min(...v)).toBeLessThan(0); }
+  });
+  it('de mitja pista només es pot xutar potent, i marcar és molt difícil', () => {
+    const { att, d } = duel(); att.x = 10; att.y = 3 + 17; d.def = null;
+    const m = menuXutar(d); const b = (id: string) => m.items.find((i: any) => i.label === ACT[id].name);
+    expect(b('x_ras').enabled).toBe(false); expect(b('x_cullera').enabled).toBe(false); expect(b('x_slap').enabled).toBe(true);
+    const k = state.teams[1].players[0];
+    for (const kk of ['k_bloca', 'k_desvia', 'k_gran']) expect(probExit({ ...d, kind: 'shot' }, 'x_slap', kk, k)).toBeLessThan(0.15);
+  });
+  it('de prop es poden fer tots els xuts', () => {
+    const { att, d } = duel(); att.x = 10; att.y = 3 + 8;
+    expect(menuXutar(d).items.slice(0, 3).every((i: any) => i.enabled)).toBe(true);
   });
 });

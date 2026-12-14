@@ -57,6 +57,11 @@ describe('comandes', () => {
         if (state.sceneReq === 'halftime') state.sceneReq = null;
         if (state.mode === 'DUEL') {
           state.introT = 0; const d = state.duel; let c: Comanda | null = null;
+          if (!d) {   // menú de plantejament (inici, descans, gol encaixat)
+            c = cua ? cua.shift() || null : { tipus: 'plantejament', jugador: 0, accio: ['PRESSIO_ALTA', 'BLOC_BAIX', 'CONTRAATAC'][Math.floor(rc() * 3)] };
+            const res = cua ? executa(c!) : executaIRegistra(c!); if (!res.ok) throw new Error('plantejament: ' + res.motiu);
+            continue;
+          }
           if (state.eligeixCompany) { const e = state.eligeixCompany; state.eligeixCompany = null; c = { tipus: 'atac', jugador: d.att.id, accio: e.id, objectiu: jugadorsPista(0).find((q: any) => q !== d.att).id }; }
           if (cua) c = cua.shift() || null;
           else if (!c) {

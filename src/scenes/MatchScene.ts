@@ -5,7 +5,7 @@
 import * as Phaser from 'phaser';
 import { W, H, TOP_H, COL, PAL, estilText, estilUI, rebot, seg, clampN, posaCamera, panellTallat, franja, franjaDegradat, barreja, surt } from '../ui/Estil';
 import { state } from '../core/rt';
-import { nouPartit, pasPartit, emet, avancaCinematica, saltaCinematica, jugadorsPista, sacadaOficial, canviaControl } from '../core/MatchEngine';
+import { nouPartit, pasPartit, emet, avancaCinematica, saltaCinematica, jugadorsPista, sacadaOficial, canviaControl, iniciPartit } from '../core/MatchEngine';
 import { obreMenuAccio, accioPossible, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancelaEleccio } from '../core/MenuModels';
 import { companysEleccio } from '../core/consultes';
 import { ACT } from '../data/accions';
@@ -61,7 +61,7 @@ export class MatchScene extends Phaser.Scene {
 
   create(): void {
     escena.nom = 'play'; this.acc = 0; this.ovl = ''; this.sortint = false;
-    nouPartit(this.cfg); sacadaOficial(0, 'inici');
+    nouPartit(this.cfg); iniciPartit();
     this.cameras.main.setBackgroundColor(0x000000); posaCamera(this.cameras.main, 0, 0, W, H, 0, 0);
     this.add.rectangle(0, 352, W, 288, TSUBASA ? 0x000000 : 0x070a24).setOrigin(0).setDepth(0);
     this.top = new TopCinematicView(this, null as any);
@@ -181,7 +181,7 @@ export class MatchScene extends Phaser.Scene {
     if (this.ovl === 'pause' && (toca || pressed('KeyP') || pressed('Escape'))) this.mostraCapa('');
     else if (this.ovl === 'halftime' && (toca || pressed('Enter'))) { this.mostraCapa(''); so('xiulet'); }
     else if (this.ovl === 'results' && (toca || pressed('Enter')) && this.cfg && state.gained === 'victoria') this.guanyaCapitol();
-    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(this.cfg); sacadaOficial(0, 'inici'); this.ctlObert = new ControlObertura(); this.mostraCapa(''); }
+    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(this.cfg); iniciPartit(); this.ctlObert = new ControlObertura(); this.mostraCapa(''); }
     state.t += STEP;
   }
   /** Victòria en un partit de capítol: el progrés avança (si no és una rejugada) i es torna al mapa. */

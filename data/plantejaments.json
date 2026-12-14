@@ -1,0 +1,9 @@
+{
+  "_doc": "Plantejaments de l'equip (decisió tàctica a l'inici, al descans i després d'encaixar). formacio: posicions de data/equips.ts. atk/def: multiplicadors de V_atk i V_def de l'equip. contra_atk: multiplicador extra de V_atk durant contra_s segons després de recuperar la pilota. recupera: multiplicador de la recuperació d'energia.",
+  "ordre": ["PRESSIO_ALTA", "BLOC_BAIX", "CONTRAATAC"],
+  "plantejaments": {
+    "PRESSIO_ALTA": { "formacio": "PRESSIO_ALTA", "atk": 1.0, "def": 1.1, "contra_atk": 1.0, "contra_s": 0, "recupera": 0.5 },
+    "BLOC_BAIX":    { "formacio": "BLOC_BAIX", "atk": 0.93, "def": 1.12, "contra_atk": 1.0, "contra_s": 0, "recupera": 1.2 },
+    "CONTRAATAC":   { "formacio": "CONTRAATAC", "atk": 1.0, "def": 0.94, "contra_atk": 1.18, "contra_s": 6, "recupera": 1.0 }
+  }
+}

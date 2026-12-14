@@ -4,6 +4,7 @@ import { defensaPorteriaY, atacPorteriaY } from './types';
 import { nivellIA, forcaAtacIA } from './TacticsAI';
 import { lerp, dist, emet, clamp } from './util';
 import { efectiva, factorEnergia, rivalProper, rivalALiniaDeXut } from './consultes';
+import { factorAtacPlantejament, factorDefensaPlantejament } from './Plantejament';
 import { ACT, COUNTER } from '../data/accions';
 import { bonusLectura } from './ReglesHistoria';
 
@@ -42,6 +43,7 @@ export function valorsDuel(d: Duel): { vatk: number; vdef: number } {
   if (A.kind === 'dribble' && !d.special && d.embranzida) vatk *= 1 + tune.ritme_bonus_regat * d.embranzida;   // arriba llançat al duel: el regat surt millor
   if (state.teams?.[att.team]?.esperitJugades > 0) vatk *= 1 + tune.esperit_bonus;   // esperit d'equip encès
   if (d.primera) vatk *= tune.remat_bonus;   // rematada de primera: el porter no ha tingut temps de col·locar-se
+  vatk *= factorAtacPlantejament(d);   // plantejament de l'equip (Contraatac: cops ràpids en recuperar)
   if (d.phase === 2) vatk *= tune.bonus_segon_torn; // segon torn del lliure directe: porter ja superat
   if (A.kind === 'shot' && !d.special) { const o = rivalProper(att); if (o && dist(o, att) < 3) vatk *= tune.penal_xut_marcat; }
   let vdef = 0;
@@ -49,7 +51,8 @@ export function valorsDuel(d: Duel): { vatk: number; vdef: number } {
     const D = ACT[d.defAct];
     vdef = valorStat(def, D.stat) * D.mult * factorEnergia(def) * fDist * (def.team === 1 ? lerp(0.9, 1, nivellIA()) : 1);
     if (state.teams?.[def.team]?.esperitJugades > 0) vdef *= 1 + tune.esperit_bonus;
-    vdef *= bonusLectura(d);   // mode història (cap. 6): el rival ha llegit les jugades que l'usuari repeteix
+    vdef *= bonusLectura(d);
+    vdef *= factorDefensaPlantejament(def.team);   // plantejament de l'equip (Pressió alta, Bloc baix)   // mode història (cap. 6): el rival ha llegit les jugades que l'usuari repeteix
     if (d.special && A.kind === 'dribble') vdef *= 0.85;
     if ((D.base || d.defAct) === 'k_gran' && A.kind === 'shot') { // fer-se gran: el millor a boca de canó, el pitjor contra un xut llunyà col·locat
       const dg = Math.hypot(att.x - 10, att.y - atacPorteriaY(att.team));

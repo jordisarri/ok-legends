@@ -58,9 +58,9 @@ describe('duel (fórmules del GDD)', () => {
   it('un xut molt superior és gol', () => { const d = prepara('x_ras', 'k_bloca', 900); avalua(d); expect(d.res).toBe('goal'); });
   it('regla del patí: un gol amb la rematada del patí s\'anul·la', () => { const d = prepara('x_pati', 'k_bloca', 900); avalua(d); expect(d.res).toBe('anul'); });
   it('un xut molt fluix és aturada o rebot, mai gol', () => { const d = prepara('x_ras', 'k_desvia', 1); avalua(d); expect(['save', 'rebound', 'fora']).toContain(d.res); });
-  it('el bonus tàctic compta: la cullera contra l\'estirada de guant penalitza', () => {
-    const a = prepara('x_cullera', 'k_desvia', 70); avalua(a); const b = prepara('x_cullera', 'k_bloca', 70); avalua(b);
-    expect(a.vatk).toBeLessThan(b.vatk);
+  it('el bonus tàctic compta: la cullera contra el porter que bloca penalitza (i supera el que es fa gran)', () => {
+    const a = prepara('x_cullera', 'k_bloca', 70); avalua(a); const b = prepara('x_cullera', 'k_desvia', 70); avalua(b); const c = prepara('x_cullera', 'k_gran', 70); avalua(c);
+    expect(a.vatk).toBeLessThan(b.vatk); expect(b.vatk).toBeLessThan(c.vatk);
   });
 });
 

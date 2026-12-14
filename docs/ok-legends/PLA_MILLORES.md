@@ -33,16 +33,22 @@
 - Evidència: `production/qa/evidence/2026-12-14_boto-salta.jpg` i `2026-12-14_menu-rival-a-tocar.jpg`, `2026-12-14_boto-salta-discret.png`.
 
 ## Bloc 2 — Estratègia (pedra-paper-tisora)
-- [ ] **Menys opcions per menú.** Avui el menú d'atac en pot mostrar 6: Regat, Ganxo, Paret, Passar, Xutar i Xut
-  especial. Cal agrupar-les sense treure profunditat.
-- [ ] **Equilibrar la taula COUNTER** (`data/accions.json`) com a cicle sense opcions dominants. Cal mesurar-ho amb
-  simulació: la revisió antiga apuntava el regat, la fuetada, `k_bloca` i l'entrada com a dominants.
-- [ ] **L'especial és una opció més** del menú (no en substitueix cap). Es pot triar quan hi ha prou energia.
+- [x] **Menys opcions per menú** (decisió de l'usuari):
+  - Amb un rival a prop: Regat · Paret (si hi ha un company a prop) · Passar · Xutar >.
+  - Sense rival: Passar · Xutar > · Avançar. Sense rival no cal ni regat ni paret.
+  - El **Ganxo** surt del menú de l'usuari (la IA encara l'usa).
+  - **Xutar >** és un submenú: Xut ràpid · Xut potent · Xut de cullera · Xut especial · Enrere (per canviar d'opció). Es fa
+    servir igual al cara a cara i al lliure directe o penal.
+  - Evidència: `2026-12-14_menu-atac-marcat.jpg`, `2026-12-14_submenu-xutar.jpg`.
+- [x] **Equilibrar la taula COUNTER** (`data/accions.json`) com a cicle sense opcions dominants. Cal mesurar-ho amb FET: cicle ±10 (regat/paret/passada forçada i ràpid/potent/cullera), proves de cicle. De lluny (>12 m) només xut potent i molt difícil.
+  simulació: la revisió antiga apuntava el regat, la fuetada, `k_bloca` i l'entrada com a dominants. Al joc, des de mitja
+  pista el pronòstic marca: Xut normal 1 %, Xut fort 48 %, Xut col·locat 5 %. El fort és clarament dominant.
+- [x] **L'especial és una opció més** (dins de «Xutar»). Es pot triar quan hi ha prou energia.
 - [ ] **Pistes del rival:** ja existeixen (`llegeixRival`, `tell_*`, «Orion prepara: Aguantar?»). Cal revisar-ne la
   fiabilitat per personalitat (Zeno no enganya, Dante sí) i com es veuen al visor.
-- [ ] **Decisió tàctica** a l'inici del partit, a la mitja part i després d'encaixar un gol: Pressió alta, Bloc baix o
+- [x] **Decisió tàctica** a l'inici del partit, a la mitja part i després d'encaixar un gol: Pressió alta, Bloc baix o FET: core/Plantejament.ts + data/plantejaments.json.
   Contraatac.
-- [ ] **L'energia (FRZ) compta:** les accions bàsiques també en gasten i la FRZ del rival es veu. L'energia es gasta i
+- [x] **L'energia (FRZ) compta:** les accions bàsiques també en gasten i la FRZ del rival es veu. L'energia es gasta i FET: l'energia del rival es veu al panell del duel.
   també es recupera durant el partit: aturat o sense pilota, a cada sacada, i s'omple al descans.
 - [ ] IA amb patrons llegibles: tendències per jugador i adaptació si repeteixes. Al capítol 6 ja hi ha «el rival
   llegeix les jugades repetides».

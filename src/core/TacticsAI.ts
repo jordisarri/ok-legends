@@ -109,11 +109,11 @@ export function planificaAtacIA(d: Duel) {
   let act = null;
   if (d.forcat === 'pass') { d.target = objectiuPassada(c); act = d.target ? triaPassadaIA() : null; }
   if (!act && (d.forcat === 'shot' || d.special)) {
-    act = d.special ? (dg < 6.5 ? 'x_ras' : pick(['x_cullera', 'x_slap'])) : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
+    act = d.special ? (dg < 6.5 ? 'x_ras' : pick(['x_cullera', 'x_slap'])) : (dg < 7 ? 'x_ras' : dg < tune.xut_lluny_dist ? pick(['x_cullera', 'x_ras']) : 'x_slap');   // de lluny, només potent (com l'usuari)
     const sg = signatura('SHOOT'); if (sg && rng() < tune.ai_prob_signatura) act = sg;
   }
   if (!act && !d.forcat && !marcat && dg <= tune.ai_shot_dist + 2 && state.playT > tune.ai_ramp_start * 0.5) {
-    act = marcat ? 'xut_forcat' : (dg < 7 ? 'x_ras' : dg < 12 ? pick(['x_cullera', 'x_ras']) : 'x_slap');
+    act = dg >= tune.xut_lluny_dist ? 'x_slap' : marcat ? 'xut_forcat' : (dg < 7 ? 'x_ras' : pick(['x_cullera', 'x_ras']));   // de lluny, només potent (com l'usuari)
     const sg = signatura('SHOOT'); if (sg && rng() < tune.ai_prob_signatura) act = sg;
   }
   if (!act && !d.forcat && rng() < tune.ai_prob_xut_lluny * estilIA(c.team, 'passa')) {
