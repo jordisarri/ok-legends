@@ -61,6 +61,13 @@ export const T: any = {
   halftimeTip: 'A la 2a part el rival aprieta de debò!',
   fin: { victoria: 'VICTÒRIA!', derrota: 'DERROTA', empat: 'EMPAT' },
   endKey: 'Enter o toca: torna-ho a provar',
+  // Mode història (mapa del torneig, escenes i resultats del partit de capítol)
+  historia: {
+    titol: 'EL TORNEIG', capitol: 'CAPÍTOL', continuar: 'CONTINUAR', converses: 'CONVERSES', rejuga: 'REJUGA', abandona: 'ABANDONA',
+    tornaHi: 'Enter o toca: torna-hi', continuaKey: 'Enter o toca: continua', abandonaKey: 'toca aquí: abandona',
+    segurNova: 'SEGUR? S’ESBORRARÀ', tocaContinua: 'toca per continuar', acabada: 'HISTÒRIA ACABADA',
+    jugadors: { arnau: 'ARNAU', teo: 'TEO', pol: 'POL', kenneth: 'KENNETH', adam: 'ADAM' },
+  },
   stats: { xuts: 'Xuts', duels: 'Duels guanyats', robades: 'Boles robades', faltes: 'Faltes' },
   atac: 'ATAC', defensa: 'DEFENSA', contra: 'CONTRA', porter: 'PORTER',
   ono: { DRIBBLE: ['ZIP!', 'FUIX!', 'ZUM!'], PASS: ['TOC!', 'PAF!'], SHOOT: ['BANG!', 'ZAS!', 'PUM!'], DEFENSE: ['CLAC!', 'ZAS!'], GOALKEEPER: ['CLAC!', 'HUP!'] },

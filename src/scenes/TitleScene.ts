@@ -10,6 +10,8 @@ import { Focus } from '../ui/Focus';
 import { enganxaPunter, taps, pressed, hit } from '../input';
 import { escena } from '../escena';
 import { dins, amagaInput, textEn, type Rect } from '../ui/Menus';
+import { hiHaDesat, continua, novaPartida, saltaACapitol } from '../core/HistoriaSessio';
+import { vesAlMoment } from './HistoriaScene';
 
 /** Pantalles del menú: principal, mode història (continuar / nova partida) i partit amistós (vs CPU / vs un altre jugador). Els modes que encara no existeixen es veuen apagats amb «AVIAT». */
 type Pant = 'principal' | 'historia' | 'amistos';
@@ -18,7 +20,7 @@ const fila = (i: number, h = 40): Rect => ({ x: 50, y: 424 + i * (h + 14), w: 26
 
 export class TitleScene extends Phaser.Scene {
   private g!: Phaser.GameObjects.Graphics;
-  private t = 0; private foc = new Focus(); private pant: Pant = 'principal'; private ops: Op[] = []; private items: { r: Rect }[] = []; private etiq: Phaser.GameObjects.Text[] = [];
+  private t = 0; private foc = new Focus(); private pant: Pant = 'principal'; private ops: Op[] = []; private items: { r: Rect }[] = []; private segurNova = false; private etiq: Phaser.GameObjects.Text[] = [];
   constructor() { super('title'); }
 
   create(): void {
@@ -36,7 +38,10 @@ export class TitleScene extends Phaser.Scene {
     this.g = this.add.graphics().setDepth(2);
     if (this.textures.exists('png_fons_logo')) { const l = this.add.image(W / 2, 96, 'png_fons_logo'); l.setScale(250 / l.width).setDepth(1); }   // el logo va darrere els jugadors
     else this.add.text(W / 2, 64, T.title, estilText(16, COL.groc, { strokeThickness: 7 })).setOrigin(0.5).setScale(1.5);
-    this.pant = 'principal'; this.etiq = []; this.mostra('principal');
+    // només desenvolupament: ?historia=cap3 salta al capítol 3 (els anteriors, guanyats)
+    const salt = import.meta.env.DEV ? /^cap([1-8])$/.exec(new URLSearchParams(location.search).get('historia') ?? '') : null;
+    if (salt) { vesAlMoment(this, saltaACapitol(+salt[1])); return; }
+    this.segurNova = false; this.pant = 'principal'; this.etiq = []; this.mostra('principal');
     enganxaPunter(this); taps.length = 0;
   }
   /** Canvia de pantalla del menú: refà els botons i les etiquetes. */
@@ -46,14 +51,22 @@ export class TitleScene extends Phaser.Scene {
     this.ops = p === 'principal'
       ? [{ text: T.menuHistoria, color: 0xffe14a, accio: () => this.mostra('historia') }, { text: T.menuAmistos, color: 0xff5470, accio: () => this.mostra('amistos') }, { text: T.menuPersonalitza, color: 0x7fd1ff, accio: () => { so('clic'); hit.clear(); taps.length = 0; this.scene.start('equips', { equip: 0 }); } }]
       : p === 'historia'
-        ? [aviat(T.menuContinuar), { ...aviat(T.menuNovaPartida) }, { text: T.back, color: 0x7fd1ff, accio: () => this.mostra('principal') }]
+        ? [hiHaDesat() ? { text: T.menuContinuar, color: 0xffe14a, accio: () => this.continuaHistoria() } : aviat(T.menuContinuar),
+          { text: this.segurNova ? T.historia.segurNova : T.menuNovaPartida, color: 0xff5470, accio: () => this.novaHistoria() }, { text: T.back, color: 0x7fd1ff, accio: () => this.mostra('principal') }]
         : [{ text: T.menuVsCpu, color: 0xff5470, accio: () => this.comenca() }, aviat(T.menuVsJugador), { text: T.back, color: 0x7fd1ff, accio: () => this.mostra('principal') }];
     const rs = this.ops.map((_, i) => fila(i, i === 0 ? 40 : 40)); this.items = rs.map(r => ({ r }));
     this.ops.forEach((o, i) => {
       this.etiq.push(textEn(this, rs[i], o.text, o.off ? COL.gris : COL.blanc, i === 0 && p === 'principal' ? 9 : 8).setDepth(3));
-      if (o.off) this.etiq.push(this.add.text(rs[i].x + rs[i].w - 10, rs[i].y + rs[i].h / 2, T.menuAviat, estilText(6, COL.gris)).setOrigin(1, 0.5).setDepth(3));
+      if (o.off && p !== 'historia') this.etiq.push(this.add.text(rs[i].x + rs[i].w - 10, rs[i].y + rs[i].h / 2, T.menuAviat, estilText(6, COL.gris)).setOrigin(1, 0.5).setDepth(3));
     });
     this.foc = new Focus();
+  }
+  /** CONTINUAR: porta al mapa del torneig amb la partida desada. */
+  private continuaHistoria(): void { if (continua()) { so('clic'); hit.clear(); taps.length = 0; this.scene.start('historia'); } }
+  /** NOVA PARTIDA: si ja n'hi ha una de desada, cal tocar dues vegades (s'esborrarà). */
+  private novaHistoria(): void {
+    if (hiHaDesat() && !this.segurNova) { this.segurNova = true; this.mostra('historia'); return; }
+    this.segurNova = false; so('clic'); vesAlMoment(this, novaPartida());
   }
   private comenca(): void { nouPartit(); so('xiulet'); hit.clear(); taps.length = 0; this.scene.start('match'); }
   update(_t: number, dtMs: number): void {
@@ -63,7 +76,7 @@ export class TitleScene extends Phaser.Scene {
       const p = taps.shift()!;
       const k = this.items.findIndex(it => dins(it.r, p)); if (k < 0) continue;
       const o = this.ops[k]; if (o.off) { so('clic'); continue; }
-      so('clic'); o.accio?.(); taps.length = 0; return;
+      so('clic'); hit.clear(); o.accio?.(); taps.length = 0; return;   // sense hit.clear() un sol Enter activava també el primer botó de la pantalla següent
     }
     hit.clear();
     const g = this.g; g.clear();

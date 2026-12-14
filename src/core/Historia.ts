@@ -7,7 +7,7 @@ import type { Equip } from '../data/equips';
 export type Moment = 'proleg' | 'cami' | 'abans' | 'partit' | 'despres' | 'nit' | 'epileg';
 
 export interface Capitol {
-  id: string; num: number; fase: string; rival: string; estrelles: number; protagonista: string;
+  id: string; num: number; titol: string; fase: string; rival: string; estrelles: number; protagonista: string;
   tecnica_nova: string[]; regles: Regles; obertura: string; descans: string;
   escenes: { cami: string; abans: string; despres: string; nit: string }; converses: string[];
 }

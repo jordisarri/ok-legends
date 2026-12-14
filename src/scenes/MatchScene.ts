@@ -25,6 +25,8 @@ import { Joystick } from '../ui/Joystick';
 import { escena } from '../escena';
 import { Obertura } from '../ui/Obertura';
 import { ControlObertura } from '../core/Obertura';
+import { sessio, guarda } from '../core/HistoriaSessio';
+import { configPartit, seguent, type ConfigPartit } from '../core/Historia';
 
 export const STEP = 1 / 60;
 const FX0 = 3000;
@@ -39,11 +41,20 @@ export class MatchScene extends Phaser.Scene {
   private obert!: Obertura; private ctlObert = new ControlObertura();   // obertura de la retransmissió: una per partit, saltable
   private bullyG!: Phaser.GameObjects.Graphics; private bullyT!: Phaser.GameObjects.Text;
   /** Cert si el dit actual ha començat sobre un botó (llavors no és joystick). */
+  /** Mode història: configuració del capítol (undefined al partit amistós), capítol que es juga i si és una rejugada (no canvia el progrés). */
+  private cfg: ConfigPartit | undefined; private rejugada = false;
   constructor() { super('match'); }
+  init(d?: { historia?: boolean; capitol?: number }): void {
+    const p = sessio.progres; this.cfg = undefined; this.rejugada = false;
+    if (d?.historia && p) {
+      this.rejugada = d.capitol !== undefined && d.capitol !== p.capitol || p.moment !== 'partit';
+      this.cfg = configPartit({ ...p, capitol: d.capitol ?? p.capitol });
+    }
+  }
 
   create(): void {
     escena.nom = 'play'; this.acc = 0; this.ovl = '';
-    nouPartit(); sacadaOficial(0, 'inici');
+    nouPartit(this.cfg); sacadaOficial(0, 'inici');
     this.cameras.main.setBackgroundColor(0x000000); posaCamera(this.cameras.main, 0, 0, W, H, 0, 0);
     this.add.rectangle(0, 352, W, 288, TSUBASA ? 0x000000 : 0x070a24).setOrigin(0).setDepth(0);
     this.top = new TopCinematicView(this, null as any);
@@ -151,11 +162,18 @@ export class MatchScene extends Phaser.Scene {
   // ---------------------------------------------------------------- capes (pausa, descans, final)
   private mostraCapa(c: '' | 'pause' | 'halftime' | 'results'): void { this.ovl = c; this.ovT0 = state.t; escena.nom = c === '' ? 'play' : c; taps.length = 0; clics.length = 0; if (c === 'results') so('gol'); }
   private entradaCapa(): void {
-    const toca = taps.length > 0; taps.length = 0;
+    const tp = taps[taps.length - 1], toca = taps.length > 0; taps.length = 0;
+    if (this.ovl === 'pause' && this.cfg && tp && tp.y >= 372 && tp.y <= 404) { so('clic'); hit.clear(); this.scene.start('historia'); return; }   // abandona: torna al mapa sense perdre res
     if (this.ovl === 'pause' && (toca || pressed('KeyP') || pressed('Escape'))) this.mostraCapa('');
     else if (this.ovl === 'halftime' && (toca || pressed('Enter'))) { this.mostraCapa(''); so('xiulet'); }
-    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(); sacadaOficial(0, 'inici'); this.ctlObert = new ControlObertura(); this.mostraCapa(''); }
+    else if (this.ovl === 'results' && (toca || pressed('Enter')) && this.cfg && state.gained === 'victoria') this.guanyaCapitol();
+    else if (this.ovl === 'results' && (toca || pressed('Enter'))) { nouPartit(this.cfg); sacadaOficial(0, 'inici'); this.ctlObert = new ControlObertura(); this.mostraCapa(''); }
     state.t += STEP;
+  }
+  /** Victòria en un partit de capítol: el progrés avança (si no és una rejugada) i es torna al mapa. */
+  private guanyaCapitol(): void {
+    if (!this.rejugada && sessio.progres) guarda(seguent(sessio.progres));
+    so('clic'); hit.clear(); this.scene.start('historia');
   }
   private dibuixaCapa(): void {
     const g = this.ovG; g.clear(); const t = this.ovT;
@@ -181,8 +199,9 @@ export class MatchScene extends Phaser.Scene {
       put(idx, txt, W / 2, y + 15, COL.groc, 13);
     };
     if (this.ovl === 'pause') {
-      panellTallat(g, 40, 240 + dy, 280, 150, { accent: PAL.blau, cut: 12, alfa: ent });
+      panellTallat(g, 40, 240 + dy, 280, this.cfg ? 180 : 150, { accent: PAL.blau, cut: 12, alfa: ent });
       titol(T.paused.toUpperCase(), 292, COL.blanc); pastilla(T.resume, 330, 3);
+      if (this.cfg) pastilla(T.historia.abandona, 374, 4);
     } else if (this.ovl === 'halftime') {
       panellTallat(g, 24, 130 + dy, 312, 360, { accent: PAL.blau, cut: 14, alfa: ent });
       franjaDegradat(g, 34, 142 + dy, 292, 56, barreja(PAL.blau, 0x000000, 0.55), 0x0a1030, 0.9 * ent, 14);
@@ -205,7 +224,7 @@ export class MatchScene extends Phaser.Scene {
         g.fillStyle(0x000000, 0.6 * ent); g.fillRect(bx, yy, bw, 8);
         franja(g, bx, yy, Math.max(0, xm - bx), 8, kit(0), ent * (win0 ? 1 : 0.55), 4); franja(g, xm + 5, yy, Math.max(0, bx + bw - xm - 5), 8, kit(1), ent * (win1 ? 1 : 0.55), 4);
       });
-      pastilla(T.endKey, 486, 12);
+      pastilla(this.cfg ? (gn === 'victoria' ? T.historia.continuaKey : T.historia.tornaHi) : T.endKey, 486, 12);
     }
   }
 
