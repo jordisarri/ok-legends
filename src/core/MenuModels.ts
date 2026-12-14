@@ -58,6 +58,14 @@ export const botoAccio = (d: Duel, id: string, on: (id: string) => void) => {
   const A = ACT[id];
   return { pron: pronosticAccio(d, id), label: A.sig ? (T.especial[A.cat] ?? A.name) : A.name, sub: `${costTxt(A.cost)} · ${A.hint}`, enabled: potUsar(d.att, id) && !(A.kind === 'pass' && jugadorsPista(d.att.team).length < 2), accent: A.cat, on: () => on(id) };
 };
+/**
+ * Botó d'una jugada especial dins el submenú «Jugades»: el nom propi de la jugada i, a sota, què és i què fa en paraules planeres
+ * (p. ex. «Aixecada Fantasma» / «Regat especial: gairebé imparable»), perquè el nom sol no s'entén.
+ */
+export const botoJugada = (d: Duel, id: string, on: (id: string) => void) => {
+  const A = ACT[id], que = T.especial[A.cat] ?? '', h = String(A.hint ?? ''), fa = h.startsWith(`${d.att.name}:`) ? h.slice(d.att.name.length + 1).trim() : h;   // «Arnau: gairebé imparable» → «gairebé imparable»; les combinacions mantenen qui hi juga
+  return { ...botoAccio(d, id, on), label: A.name, desc: fa ? `${que}: ${fa}` : que };
+};
 export function triaAtac(d: Duel, id: string) {
   d.atkAct = id; d.kind = ACT[id].kind;
   state.menu.stack = [];
@@ -129,7 +137,7 @@ export function textPista(p: Jugador, accio: string, llegit = false): string {
 const botoXutar = (d: Duel, on?: (id: string) => void) => ({ label: T.menuXutar, sub: '', enabled: true, accent: 'SHOOT', on: () => empenyMenu(menuXutar(d, on)) });
 /** Submenú «Tècniques» quan el jugador en té més d'una (si no, la tècnica surt directament al menú). */
 export function submenuTecniques(d: Duel, on: (id: string) => void) {
-  return { label: T.menuTecniques, sub: '', enabled: jugadesDe(d).some((id: string) => potUsar(d.att, id)), accent: 'SHOOT', on: () => empenyMenu({ title: T.menuTitolTecnica, sub: d.att.name, actor: d.att, accent: 'SHOOT', items: jugadesDe(d).map((id: string) => ({ ...botoAccio(d, id, on), label: ACT[id].name })) }) };
+  return { label: T.menuTecniques, sub: '', enabled: jugadesDe(d).some((id: string) => potUsar(d.att, id)), accent: 'SHOOT', on: () => empenyMenu({ title: T.menuTitolTecnica, sub: d.att.name, actor: d.att, accent: 'SHOOT', items: jugadesDe(d).map((id: string) => botoJugada(d, id, on)) }) };
 }
 export function menuLlista(d: Duel, ids: string[], titol: string, accent: string) {
   const xut = ids.some(id => ACT[id].kind === 'shot'), k = porterDe(1 - d.att.team);
@@ -163,7 +171,7 @@ export function menuAtac(d: Duel) {
 }
 /** Submenú «Jugades >» amb una llista concreta de tècniques (quan n'hi ha més d'una). */
 function submenuJugades(d: Duel, ids: string[], on: (id: string) => void) {
-  return { label: T.menuTecniques, sub: '', enabled: ids.some((id: string) => potUsar(d.att, id)), accent: 'SHOOT', on: () => empenyMenu({ title: T.menuTitolTecnica, sub: d.att.name, actor: d.att, accent: 'SHOOT', items: ids.map((id: string) => ({ ...botoAccio(d, id, on), label: ACT[id].name })) }) };
+  return { label: T.menuTecniques, sub: '', enabled: ids.some((id: string) => potUsar(d.att, id)), accent: 'SHOOT', on: () => empenyMenu({ title: T.menuTitolTecnica, sub: d.att.name, actor: d.att, accent: 'SHOOT', items: ids.map((id: string) => botoJugada(d, id, on)) }) };
 }
 export function menuXuts(d: Duel, bonus?: boolean) {
   const m = menuXutar(d, triaAtac.bind(null, d));

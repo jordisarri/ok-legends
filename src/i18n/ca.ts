@@ -7,7 +7,9 @@ import { EQUIP } from '../data/equipament';
 export const T: any = {
   title: 'OK LEGENDS', subtitle: 'Hoquei patins tàctic',
   teamName: "Nom de l'equip", kit: 'Equipació', kitHome: 'Titular', kitAway: 'Suplent',
-  menuHistoria: 'MODE HISTÒRIA', menuAmistos: 'PARTIT AMISTÓS', menuPersonalitza: 'PERSONALITZAR', menuContinuar: 'CONTINUAR', menuNovaPartida: 'NOVA PARTIDA', menuVsCpu: 'VS CPU', menuVsJugador: 'VS UN ALTRE JUGADOR', menuAviat: 'AVIAT',
+  menuHistoria: 'Mode història', menuAmistos: 'Partit amistós', menuPersonalitza: 'Personalitzar', menuContinuar: 'Continuar', menuNovaPartida: 'Nova partida', menuVsCpu: 'Contra la CPU', menuVsJugador: 'Contra un altre jugador', menuAviat: 'aviat',
+  /** Subtítols dels rètols de la portada (TitleScene): què hi trobaràs. */
+  menuSub: { historia: 'La temporada de l’Alpicat, capítol a capítol', amistos: 'Un partit solt, sense història', personalitza: 'Nom, equipacions i jugadors', continuar: 'Tornes on ho havies deixat', nova: 'Comences des del primer capítol', vsCpu: 'L’ordinador porta el rival', vsJugador: 'Dos jugadors al mateix aparell', enrere: '' } as Record<string, string>,
   start: 'COMENÇA EL PARTIT', startKey: 'Enter: comença',
   menuEditaEquips: 'EDITAR EQUIPS', eqTitol: 'EQUIPS',
   eqEditaJug: 'EDITAR JUGADORS', eqRestablir: 'RESTABLEIX L’EQUIP',
@@ -83,7 +85,7 @@ export const T: any = {
   historia: {
     titol: 'EL TORNEIG', capitol: 'CAPÍTOL', continuar: 'CONTINUAR', converses: 'CONVERSES', rejuga: 'REJUGA', abandona: 'ABANDONA',
     tornaHi: 'Enter o toca: torna-hi', continuaKey: 'Enter o toca: continua', abandonaKey: 'toca aquí: abandona',
-    segurNova: 'SEGUR? S’ESBORRARÀ', tocaContinua: 'toca per continuar', acabada: 'HISTÒRIA ACABADA',
+    segurNova: 'Segur? S’esborrarà la partida', tocaContinua: 'toca per continuar', acabada: 'HISTÒRIA ACABADA',
     junts: 'JUNTS', juntsTip: 'Sense entrenador. Decidiu vosaltres.',
     // Consells de l'Albert al partit del capítol 1 (tutorial): cada un surt una sola vegada
     consells: {
@@ -133,13 +135,13 @@ export const T: any = {
   especial: { SHOOT: 'Xut especial', DRIBBLE: 'Regat especial', PASS: 'Passada especial', GOALKEEPER: 'Parada especial', DEFENSE: 'Defensa especial' },
   menuPassar: 'Passar >', menuPassarSub: '', menuXutar: 'Xutar >', menuDriblar: 'Driblar >', menuPassarPorteria: 'Passar', menuTitolCara: 'Cara a cara amb el porter', energiaGratis: 'sense cost', menuXutarSub: 'Ràpid, potent, de cullera o especial',
   menuTecnica: 'Tècnica especial >', menuTecnicaSub: 'Costa molta energia (FRZ)', menuAvancar: 'Avançar', menuAvancarSub: 'Continua patinant',
-  menuTitolTecnica: 'Jugades', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'Alpicat', estad: { velocitat: 'Velocitat', regat: 'Regat', passada: 'Passada', xut: 'Xut', defensa: 'Defensa', parada: 'Parada', reflexos: 'Reflexos' } as Record<string, string>,
+  menuTitolTecnica: 'Jugades especials', menuTitolPassar: 'Passar', menuTitolXutar: 'Xutar', robada: 'ROBADA!', nomPerDefecte: 'Alpicat', estad: { velocitat: 'Velocitat', regat: 'Regat', passada: 'Passada', xut: 'Xut', defensa: 'Defensa', parada: 'Parada', reflexos: 'Reflexos' } as Record<string, string>,
   esperitCrit: 'ESPERIT D’EQUIP!',
-  embranzida: (n: number) => `Embranzida +${n} %`, embranzidaCrit: 'EMBRANZIDA!', avisRival: '!',
+  embranzida: (n: number) => `Embranzida +${n} %`, embranzidaCrit: 'EMBRANZIDA!',
   tell: (n: string, acc: string) => `${n} prepara: ${acc}?`,
   tellArq: (n: string, arq: string, acc: string) => `${n} (${arq}) prepara: ${acc}?`,
   tellLlegit: (n: string, acc: string) => `${n} t'ha llegit: ${acc}?`,
-  arquetips: { agressiu: 'agressiu', mur: 'mur', ombra: 'ombra', gat: 'gat', sortidor: 'sortidor' } as Record<string, string>, passadaTall: (n: string) => `${n} és a la línia de passada!`, menuTecniques: 'Jugades >',
+  arquetips: { agressiu: 'agressiu', mur: 'mur', ombra: 'ombra', gat: 'gat', sortidor: 'sortidor' } as Record<string, string>, passadaTall: (n: string) => `${n} és a la línia de passada!`, menuTecniques: 'Jugades especials >',
   /** Pronòstic en tres nivells de les opcions dels menús. */
   pronostic: { dificil: '▲ Difícil', igualat: '◆ Igualat', favorable: '● Favorable' },
   /** Menú del jugador de camp que és a la línia d'un xut rival. */

@@ -45,6 +45,7 @@ const ZOOM_PAT = 1.6;
 /** «Aixeca i pica»: moment del cop (fracció del pla) i alçada de la cara on es pica la pilota (unitats del sprite sobre els patins). */
 const T_COP_AIXECA = 0.74, ALT_CARA_AIXECA = 27;
 /** Sacada de centre: el sacador i el company que rep, més grans que a la resta d'escenes. */
+const CERCLE_K = 1.9;                                    // el cercle central es fa més gran: els jugadors es veuen amb zoom i un cercle de 3 m reals quedava petit
 const ZOOM_SAC = 1.45;                                   // patinant sol, el jugador i la pilota es veuen més grans (primer pla)
 const FOCUS_X = 180;                                   // la bola/portador queda al centre
 const YB = (xm: number) => 236 + (xm / 20) * 84;       // línia de terra segons la profunditat (amplada de la pista)
@@ -276,7 +277,9 @@ export class TopCinematicView {
   private patinatge(): void {
     const S = this.S, b = state.ball, dt = this.dt;
     let c = b.carrier; if (!c) { let bd = 1e9; for (const p of state.players) { if (p.out || p.bench) continue; const d = Math.hypot(p.x - b.x, p.y - b.y); if (d < bd) { bd = d; c = p; } } }
-    const fy = c ? c.y + (c.vy || 0) / 7 : b.y, fx = c ? c.x : b.x;   // + v/k compensa el retard del lerp: el portador queda centrat
+    // mentre es tria el plantejament: la bola al punt central, al mig de la pantalla, i els dos jugadors encarats a banda i banda
+    const bully = !!state.menu?.stack?.[0]?.plantejament;
+    const fy = bully ? 20 : c ? c.y + (c.vy || 0) / 7 : b.y, fx = bully ? 10 : c ? c.x : b.x;   // + v/k compensa el retard del lerp: el portador queda centrat
     if (this.focoY == null || Math.abs(fy - this.focoY) > 14) { this.focoY = fy; this.focoX = fx; }
     else { const k = 1 - Math.exp(-dt * 7); this.focoY += (fy - this.focoY) * k; this.focoX += (fx - this.focoX) * k * 0.6; }
     const focus = this.focoY, X = (ym: number) => FOCUS_X + (focus - ym) * S_M;
@@ -305,9 +308,15 @@ export class TopCinematicView {
     }
     if (c) visibles.add(c);   // només el portador (o qui té la pilota més a prop): ni companys ni rivals surten a la vista si no hi ha un menú d'acció amb ells; el porter mai
     let bolaPortador: { x: number; y: number } | null = null;
+    // on cau la pilota del portador a la pantalla (aprox.: fulla de l'estic de la pose de patinar), per apartar-hi qui la taparia
+    const bolaX = c && !c.keeper ? X(c.y) + puntaEstic('patinac_00', c.team === 0 ? 1 : -1).x * ESC_Y(YV(c.x)) * ZOOM_PAT : null;
     for (const p of state.players) {
       if (p.out || p.bench || !visibles.has(p)) continue;
-      const x = X(p.y); if (x < -50 || x > W + 50) continue;
+      let x = X(p.y); if (x < -50 || x > W + 50) continue;
+      if (bolaX != null && c && p !== c && YV(p.x) > YV(c.x) - 4) { // un jugador més a prop de la càmera que el portador no tapa mai la pilota: s'aparta de costat
+        const marge = 26 * ESC_Y(YV(p.x)) * ZOOM_PAT, dx = x - bolaX;   // ~mitja amplada del cos més un pam (unitats de puntaEstic)
+        if (Math.abs(dx) < marge) x = bolaX + (dx >= 0 ? marge : -marge);
+      }
       const vel = Math.hypot(p.vx, p.vy), dreta = p === b.carrier && !p.keeper ? p.team === 0 : p.vy < -0.35 ? true : p.vy > 0.35 ? false : p.team === 0;   // el portador sempre mira cap a la porteria rival
       const abans = this.patina.get(p.id) ?? false, patina = abans ? vel > 0.3 : vel > 1.0; this.patina.set(p.id, patina);
       // de cara a la càmera quan s'hi apropa molt (al mapa, +x és cap a la càmera), si ja hi ha els sprites patina_cam_*
@@ -315,10 +324,10 @@ export class TopCinematicView {
       this.capCam.set(p.id, !!cam);
       const pose = p.keeper ? (this.tex('porter_ajupit') ? 'porter_ajupit' : 'k_idle') : p.stun > 0 ? 'cau'
         : patina ? this.cicle(cam ? 'patina_cam' : 'patinac', p, vel) : (p.team === b.lastTeam || p === b.carrier ? 'idle' : 'defensa');   // quiet: l'equip amb la pilota 'idle', l'altre en posició de defensa
-      const yb = YV(p.x), flip = p.keeper ? p.team === 1 : !dreta;
-      if (c && p !== c && p.team !== c.team && p.stun <= 0) { // avís sobre el rival que ve: un «!» que batega, més fort com més a prop
-        const prop = 1 - Math.min(1, Math.hypot(p.x - c.x, p.y - c.y) / tune.avis_rival_radi), sz = ESC_Y(yb) * ZOOM_PAT;
-        S.text('avis' + p.id, T.avisRival, Math.round(x), yb - 60 * sz, 20, '#ffe14a', { z: 3000, s: (0.8 + prop * 0.6) * (1 + 0.15 * Math.sin(state.t * 12)) });
+      let yb = YV(p.x); const flip = p.keeper ? p.team === 1 : !dreta;
+      if (bully && c && (p === c || p.team !== c.team)) { // la fulla de l'estic de cadascú toca la pilota, que és al punt central
+        yb = YV(10); const sz = ESC_Y(yb) * ZOOM_PAT, cara = flip ? -1 : 1, t = p === c ? puntaEstic('patinac_00', cara) : puntaEstic(pose, cara);
+        x = X(20) - t.x * sz;
       }
       const rit = p === c ? (p.ritme || 0) : 0;
       if (rit > 0.45 && patina && !cam) for (const [i, a] of [[2, 0.13], [1, 0.26]] as [number, number][]) // embranzida: deixa una estela d'imatges darrere
@@ -349,7 +358,8 @@ export class TopCinematicView {
   private liniaMig(X: (ym: number) => number): void {
     const x = X(20); if (x < -120 || x > W + 120) return;
     const g = this.S.gBack, o = this.S.ox, yc = YB(10) - this.ofY;   // de la tanca (y 140) fins al marge de sota de la pantalla
-    g.lineStyle(3, 0xffffff, 0.8); g.lineBetween(o + x, 138, o + x, TOP_H + 260); g.strokeEllipse(o + x, yc, 6 * S_M, 30);
+    g.lineStyle(3, 0xffffff, 0.8); g.lineBetween(o + x, 138, o + x, TOP_H + 260); g.strokeEllipse(o + x, yc, 6 * S_M * CERCLE_K, 30 * CERCLE_K);   // cercle central a l'escala dels jugadors (que es dibuixen amb zoom)
+    g.fillStyle(0xffffff, 0.9); g.fillEllipse(o + x, yc, 7, 3);   // punt central
   }
   /** Porteries quan són a la vista (de front: marc blanc amb xarxa). */
   private porteries(X: (ym: number) => number): void {
@@ -456,9 +466,10 @@ export class TopCinematicView {
     // la càmera no fa zoom a l'aspecte Tsubasa: els jugadors (i la pilota) es fan grans amb ZOOM_SAC, i la pilota a l'estic s'escala igual
     const Z = ZOOM_SAC, A = { x: 190, y: 304, s: 2.9 }, M = { x: 110, y: 310, s: 3.1 }, zo = { zoom: Z };
     const pz = (pose: string, P: { x: number; y: number; s: number }, cara = 1) => { const q = this.punta(pose, P.x, P.y, P.s, cara); return { x: P.x + (q.x - P.x) * Z, y: P.y + (q.y - P.y) * Z }; };
+    { const t0 = pz('idle', A); A.x += 180 - t0.x; }   // el sacador es col·loca de manera que la fulla de l'estic toqui la pilota al punt central (no entre les cames)
     const bolaP = pz('passada', A, -1), bolaM = pz('patina_2', M), BS = 2.6 * Z;
     this.camN(0, 1.1, 150, 200);
-    if (b === 0) { this.spn('att', a, 'idle', A.x, A.y, A.s, 1, zo); this.bn(180, 296, BS); }   // la pilota, EXACTAMENT al centre del cercle                       // xiulet: només el sacador
+    if (b === 0) { const t0 = pz('idle', A); this.spn('att', a, 'idle', A.x, A.y, A.s, 1, zo); this.bnEstic(t0.x, t0.y, BS); }   // la pilota, EXACTAMENT al centre del cercle                       // xiulet: només el sacador
     else if (b === 1) { // passada enrere: el sacador gira l'estic cap a la seva porteria i la pilota surt cap a l'esquerra
       // el sacador es queda congelat amb la postura de passada fins al final del pla (com als animes), sense tornar a la postura de preparat
       const w = seg(p, 0.15, 1), q = { x: lerp(bolaP.x, -30, ease(w)), y: lerp(bolaP.y, bolaM.y, ease(w)), s: BS };

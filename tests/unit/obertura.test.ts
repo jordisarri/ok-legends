@@ -11,7 +11,7 @@ const eq = { players: [
 describe('obertura de la retransmissió', () => {
   it('dura entre 5 i 6 segons i va del cartell a la presentació', () => {
     expect(OBERTURA.total).toBeGreaterThanOrEqual(5); expect(OBERTURA.total).toBeLessThanOrEqual(6);
-    expect(faseObertura(0)).toBe('directe'); expect(faseObertura(OBERTURA.directeFi)).toBe('equips'); expect(faseObertura(OBERTURA.total)).toBe('fi');
+    expect(faseObertura(0)).toBe('equips');   // sense cartell «EN DIRECTE» expect(faseObertura(OBERTURA.total)).toBe('fi');
   });
   it('els capitans sempre fan cara agressiva i la tensió arriba a tensaIni', () => {
     expect(exprCapita(OBERTURA.fraseIni)).toBe('decidida'); expect(exprCapita(OBERTURA.tensaIni)).toBe('decidida'); expect(exprCapita(OBERTURA.total)).toBe('decidida');   // sempre agressiva

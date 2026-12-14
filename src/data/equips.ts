@@ -2,12 +2,12 @@ import dades from '../../data/equips.json';
 
 // Formacions tàctiques i plantilles dels dos equips. Correspon a data/teams.json del GDD.
 
-export const FORM = { // [lateral 0..1, fondaria 0..1] per ordre: TANCA, ALA_ESQUERRE, ALA_DRET, PIVOT
+export const FORM = { // [lateral 0..1, fondaria 0..1] per ordre: TANCA, ALA_ESQUERRE, ALA_DRET, PIVOT. Els plantejaments són rombes (1-2-1) de fondàries diferents
   QUADRAT_2_2:  [[.30, .28], [.30, .64], [.70, .28], [.70, .64]],
   ROMBE_1_2_1:  [[.50, .22], [.20, .50], [.80, .50], [.50, .78]],
-  PRESSIO_ALTA: [[.35, .45], [.25, .65], [.75, .65], [.55, .80]],
+  PRESSIO_ALTA: [[.50, .45], [.22, .64], [.78, .64], [.50, .82]],   // rombe alt
   CONTRAATAC:   [[.50, .25], [.20, .60], [.80, .60], [.50, .88]],
-  BLOC_BAIX:    [[.40, .14], [.22, .30], [.78, .30], [.50, .46]],   // tothom a prop de la pròpia porteria (plantejament «Bloc baix»)
+  BLOC_BAIX:    [[.50, .14], [.22, .30], [.78, .30], [.50, .46]],   // tothom a prop de la pròpia porteria (plantejament «Bloc baix»)
 };
 export const FORM_ORDER = ['QUADRAT_2_2', 'ROMBE_1_2_1', 'PRESSIO_ALTA', 'CONTRAATAC', 'BLOC_BAIX'];
 

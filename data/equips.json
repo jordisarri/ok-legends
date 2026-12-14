@@ -33,7 +33,7 @@
  "equips": {
   "alpicat": {
    "name": "Alpicat",
-   "formation": "QUADRAT_2_2",
+   "formation": "ROMBE_1_2_1",
    "players": [
     {
      "name": "Adam",
@@ -189,7 +189,7 @@
       "sig_zeno2"
      ],
      "arq": "mur",
-     "comodi": "comodi11",
+     "comodi": "comodi09",
      "cabell": "natural"
     },
     {

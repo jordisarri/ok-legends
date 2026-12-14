@@ -25,7 +25,7 @@ export const estilIA = (t: number, clau: string): number => (ESTILS[state.teams[
 export function posicioBase(p: Jugador, sacada?: boolean) {
   const f = (FORM as any)[state.teams[p.team].formation][p.slot == null ? 0 : p.slot];
   let d = f[1] + (fondariaBola(p.team) - 0.5) * 0.5 + (teBola(p.team) ? 0.06 : 0);
-  if (sacada) d = Math.min(d, 0.42); // a la sacada cadascú és a la seva meitat
+  if (sacada) d = 0.1 + f[1] * 0.4;   // a la sacada cadascú és a la seva meitat, amb la forma de la formació comprimida (el rombe es veu rombe)
   d = clamp(d, 0.1, 0.92);
   return { x: 2 + f[0] * 16, y: p.team === 0 ? 37 - d * 34 : 3 + d * 34 };
 }

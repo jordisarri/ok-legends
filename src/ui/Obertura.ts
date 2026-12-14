@@ -84,11 +84,10 @@ export class Obertura {
         put('cap' + i, T.obertura.capita(String(cp.name)), cx, BY + BUST + 54, { a: e });
       }
       if (xoc > 0 && xoc < 1 && !R) { g.fillStyle(0xffffff, 0.6 * (1 - xoc)); g.fillRect(0, 0, W, 352); }
-      // «VS» al centre i etiqueta «EN DIRECTE» fixa a dalt a l'esquerra
+      // «VS» al centre
       const vs = seg(u, 0.5, 0.85), ev = R ? 1 : rebot(vs);
       put('vs', 'VS', mig, 128, { sc: Math.max(0.01, ev) * 1.2, a: vs > 0 ? 1 : 0 });
-      franja(g, 8, 8, 76, 20, 0xe02a3a, 1, 6); g.fillStyle(0xffffff, R ? 1 : 0.6 + 0.4 * Math.sin(t * 9)); g.fillCircle(21, 18, 4);
-      put('tag', T.obertura.directe, 30, 18); apaga('directe', 'canal');
+      apaga('directe', 'canal', 'tag');
       put('salta', T.obertura.salta, W - 8, 346, { a: 0.85 });
       // franja de baix: alineacions curtes
       const aY = 372, a = ent(0.2);

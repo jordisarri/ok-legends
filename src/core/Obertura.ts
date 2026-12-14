@@ -1,12 +1,12 @@
 // Obertura de la retransmissió (abans de la sacada inicial): cronologia, expressions dels capitans, alineació curta i control de salt.
 // Aquí hi ha només la LÒGICA, sense Phaser ni dibuix (ho fa ui/Obertura.ts) perquè es pugui provar: cap estat de joc no es toca.
 
-/** Cronologia de l'obertura, en segons: el cartell «EN DIRECTE», la presentació dels equips (capitans amb cara serena i després tensa) i el tancament. */
+/** Cronologia de l'obertura, en segons: la presentació dels equips (capitans amb cara serena i després tensa) i el tancament. Sense cartell «EN DIRECTE». */
 export const OBERTURA = {
-  directeFi: 1.3,      // fi del cartell «EN DIRECTE»; comença la presentació dels equips
-  tensaIni: 3.3,       // els capitans passen de la cara serena a la desafiadora
-  fraseIni: 1.7,       // el comentarista comença a parlar
-  total: 5.8,          // durada total (la frase sencera queda a la vista una estona abans del final)
+  directeFi: 0,        // ja no hi ha cartell «EN DIRECTE»: la presentació dels equips comença de seguida
+  tensaIni: 2.0,       // els capitans passen de la cara serena a la desafiadora
+  fraseIni: 0.4,       // el comentarista comença a parlar
+  total: 5.0,          // durada total (la frase sencera queda a la vista una estona abans del final)
   cps: 24,             // lletres per segon de la frase del comentarista
 } as const;
 
