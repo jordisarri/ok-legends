@@ -18,7 +18,7 @@ export class CreditsScene extends Phaser.Scene {
     this.bloc = this.add.container(W / 2, H);
     this.bloc.add(this.add.text(0, 0, T.historia.credits.titol, estilText(12, COL.groc, { align: 'center', wordWrap: { width: 320 } })).setOrigin(0.5, 0));
     T.historia.credits.linies.forEach((l: string, i: number) => this.bloc.add(this.add.text(0, 60 + i * 26, l, estilText(l === l.toUpperCase() ? 9 : 8, l === l.toUpperCase() ? COL.groc : COL.blanc, { align: 'center' })).setOrigin(0.5, 0)));
-    this.add.text(W / 2, H - 14, T.historia.credits.tocaPerSortir, estilText(6, COL.gris)).setOrigin(0.5, 1).setAlpha(0.7);
+    this.add.text(W / 2, 12, T.historia.credits.tocaPerSortir, estilText(6, COL.gris)).setOrigin(0.5, 0).setAlpha(0.7).setDepth(5);
   }
   update(_t: number, dtMs: number): void {
     this.t += dtMs / 1000; this.bloc.y = H - this.t * VELOCITAT;
