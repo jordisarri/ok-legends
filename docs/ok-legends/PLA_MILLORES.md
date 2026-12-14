@@ -54,6 +54,10 @@
   llegeix les jugades repetides».
 
 ## Bloc 3 — Cinemàtiques estil anime dels 80
+- [x] **Primers plans a tots els xuts** (petició de l'usuari, «com un joc d'anime de futbol dels 90»): el xut normal també
+  comença amb la cara del xutador i, abans de l'aturada, la cara del porter. Sense imatges noves (plans `cara` i
+  `porter_cara` existents). L'ull del porter surt del xut normal. Xut normal: ~5,9 s sense gol, ~7,1 s amb gol.
+  Evidència: `2026-12-14_xut-normal-cara-xutador.jpg`, `2026-12-14_xut-normal-cara-porter.jpg`.
 - [ ] **Pressupost d'efectes:** màxim 1 efecte fort per jugada.
   - Flaix només al gol i a l'especial.
   - Sacsejada i vibració només al gol, al pal i a l'especial.

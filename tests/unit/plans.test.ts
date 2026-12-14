@@ -11,10 +11,10 @@ import { nouPartit, pasPartit } from '../../src/core/MatchEngine';
 const xut = (act: string, res = 'goal'): any => ({ atkAct: act, res, att: { name: 'Arnau', id: 2, team: 0 }, def: { name: 'Adam', id: 9, team: 1, keeper: true }, kind: 'shot' });
 
 describe('plans del xut', () => {
-  it('un xut normal és curt: el cos, el cop, el cel, el porter i el resultat (menys de 6,5 s amb gol)', () => {
+  it('un xut normal: primer pla del xutador, el cos, el cop, el cel, la cara del porter, el porter i el resultat (menys de 7,5 s amb gol)', () => {
     const g = plansXut(xut('x_ras')), p = g.map(q => q.pla);
-    expect(p[p.length - 1]).toBe('resultat'); expect(duradaTotal(g)).toBeLessThan(6.5);
-    expect(p).toEqual(['cos', 'cama', 'ull_porter', 'insert_bota', 'sorpresa', 'cel', 'porter', 'xarxa', 'resultat']);
+    expect(p[p.length - 1]).toBe('resultat'); expect(duradaTotal(g)).toBeLessThan(7.5);
+    expect(p).toEqual(['cara', 'cos', 'cama', 'insert_bota', 'sorpresa', 'cel', 'porter_cara', 'porter', 'xarxa', 'resultat']);
   });
   it('un xut especial dura més que un de normal i el cos hi dura més', () => {
     setSeed(1); nouPartit(); const n = plansXut(xut('x_ras')), e = plansXut(xut('x_slap'));
@@ -35,7 +35,7 @@ describe('plans del xut', () => {
     const frases = guio(d);
     expect(frases).toHaveLength(d.plans.length); expect(nombreBeats(d)).toBe(d.plans.length);
     const ip = d.plans.findIndex((q: any) => q.pla === 'porter');
-    expect(frases[0]).toContain('Arnau'); expect(frases[1]).toBe(''); expect(frases[2]).toBe(''); expect(frases[ip]).toContain('Adam');   // porter: «Adam respon…»
+    expect(frases[0]).toBe(''); expect(frases[1]).toContain('Arnau'); expect(frases[2]).toBe(''); expect(frases[ip]).toContain('Adam');   // porter: «Adam respon…»
     expect(frases[frases.length - 1]).toMatch(/gol|clava|míssil/i);
     expect(state.teams).toBeDefined();
   });
@@ -58,7 +58,7 @@ describe('plans de la passada i del regat', () => {
     expect(segon.map(q => q.pla)).toEqual(['troba', 'estrelles', 'jugada', 'resultat']); expect(duradaTotal(segon)).toBeLessThan(duradaTotal(primer));
   });
   it("plansJugada tria el guió pel tipus de jugada i torna null si l'interruptor és a 0", () => {
-    expect(plansJugada(xut('x_ras'))!.length).toBe(9); expect(plansJugada(passada())!.length).toBe(4);
+    expect(plansJugada(xut('x_ras'))!.length).toBe(10); expect(plansJugada(passada())!.length).toBe(4);
     const v = CONFIG.plans_passada.value; CONFIG.plans_passada.value = 0;
     try { expect(plansJugada(passada())).toBeNull(); } finally { CONFIG.plans_passada.value = v; }
   });
