@@ -1,0 +1,282 @@
+{
+  "versio": 1,
+  "dificultat": {
+    "1": {
+      "ofset_stats": -6,
+      "ia_inici": 0.0
+    },
+    "2": {
+      "ofset_stats": 0,
+      "ia_inici": 0.2
+    },
+    "3": {
+      "ofset_stats": 3,
+      "ia_inici": 0.4
+    },
+    "4": {
+      "ofset_stats": 6,
+      "ia_inici": 0.6
+    },
+    "5": {
+      "ofset_stats": 10,
+      "ia_inici": 0.8
+    }
+  },
+  "alpicat": {
+    "ofset_inicial": -12,
+    "guany_per_capitol": 2,
+    "ofset_maxim": 0
+  },
+  "referencia": {
+    "rival": "olimpic",
+    "estrelles": 4
+  },
+  "capitols": [
+    {
+      "id": "cap1",
+      "num": 1,
+      "fase": "qualificacio",
+      "rival": "fulgor",
+      "estrelles": 1,
+      "protagonista": "Arnau",
+      "tecnica_nova": [
+        "sig_arnau"
+      ],
+      "regles": {
+        "tutorial": true,
+        "esperit": false
+      },
+      "obertura": "obertura_cap1",
+      "descans": "descans_cap1",
+      "escenes": {
+        "cami": "cap1.cami",
+        "abans": "cap1.abans",
+        "despres": "cap1.despres",
+        "nit": "cap1.nit"
+      },
+      "converses": [
+        "cap1.arnau",
+        "cap1.teo",
+        "cap1.pol",
+        "cap1.kenneth",
+        "cap1.adam"
+      ]
+    },
+    {
+      "id": "cap2",
+      "num": 2,
+      "fase": "qualificacio",
+      "rival": "dragons",
+      "estrelles": 2,
+      "protagonista": "Teo",
+      "tecnica_nova": [
+        "sig_teo"
+      ],
+      "regles": {
+        "esperit": false
+      },
+      "obertura": "obertura_cap2",
+      "descans": "descans_cap2",
+      "escenes": {
+        "cami": "cap2.cami",
+        "abans": "cap2.abans",
+        "despres": "cap2.despres",
+        "nit": "cap2.nit"
+      },
+      "converses": [
+        "cap2.arnau",
+        "cap2.teo",
+        "cap2.pol",
+        "cap2.kenneth",
+        "cap2.adam"
+      ]
+    },
+    {
+      "id": "cap3",
+      "num": 3,
+      "fase": "grup",
+      "rival": "aurora",
+      "estrelles": 3,
+      "protagonista": "Pol",
+      "tecnica_nova": [
+        "sig_pol"
+      ],
+      "regles": {
+        "capita": "Pol",
+        "esperit": false
+      },
+      "obertura": "obertura_cap3",
+      "descans": "descans_cap3",
+      "escenes": {
+        "cami": "cap3.cami",
+        "abans": "cap3.abans",
+        "despres": "cap3.despres",
+        "nit": "cap3.nit"
+      },
+      "converses": [
+        "cap3.arnau",
+        "cap3.teo",
+        "cap3.pol",
+        "cap3.kenneth",
+        "cap3.adam"
+      ]
+    },
+    {
+      "id": "cap4",
+      "num": 4,
+      "fase": "grup",
+      "rival": "legio",
+      "estrelles": 3,
+      "protagonista": "Kenneth",
+      "tecnica_nova": [
+        "sig_kenneth"
+      ],
+      "regles": {
+        "lesio": {
+          "jugador": "Kenneth",
+          "part": 2,
+          "minut": 8
+        },
+        "esperit": false
+      },
+      "obertura": "obertura_cap4",
+      "descans": "descans_cap4",
+      "escenes": {
+        "cami": "cap4.cami",
+        "abans": "cap4.abans",
+        "despres": "cap4.despres",
+        "nit": "cap4.nit"
+      },
+      "converses": [
+        "cap4.arnau",
+        "cap4.teo",
+        "cap4.pol",
+        "cap4.kenneth",
+        "cap4.adam"
+      ]
+    },
+    {
+      "id": "cap5",
+      "num": 5,
+      "fase": "grup",
+      "rival": "onix",
+      "estrelles": 4,
+      "protagonista": "Adam",
+      "tecnica_nova": [
+        "sig_adam"
+      ],
+      "regles": {
+        "esperit": false
+      },
+      "obertura": "obertura_cap5",
+      "descans": "descans_cap5",
+      "escenes": {
+        "cami": "cap5.cami",
+        "abans": "cap5.abans",
+        "despres": "cap5.despres",
+        "nit": "cap5.nit"
+      },
+      "converses": [
+        "cap5.arnau",
+        "cap5.teo",
+        "cap5.pol",
+        "cap5.kenneth",
+        "cap5.adam"
+      ]
+    },
+    {
+      "id": "cap6",
+      "num": 6,
+      "fase": "eliminatories",
+      "rival": "olimpic",
+      "estrelles": 4,
+      "protagonista": "tots",
+      "tecnica_nova": [
+        "sig_teo2",
+        "sig_pol2",
+        "sig_kenneth2",
+        "sig_adam2"
+      ],
+      "regles": {
+        "esperit": true,
+        "llegeix_jugades": true
+      },
+      "obertura": "obertura_cap6",
+      "descans": "descans_cap6",
+      "escenes": {
+        "cami": "cap6.cami",
+        "abans": "cap6.abans",
+        "despres": "cap6.despres",
+        "nit": "cap6.nit"
+      },
+      "converses": [
+        "cap6.arnau",
+        "cap6.teo",
+        "cap6.pol",
+        "cap6.kenneth",
+        "cap6.adam"
+      ]
+    },
+    {
+      "id": "cap7",
+      "num": 7,
+      "fase": "eliminatories",
+      "rival": "tempesta",
+      "estrelles": 5,
+      "protagonista": "Arnau",
+      "tecnica_nova": [],
+      "regles": {
+        "esperit": true
+      },
+      "obertura": "obertura_cap7",
+      "descans": "descans_cap7",
+      "escenes": {
+        "cami": "cap7.cami",
+        "abans": "cap7.abans",
+        "despres": "cap7.despres",
+        "nit": "cap7.nit"
+      },
+      "converses": [
+        "cap7.arnau",
+        "cap7.teo",
+        "cap7.pol",
+        "cap7.kenneth",
+        "cap7.adam"
+      ]
+    },
+    {
+      "id": "cap8",
+      "num": 8,
+      "fase": "repte",
+      "rival": "tempesta_final",
+      "estrelles": 5,
+      "protagonista": "Arnau",
+      "tecnica_nova": [
+        "sig_arnau2"
+      ],
+      "regles": {
+        "esperit": true,
+        "sense_entrenador": true
+      },
+      "obertura": "obertura_cap8",
+      "descans": "descans_cap8",
+      "escenes": {
+        "cami": "cap8.cami",
+        "abans": "cap8.abans",
+        "despres": "cap8.despres",
+        "nit": "cap8.nit"
+      },
+      "converses": [
+        "cap8.arnau",
+        "cap8.teo",
+        "cap8.pol",
+        "cap8.kenneth",
+        "cap8.adam"
+      ]
+    }
+  ],
+  "proleg": "proleg",
+  "epileg": "epileg",
+  "derrota": "derrota",
+  "derrota_final": "derrota_cap8"
+}

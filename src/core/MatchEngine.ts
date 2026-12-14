@@ -15,6 +15,7 @@ import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
 import { TEAMS, RIVAL, type Equip } from '../data/equips';
 import { EQUIP, kitPropi, kitRivalTriat, COLORS_PER_DEFECTE, COLORS_RIVAL_DEFECTE } from '../data/equipament';
+import { statsRival, ambOfset, type ConfigPartit } from './Historia';
 import { defecte, nomEquip, type Opcions, type EquipCfg } from './ConfigEquip';
 import { obreMenuAccio, empenyMenu, menuPorteria, menuAtac, menuXuts, menuEspecial, menuDefensa, menuPorter, menuPilota, menuBloqueigXut } from './MenuModels';
 
@@ -49,14 +50,25 @@ export function creaEquip(idx: number, dades: any, kit: any, nom: string, cfg?: 
 export function triaEquipacions(rival: Equip = RIVAL) {
   return { kit0: kitPropi(COLORS_PER_DEFECTE), kit1: kitRivalTriat({ ...COLORS_RIVAL_DEFECTE, ...rival.kit }) };
 }
-/** Crea un partit nou. L'estat és un objecte pla (serialitzable) per facilitar tests i el port. */
-export function nouPartit() {
+/**
+ * Crea un partit nou. L'estat és un objecte pla (serialitzable) per facilitar tests i el port.
+ * Sense `cfg` és el partit amistós (rival de l'adreça, opcions de l'usuari). Amb `cfg` (mode història, `core/Historia.ts`):
+ * el rival i les estadístiques les dicta el capítol, l'Alpicat només té les tècniques ja guanyades i
+ * `state.historia` / `state.iaInici` porten les regles del capítol a la resta del motor.
+ */
+export function nouPartit(cfg?: ConfigPartit) {
   setSeed(seedFrom(CONFIG.seed));
-  const { kit0, kit1 } = triaEquipacions();
-  const t0 = creaEquip(0, TEAMS.alpicat, kit0, nomEquip(OPCIONS, 0), OPCIONS);
+  const rival = cfg ? TEAMS[cfg.rival] : RIVAL;
+  const { kit0, kit1 } = triaEquipacions(rival);
   // els noms i dorsals que l'usuari ha editat al rival són de la Llista Grisa: un altre rival (comodins) juga amb els seus
-  const propi = RIVAL === TEAMS.olimpic;
-  const t1 = creaEquip(1, RIVAL, kit1, propi ? nomEquip(OPCIONS, 1) : RIVAL.name, propi ? OPCIONS.rival : undefined);
+  const propi = !cfg && RIVAL === TEAMS.olimpic;
+  const t0 = creaEquip(0, TEAMS.alpicat, kit0, cfg ? TEAMS.alpicat.name : nomEquip(OPCIONS, 0), cfg ? undefined : OPCIONS);
+  const t1 = creaEquip(1, rival, kit1, propi ? nomEquip(OPCIONS, 1) : rival.name, propi ? OPCIONS.rival : undefined);
+  if (cfg) {
+    t0.players.forEach((p: Jugador) => { p.stats = ambOfset(p.stats, cfg.ofsetPropi); p.sig = p.sig.filter((x: string) => cfg.tecniquesPropi.includes(x)); });
+    const st = statsRival(rival, TEAMS.olimpic, cfg.ofsetRival);
+    t1.players.forEach((p: Jugador, i: number) => { p.stats = st[i] as any; });
+  }
   resetState({
     t: 0, mode: 'PATINATGE', half: 1, clock: tune.minuts_part * 60, tickT: 0, golden: false, goldenT: 0, playT: 0,
     score: [0, 0], teams: [t0, t1], players: [...t0.players, ...t1.players],
@@ -64,6 +76,7 @@ export function nouPartit() {
     ctrl: null, target: null, duel: null, cine: null, menu: null, duelCool: 0, introT: 0, cineSpeed: 1,
     scroll: 0, gained: '', winner: null, sceneReq: null, lastShooter: null, fxq: [],
     stats: { xuts: [0, 0], duelsGuanyats: [0, 0], robades: [0, 0] },
+    historia: cfg ? { capitol: cfg.capitol, regles: cfg.regles, tecnicaNova: cfg.tecnicaNova, esperit: cfg.esperit } : null, iaInici: cfg?.iaInici ?? 0,
     vistes: {},   // tècniques ja vistes en aquest partit (la cinemàtica llarga només surt el primer cop)
   });
   sacada(0);

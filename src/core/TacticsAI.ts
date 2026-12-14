@@ -12,7 +12,8 @@ import { FORM, ARQUETIPS, ESTILS } from '../data/equips';
 // Port: src/core/TacticsAI.ts.
 
 // nivell de pressió del rival: 0 al principi, 1 a plena pressió (i sempre 1 a la 2a part)
-export const nivellIA = () => (state.half >= 2 ? 1 : clamp((state.playT - tune.ai_ramp_start) / tune.ai_ramp_len, 0, 1));
+/** Nivell de la IA (0..1): puja amb el temps des de `state.iaInici` (mode història, per estrelles; 0 al partit amistós) i a la 2a part és sempre 1. */
+export const nivellIA = () => (state.half >= 2 ? 1 : lerp(state.iaInici ?? 0, 1, clamp((state.playT - tune.ai_ramp_start) / tune.ai_ramp_len, 0, 1)));
 export const velocitatIA = () => lerp(tune.ai_speed_min, tune.ai_speed_max, nivellIA());
 export const forcaAtacIA = () => lerp(tune.ai_atk_min, tune.ai_atk_max, nivellIA());
 export const probLecturaIA = () => lerp(tune.ai_read_min, tune.ai_read_max, nivellIA());
