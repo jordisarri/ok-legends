@@ -5,7 +5,8 @@ import * as Phaser from 'phaser';
 import { W, H, posaCamera } from './Estil';
 
 /** Zona del món on es dibuixa (lluny de la resta d'objectes). */
-const OX = -4000;
+/** Desplaçament (x de món) de la capa superior: només la veu la càmera del joystick, que pinta per sobre de totes. */
+export const OX = -4000;
 /** Radi de la base i del pom, en píxels lògics. */
 export const RADI_BASE = 38, RADI_POM = 17;
 

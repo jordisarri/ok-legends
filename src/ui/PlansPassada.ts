@@ -375,15 +375,9 @@ function guanya(ctx: CtxPas, c: any, p: number): void {
 }
 
 // ======================================================================================================== àrbitre
-/** Textura (blanca, per tintar) de la targeta de l'àrbitre; es crea una sola vegada. */
-function cartaTex(scene: Phaser.Scene): string {
-  const k = 'okl_carta';
-  if (!scene.textures.exists(k)) { const cv = scene.textures.createCanvas(k, 32, 44)!, c = cv.getContext(); c.fillStyle = '#ffffff'; c.beginPath(); c.roundRect(0, 0, 32, 44, 4); c.fill(); cv.refresh(); (cv as any).customData = { u: 1 }; }
-  return k;
-}
 /**
- * Pla de l'àrbitre: (1) cop de zoom al xiulet, (2) la imatge es parteix en diagonal: l'àrbitre a l'esquerra i, a la dreta, la cara de qui ha comès la falta
- * (amb la targeta que hi cau, si n'hi ha), (3) una banda inclinada amb FALTA i què passa després (penal o lliure directe), amb el quadre que es tanca.
+ * Pla de l'àrbitre: (1) cop de zoom al xiulet, (2) la imatge es parteix en diagonal: l'àrbitre a l'esquerra i, a la dreta, la cara de qui ha comès la falta,
+ * (3) una banda inclinada amb FALTA i què passa després (penal o lliure directe), amb el quadre que es tanca.
  */
 export function plaArbitre(ctx: CtxPas, c: any, p: number): void {
   const d = c.d, S = ctx.S, g = S.gBack, gF = S.gFront, ox = S.ox, t = state.t, kA = 'arbitre_xiula_a', te = ctx.scene.textures.exists(kA), J = ctx.juice;
@@ -406,15 +400,6 @@ export function plaArbitre(ctx: CtxPas, c: any, p: number): void {
     const kx = ctx.cara(d.def, 'sorpresa');
     if (kx) S.sprite('cara', kx, undefined, 276 + sl * 1.1, 122, { ox: 0.5, oy: 0.5, s: lerp(0.4, 0.46, p), z: 4050, angle: 4 });
     S.text('culpable', String(d.def.name).toUpperCase(), 272 + sl, 311, 12, COL.blanc, { z: 4200 });
-    if (d.card) { // la targeta cau amb un cop (sprite per damunt de la cara) i una petita sacsejada
-      const k = fin(p, 0.46, 0.56), cc = d.card === 'red' ? 0xd7263d : 0x2a6bff, key = cartaTex(ctx.scene);
-      if (k > 0) {
-        once(c, 'arb_card', () => { if (J) { J.tremola(4); J.flaixa(cc, 0.35); } });
-        const y = lerp(-10, 190, cop(k)), x = 331 + sl;
-        S.sprite('carta_v', key, undefined, x, y, { ox: 0.5, oy: 0.5, s: 1.4, z: 4300, angle: 14 }).setTint(0x000000);
-        S.sprite('carta', key, undefined, x, y, { ox: 0.5, oy: 0.5, s: 1.22, z: 4310, angle: 14 }).setTint(cc);
-      }
-    }
   }
   // banda inclinada amb FALTA i el que passa després
   const kb = fin(p, 0.4, 0.58);

@@ -90,24 +90,6 @@
     "max": 10,
     "step": 1
   },
-  "blue_chance": {
-    "value": 0.14,
-    "min": 0,
-    "max": 1,
-    "step": 0.01
-  },
-  "blue_seconds": {
-    "value": 60,
-    "min": 10,
-    "max": 120,
-    "step": 5
-  },
-  "red_seconds": {
-    "value": 90,
-    "min": 20,
-    "max": 240,
-    "step": 5
-  },
   "ai_ramp_start": {
     "value": 45,
     "min": 0,
@@ -283,7 +265,7 @@
     "step": 0.1
   },
   "minuts_part": {
-    "value": 20,
+    "value": 25,
     "min": 1,
     "max": 45,
     "step": 1
@@ -1082,5 +1064,19 @@
     "min": 1,
     "max": 8,
     "step": 0.5
+  },
+  "duel_toc_radi": {
+    "value": 2.0,
+    "min": 0,
+    "max": 3.2,
+    "step": 0.1,
+    "desc": "Metres: si un rival és a tocar del portador (més a prop que això), el menú d'acció salta encara que duri la gràcia o el cooldown del duel. 0 = desactivat"
+  },
+  "duel_toc_cool": {
+    "value": 0.6,
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "desc": "Segons mínims patinant després d'una jugada o menú abans que un rival a tocar pugui obrir un altre menú (evita que es reobri al mateix instant)"
   }
 }

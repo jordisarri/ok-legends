@@ -10,7 +10,7 @@ export { jugadorsPista, porterDe, efectiva, factorEnergia, teBola, rivalProper, 
 export { clamp, lerp, dist, pick, emet }; // compatibilitat: abans eren aquí
 import { pasBola } from './PhysicsRadar';
 import { velocitatIA, nivellIA, colocaEquip, movimentIA, planificaAtacIA, triaDefensaIA, preveuDefensaIA } from './TacticsAI';
-import { POOL_DEF, POOL_PORTER, resolBloqueigXut, triaBloqueigIA, avalua, clauResultat, decideixFalta, expulsa, nombreBeats, alcadaXut, puntRebotTanca } from './DuelResolver';
+import { POOL_DEF, POOL_PORTER, resolBloqueigXut, triaBloqueigIA, avalua, clauResultat, decideixFalta, nombreBeats, alcadaXut, puntRebotTanca } from './DuelResolver';
 import { beatPla, finalAuto } from './Beats';
 import { plansJugada, plansGol, plansPilota, duradaTotal } from './Plans';
 import { ACT } from '../data/accions';
@@ -204,10 +204,10 @@ export function mouA(p: Jugador, tx: number, ty: number, dt: number, vel: number
 export function pasPartit(dt: number) {
   const s = state;
   s.t += dt;
-  if (s.mode === 'CINEMATICA') { pasCinematica(dt); return; }
-  if (s.mode === 'DUEL') { s.introT = Math.max(0, s.introT - dt); return; }
+  if (s.mode === 'CINEMATICA') { s.patinaT = 0; pasCinematica(dt); return; }
+  if (s.mode === 'DUEL') { s.patinaT = 0; s.introT = Math.max(0, s.introT - dt); return; }
   // ---- PATINATGE: temps real
-  s.playT += dt;
+  s.playT += dt; s.patinaT = (s.patinaT ?? 0) + dt;   // segons patinant des de l'última jugada o menú
   s.scroll += (Math.hypot(s.ball.carrier ? s.ball.carrier.vx : 1, s.ball.carrier ? s.ball.carrier.vy : 1) * 60 + 30) * dt;
   s.ctrlBloqueig = Math.max(0, (s.ctrlBloqueig || 0) - dt); s.duelCool = Math.max(0, s.duelCool - dt); s.calma = Math.max(0, (s.calma || 0) - dt); s.gracia = Math.max(0, (s.gracia || 0) - dt); s.graciaRival = Math.max(0, (s.graciaRival || 0) - dt);
   actualitzaControl();
@@ -255,6 +255,8 @@ export function comprovaDuel() {
   }
   if (c.stun > 0) return;
   if (state.duelCool > 0 || (state.gracia || 0) > 0) { // durant la gràcia no hi ha menú, però tampoc es pot patinar al costat d'un rival: els rivals es retiren fins fora del radi de duel
+    // excepció: un rival A TOCAR (`duel_toc_radi`) obre el menú igualment, passat el marge mínim `duel_toc_cool` des de l'última jugada
+    if ((state.patinaT ?? Infinity) >= tune.duel_toc_cool) { const o = rivalATocar(c); if (o) { iniciaDuel(c, o, false); return; } }
     for (const p of jugadorsPista(1 - c.team)) {
       const d = dist(p, c); if (p.keeper || d >= tune.duel_radius + 0.4) continue;
       const k = 0.09 / Math.max(0.1, d); p.x += (p.x - c.x) * k; p.y += (p.y - c.y) * k;
@@ -268,6 +270,15 @@ export function comprovaDuel() {
   const prop = jugadorsPista(1 - c.team).filter((p: Jugador) => !p.keeper && p.stun <= 0 && dist(p, c) < tune.duel_radius)
     .sort((x: Jugador, y: Jugador) => (x.y - c.y) * avant(c.team) - (y.y - c.y) * avant(c.team));
   if (prop.length) { iniciaDuel(c, prop[0], false); if (prop[1] && state.duel) state.duel.def2 = prop[1]; }
+}
+/**
+ * El rival de pista (no porter, no atordit) més proper al portador `c` si és a tocar (a menys de `duel_toc_radi` metres), o null.
+ * Ex.: rival a 1,5 m amb `duel_toc_radi` = 2 → aquest rival; a 2,8 m → null.
+ */
+export function rivalATocar(c: Jugador): Jugador | null {
+  let o: Jugador | null = null, od = tune.duel_toc_radi;
+  for (const p of jugadorsPista(1 - c.team)) { if (p.keeper || p.stun > 0) continue; const d = dist(p, c); if (d < od) { od = d; o = p; } }
+  return o;
 }
 /** El portador de l'usuari és davant del porter: s'obre el menú cara a cara (xutar, driblar, passar, aixeca i pica) i la pilota es juga contra ell. */
 export function iniciaCaraAPorter(att: Jugador, porter: Jugador): void {
@@ -560,14 +571,28 @@ export function avancaCinematica() {
     return;
   }
   if (!c.d) return;
-  if (c.d.plans) { // jugada per plans: un clic salta al pla del resultat; allà, un altre clic salta el que quedi (el resultat i l'àrbitre)
+  if (c.d.plans) { // jugada per plans: abans del resultat un clic només completa la frase (per saltar hi ha el botó SALTA); al resultat, passa
     const res = c.d.plans.findIndex((q: { pla: string }) => q.pla === 'resultat');
-    if (res > c.beat) { c.beat = res; c.bt = 0; c.complet = false; c.forcaText = false; emet('BEAT'); return; }
+    if (res > c.beat) { c.forcaText = true; return; }
     if (c.beat >= c.nBeats - 1 || c.complet) passaBeat(c); else c.forcaText = true;
     return;
   }
   if (beatPla(c.kind, c.beat, finalAuto(c), c.d).auto) { if (c.beat >= c.nBeats - 1) passaBeat(c); return; } // pilota en vol: ni s'atura ni s'accelera; el beat del resultat, que va sol, sí que es pot saltar amb un clic
   if (!c.complet) { c.forcaText = true; return; }
+  passaBeat(c);
+}
+/**
+ * Botó SALTA (en un extrem del visor): salta la cinemàtica fins al RESULTAT, que es continua veient i esperant el clic de sempre.
+ * Jugada per plans → pla `resultat`; jugada per beats o sacada → últim beat; gol i bàners → acaben; esdeveniment de guió → se salta.
+ * Si ja és al resultat, l'acaba. Al minijoc del bully no fa res. Ex.: un xut al pla 2 → `saltaCinematica()` → pla del resultat.
+ */
+export function saltaCinematica(): void {
+  const c = state.cine; if (!c || c.kind === 'bully') return;
+  if (c.kind === 'guio') { saltaGuio(c); return; }
+  if (!c.d) { c.clicat = true; c.t = c.dur; return; }
+  const res = c.d.plans ? c.d.plans.findIndex((q: { pla: string }) => q.pla === 'resultat') : -1;
+  const fi = res >= 0 ? res : c.nBeats - 1;
+  if (c.beat < fi) { c.beat = fi; c.bt = 0; c.complet = false; c.forcaText = false; emet('BEAT'); return; }
   passaBeat(c);
 }
 /** Passa al beat següent (o acaba la jugada si era l'últim). */
@@ -601,7 +626,6 @@ export function aplicaResultat(d: Duel) {
   donaGracia(tune.gracia_jugada_s); // després de cada jugada: uns segons de patinatge sense duels automàtics ni pressió
   const A = ACT[d.atkAct], att = d.att, def = d.def;
   sumaEsperitJugada(d);
-  if (d.card) expulsa(def, d.card);
   if (d.foul) {
     att.stun = 0; if (def && !def.out) def.stun = 1.4;
     if (d.after === 'penal' || d.after === 'free') iniciaEspecial(d.after, att.team);

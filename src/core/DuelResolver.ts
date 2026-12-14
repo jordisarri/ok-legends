@@ -194,22 +194,14 @@ export function clauResultat(d: Duel) {
   return d.res;
 }
 
-/** Falta del defensor: suma la falta d'equip, decideix la targeta i què passa després. */
+/** Falta del defensor: suma la falta d'equip i decideix què passa després (sense targetes, R6). */
 export function decideixFalta(d: Duel) {
   const def = d.def, tm = state.teams[def.team], D = ACT[d.defAct];
-  tm.fouls++; d.card = null;
+  tm.fouls++;
   // sense targetes: decisió de disseny (només faltes d'equip, lliure directe a la 10a i penal)
   const dinsArea = Math.abs(def.x - 10) <= 4.5 && Math.abs(def.y - defensaPorteriaY(def.team)) <= 5.4;
   d.after = dinsArea ? 'penal' : (tm.fouls >= tune.free_hit_from && (tm.fouls - tune.free_hit_from) % tune.free_hit_every === 0 ? 'free' : 'stop');
-  emet('FALTA', { team: def.team, n: tm.fouls, card: d.card, after: d.after, p: def });
+  emet('FALTA', { team: def.team, n: tm.fouls, after: d.after, p: def });
 }
-/** Treu el jugador de la pista: blava = suspensió temporal; vermella = fora i entra el suplent després. */
-export function expulsa(p: Jugador, card: string) {
-  const tm = state.teams[p.team];
-  p.out = true;
-  if (card === 'red') { p.red = true; tm.subTimer = tune.red_seconds; } else p.susp = tune.blue_seconds;
-  p.x = -5; p.y = -5; p.vx = p.vy = 0;
-}
-
 /** Nombre de beats (frases del narrador amb la seva imatge) de la cinemàtica d'una jugada. */
 export function nombreBeats(d: any): number { if (d.plans) return d.plans.length; const k = ACT[d.atkAct].kind; return k === 'shot' ? 5 : 4; }   // el duel per la pilota solta no té acció d'atac: només té plans

@@ -46,6 +46,20 @@ describe('1. patinar uns segons sense haver de fer cap acció', () => {
     try { comprovaDuel(); } finally { CONFIG.ai_prob_remat.value = v; }
     expect(state.mode).toBe('DUEL'); expect(state.duel.att).toBe(r);
   });
+  it("durant la gràcia un rival a tocar obre el menú igualment (passat duel_toc_cool)", () => {
+    const { c, r } = escenari(); state.gracia = 3; state.duelCool = 3; state.patinaT = CONFIG.duel_toc_cool.value;
+    r.x = 10; r.y = 18.6;                                                                   // a 1,4 m: a tocar
+    comprovaDuel(); expect(state.mode).toBe('DUEL'); expect(state.duel.att).toBe(c); expect(state.duel.def).toBe(r);
+  });
+  it("durant la gràcia un rival a prop però no a tocar no obre el menú", () => {
+    const { r } = escenari(); state.gracia = 3; state.duelCool = 3; state.patinaT = 5;
+    r.x = 10; r.y = 17.2;                                                                   // a 2,8 m: dins duel_radius, fora de duel_toc_radi
+    comprovaDuel(); expect(state.mode).toBe('PATINATGE');
+  });
+  it("just després d'una jugada (menys de duel_toc_cool patinant) ni un rival a tocar reobre el menú", () => {
+    const { r } = escenari(); state.gracia = 3; state.patinaT = 0;
+    r.x = 10; r.y = 18.6; comprovaDuel(); expect(state.mode).toBe('PATINATGE');
+  });
   it('després de cada jugada hi ha temps de gràcia (sense duels automàtics)', () => {
     const { c } = escenari(); state.gracia = 0;
     aplicaResultat({ kind: 'dribble', att: c, def: state.teams[1].players[1], atkAct: 'regat', win: true, foul: false, special: null } as any);

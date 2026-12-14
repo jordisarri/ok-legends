@@ -6,7 +6,7 @@ import { CONFIG, setSeed, state } from '../../src/core/rt';
 import { recolorEquip, hsv } from '../../src/ui/Recolor';
 import { OPCIONS } from '../../src/core/MatchEngine';
 import { COLORS_PER_DEFECTE, KITS, kitPropi } from '../../src/data/equipament';
-import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, bullyToc, pasCinematica, donaBola, resultatXut, avancaCinematica, iniciaDuel, atacantDecideix, comprovaPilotaSolta, resolPilota } from '../../src/core/MatchEngine';
+import { aplicaResultat, golMarcat, sacadaOficial, nouPartit, pasPartit, iniciaBully, bullyToc, pasCinematica, donaBola, resultatXut, avancaCinematica, saltaCinematica, iniciaDuel, atacantDecideix, comprovaPilotaSolta, resolPilota } from '../../src/core/MatchEngine';
 import { guio } from '../../src/ui/Guio';
 import { avalua, decideixFalta } from '../../src/core/DuelResolver';
 import { rivalTallaPassada } from '../../src/core/consultes';
@@ -78,10 +78,10 @@ describe('faltes', () => {
 });
 
 describe('ritme pausat (Captain Tsubasa III)', () => {
-  it('el rellotge baixa de segon en segon (continu) i cada part marca 20 minuts i dura 2 minuts reals', () => {
-    nou(1); expect(state.clock).toBe(1200); const abans = state.clock; state.duelCool = 99;
+  it('el rellotge baixa de segon en segon (continu) i cada part marca 25 minuts i dura 2 minuts reals', () => {
+    nou(1); expect(state.clock).toBe(1500); const abans = state.clock; state.duelCool = 99; state.patinaT = -1e9;   // cap duel (tampoc amb un rival a tocar)
     for (let i = 0; i < 60 * 5; i++) { if (state.mode === 'PATINATGE') pasPartit(1 / 60); }
-    expect(abans - state.clock).toBeCloseTo(50, 0);
+    expect(abans - state.clock).toBeCloseTo(62.5, 0);
   });
   it("la FRZ baixa en patinar i es recupera quan el jugador s'atura", () => {
     nou(1); state.duelCool = 99; const c = state.ctrl; state.target = { x: c.x, y: c.y - 8 };
@@ -155,10 +155,10 @@ describe('passada: el company es tria al mapa', () => {
 });
 
 describe('narració de faltes i passades', () => {
-  it('una falta en una passada es narra com a falta (amb targeta si n\'hi ha)', () => {
+  it('una falta en una passada es narra com a falta, sense targeta (R6)', () => {
     nou(1); const att = state.teams[0].players[2], def = state.teams[1].players[1], tg = state.teams[0].players[3];
-    const d: any = { kind: 'pass', att, def, target: tg, atkAct: 'p_rasa', defAct: 'd_entrada', foul: true, win: false, card: 'blue' };
-    const frases = guio(d); expect(frases[3]).toContain('Falta'); expect(frases[3]).toContain('TARGETA BLAVA');
+    const d: any = { kind: 'pass', att, def, target: tg, atkAct: 'p_rasa', defAct: 'd_entrada', foul: true, win: false };
+    const frases = guio(d); expect(frases[3]).toContain('Falta'); expect(frases[3]).not.toContain('TARGETA');
   });
   it('sense companys a la pista, Passar queda desactivat', () => {
     nou(1); const att = state.teams[0].players[2];
@@ -233,11 +233,22 @@ describe("pilota en vol: la narració no atura l'escena", () => {
     for (let i = 0; i < 900 && state.mode === 'CINEMATICA'; i++) pasPartit(1 / 60);
     expect(state.mode).not.toBe('CINEMATICA');                                              // el resultat no espera cap clic
   });
-  it("un clic durant un xut salta al pla del resultat, i un altre clic acaba la jugada", () => {
+  it("un clic durant un xut només completa la frase: no salta cap pla", () => {
+    nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
+    iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
+    const b0 = state.cine.beat; avancaCinematica(); expect(state.cine.beat).toBe(b0); expect(state.cine.forcaText).toBe(true);
+  });
+  it("el botó SALTA porta un xut al pla del resultat, i un altre SALTA acaba la jugada", () => {
     nou(1); const att = state.teams[0].players[2]; state.duelCool = 0;
     iniciaDuel(att, state.teams[1].players[0], false); state.duel.atkAct = 'x_ras'; state.duel.kind = 'shot'; atacantDecideix(state.duel);
     const res = state.cine.d.plans.findIndex((q: any) => q.pla === 'resultat');
-    avancaCinematica(); expect(state.cine.beat).toBe(res); avancaCinematica(); expect(state.mode).not.toBe('CINEMATICA');
+    saltaCinematica(); expect(state.cine.beat).toBe(res); expect(state.mode).toBe('CINEMATICA');
+    saltaCinematica(); expect(state.mode).not.toBe('CINEMATICA');
+  });
+  it("el botó SALTA acaba la celebració del gol", () => {
+    nou(1); golMarcat(0, false); expect(state.cine.kind).toBe('goal');
+    saltaCinematica(); pasPartit(1 / 60);
+    expect(state.cine === null || state.cine.kind !== 'goal').toBe(true);
   });
   it("la celebració del gol avança sola fins al nom del golejador i només espera el clic per reprendre el joc", () => {
     nou(1); golMarcat(0, false); expect(state.cine.kind).toBe('goal');

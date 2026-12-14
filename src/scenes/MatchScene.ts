@@ -3,9 +3,9 @@
 // visor superior (quadres de manga), el radar o el menú/narrador a baix i els efectes de juice.
 // També gestiona la pausa, el descans i la pantalla final com a capes damunt del joc.
 import * as Phaser from 'phaser';
-import { W, H, COL, PAL, estilText, estilUI, rebot, seg, clampN, posaCamera, panellTallat, franja, franjaDegradat, barreja, surt } from '../ui/Estil';
+import { W, H, TOP_H, COL, PAL, estilText, estilUI, rebot, seg, clampN, posaCamera, panellTallat, franja, franjaDegradat, barreja, surt } from '../ui/Estil';
 import { state } from '../core/rt';
-import { nouPartit, pasPartit, emet, avancaCinematica, jugadorsPista, sacadaOficial, canviaControl } from '../core/MatchEngine';
+import { nouPartit, pasPartit, emet, avancaCinematica, saltaCinematica, jugadorsPista, sacadaOficial, canviaControl } from '../core/MatchEngine';
 import { obreMenuAccio, accioPossible, menuTactica, tornaEnrere, teclaMenu, triaCompany, cancelaEleccio } from '../core/MenuModels';
 import { companysEleccio } from '../core/consultes';
 import { ACT } from '../data/accions';
@@ -21,7 +21,7 @@ import { Hud } from '../ui/Hud';
 import { Juice } from '../ui/Juice';
 import { so, silenci, musicaEscena, musicaPas } from '../ui/Sfx';
 import { enganxaPunter, suprimeClic, taps, ptr, down, hit, pressed, clics, joy } from '../input';
-import { Joystick } from '../ui/Joystick';
+import { Joystick, OX as OX_JOY } from '../ui/Joystick';
 import { escena } from '../escena';
 import { Obertura } from '../ui/Obertura';
 import { ControlObertura } from '../core/Obertura';
@@ -31,6 +31,12 @@ import { configPartit, seguent, type ConfigPartit } from '../core/Historia';
 export const STEP = 1 / 60;
 const FX0 = 3000;
 
+/** Botó SALTA (només ▶▶, discret): cantonada inferior dreta del visor, només durant les cinemàtiques (no al bully). Zona tàctil ≥ 44 px amb el marge. */
+const BOTO_SALTA = { x: W - 8 - 36, y: TOP_H - 8 - 28, w: 36, h: 28 };
+const dinsSalta = (x: number, y: number): boolean => x >= BOTO_SALTA.x - 8 && x <= BOTO_SALTA.x + BOTO_SALTA.w + 8 && y >= BOTO_SALTA.y - 8 && y <= BOTO_SALTA.y + BOTO_SALTA.h + 8;
+/** Cert si la cinemàtica actual es pot saltar amb el botó (tot menys el minijoc del bully). */
+const saltable = (): boolean => state.mode === 'CINEMATICA' && !!state.cine && state.cine.kind !== 'bully';
+
 export class MatchScene extends Phaser.Scene {
   private top!: TopCinematicView; private bottom!: BottomRadarView; private menu!: TacticalMenu; private narr!: Narrator; private guio!: EscenesGuio; private hud!: Hud; private juice!: Juice;
   private acc = 0;
@@ -39,6 +45,7 @@ export class MatchScene extends Phaser.Scene {
   private ovT0 = 0; private ovTit!: Phaser.GameObjects.Text;
   private joystick!: Joystick;
   private obert!: Obertura; private ctlObert = new ControlObertura();   // obertura de la retransmissió: una per partit, saltable
+  private saltaG!: Phaser.GameObjects.Graphics; private saltaT!: Phaser.GameObjects.Text;
   private bullyG!: Phaser.GameObjects.Graphics; private bullyT!: Phaser.GameObjects.Text;
   /** Cert si el dit actual ha començat sobre un botó (llavors no és joystick). */
   /** Mode història: configuració del capítol (undefined al partit amistós), capítol que es juga i si és una rejugada (no canvia el progrés). */
@@ -67,6 +74,9 @@ export class MatchScene extends Phaser.Scene {
     this.ovTit = this.add.text(FX0 + W / 2, 0, '', estilText(20, COL.blanc, { fontSize: '46px', strokeThickness: 6 })).setOrigin(0.5).setDepth(1010);
     this.ovG.setPosition(FX0, 0);
     this.joystick = new Joystick(this);
+    // botó SALTA: a la capa de la càmera del joystick (la darrera), perquè les càmeres del visor pinten per sobre de la principal
+    this.saltaG = this.add.graphics().setDepth(4990).setPosition(OX_JOY, 0);
+    this.saltaT = this.add.text(OX_JOY + BOTO_SALTA.x + BOTO_SALTA.w / 2, BOTO_SALTA.y + BOTO_SALTA.h / 2, T.saltaCine, estilUI(13)).setOrigin(0.5).setDepth(4991).setAlpha(0.6);
     this.bullyG = this.add.graphics().setDepth(950); this.bullyT = this.add.text(W / 2, 506, '', estilText(22)).setOrigin(0.5).setDepth(960);
     this.obert = new Obertura(this, this.top, state, [(this.top as any).S.cam, (this.hud as any).cam]);
     this.ctlObert = new ControlObertura();
@@ -104,7 +114,7 @@ export class MatchScene extends Phaser.Scene {
     while (taps.length) {
       const p = taps.shift()!;
       if (s.mode === 'DUEL') { if (s.eligeixCompany) this.trobaCompany(p); else this.menu.toc(p.x, p.y); suprimeClic(); continue; }
-      if (s.mode === 'CINEMATICA') { avancaCinematica(); suprimeClic(); continue; }
+      if (s.mode === 'CINEMATICA') { if (saltable() && dinsSalta(p.x, p.y)) saltaCinematica(); else avancaCinematica(); suprimeClic(); continue; }
       if (s.mode !== 'PATINATGE') continue;
       if (dinsRadar(p.x, p.y)) { const q = jugadorsPista(0).filter((j: any) => !j.keeper).map((j: any) => ({ j, d: Math.hypot(ptRadar(j.x, j.y).x - p.x, ptRadar(j.x, j.y).y - p.y) })).sort((a: any, b: any) => a.d - b.d)[0]; if (q && q.d < 24 && q.j !== s.ctrl) { canviaControl(q.j); suprimeClic(); } }   // toc a un company al mapa: passes a controlar-lo
     }
@@ -125,6 +135,7 @@ export class MatchScene extends Phaser.Scene {
       if ((dx || dy) && s.ctrl) s.target = { x: clampN(s.ctrl.x + dy * 4, 1, 19), y: clampN(s.ctrl.y - dx * 4, 1.2, 38.8) };   // mateixa orientació que el mapa: dreta = cap a la porteria rival
     } else if (s.mode === 'CINEMATICA') {
       if (pressed('Space') || pressed('Enter')) avancaCinematica();
+      if ((pressed('KeyS') || pressed('Escape')) && saltable()) saltaCinematica();
     } else if (s.mode === 'DUEL' && s.eligeixCompany) {
       if (pressed('Escape') || pressed('Backspace')) cancelaEleccio();
       this.teclatCompany();
@@ -249,8 +260,15 @@ export class MatchScene extends Phaser.Scene {
     this.cameras.main.setScroll(this.juice.off.x - W / 2, this.juice.off.y - H / 2);
     this.joystick.dibuixa(state.mode === 'PATINATGE' && !this.ovl && joy.actiu && Math.hypot(joy.x - joy.x0, joy.y - joy.y0) > 8 ? joy : null);
     this.dibuixaBully(cine);
+    this.dibuixaSalta();
     this.dibuixaCapa();
     this.obert.dibuixa(this.ctlObert.t, this.ctlObert.actiu);
+  }
+  /** Botó SALTA a l'extrem del visor: visible només mentre hi ha una cinemàtica que es pot saltar (no durant capes ni l'obertura). */
+  private dibuixaSalta(): void {
+    const g = this.saltaG; g.clear(); const v = saltable() && !this.ovl && !this.ctlObert.actiu;
+    this.saltaT.setVisible(v); if (!v) return;
+    g.fillStyle(0x000000, 0.25); g.fillRoundedRect(BOTO_SALTA.x, BOTO_SALTA.y, BOTO_SALTA.w, BOTO_SALTA.h, 8);   // només una ombra suau perquè les fletxes es llegeixin
   }
   /** Botó gran del minijoc del bully (a la part de baix; qualsevol toc compta): batega i es fa petit en prémer. */
   private dibuixaBully(c: any): void {

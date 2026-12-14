@@ -42,9 +42,9 @@ export const T: any = {
     anul: 'GOL ANUL·LAT!', falta: 'FALTA!', embolicada: 'JUGADA EMBOLICADA!',
     free2: 'PORTER SUPERAT! ARA XUTA!', freeDribbleFail: 'EL PORTER ES QUEDA LA BOLA!',
   },
-  cartes: { blue: 'TARGETA BLAVA!', red: 'TARGETA VERMELLA!' },
   // banners a pantalla completa: títol i subtítol
   bullyBoto: 'PREM!',
+  saltaCine: '▶▶',
   banner: {
     anul: { t: 'GOL ANUL·LAT!', s: 'Regla del patí: lliure indirecte per al rival' },
     descans: { t: 'DESCANS', s: 'Final de la 1a part' },

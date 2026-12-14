@@ -26,7 +26,7 @@ export function guioEmocions(d: Duel): (Emocio | undefined)[] { return resol(d).
 interface Res { sig: string; plans: unknown; fr: string[]; emo: (Emocio | undefined)[] }
 const memo = new WeakMap<object, Res>();
 function resol(d: Duel): Res {
-  const sig = [d.res, d.win, d.foul, d.card, d.parada, d.desvia, d.pal, d.after, d.opcio, d.pas, d.sacada, d.bully, d.reflexos, d.blocat, d.guanyador && d.guanyador.name].join('|');
+  const sig = [d.res, d.win, d.foul, d.parada, d.desvia, d.pal, d.after, d.opcio, d.pas, d.sacada, d.bully, d.reflexos, d.blocat, d.guanyador && d.guanyador.name].join('|');
   const m = memo.get(d);
   if (m && m.sig === sig && m.plans === d.plans) return m;
   const emo = new Map<string, Emocio>(), fr = frases(d, emo), r = { sig, plans: d.plans, fr, emo: fr.map(f => emo.get(f)) };
@@ -53,7 +53,7 @@ function frases(d: Duel, emo: Map<string, Emocio>): string[] {
     comptaJugada(ew, true); return r;
   }
   const a = d.att.name, def = d.def ? d.def.name : '', tg = d.target ? d.target.name : '', k = ACT[d.atkAct].kind, defN = def || 'el defensa';
-  const falta = () => F('falta', cD, { d: defN }) + (d.card ? ' ' + T.cartes[d.card as 'blue' | 'red'] : '');
+  const falta = () => F('falta', cD, { d: defN });
   const arbit = () => d.foul ? F(d.after === 'penal' ? 'arbPenal' : d.after === 'free' ? 'arbLliure' : 'arbFalta', cD) : '';   // frase del pla de l'àrbitre (només hi és si hi ha falta)
   const defensa = () => d.defAct ? F(({ d_entrada: 'defensaEntrada', d_bloqueig: 'defensaBloqueig', d_marcatge: 'defensaMarcatge' } as Record<string, string>)[ACT[d.defAct]?.base || d.defAct] ?? 'defensaMarcatge', cD, { d: def || 'El defensa' }) : '';   // una acció de defensa sense frase pròpia usa la del marcatge: el pla mai queda mut
   const passa = () => F(d.atkAct === 'p_rasa' ? 'passaRasa' : d.atkAct === 'passada_forcada' ? 'passaForcada' : 'passa', cA, { acc: verbAccio(d.atkAct), d: defN });
