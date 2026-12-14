@@ -9,7 +9,6 @@ export const T: any = {
   teamName: "Nom de l'equip", kit: 'Equipació', kitHome: 'Titular', kitAway: 'Suplent',
   menuHistoria: 'Mode història', menuAmistos: 'Partit amistós', menuPersonalitza: 'Personalitzar', menuContinuar: 'Continuar', menuNovaPartida: 'Nova partida', menuVsCpu: 'Contra la CPU', menuVsJugador: 'Contra un altre jugador', menuAviat: 'aviat',
   /** Subtítols dels rètols de la portada (TitleScene): què hi trobaràs. */
-  menuSub: { historia: 'La temporada de l’Alpicat, capítol a capítol', amistos: 'Un partit solt, sense història', personalitza: 'Nom, equipacions i jugadors', continuar: 'Tornes on ho havies deixat', nova: 'Comences des del primer capítol', vsCpu: 'L’ordinador porta el rival', vsJugador: 'Dos jugadors al mateix aparell', enrere: '' } as Record<string, string>,
   start: 'COMENÇA EL PARTIT', startKey: 'Enter: comença',
   menuEditaEquips: 'EDITAR EQUIPS', eqTitol: 'EQUIPS',
   eqEditaJug: 'EDITAR JUGADORS', eqRestablir: 'RESTABLEIX L’EQUIP',

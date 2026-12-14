@@ -1,7 +1,7 @@
 // Títol: portada il·lustrada amb el logo a dalt i dues opcions a baix: començar el partit o editar els equips (escena 'equips').
 // El nom, les equipacions i els jugadors es trien a EquipsScene i JugadorsScene. Tot el text ve de src/i18n/ca.ts.
 import * as Phaser from 'phaser';
-import { W, H, COL, FONT_TITOL, FONT_UI, estilText, posaCamera } from '../ui/Estil';
+import { W, H, Z, COL, FONT_TITOL, FONT_UI, estilText, posaCamera } from '../ui/Estil';
 import { FUSTA, PINTURA, TINTA, taulo, retol, voraTriada } from '../ui/Fusta';
 import { T } from '../i18n/ca';
 import { OPCIONS, nouPartit } from '../core/MatchEngine';
@@ -16,7 +16,7 @@ import { vesAlMoment } from './HistoriaScene';
 
 /** Pantalles del menú: principal, mode història (continuar / nova partida) i partit amistós (vs CPU / vs un altre jugador). Els modes que encara no existeixen es veuen apagats amb «AVIAT». */
 type Pant = 'principal' | 'historia' | 'amistos';
-interface Op { text: string; color: number; sub?: string; accio?: () => void; off?: boolean }
+interface Op { text: string; color: number; accio?: () => void; off?: boolean }
 
 export class TitleScene extends Phaser.Scene {
   private g!: Phaser.GameObjects.Graphics;
@@ -51,21 +51,20 @@ export class TitleScene extends Phaser.Scene {
     this.pant = p; this.etiq.forEach(x => x.destroy()); this.etiq = [];
     const aviat = (text: string): Op => ({ text, color: 0x5a5148, off: true });
     this.ops = p === 'principal'
-      ? [{ text: T.menuHistoria, sub: T.menuSub.historia, color: PINTURA.DEFENSE, accio: () => this.mostra('historia') }, { text: T.menuAmistos, sub: T.menuSub.amistos, color: PINTURA.SHOOT, accio: () => this.mostra('amistos') }, { text: T.menuPersonalitza, sub: T.menuSub.personalitza, color: PINTURA.DRIBBLE, accio: () => { so('clic'); hit.clear(); taps.length = 0; this.scene.start('equips', { equip: 0 }); } }]
+      ? [{ text: T.menuHistoria, color: PINTURA.DEFENSE, accio: () => this.mostra('historia') }, { text: T.menuAmistos, color: PINTURA.SHOOT, accio: () => this.mostra('amistos') }, { text: T.menuPersonalitza, color: PINTURA.DRIBBLE, accio: () => { so('clic'); hit.clear(); taps.length = 0; this.scene.start('equips', { equip: 0 }); } }]
       : p === 'historia'
-        ? [hiHaDesat() ? { text: T.menuContinuar, sub: T.menuSub.continuar, color: PINTURA.DEFENSE, accio: () => this.continuaHistoria() } : aviat(T.menuContinuar),
-          { text: this.segurNova ? T.historia.segurNova : T.menuNovaPartida, sub: T.menuSub.nova, color: PINTURA.SHOOT, accio: () => this.novaHistoria() }, { text: T.back, color: PINTURA[''], accio: () => this.mostra('principal') }]
-        : [{ text: T.menuVsCpu, sub: T.menuSub.vsCpu, color: PINTURA.SHOOT, accio: () => this.comenca() }, { ...aviat(T.menuVsJugador), sub: T.menuSub.vsJugador }, { text: T.back, color: PINTURA[''], accio: () => this.mostra('principal') }];
+        ? [hiHaDesat() ? { text: T.menuContinuar, color: PINTURA.DEFENSE, accio: () => this.continuaHistoria() } : aviat(T.menuContinuar),
+          { text: this.segurNova ? T.historia.segurNova : T.menuNovaPartida, color: PINTURA.SHOOT, accio: () => this.novaHistoria() }, { text: T.back, color: PINTURA[''], accio: () => this.mostra('principal') }]
+        : [{ text: T.menuVsCpu, color: PINTURA.SHOOT, accio: () => this.comenca() }, aviat(T.menuVsJugador), { text: T.back, color: PINTURA[''], accio: () => this.mostra('principal') }];
     const rs: Rect[] = []; let y = 418;
-    for (const o of this.ops) { const h = o.sub ? 46 : 34; rs.push({ x: 44, y, w: 272, h }); y += h + 12; }
+    for (const o of this.ops) { const h = 40; rs.push({ x: 44, y, w: 272, h }); y += h + 12; }
     this.items = rs.map(r => ({ r }));
     this.ops.forEach((o, i) => {
       const n0 = this.etiq.length;
       // rètol pintat: el nom en Dela Gothic i, a sota, què hi trobaràs (Zen Kurenaido)
       const r = rs[i], ombra = { offsetX: 1, offsetY: 2, color: '#0008', blur: 0, fill: true, stroke: true };
-      this.etiq.push(this.add.text(r.x + 18, r.y + (o.sub ? 17 : r.h / 2), o.text, { fontFamily: FONT_TITOL, fontSize: '17px', color: o.off ? '#b9ab90' : TINTA.text, stroke: TINTA.vora, strokeThickness: 4, shadow: ombra }).setOrigin(0, 0.5).setDepth(3));
-      if (o.sub) this.etiq.push(this.add.text(r.x + 19, r.y + 34, o.sub, { fontFamily: FONT_UI, fontSize: '11px', color: o.off ? '#b9ab90' : '#f8eed8', stroke: TINTA.vora, strokeThickness: 3 }).setOrigin(0, 0.5).setDepth(3));
-      if (o.off) this.etiq.push(this.add.text(r.x + r.w - 12, r.y + 17, T.menuAviat, { fontFamily: FONT_UI, fontSize: '11px', color: '#2a1d12', backgroundColor: '#f4efe2', padding: { x: 4, y: 1 } }).setOrigin(1, 0.5).setDepth(3).setAngle(-4));   // etiqueta crema «aviat» enganxada al rètol
+      this.etiq.push(this.add.text(r.x + 18, r.y + r.h / 2, o.text, { fontFamily: FONT_TITOL, fontSize: '19px', resolution: Z, color: o.off ? '#b9ab90' : TINTA.text, stroke: TINTA.vora, strokeThickness: 4, shadow: ombra }).setOrigin(0, 0.5).setDepth(3));
+      if (o.off) this.etiq.push(this.add.text(r.x + r.w - 12, r.y + r.h / 2, T.menuAviat, { fontFamily: FONT_UI, fontSize: '13px', resolution: Z, color: '#2a1d12', backgroundColor: '#f4efe2', padding: { x: 4, y: 1 } }).setOrigin(1, 0.5).setDepth(3).setAngle(-4));   // etiqueta crema «aviat» enganxada al rètol
       for (let k = n0; k < this.etiq.length; k++) this.etiq[k].setData('fila', i).setData('x0', this.etiq[k].x);   // els textos es desplacen amb el rètol triat
     });
     this.foc = new Focus(p === 'historia' && !hiHaDesat() ? 1 : 0);   // sense partida desada, el focus comença a NOVA PARTIDA (CONTINUAR no val)

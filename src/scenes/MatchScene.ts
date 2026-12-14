@@ -11,7 +11,7 @@ import { companysEleccio } from '../core/consultes';
 import { ACT } from '../data/accions';
 import { T } from '../i18n/ca';
 import { TopCinematicView } from '../ui/TopCinematicView';
-import { BARRA_Y } from '../ui/Estil';
+import { BARRA_Y, Z } from '../ui/Estil';
 import { TSUBASA } from '../look';
 import { panellFusta, retol, taulo, placa, PINTURA, FUSTA } from '../ui/Fusta';
 import { BottomRadarView, BOTO_ENRERE, dinsBoto, dinsRadar, metresDeRadar, ptRadar } from '../ui/BottomRadarView';
@@ -267,7 +267,7 @@ export class MatchScene extends Phaser.Scene {
     this.menu.dibuixa(dt);
     this.narr.dibuixa(esGuio(cine) ? null : cine);   // el tall de guió té el seu propi quadre de baix
     this.guio.dibuixa(cine);
-    this.cameras.main.setScroll(this.juice.off.x - W / 2, this.juice.off.y - H / 2);
+    this.cameras.main.setScroll(this.juice.off.x + W / 2 - (W * Z) / 2, this.juice.off.y + H / 2 - (H * Z) / 2);   // com posaCamera, amb el tremolor
     this.joystick.dibuixa(state.mode === 'PATINATGE' && !this.ovl && joy.actiu && Math.hypot(joy.x - joy.x0, joy.y - joy.y0) > 8 ? joy : null);
     this.dibuixaBully(cine);
     this.dibuixaSalta();

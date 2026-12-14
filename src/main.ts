@@ -55,6 +55,10 @@ if (import.meta.env.DEV || manual) install({
   step(n = 1) { for (let i = 0; i < n; i++) { phaserTime += STEP * 1000; game.step(phaserTime, STEP * 1000); } },
 });
 game.events.on('step', () => { ultimFotograma = clock.now(); });
+// Si una tipografia arriba després de crear els textos (xarxa lenta al mòbil), es tornen a pintar amb la lletra bona en lloc de quedar-se amb la de reserva.
+(document as any).fonts?.addEventListener?.('loadingdone', () => {
+  for (const sc of game.scene.getScenes(false)) for (const o of sc.children?.list ?? []) if (o instanceof Phaser.GameObjects.Text) o.updateText();
+});
 // Un navegador sense capçalera amb poc temps executa temporitzadors però gairebé cap fotograma:
 // un temporitzador mou un fotograma de Phaser si fa 100 ms que no n'ha vingut cap en una pàgina visible.
 if (!manual) setInterval(() => {

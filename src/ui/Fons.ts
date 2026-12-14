@@ -4,9 +4,10 @@
 import * as Phaser from 'phaser';
 import { PAVELLONS, PISTA_ACTUAL, SUPERFICIES } from '../data/pistes';
 import { fonsPng } from './Sprites';
+import { Z } from './Estil';
 
 /** Resolució de les textures de fons respecte a la mida lògica. */
-export const FK = 2;
+export const FK = Z;   // els fons es pinten a la mateixa densitat que el joc
 /** Fotogrames del públic animat (pavello_0..3) i ordre en què s'alternen. */
 export const FRAMES_PUBLIC = 4, CICLE_PUBLIC = [0, 1, 2, 3, 2, 1];
 

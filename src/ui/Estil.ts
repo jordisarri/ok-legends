@@ -17,15 +17,26 @@ export const MARGE = 22, MARGE_BAIX = 22;
 export const BARRA_Y = 352, BAIX_Y = 388;
 /** Zona segura de la meitat inferior (menú, narrador, mapa i botons): x de MARGE a W - MARGE, y fins a H - MARGE_BAIX. */
 export const SEGUR = { x: MARGE, w: W - 2 * MARGE, y1: H - MARGE_BAIX };
-/** Factor de supermostreig: el joc es renderitza a Z vegades la mida lògica. */
-export const Z = 2;
+/**
+ * Factor de supermostreig: el joc es renderitza a Z vegades la mida lògica (360 x 640). Es tria segons els píxels reals que
+ * ocupa a la pantalla: 2 a l'ordinador i 3 als mòbils (densitat 2-3), perquè el navegador no hagi d'estirar el llenç i el text
+ * no surti borrós. Sense navegador (proves), 2.
+ */
+export const Z = escalaRender();
+function escalaRender(): number {
+  if (typeof window === 'undefined') return 2;
+  const pantalla = (window.devicePixelRatio || 1) * Math.min(window.innerWidth / 360, window.innerHeight / 640);
+  return Math.max(2, Math.min(3, Math.ceil(pantalla - 0.05)));
+}
 export const FONT_UI = 'Zen Kurenaido', FONT_TITOL = 'Dela Gothic One';
+/** Mida mínima (px lògics) del text de Zen Kurenaido: és una lletra de traç fi i per sota d'això no es llegeix al mòbil. */
+export const TEXT_MIN = 12;
 export const COL = { blanc: '#fbf6ea', groc: '#ffd23f', roig: '#ff7a5c', blau: '#a9d4ff', verd: '#a6e07a', gris: '#d6c6a6', negre: '#2a1d12', or: '#ffcf33' };   // tons càlids, llegibles sobre fusta fosca
 export const COLOR_CAT: Record<string, number> = { DRIBBLE: 0x35c4ff, PASS: 0x5ee08a, SHOOT: 0xff6b3d, DEFENSE: 0xffd23f, GOALKEEPER: 0xff9ff3, '': 0x9aa3c7 };
 
 /** Col·loca una càmera: rectangle a la pantalla (en coordenades lògiques) i zona del món que mostra. */
 export function posaCamera(cam: Phaser.Cameras.Scene2D.Camera, vx: number, vy: number, vw: number, vh: number, wx: number, wy: number): void {
-  cam.setViewport(vx * Z, vy * Z, vw * Z, vh * Z); cam.setZoom(Z); cam.setScroll(wx - vw / 2, wy - vh / 2);
+  cam.setViewport(vx * Z, vy * Z, vw * Z, vh * Z); cam.setZoom(Z); cam.setScroll(wx + vw / 2 - (vw * Z) / 2, wy + vh / 2 - (vh * Z) / 2);   // Phaser centra el zoom al mig del viewport (en píxels del llenç)
 }
 
 /**
@@ -33,7 +44,7 @@ export function posaCamera(cam: Phaser.Cameras.Scene2D.Camera, vx: number, vy: n
  * Zen Kurenaido; 16 o més → Dela Gothic One (més ampla: escala 1,3). Tots amb contorn de fusta fosca i una ombra curta, com la pintura.
  */
 export function estilText(mida = 8, color: string = COL.blanc, extra: any = {}): Phaser.Types.GameObjects.Text.TextStyle {
-  const titol = mida >= 16, px = titol ? Math.round(mida * 1.3) : Math.round(mida * 1.6);
+  const titol = mida >= 16, px = titol ? Math.round(mida * 1.3) : Math.max(TEXT_MIN, Math.round(mida * 1.6));
   return { fontFamily: titol ? FONT_TITOL : FONT_UI, fontStyle: 'normal', fontSize: `${px}px`, color, stroke: TINTA.vora, strokeThickness: titol ? 4 : 3, resolution: Z, shadow: { offsetX: 1, offsetY: 1.5, color: '#1a110a', blur: 0, fill: true, stroke: true }, ...extra } as any;
 }
 
@@ -61,6 +72,7 @@ export function barreja(a: number, b: number, t: number): number {
 export const cssDe = (n: number): string => '#' + n.toString(16).padStart(6, '0');
 /** Estil de text de la UI: Zen Kurenaido a `px` píxels exactes, contorn de fusta fosca proporcional i ombra curta. */
 export function estilUI(px: number, color: string = COL.blanc, extra: any = {}): Phaser.Types.GameObjects.Text.TextStyle {
+  px = Math.max(TEXT_MIN, px);
   return { fontFamily: FONT_UI, fontStyle: 'normal', fontSize: `${px}px`, color, stroke: TINTA.vora, strokeThickness: Math.max(2, Math.round(px / 6)), resolution: Z, shadow: { offsetX: 0.8, offsetY: 1.2, color: '#1a110a', blur: 0, fill: true, stroke: true }, ...extra } as any;
 }
 /** Cantonades tallades en diagonal: [dalt-esquerra, dalt-dreta, baix-dreta, baix-esquerra]. */
