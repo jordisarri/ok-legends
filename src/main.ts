@@ -2,9 +2,11 @@
 // el ganxo window.game que fan servir les comprovacions. La lògica és a src/core, el dibuix a src/ui
 // i les escenes a src/scenes. Phaser porta el seu propi bucle; amb ?manual=1 dorm i només
 // window.game.step() el mou, un fotograma exacte cada vegada.
-import '@fontsource/rajdhani/600.css';
-import '@fontsource/rajdhani/700.css';
-import '@fontsource/bangers/index.css';
+// tipografia «tanca del pavelló»: Dela Gothic One (títols i rètols) i Zen Kurenaido (text); només els caràcters llatins
+import '@fontsource/dela-gothic-one/latin-400.css';
+import '@fontsource/dela-gothic-one/latin-ext-400.css';
+import '@fontsource/zen-kurenaido/latin-400.css';
+import '@fontsource/zen-kurenaido/latin-ext-400.css';
 import * as Phaser from 'phaser';
 import { clock, install, manual, params } from './hook';
 import { state } from './core/rt';

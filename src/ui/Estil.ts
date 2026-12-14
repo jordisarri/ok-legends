@@ -1,9 +1,10 @@
-// Estil visual comú, manga esportiu: tipografia Rajdhani (esportiva, condensada) per als textos i
-// Bangers (còmic) per als títols; panells foscos amb vora de color i tall en diagonal; barres
-// amb degradat. La mida lògica és 360 x 640 (vertical 9:16) però es renderitza al doble (Z = 2)
+// Estil visual comú, «la tanca del pavelló» (ui/Fusta.ts): Zen Kurenaido (escrita a pinzell fi) per als textos i
+// Dela Gothic One (rètols de sèrie japonesa dels 80) per als títols; panells de taulons de fusta, botons com a rètols pintats
+// a mà i barres com a solcs amb pintura. La mida lògica és 360 x 640 (vertical 9:16) però es renderitza al doble (Z = 2)
 // perquè els vectors i els textos siguin nítids en qualsevol pantalla.
 import * as Phaser from 'phaser';
 import { TSUBASA } from '../look';
+import { FUSTA, PINTURA, TINTA, panellFusta, taulo, retol, solc, voraTriada, pinturaDe } from './Fusta';
 
 export const W = 360, H = 640, TOP_H = 352;
 /**
@@ -18,8 +19,8 @@ export const BARRA_Y = 352, BAIX_Y = 388;
 export const SEGUR = { x: MARGE, w: W - 2 * MARGE, y1: H - MARGE_BAIX };
 /** Factor de supermostreig: el joc es renderitza a Z vegades la mida lògica. */
 export const Z = 2;
-export const FONT_UI = 'Rajdhani', FONT_TITOL = 'Bangers';
-export const COL = { blanc: '#ffffff', groc: '#ffe14a', roig: '#ff5470', blau: '#7fd1ff', verd: '#7dff9a', gris: '#a9b2d6', negre: '#14121f', or: '#ffcf33' };
+export const FONT_UI = 'Zen Kurenaido', FONT_TITOL = 'Dela Gothic One';
+export const COL = { blanc: '#fbf6ea', groc: '#ffd23f', roig: '#ff7a5c', blau: '#a9d4ff', verd: '#a6e07a', gris: '#d6c6a6', negre: '#2a1d12', or: '#ffcf33' };   // tons càlids, llegibles sobre fusta fosca
 export const COLOR_CAT: Record<string, number> = { DRIBBLE: 0x35c4ff, PASS: 0x5ee08a, SHOOT: 0xff6b3d, DEFENSE: 0xffd23f, GOALKEEPER: 0xff9ff3, '': 0x9aa3c7 };
 
 /** Col·loca una càmera: rectangle a la pantalla (en coordenades lògiques) i zona del món que mostra. */
@@ -29,11 +30,11 @@ export function posaCamera(cam: Phaser.Cameras.Scene2D.Camera, vx: number, vy: n
 
 /**
  * Estil de text. `mida` segueix l'escala històrica (8 = text petit, 16 = títol): 8 → 13 px de
- * Rajdhani en negreta; 16 o més → Bangers (còmic). Tots amb contorn fosc per llegir-se sobre qualsevol fons.
+ * Zen Kurenaido; 16 o més → Dela Gothic One (més ampla: escala 1,3). Tots amb contorn de fusta fosca i una ombra curta, com la pintura.
  */
 export function estilText(mida = 8, color: string = COL.blanc, extra: any = {}): Phaser.Types.GameObjects.Text.TextStyle {
-  const titol = mida >= 16, px = titol ? Math.round(mida * 1.7) : Math.round(mida * 1.6);
-  return { fontFamily: titol ? FONT_TITOL : FONT_UI, fontStyle: titol ? 'normal' : 'bold', fontSize: `${px}px`, color, stroke: '#0a0f24', strokeThickness: titol ? 5 : 3, resolution: Z, ...extra } as any;
+  const titol = mida >= 16, px = titol ? Math.round(mida * 1.3) : Math.round(mida * 1.6);
+  return { fontFamily: titol ? FONT_TITOL : FONT_UI, fontStyle: 'normal', fontSize: `${px}px`, color, stroke: TINTA.vora, strokeThickness: titol ? 4 : 3, resolution: Z, shadow: { offsetX: 1, offsetY: 1.5, color: '#1a110a', blur: 0, fill: true, stroke: true }, ...extra } as any;
 }
 
 export const clampN = (v: number, a: number, b: number): number => Math.max(a, Math.min(b, v));
@@ -58,9 +59,9 @@ export function barreja(a: number, b: number, t: number): number {
   return (Math.round(r) << 16) | (Math.round(gg) << 8) | Math.round(bb);
 }
 export const cssDe = (n: number): string => '#' + n.toString(16).padStart(6, '0');
-/** Estil de text de la UI: Rajdhani en negreta a `px` píxels exactes (més fi que l'escala històrica) i contorn fosc proporcional. */
+/** Estil de text de la UI: Zen Kurenaido a `px` píxels exactes, contorn de fusta fosca proporcional i ombra curta. */
 export function estilUI(px: number, color: string = COL.blanc, extra: any = {}): Phaser.Types.GameObjects.Text.TextStyle {
-  return { fontFamily: FONT_UI, fontStyle: 'bold', fontSize: `${px}px`, color, stroke: PAL.tinta, strokeThickness: Math.max(2, Math.round(px / 6)), resolution: Z, ...extra } as any;
+  return { fontFamily: FONT_UI, fontStyle: 'normal', fontSize: `${px}px`, color, stroke: TINTA.vora, strokeThickness: Math.max(2, Math.round(px / 6)), resolution: Z, shadow: { offsetX: 0.8, offsetY: 1.2, color: '#1a110a', blur: 0, fill: true, stroke: true }, ...extra } as any;
 }
 /** Cantonades tallades en diagonal: [dalt-esquerra, dalt-dreta, baix-dreta, baix-esquerra]. */
 export type Cantonades = [number, number, number, number];
@@ -84,8 +85,9 @@ export function ompleTallat(g: Phaser.GameObjects.Graphics, x: number, y: number
   for (let i = 0; i < n; i++) { g.fillStyle(col(y0 + (i + 0.5) * pas), alfa); g.fillRect(x, y0 + i * pas, w, pas + 0.5); }
 }
 export interface OpcPanell { accent?: number; cut?: number; dalt?: number; baix?: number; alfa?: number; ombra?: boolean; filet?: boolean }
-/** Panell esportiu: degradat blau nit, vora de color d'accent, filet blanc interior, tall en diagonal (gran dalt-esquerra i baix-dreta) i ombra dura. */
+/** Panell de la UI: taulons de fusta fosca amb marc (ui/Fusta.ts). Les opcions de l'aspecte antic (accent, tall, degradat) s'ignoren. */
 export function panellTallat(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, o: OpcPanell = {}): void {
+  if (TSUBASA) { panellFusta(g, x, y, w, h, o.alfa ?? 1); return; }
   const cut = o.cut ?? 8, c: Cantonades = [cut, cut * 0.35, cut, cut * 0.35], acc = o.accent ?? PAL.blanc;
   if (o.ombra !== false) { g.fillStyle(0x000000, 0.5); fp(g, contorn(x + 1.5, y + 3, w, h, c), true); }
   ompleTallat(g, x, y, w, h, c, o.dalt ?? 0x141f4c, o.baix ?? 0x04060f, o.alfa ?? 0.97);
@@ -117,6 +119,7 @@ export type EstatBoto = 'normal' | 'premut' | 'desactivat' | 'seleccionat';
  * desactivat (apagat, vora grisa) i seleccionat (degradat d'accent i vora blanca). Retorna el desplaçament vertical aplicat.
  */
 export function botoTallat(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, accent: number, estat: EstatBoto = 'normal'): number {
+  if (TSUBASA) return botoFusta(g, x, y, w, h, accent, estat);
   const dy = estat === 'premut' ? 2 : 0, cut = Math.min(8, h / 3.5), c: Cantonades = [cut, cut * 0.35, cut, cut * 0.35];
   if (estat !== 'premut') { g.fillStyle(0x000000, 0.5); fp(g, contorn(x + 1, y + 3, w, h, c), true); }
   const dalt = estat === 'seleccionat' ? barreja(accent, 0xffffff, 0.25) : estat === 'premut' ? barreja(0x141f4c, accent, 0.45) : estat === 'desactivat' ? 0x161b36 : 0x1a2658;
@@ -127,8 +130,25 @@ export function botoTallat(g: Phaser.GameObjects.Graphics, x: number, y: number,
   return dy;
 }
 
+/**
+ * Botó de la tanca: un tauló amb un rètol pintat del color de la categoria. Triat: vora groga i pintura més viva; premut: s'enfonsa 2 px;
+ * desactivat: la pintura gairebé esborrada. Retorna el desplaçament vertical aplicat.
+ */
+export function botoFusta(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, accent: number, estat: EstatBoto = 'normal'): number {
+  const dy = estat === 'premut' ? 2 : 0, pint = pinturaDe(accent, COLOR_CAT);
+  taulo(g, x, y + dy, w, h, FUSTA.clara, { ombra: estat !== 'premut' });
+  const viva = estat === 'seleccionat' || estat === 'premut' ? barreja(pint, 0xffffff, 0.1) : pint;
+  retol(g, x + 4, y + dy + 4, w - 8, h - 8, viva, estat === 'desactivat' ? 0.3 : 1);
+  if (estat === 'seleccionat') voraTriada(g, x, y + dy, w, h);
+  return dy;
+}
+/** Pintura de rètol per a un color d'accent (exportada per a les pantalles que pinten text sobre un rètol). */
+export const pinturaRetol = (accent: number): number => pinturaDe(accent, COLOR_CAT);
+export { PINTURA, FUSTA, TINTA };
+
 /** Barra d'energia: ranura inclinada fosca, degradat horitzontal (verd, taronja o vermell segons el nivell), brillantor i marques cada 25 %. */
 export function barra(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, frac: number): void {
+  if (TSUBASA) { solc(g, x, y, w, h, frac); return; }
   const f = clampN(frac, 0, 1), inc = h * 0.45, cl = f > 0.55 ? [0x1f9d52, 0x7dff9a] : f > 0.28 ? [0xd9780f, 0xffd23f] : [0xb0182f, 0xff6a78];
   g.fillStyle(0x000000, 0.55); franja(g, x + 1, y + 2, w, h, 0x000000, 0.55, inc);
   franja(g, x, y, w, h, 0xffffff, 0.9, inc); franja(g, x + 1.2, y + 1.2, w - 2.4, h - 2.4, 0x141a3d, 1, inc);
@@ -145,6 +165,12 @@ export function barraCost(g: Phaser.GameObjects.Graphics, x: number, y: number, 
   const f = clampN(actual / Math.max(1, max), 0, 1);
   barra(g, x, y, w, h, f);
   if (cost <= 0) return;
+  if (TSUBASA) { // el tros que es gastarà batega en crema; si no n'hi ha prou, tota la pintura batega en vermell
+    const iw = w - 3, fd = clampN((actual - cost) / Math.max(1, max), 0, 1), x0 = x + 1.5 + iw * fd, x1 = x + 1.5 + iw * f, pols = 0.35 + 0.3 * Math.sin(temps * 9);
+    if (actual >= cost) { if (x1 - x0 > 1) { g.fillStyle(FUSTA.crema, pols); g.fillRect(x0, y + 1.5, x1 - x0, h - 3); } }
+    else { g.fillStyle(0xc8312c, pols); g.fillRect(x + 1.5, y + 1.5, iw, h - 3); }
+    return;
+  }
   const inc = h * 0.45, iw = w - 4, fd = clampN((actual - cost) / Math.max(1, max), 0, 1), x0 = x + 2 + iw * fd, x1 = x + 2 + iw * f, pols = 0.4 + 0.35 * Math.sin(temps * 9);
   if (actual >= cost) { if (x1 - x0 > 1) { g.fillStyle(0xffffff, pols); fp(g, [{ x: x0 + inc * 0.8, y: y + 2 }, { x: x1 + inc * 0.8, y: y + 2 }, { x: x1, y: y + h - 2 }, { x: x0, y: y + h - 2 }], true); } }
   else { g.fillStyle(PAL.roig, pols); fp(g, [{ x: x + 2 + inc * 0.8, y: y + 2 }, { x: x + 2 + iw + inc * 0.8, y: y + 2 }, { x: x + 2 + iw, y: y + h - 2 }, { x: x + 2, y: y + h - 2 }], true); }

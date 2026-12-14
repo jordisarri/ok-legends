@@ -6,6 +6,7 @@
 import * as Phaser from 'phaser';
 import { COL, BAIX_Y, estilText, finestra, panellTallat, barra, seg, rebot, W, H, BARRA_Y } from './Estil';
 import { TSUBASA } from '../look';
+import { panellFusta } from './Fusta';
 import { state } from '../core/rt';
 import { spriteNarrador, TEX } from './VectorArt';
 import type { PanelSlot } from './PanelSlot';
@@ -43,8 +44,8 @@ export class EscenesGuio {
     if (!esGuio(c)) { this.mostra(false); return; }
     this.mostra(true);
     const g = this.g; g.clear();
-    g.fillStyle(0x050818, 1); g.fillRect(0, BARRA_Y, W, H - BARRA_Y);                     // tapa el radar i el menú: aquesta franja és només del tall
-    g.fillStyle(0xffe14a, 1); g.fillRect(0, BARRA_Y, W, 3);
+    panellFusta(g, 0, BARRA_Y, W, H - BARRA_Y);                                             // tapa el radar i el menú: aquesta franja és només del tall (taulons, ui/Fusta.ts)
+    g.fillStyle(0xffd23f, 1); g.fillRect(0, BARRA_Y, W, 3);
     const lin = c.linia, tl = c.t - lin * c.durLinia, frase: string = c.linies[lin], n = Math.ceil(frase.length * seg(tl, 0, c.durLinia * (c.nLinies > 1 ? 0.55 : 0.7)));
     if (c.tipus === 'xoc') this.xoc(c, lin, frase.slice(0, n)); else this.comentarista(c, frase.slice(0, n));
   }

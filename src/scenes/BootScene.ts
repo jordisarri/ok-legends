@@ -6,7 +6,7 @@ import { carregaImatges, preparaTextures } from '../ui/Sprites';
 import { carregaAlpicat } from '../ui/ArtAlpicat';
 import { carregaComodins } from '../ui/ArtComodins';
 import { carregaRetrats } from '../ui/ArtRetrats';
-import { W, H, Z, estilText, posaCamera } from '../ui/Estil';
+import { W, H, Z, estilText, posaCamera, FONT_UI, FONT_TITOL } from '../ui/Estil';
 import { manual, params } from '../hook';
 
 export class BootScene extends Phaser.Scene {
@@ -21,6 +21,6 @@ export class BootScene extends Phaser.Scene {
     preparaTextures(this); generaFons(this);
     const passa = () => { const demanada = params.get('scene'); this.scene.start(demanada === 'match' || demanada === 'play' ? 'match' : demanada === 'figures' ? 'figures' : 'title'); if (manual) this.game.loop.sleep(); };
     // la tipografia de píxels ha d'estar llesta abans de crear cap text
-    void Promise.all([(document as any).fonts.load('700 13px Rajdhani'), (document as any).fonts.load('600 13px Rajdhani'), (document as any).fonts.load('26px Bangers')]).then(passa, passa);
+    void Promise.all([(document as any).fonts.load(`13px "${FONT_UI}"`), (document as any).fonts.load(`26px "${FONT_TITOL}"`)]).then(passa, passa);
   }
 }

@@ -4,6 +4,7 @@
 // També dibuixa l'elecció de company de la passada (anells verds lliures, taronja amb triangle si el rival el marca).
 import * as Phaser from 'phaser';
 import { TSUBASA } from '../look';
+import { panellFusta } from './Fusta';
 import { COL, MARGE, BAIX_Y, estilText, estilUI, finestra, barra, botoTallat, franja } from './Estil';
 import { state, tune } from '../core/rt';
 import { rivalProper, dist, jugadorsPista } from '../core/MatchEngine';
@@ -102,7 +103,8 @@ export class BottomRadarView {
     const g = this.g; g.clear(); this.amagaTextos(false);
     this.entra = Math.min(1, this.entra + 0.12); g.setAlpha(this.entra);
     for (const k in this.press) this.press[k] = Math.max(0, this.press[k] - 0.1);
-    g.fillGradientStyle(TSUBASA ? 0x070b1c : 0x0a1030, TSUBASA ? 0x070b1c : 0x0a1030, 0x000000, 0x000000, 1); g.fillRect(0, 352, 360, 288);
+    if (TSUBASA) panellFusta(g, 0, 352, 360, 288);   // la tanca del pavelló (ui/Fusta.ts)
+    else { g.fillGradientStyle(0x0a1030, 0x0a1030, 0x000000, 0x000000, 1); g.fillRect(0, 352, 360, 288); }
     const { k } = RADAR;
     this.pista(g);
     const b = state.ball, c = b.carrier;

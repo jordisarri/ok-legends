@@ -1,7 +1,7 @@
 // Peces comunes de les pantalles de menú (inici, equips i jugadors): rectangles tàctils, botons, mostres de color i l'<input> DOM del nom.
 // Tot el text ve de src/i18n/ca.ts; aquestes funcions només dibuixen i no toquen l'estat del partit.
 import * as Phaser from 'phaser';
-import { W, COL, estilText, finestra } from './Estil';
+import { W, COL, estilText, finestra, FONT_UI } from './Estil';
 
 /** Rectangle tàctil en coordenades lògiques (360 x 640). */
 export interface Rect { x: number; y: number; w: number; h: number }
@@ -35,7 +35,7 @@ export function textEn(s: Phaser.Scene, r: Rect, text: string, color: string = C
 /** Camp de text DOM (#nomEquip) posat a sobre del llenç, al rectangle lògic `r`. */
 export function posaInput(canvas: HTMLCanvasElement, input: HTMLInputElement, r: Rect): void {
   const b = canvas.getBoundingClientRect(), k = b.width / W;
-  Object.assign(input.style, { display: 'block', left: `${b.left + r.x * k}px`, top: `${b.top + r.y * k}px`, width: `${r.w * k}px`, height: `${r.h * k}px`, fontSize: `${14 * k}px`, fontFamily: 'Rajdhani', fontWeight: '700' });
+  Object.assign(input.style, { display: 'block', left: `${b.left + r.x * k}px`, top: `${b.top + r.y * k}px`, width: `${r.w * k}px`, height: `${r.h * k}px`, fontSize: `${14 * k}px`, fontFamily: FONT_UI, fontWeight: '400' });
 }
 /** Amaga el camp de text DOM. */
 export function amagaInput(input: HTMLInputElement): void { input.style.display = 'none'; input.blur(); }
