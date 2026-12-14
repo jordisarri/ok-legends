@@ -9,5 +9,700 @@
     "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/model_sheet_v1.png"
    }
   ]
+ },
+ "repos_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:04:24.820Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: standing relaxed and upright on the skates, both hands on the stick, the stick blade resting on the floor in front of the skates.\n\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/repos_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Repòs"
+ },
+ "patinar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:04:33.837Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: skating forward at full speed, body leaning forward, knees bent; the leg on the RIGHT side of the picture is IN FRONT, stepping forward with the skate ahead of the body, and the leg on the LEFT side of the picture is BEHIND, stretched back and pushing; both hands on the stick, the stick held low and the BLADE LYING FLAT ON THE FLOOR in front of the skates, touching the floor at the same height as the skate wheels.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/patinar_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3420758410619318
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "passar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:04:54.561Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: preparing a pass: short backswing, the stick drawn back low beside the body toward the LEFT side of the picture, shoulders turned, knees bent, both hands on the stick.\nFACE: intense, concentrated face: narrowed eyes, tight mouth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/passar_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.1920883595444975
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 6,
+  "loop": false,
+  "label": "Passar"
+ },
+ "xutar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:05:15.457Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: loading a powerful shot: the stick raised high behind the shoulder on the LEFT side of the picture, body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, gritted teeth, mouth open shouting.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/xutar_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3420758410619318
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (134%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "defensar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:05:35.859Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: low defensive stance, knees deeply bent, body low, the stick held in one hand stretched far forward with the blade flat on the floor toward the RIGHT side of the picture, the other arm out for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes, gritted teeth.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/defensar_A_v1.png",
+    "metrics": {
+     "footY": 615,
+     "headScale": 1.2486995408569261
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Defensar / entrar"
+ },
+ "caure_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:05:54.460Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: fallen on the floor: lying on his side with one elbow on the floor, legs bent, skates on the floor, the stick lying on the floor next to him, grimacing.\nFACE: grimacing in pain.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/caure_A_v1.png",
+    "metrics": {
+     "footY": 614,
+     "headScale": 1.3420758410619318
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (134%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Caure"
+ },
+ "celebrar_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:06:01.866Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: CLOSE-UP from the waist up, facing the viewer (front view), raising a clenched fist next to his face in triumph, the other arm down; the stick is not visible.\nFACE: triumphant fierce grin.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, a dramatic close-up from the waist up, centered, the raised arm fully inside the frame, the body cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/celebrar_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 5,
+  "loop": true,
+  "label": "Celebrar"
+ },
+ "retrat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:06:10.241Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: PORTRAIT: square head-and-shoulders close-up facing the viewer, the head big and centered (top of the hair just below the top edge, eyes at about 43% of the image height), the shoulders and the top of the jersey cut by the bottom edge; no stick, no hands.\nFACE: AGGRESSIVE and intimidating: a fierce glare straight at the viewer, eyebrows sharply lowered, eyes wide open and focused, jaw set, a defiant confident half-smirk; NOT straining, NOT squinting, NOT grimacing.\nVIEW: front view, facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single character, head and shoulders only, the face large in the centre, the shoulders cut by the bottom edge of the image. Plain solid white background, no effects, no speed lines.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/retrat_A_v1.png",
+    "metrics": {
+     "footY": 639,
+     "headScale": null
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "esquena_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:06:55.334Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: skating AWAY from the viewer at speed, seen from BEHIND: the back of the jersey with the big number clearly visible, the body leaning forward, knees bent, the leg on the LEFT side of the picture pushing back, both hands on the stick in front of the body with the blade on the floor (the stick partly hidden by the body).\n\nVIEW: back view, the character seen from directly behind, facing AWAY from the viewer, the face not visible. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/esquena_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3420758410619318
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (134%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Patinar d'esquena"
+ },
+ "patinarcara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:07:22.838Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: skating straight TOWARD the viewer at full speed, body leaning forward, knees bent, the leg on the LEFT side of the picture forward with the skate ahead, the leg on the RIGHT side of the picture pushing back and out to the side; both hands on the stick held low in front of the skates with the BLADE LYING FLAT ON THE FLOOR.\nFACE: fierce, focused face: narrowed eyes, frowning brows, clenched jaw.\nVIEW: front view, the character skating straight toward the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/patinarcara_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3420758410619318
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (134%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "xutarcara_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:07:54.431Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: loading a powerful shot TOWARD the viewer: the stick raised high behind the shoulder on the RIGHT side of the picture, the body coiled and twisted, legs wide apart and bent, both hands on the stick.\nFACE: aggressive battle-cry face: fierce narrowed eyes, frowning brows, mouth open shouting.\nVIEW: front view, the character facing the viewer. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/xutarcara_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.3420758410619318
+    },
+    "warnings": [
+     "No s'ha pogut mesurar la mida del cap: s'ha fet servir la mediana de les altres poses (134%). Revisa-la."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar de cara"
+ },
+ "regat_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:08:27.146Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: dribbling past an opponent with a quick feint: the upper body leaning sharply toward the LEFT side of the picture while the skates cut toward the RIGHT side of the picture, one knee deeply bent, both hands on the stick, the blade flat on the floor dragging sideways in front of the skates.\nFACE: fierce, focused face: narrowed eyes, frowning brows, a confident half-smile.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/regat_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.2801859613168427
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Regat"
+ },
+ "entrada_A": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:08:52.362Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "[KEY POSE]\nThe attached image is the official model sheet of Dante: keep his face, hair, body proportions, kit and number exactly the same. Do not redesign anything.\n1980s-1990s classic shonen sports anime style (Captain Tsubasa, SNES Captain Tsubasa 3). Clean crisp cel-shading, variable-weight black ink outlines, ONE flat hard shadow tone, light from the top-left. Young man of about 19-20 with classic Tsubasa proportions: 8 to 8.5 heads tall, very long legs. Plain solid white background, no scenery, no text, no ball, no motion lines, no effects.\n\nCHARACTER (must stay 100% consistent): Dante, 15-16 year old roller hockey player of the Alpicat team.\nLook: Tall, lean and athletic young man, 8.5 heads tall. Long platinum-blond hair combed back, falling to the shoulders. Sharp red eyes, a thin scar on one cheek, a cold half smile.\nSkin: light warm skin tone.\nKit: Llista Grisa roller hockey kit: GREY (#7a8290) short-sleeve jersey with a plain grey collar and cuffs, NO crest, NO logo, NO number, NO text anywhere; GREY shorts; grey knee pads; grey socks; grey shin guards; black quad roller skates with white wheels and bright GREEN (#24b070) details on the skate boots and wheels; dark grey gloves; a wooden rink hockey stick with a curved blade. Completely plain, anonymous uniform.\nNo number anywhere on the kit.\n\nPOSE: a sliding tackle: the body very low, sliding on the floor on one hip and one knee toward the RIGHT side of the picture, the other leg stretched forward, the stick held in one hand stretched far forward with the blade flat on the floor, the other hand touching the floor for balance.\nFACE: aggressive, determined face: frowning brows, fierce eyes.\nVIEW: three-quarter front view, the character facing toward the RIGHT side of the picture. Left and right always mean the sides of the picture.\nFRAMING: square image, ONE single full-body character, centered horizontally, the whole body and the whole stick inside the frame. The character fills about 90% of the image height. The lowest point (skates or body on the floor) sits at about 95% of the image height. Plain solid white background, no floor line, no shadow on the floor, no ball, no effects.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/entrada_A_v1.png",
+    "metrics": {
+     "footY": 616,
+     "headScale": 1.38752122376859
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Entrada lliscant"
+ },
+ "patinar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:09:09.441Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/patinar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 879,
+     "matches": 816,
+     "scale": 1.0002235199127498,
+     "rotationDeg": -0.031422144427413215,
+     "shiftX": -0.4106053923358517,
+     "shiftY": -0.0241274233852012,
+     "changedRatio": 0.002830936473785528,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:10:19.869Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the LEFT side of the picture is now IN FRONT, stepping forward with the knee bent and the skate ahead of the body, and the leg on the RIGHT side of the picture is now BEHIND, stretched back and pushing; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/patinar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 903,
+     "matches": 825,
+     "scale": 0.9998777888796403,
+     "rotationDeg": -0.015180760275338587,
+     "shiftX": -0.20158513247266951,
+     "shiftY": -0.048159719514714455,
+     "changedRatio": 0.001774388402295379,
+     "footY": 621,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:10:52.088Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the RIGHT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the LEFT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/patinar_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 919,
+     "matches": 862,
+     "scale": 1.0000424568300825,
+     "rotationDeg": -0.018030633505058555,
+     "shiftX": -0.2763240582368395,
+     "shiftY": -0.09822067808315277,
+     "changedRatio": 0.0015471114297573676,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "patinar_E": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:11:35.397Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to just after the push: the leg on the LEFT side of the picture is IN FRONT, bent and carrying all the weight with its skate flat on the floor, and the leg on the RIGHT side of the picture has left the floor and is swinging forward, knee bent, its skate lifted a little above the floor and passing behind the other leg. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/patinar_E_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 921,
+     "matches": 888,
+     "scale": 0.9997320393061627,
+     "rotationDeg": -0.018494022760342718,
+     "shiftX": -0.16620325317563336,
+     "shiftY": 0.007997324121496474,
+     "changedRatio": 0.0016249102520500321,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar / conduir"
+ },
+ "passar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:12:04.756Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the pass: the stick swept forward low along the floor, the blade now in front of the skates pointing toward the RIGHT side of the picture, shoulders turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/passar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 747,
+     "matches": 675,
+     "scale": 0.9996254938047604,
+     "rotationDeg": 0.01225093654604737,
+     "shiftX": 0.07845766496044694,
+     "shiftY": -0.11757862628200837,
+     "changedRatio": 0.18305710037993503,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 18.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 18.3% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 6,
+  "loop": false,
+  "label": "Passar"
+ },
+ "xutar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:12:21.789Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard, the blade striking the floor just in front of the skates, body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/xutar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 689,
+     "matches": 616,
+     "scale": 1.0002504921131066,
+     "rotationDeg": 0.0004001547361790242,
+     "shiftX": -0.23161166411283415,
+     "shiftY": -0.36920806183870297,
+     "changedRatio": 0.19912604535523243,
+     "footY": 616,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 19.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 19.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "xutar_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:12:40.211Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the follow-through: the stick swung high in front of the body toward the upper RIGHT side of the picture, body fully turned forward, both hands on the stick. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/xutar_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 567,
+     "matches": 607,
+     "scale": 1.00000989839335,
+     "rotationDeg": 0.10785233732647674,
+     "shiftX": 0.9438378414545374,
+     "shiftY": -1.054945797325814,
+     "changedRatio": 0.20209151313802476,
+     "footY": 615,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 20.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 20.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar"
+ },
+ "celebrar_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:13:11.497Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head and the arms to the fist punched up high above the head, mouth wide open shouting in triumph, fierce eyes. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/celebrar_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 400,
+     "matches": 494,
+     "scale": 0.9997484885698138,
+     "rotationDeg": 0.06926604932125556,
+     "shiftX": 0.3173883993436838,
+     "shiftY": -0.7079096140792572,
+     "changedRatio": 0.35944819149107415,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 35.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 35.9% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 5,
+  "loop": true,
+  "label": "Celebrar"
+ },
+ "retrat_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:13:22.213Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a SHOCKED, surprised expression: eyes opened very wide with small pupils, eyebrows raised high, mouth open in a short gasp Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/retrat_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 527,
+     "matches": 521,
+     "scale": 0.9999495686403201,
+     "rotationDeg": 0.015170103743222151,
+     "shiftX": -0.07144729236767483,
+     "shiftY": -0.23218691997968627,
+     "changedRatio": 0.07153028289348776,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 7.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 7.2% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:13:33.019Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to a PANICKED, desperate expression: eyes wide with tiny pupils, eyebrows raised and knitted together, a drop of sweat on the forehead, mouth open in a worried shout Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/retrat_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 495,
+     "matches": 523,
+     "scale": 1.0001031385692074,
+     "rotationDeg": 0.011438661861051528,
+     "shiftX": -0.10258308422890094,
+     "shiftY": -0.18353949910938708,
+     "changedRatio": 0.06568441064638783,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 6.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 6.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "retrat_D": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:13:43.770Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the torso pixel-identical: same jersey, shorts with the number, in the exact same position, size and framing. Change ONLY the head to an EXHAUSTED, straining expression: eyes half-closed and squeezed, eyebrows knitted together, drops of sweat on the forehead and cheeks, mouth open panting hard Same hair, same face shape, same head position and size. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/retrat_D_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 399,
+     "matches": 410,
+     "scale": 0.9997217313913936,
+     "rotationDeg": 0.012927419692626547,
+     "shiftX": -0.0024464187911796553,
+     "shiftY": -0.15921375357446327,
+     "changedRatio": 0.0761059462157609,
+     "footY": 639,
+     "baseFootY": 639,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 7.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 7.6% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 1,
+  "loop": false,
+  "label": "Retrat"
+ },
+ "patinarcara_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:13:59.145Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the middle of the stride: both legs close together under the body, knees bent, both skates side by side on the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/patinarcara_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 865,
+     "matches": 880,
+     "scale": 1.0002097090102513,
+     "rotationDeg": -0.027582831672699516,
+     "shiftX": -0.32647008759479,
+     "shiftY": -0.05402680909858398,
+     "changedRatio": 0.01912611404684912,
+     "footY": 615,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "patinarcara_C": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:14:45.816Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head, the torso, the arms and the stick pixel-identical: same head, face, hair, jersey, shorts with the number, arms, gloves and the stick, in the exact same position, size and framing. Change ONLY the legs to the opposite stride: the leg on the RIGHT side of the picture is now forward with the skate ahead, and the leg on the LEFT side of the picture pushes back and out to the side; both skates touch the floor. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/patinarcara_C_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 944,
+     "matches": 922,
+     "scale": 0.9998147973293919,
+     "rotationDeg": 0.0024762775954778925,
+     "shiftX": -0.05593984693550552,
+     "shiftY": -0.10026864723732425,
+     "changedRatio": 0.00003943062182090611,
+     "footY": 614,
+     "baseFootY": 616,
+     "warnings": []
+    },
+    "warnings": []
+   }
+  ],
+  "fps": 8,
+  "loop": true,
+  "label": "Patinar de cara"
+ },
+ "xutarcara_B": {
+  "versions": [
+   {
+    "v": 1,
+    "ts": "2026-12-14T11:15:04.109Z",
+    "model": "gemini-nano-banana-3",
+    "prompt": "Edit this image. Keep EVERYTHING the head and the legs pixel-identical: same head, face, hair and legs, knee pads, skates, in the exact same position, size and framing. Change ONLY the torso, the arms and the stick to the impact: the stick swung down hard toward the viewer, the blade striking the floor just in front of the skates, the body leaning into the shot, both hands on the stick, with no dust, no sparks and no impact effects. Same art style, same line weight and colors, plain white background.",
+    "raw": "/home/user/ok-legends/spritesheet-studio/out/llista/dante/xutarcara_B_v1.png",
+    "metrics": {
+     "alignOk": true,
+     "aligned": true,
+     "inliers": 570,
+     "matches": 544,
+     "scale": 1.002037042835223,
+     "rotationDeg": 0.042093926697058824,
+     "shiftX": -0.35825539537890444,
+     "shiftY": -1.771076493279916,
+     "changedRatio": 0.20048615898124297,
+     "footY": 624,
+     "baseFootY": 616,
+     "warnings": [
+      "Alguna cosa que havia de quedar quieta s'ha mogut: 20.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+     ]
+    },
+    "warnings": [
+     "Alguna cosa que havia de quedar quieta s'ha mogut: 20.0% de la tinta de la zona fixa ha canviat (límit 2.0%). Mira el mapa de diferències."
+    ]
+   }
+  ],
+  "fps": 8,
+  "loop": false,
+  "label": "Xutar de cara"
  }
 }

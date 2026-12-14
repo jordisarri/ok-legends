@@ -1,0 +1,16 @@
+{
+ "team": "llista",
+ "frameSize": 448,
+ "characters": {
+  "dante": {
+   "atlas": "dante.json",
+   "image": "dante.png",
+   "anims": "dante_anims.json",
+   "frames": 27,
+   "size": {
+    "w": 2048,
+    "h": 2048
+   }
+  }
+ }
+}

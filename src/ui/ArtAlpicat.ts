@@ -7,8 +7,8 @@ import { triaFotograma, texturaFotograma, puntaFotograma, registraPuntes } from 
 
 /** Atles exportats: `<id>.png` + `<id>.json` (JSON hash amb pivot als peus i `anchors.punta`). */
 // També La Tempesta a cara descoberta (assets/art/tempesta/export): equipació negra pintada, un atles per jugador (camp `art` de data/equips.json).
-const PNGS = import.meta.glob(['../../assets/art/alpicat/export/*.png', '../../assets/art/tempesta/export/*.png'], { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const JSONS = import.meta.glob(['../../assets/art/alpicat/export/*.json', '../../assets/art/tempesta/export/*.json'], { eager: true, import: 'default' }) as Record<string, any>;
+const PNGS = import.meta.glob(['../../assets/art/alpicat/export/*.png', '../../assets/art/tempesta/export/*.png', '../../assets/art/llista/export/*.png'], { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const JSONS = import.meta.glob(['../../assets/art/alpicat/export/*.json', '../../assets/art/tempesta/export/*.json', '../../assets/art/llista/export/*.json'], { eager: true, import: 'default' }) as Record<string, any>;
 
 /** Atles de cada jugador (per id: arnau, pol, teo, kenneth, adam; ciclo, llamp, tro, boira, gebre). */
 const ATLES: Record<string, { png: string; json: any }> = {};

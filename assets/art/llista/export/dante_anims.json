@@ -1,0 +1,199 @@
+{
+ "anims": [
+  {
+   "key": "dante_repos",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_repos_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "dante_patinar",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_patinar_A"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_patinar_D"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_patinar_B"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_patinar_C"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_patinar_E"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_patinar_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "dante_passar",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_passar_A"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_passar_B"
+    }
+   ],
+   "frameRate": 6,
+   "repeat": 0
+  },
+  {
+   "key": "dante_xutar",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_xutar_A"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_xutar_B"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_xutar_C"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "dante_defensar",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_defensar_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "dante_caure",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_caure_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "dante_celebrar",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_celebrar_A"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_celebrar_B"
+    }
+   ],
+   "frameRate": 5,
+   "repeat": -1
+  },
+  {
+   "key": "dante_retrat",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_retrat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "dante_esquena",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_esquena_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "dante_patinarcara",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_patinarcara_A"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_patinarcara_B"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_patinarcara_C"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_patinarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": -1
+  },
+  {
+   "key": "dante_xutarcara",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_xutarcara_A"
+    },
+    {
+     "key": "dante",
+     "frame": "dante_xutarcara_B"
+    }
+   ],
+   "frameRate": 8,
+   "repeat": 0
+  },
+  {
+   "key": "dante_regat",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_regat_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  },
+  {
+   "key": "dante_entrada",
+   "frames": [
+    {
+     "key": "dante",
+     "frame": "dante_entrada_A"
+    }
+   ],
+   "frameRate": 1,
+   "repeat": 0
+  }
+ ]
+}
