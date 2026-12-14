@@ -3,7 +3,7 @@
 // jugador (el primer clic completa el text, el segon passa a la frase següent). Sense bombolles sobre
 // l'afició i sense xifres: només el que cal per entendre què passa.
 import * as Phaser from 'phaser';
-import { COL, MARGE, BAIX_Y, estilText, finestra, seg } from './Estil';
+import { COL, MARGE, BAIX_Y, estilText, INTERLINIA, finestra, seg } from './Estil';
 import { state, tune } from '../core/rt';
 import { T } from '../i18n/ca';
 import { spriteNarrador, spriteArbitre, TEX, type Emocio } from './VectorArt';
@@ -26,8 +26,8 @@ export class Narrator {
 
   constructor(private scene: Phaser.Scene) {
     this.g = scene.add.graphics().setDepth(80);
-    this.tx = scene.add.text(138, 376, '', estilText(11, COL.blanc, { wordWrap: { width: 200 }, lineSpacing: 6 })).setDepth(90);
-    this.med = scene.add.text(138, 0, '', estilText(11, COL.blanc, { wordWrap: { width: 200 }, lineSpacing: 6 })).setVisible(false);
+    this.tx = scene.add.text(138, 376, '', estilText(11, COL.blanc, { wordWrap: { width: 200 }, lineSpacing: INTERLINIA })).setDepth(90);
+    this.med = scene.add.text(138, 0, '', estilText(11, COL.blanc, { wordWrap: { width: 200 }, lineSpacing: INTERLINIA })).setVisible(false);
     this.marca = scene.add.text(0, 0, '', estilText(7, COL.groc)).setVisible(false);   // sense missatges «toca per continuar»: el joc avança sol
     this.spr = scene.add.sprite(62, 624, spriteNarrador(scene, false), 0).setOrigin(0.5, 1).setScale(3.4 / TEX).setDepth(90);
     this.mostra(false);

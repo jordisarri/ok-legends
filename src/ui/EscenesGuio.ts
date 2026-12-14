@@ -4,7 +4,7 @@
 //   · Part de dalt: decoració dels primers plans (suor, respiració, franja amb el nom de la tècnica), que dibuixa TopCinematicView.
 // Cap onomatopeia: només imatge i text de T.esdGuio.
 import * as Phaser from 'phaser';
-import { COL, BAIX_Y, estilText, finestra, panellTallat, barra, seg, rebot, W, H, BARRA_Y } from './Estil';
+import { COL, BAIX_Y, estilText, INTERLINIA, finestra, panellTallat, barra, seg, rebot, W, H, BARRA_Y } from './Estil';
 import { TSUBASA } from '../look';
 import { panellFusta } from './Fusta';
 import { state } from '../core/rt';
@@ -26,7 +26,7 @@ export class EscenesGuio {
 
   constructor(private scene: Phaser.Scene, private top: TopCinematicView) {
     this.g = scene.add.graphics().setDepth(DEPTH);
-    this.tx = scene.add.text(0, 0, '', estilText(11, COL.blanc, { wordWrap: { width: 300 }, lineSpacing: 6 })).setDepth(DEPTH + 2);
+    this.tx = scene.add.text(0, 0, '', estilText(11, COL.blanc, { wordWrap: { width: 300 }, lineSpacing: INTERLINIA })).setDepth(DEPTH + 2);
     this.nom = scene.add.text(0, 0, '', estilText(9, COL.groc)).setDepth(DEPTH + 2);
     this.et = scene.add.text(W / 2, 0, '', estilText(16, COL.groc)).setOrigin(0.5).setDepth(DEPTH + 2);
     for (let i = 0; i < 2; i++) { this.noms.push(scene.add.text(0, 0, '', estilText(8, COL.blanc)).setOrigin(0.5).setDepth(DEPTH + 2)); this.ports.push(scene.add.image(0, 0, '__DEFAULT').setDepth(DEPTH + 1).setVisible(false)); }

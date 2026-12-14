@@ -2,7 +2,7 @@
 // la presentació dels dos equips (bust del capità amb cara serena i després tensa, colors, alineació) i la frase del comentarista.
 // Només dibuixa: la cronologia i el salt són a core/Obertura.ts i no toca l'estat del joc. El text surt de T.obertura (i18n/ca.ts).
 import * as Phaser from 'phaser';
-import { W, COL, PAL, estilText, estilUI, franja, panellTallat, finestra, rebot, seg, surt, barreja } from './Estil';
+import { W, COL, PAL, estilText, INTERLINIA, estilUI, franja, panellTallat, finestra, rebot, seg, surt, barreja } from './Estil';
 import { texturaExpressio } from './Sprites';
 import { so } from './Sfx';
 import { T } from '../i18n/ca';
@@ -28,7 +28,7 @@ export class Obertura {
     t('nom0', estilText(18, COL.blanc, { strokeThickness: 6 })); t('nom1', estilText(18, COL.blanc, { strokeThickness: 6 })); t('vs', estilText(26, COL.groc, { strokeThickness: 7 }));
     t('cap0', estilUI(12, COL.groc)); t('cap1', estilUI(12, COL.groc)); t('alin', estilUI(12, COL.gris)); t('salta', estilUI(11, COL.gris), 1, 1);
     for (const e of [0, 1]) { t('dor' + e, estilUI(15, COL.groc, { align: 'right', lineSpacing: 6 }), 1, 0); t('jug' + e, estilUI(15, COL.blanc, { lineSpacing: 6 }), 0, 0); }
-    t('frase', estilText(11, COL.blanc, { wordWrap: { width: 238 }, lineSpacing: 6 }), 0, 0);
+    t('frase', estilText(11, COL.blanc, { wordWrap: { width: 238 }, lineSpacing: INTERLINIA }), 0, 0);
     for (let i = 0; i < 2; i++) this.cares.push(scene.add.image(0, 0, '__DEFAULT').setOrigin(0).setDepth(D + 1).setVisible(false));
     this.com = scene.add.sprite(41, 629, 'parla_comentarista', 0).setOrigin(0.5, 1).setDepth(D + 2).setVisible(false);
   }

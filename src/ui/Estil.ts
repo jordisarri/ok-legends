@@ -31,6 +31,8 @@ function escalaRender(): number {
 export const FONT_UI = 'Zen Kurenaido', FONT_TITOL = 'Dela Gothic One';
 /** Mida mínima (px lògics) del text de Zen Kurenaido: és una lletra de traç fi i per sota d'això no es llegeix al mòbil. */
 export const TEXT_MIN = 12;
+/** Interlineat extra (px) dels textos de diàleg i narrador: la Zen Kurenaido ja porta molt d'aire entre línies; així 3 línies caben al quadre de baix (84 px). */
+export const INTERLINIA = -3;
 export const COL = { blanc: '#fbf6ea', groc: '#ffd23f', roig: '#ff7a5c', blau: '#a9d4ff', verd: '#a6e07a', gris: '#d6c6a6', negre: '#2a1d12', or: '#ffcf33' };   // tons càlids, llegibles sobre fusta fosca
 export const COLOR_CAT: Record<string, number> = { DRIBBLE: 0x35c4ff, PASS: 0x5ee08a, SHOOT: 0xff6b3d, DEFENSE: 0xffd23f, GOALKEEPER: 0xff9ff3, '': 0x9aa3c7 };
 

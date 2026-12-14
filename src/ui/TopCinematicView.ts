@@ -12,6 +12,7 @@
 //  - XUT: l'escena del xutador no mostra mai la porteria; la pilota en surt volant i un únic tall porta a
 //    la porteria amb el porter. La pilota en vol avança sola (core/Beats.ts): la narració no l'atura.
 // Els efectes (línies de velocitat, flaix) només hi són als xuts especials i als gols.
+import { capita } from '../core/Obertura';
 import * as Phaser from 'phaser';
 import { TSUBASA } from '../look';
 import { W, TOP_H, COL, FONT_TITOL, seg, rebot, suau, hashN } from './Estil';
@@ -248,6 +249,8 @@ export class TopCinematicView {
   private fasePat = new Map<number, number>(); private capCam = new Map<number, boolean>();
   /** Distància acumulada de les ratlles de velocitat (px), perquè no salten quan canvia la velocitat. */
   private dRatlles = 0;
+  /** Gir acumulat de la pilota portada (graus): avança amb la velocitat del portador i es queda quieta si no es mou. */
+  private girBola = 0;
   /** Embranzida: si ja era plena al fotograma anterior i temps que queda del crit «EMBRANZIDA!». */
   private ritmePle = false; private tEmbranzida = 0;
   /** Sensació de velocitat en patinar: el terra i el fons es mouen més que el moviment real (ULT_* = darrera posició per acumular el sobredesplaçament), i de tant en tant el jugador ve de cara a la càmera (ràfega). */
@@ -304,6 +307,7 @@ export class TopCinematicView {
         if (q.out || q.bench || q.keeper || q.team === c.team || q.stun > 0) continue;
         const dq = Math.hypot(q.x - c.x, q.y - c.y); if (dq < dm) { dm = dq; rv = q; }
       }
+      if (bully) { const cap: any = capita(state.teams[1 - c.team]); if (!cap.out && !cap.bench && !cap.keeper) rv = cap; }   // al plantejament, cara a cara els dos capitans
       if (rv) visibles.add(rv);
     }
     if (c) visibles.add(c);   // només el portador (o qui té la pilota més a prop): ni companys ni rivals surten a la vista si no hi ha un menú d'acció amb ells; el porter mai
@@ -350,7 +354,8 @@ export class TopCinematicView {
     }
     if (bolaPortador) { // portada: enganxada a l'estic i rodant (gira segons la velocitat i el sentit de la marxa)
       const vc = c ? Math.hypot(c.vx, c.vy) : 0, sg = c && c.vy > 0.2 ? -1 : 1, k = 2 * ZOOM_PAT * BOLA_K;
-      this.S.sprite('bola', spriteBola(this.scene), undefined, bolaPortador.x, bolaPortador.y, { ox: 0.5, oy: 0.5, s: k, z: 900, angle: (state.t * (200 + vc * 160) * sg) % 360 });
+      if (vc > 0.15) this.girBola = (this.girBola + vc * 260 * sg * dt) % 360;   // només roda quan es mou: aturada (sacada, plantejament) no gira
+      this.S.sprite('bola', spriteBola(this.scene), undefined, bolaPortador.x, bolaPortador.y, { ox: 0.5, oy: 0.5, s: k, z: 900, angle: this.girBola });
     }
     else this.bola(Math.round(X(b.y)), YV(b.x) - 3, 2 * ZOOM_PAT);
   }
