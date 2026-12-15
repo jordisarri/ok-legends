@@ -1554,11 +1554,14 @@ export class TopCinematicView {
     const def = d.def, kx = POR.cx, ky = POR.yb - 4, nous = this.tex('porter_ajupit'), ks = nous ? 4.2 : 3.9;
     const alt = typeof d.alcada === 'number' ? d.alcada >= 0.5 : tgPla[1] < -30;
     const tipus = salva ? this.tipusParada(d, alt) : (alt ? 'cama' : 'braç');   // si és gol, s'equivoca d'alçada: la pilota li passa per on no tapa
-    const poseK = this.posePorter(tipus, false), poseB = this.posePorter('base', false), xk = salva ? kx - 6 : kx + 14, ct = this.contacte(poseK, ks, -1);
+    const poseK = this.posePorter(tipus, false), poseB = this.posePorter('base', false);
+    // gol: la pilota entra per un racó que el porter no tapa. Si l'acció apunta al mig (o massa a prop del porter), es desplaça al costat: mai pot passar pel seu cos ni pel casc i acabar dins (llavors semblaria una parada)
+    let golX = POR.cx + tgPla[0]; if (Math.abs(golX - kx) < 40) golX = kx - 48;
+    const xk = salva ? kx - 6 : golX < kx ? kx + 14 : kx - 14, ct = this.contacte(poseK, ks, -1);   // el porter es llança cap a l'altre costat
     let tgx: number, tgy: number;
     if (fora) { tgx = alt ? POR.cx + 10 : POR.x1 + 30; tgy = alt ? POR.top - 28 : POR.top - 8; }       // per sobre del travesser o just per fora del racó llunyà
     else if (salva) { tgx = xk + ct.x; tgy = ky + ct.y; }                                                // just al guant o a la guarda
-    else { tgx = POR.cx + tgPla[0]; tgy = 292 + tgPla[1] * 1.6; if (!alt && tgy > ky - 30) tgy = ky - 30; }
+    else { tgx = golX; tgy = 292 + tgPla[1] * 1.6; if (!alt && tgy > ky - 30) tgy = ky - 30; }
     if (b <= 2) { // ---- escena del xutador: SENSE porteria
       const nx0 = 130, v = this.varXut(d), pCar = `xut_${v}_carrega`, pCop = `xut_${v}_copeja`, golpe = this.tex('anim_xut_lat_04') ? 'anim_xut_lat_04' : pCop;
       if (b === 1 && esp) S.fons('linies', { scroll: Math.floor(state.t * 12) * 53 }); else this.pista(b === 0 ? 85 : b === 2 ? 220 : 0);

@@ -28,7 +28,7 @@ export class Obertura {
     t('nom0', estilText(18, COL.blanc, { strokeThickness: 6 })); t('nom1', estilText(18, COL.blanc, { strokeThickness: 6 })); t('vs', estilText(26, COL.groc, { strokeThickness: 7 }));
     t('cap0', estilUI(12, COL.groc)); t('cap1', estilUI(12, COL.groc)); t('alin', estilUI(12, COL.gris)); t('salta', estilUI(11, COL.gris), 1, 1);
     for (const e of [0, 1]) { t('dor' + e, estilUI(15, COL.groc, { align: 'right', lineSpacing: 6 }), 1, 0); t('jug' + e, estilUI(15, COL.blanc, { lineSpacing: 6 }), 0, 0); }
-    t('frase', estilText(11, COL.blanc, { wordWrap: { width: 238 }, lineSpacing: INTERLINIA }), 0, 0);
+    t('frase', estilText(13, COL.blanc, { wordWrap: { width: 238 }, lineSpacing: INTERLINIA }), 0, 0);
     for (let i = 0; i < 2; i++) this.cares.push(scene.add.image(0, 0, '__DEFAULT').setOrigin(0).setDepth(D + 1).setVisible(false));
     this.com = scene.add.sprite(41, 629, 'parla_comentarista', 0).setOrigin(0.5, 1).setDepth(D + 2).setVisible(false);
   }
@@ -100,9 +100,9 @@ export class Obertura {
       }
       // comentarista: la frase s'escriu lletra a lletra amb el retrat que parla (com a Narrator)
       const fr = this.state.historia ? T.historia.obertura[`cap${this.state.historia.capitol}`] : T.obertura.frase(nom(0), nom(1)), n = lletresVistes(fr, t), cf = Math.min(1, Math.max(0, (t - OBERTURA.fraseIni + 0.3) / 0.3));
-      finestra(g, 6, 550, 70, 84); finestra(g, 82, 550, 272, 84);
+      finestra(g, 6, 534, 70, 100); finestra(g, 82, 534, 272, 100);
       const med = this.tx.frase.setText(fr).height, parla = n < fr.length && Math.floor(t * 8) % 2 === 0;
-      put('frase', fr.slice(0, n), 96, Math.max(556, 616 - med), { a: cf });
+      put('frase', fr.slice(0, n), 96, Math.max(540, 624 - med), { a: cf });
       if (this.scene.textures.exists('pers_comentarista_A')) this.com.setVisible(true).setTexture(`pers_comentarista_${parla && Math.floor(t * 8) % 2 === 0 ? 'B' : 'A'}`).setScale(70 / 640).setPosition(41, 629);   // el comentarista de l'art nou
       else if (this.scene.textures.exists('parla_comentarista')) this.com.setVisible(true).setTexture('parla_comentarista', parla ? 1 + Math.floor(t * 8) % 7 : 0).setScale(70 / 128).setPosition(41, 629);
       if (n > this.ultimLletres && n % 3 === 0) so('text');

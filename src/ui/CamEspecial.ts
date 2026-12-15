@@ -242,7 +242,7 @@ export function plaPorterEsp(cx: CtxEsp, c: any, p: number): void {
   cx.spn('por', q, sal > 0.1 ? pose : base, KX, KY, ks, -1, { fixa: true, angle: aN * 180 / Math.PI * dr });
   const GX = KX + rx(aN), GY = KY + ry(aN);   // on és el guant ara
   // la pilota (ovalada, cap al guant): si és gol, passa just per sobre dels dits i continua
-  const fi = goal ? 1.5 : 1, tx = G.x + (goal ? -8 : 0), ty = G.y + (goal ? (alt ? -46 : 40) : 0), pos = (k: number): { x: number; y: number } => ({ x: cx.N(lerp(-50, tx, k)), y: lerp(G.y + 30, ty, k) });
+  const fi = goal ? 1.5 : 1, tx = G.x + (goal ? -8 : 0), ty = G.y + (goal ? (alt ? -120 : 100) : 0), pos = (k: number): { x: number; y: number } => ({ x: cx.N(lerp(-50, tx, k)), y: lerp(G.y + 30, ty, k) });
   const k = Math.min(fi, seg(u, 0.1, 1) * fi), b = pos(Math.min(1, k)), bx2 = goal && k > 1 ? cx.N(tx - (k - 1) * 240) : b.x, by2 = goal && k > 1 ? ty + (alt ? -1 : 1) * (k - 1) * 30 : b.y;
   const a2 = pos(Math.min(1, k + 0.03)), ang = Math.atan2(a2.y - b.y, a2.x - b.x) * 180 / Math.PI;
   estelaFoc(gF, o, pos, Math.min(1, k), 0.7, 12, t);
