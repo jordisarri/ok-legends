@@ -26,7 +26,7 @@ export class EscenesGuio {
 
   constructor(private scene: Phaser.Scene, private top: TopCinematicView) {
     this.g = scene.add.graphics().setDepth(DEPTH);
-    this.tx = scene.add.text(0, 0, '', estilText(11, COL.blanc, { wordWrap: { width: 300 }, lineSpacing: INTERLINIA })).setDepth(DEPTH + 2);
+    this.tx = scene.add.text(0, 0, '', estilText(13, COL.blanc, { wordWrap: { width: 300 }, lineSpacing: INTERLINIA })).setDepth(DEPTH + 2);
     this.nom = scene.add.text(0, 0, '', estilText(9, COL.groc)).setDepth(DEPTH + 2);
     this.et = scene.add.text(W / 2, 0, '', estilText(16, COL.groc)).setOrigin(0.5).setDepth(DEPTH + 2);
     for (let i = 0; i < 2; i++) { this.noms.push(scene.add.text(0, 0, '', estilText(8, COL.blanc)).setOrigin(0.5).setDepth(DEPTH + 2)); this.ports.push(scene.add.image(0, 0, '__DEFAULT').setDepth(DEPTH + 1).setVisible(false)); }
@@ -80,12 +80,12 @@ export class EscenesGuio {
       this.nom.setText(String(jug.name).toUpperCase()).setPosition(40, BAIX_Y + 56).setColor(COL.blanc);
       barra(g, 40, BAIX_Y + 80, W - 80, 18, f);
     } else this.nom.setText('');
-    finestra(g, 6, 550, 70, 84); finestra(g, 82, 550, 272, 84);
+    finestra(g, 6, 534, 70, 100); finestra(g, 82, 534, 272, 100);
     this.spr.setVisible(true).setPosition(41, 629);
     const clau = 'parla_comentarista', parla = text.length < c.linies[0].length, base = c.parlant ?? 'comentarista';   // qui parla: el comentarista o l'Albert (consells i lesió)
     if (this.scene.textures.exists(`pers_${base}_A`)) this.spr.setTexture(`pers_${base}_${parla && Math.floor(state.t * 8) % 2 === 0 ? 'B' : 'A'}`).setScale(70 / 640);   // el comentarista de l'art nou
     else if (this.scene.textures.exists(clau)) this.spr.setTexture(clau, parla ? 1 + Math.floor(state.t * 8) % 7 : 0).setScale(70 / 128);
-    this.tx.setText(text).setPosition(96, 560).setWordWrapWidth(246);
+    this.tx.setText(text).setPosition(96, 542).setWordWrapWidth(246);
   }
 }
 
