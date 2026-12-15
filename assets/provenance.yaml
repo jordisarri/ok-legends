@@ -11,55 +11,55 @@
 #   ships: true               # false for a file only the build uses
 #   placeholder: true         # until it is replaced, with _ph before the extension; leave the line out otherwise
 
-- path: assets/art/alpicat/base.png
+- path: arxiu/art-antic/alpicat-chibi/base.png
   origin: ai
   tool: "AutoSprite MCP create_character (pixelArt, pro)"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
-- path: assets/art/alpicat/cau.png
+- path: arxiu/art-antic/alpicat-chibi/cau.png
   origin: ai
   tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
-- path: assets/art/alpicat/celebra.png
+- path: arxiu/art-antic/alpicat-chibi/celebra.png
   origin: ai
   tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
-- path: assets/art/alpicat/esquena.png
+- path: arxiu/art-antic/alpicat-chibi/esquena.png
   origin: ai
   tool: "AutoSprite MCP generate_pose (vista d esquena)"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
-- path: assets/art/alpicat/ganxo.png
+- path: arxiu/art-antic/alpicat-chibi/ganxo.png
   origin: ai
   tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
-- path: assets/art/alpicat/idle.png
+- path: arxiu/art-antic/alpicat-chibi/idle.png
   origin: ai
   tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
-- path: assets/art/alpicat/patina.png
+- path: arxiu/art-antic/alpicat-chibi/patina.png
   origin: ai
   tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
-- path: assets/art/alpicat/portrait.png
+- path: arxiu/art-antic/alpicat-chibi/portrait.png
   origin: ai
   tool: "AutoSprite MCP generate_portrait"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}
   date: 2026-12-01
   ships: true
-- path: assets/art/alpicat/xut.png
+- path: arxiu/art-antic/alpicat-chibi/xut.png
   origin: ai
   tool: "AutoSprite MCP generate_spritesheet (turbo, 12 fotogrames de 256x256)"
   source: {vendor: "AutoSprite", product: "autosprite.io", url: "https://www.autosprite.io"}

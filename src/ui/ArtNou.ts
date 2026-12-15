@@ -69,6 +69,7 @@ export function fotogramaNou(pose: string, porter: boolean): string | null {
   if (/copeja$/.test(n) || n === 'esq_xut1') return 'xutar_B';
   switch (n) {
     case 'idle': return 'patinar_A';
+    case 'repos': return 'repos_A';   // dret, quiet, l'estic recolzat a terra (plantejament)
     case 'esquena': case 'def_esquena': return 'esquena_A';
     case 'driblat': case 'regat': return 'regat_A';
     case 'defensa': return 'defensar_A';

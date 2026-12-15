@@ -34,7 +34,7 @@ export const T: any = {
   formations: { QUADRAT_2_2: 'Quadrat 2-2', ROMBE_1_2_1: 'Rombe 1-2-1', PRESSIO_ALTA: 'Pressió alta', CONTRAATAC: 'Contraatac', BLOC_BAIX: 'Bloc baix' },
   // Plantejament (core/Plantejament.ts): decisió tàctica a l'inici, al descans i després d'encaixar
   plantejament: {
-    titol: 'Plantejament', inici: 'Com sortim?', segona: 'Segona part: com la juguem?', gol: 'Ens han marcat. Canviem?', actual: 'Ara',
+    titol: 'Plantejament', actual: 'Ara',
     PRESSIO_ALTA: { nom: 'Pressió alta', sub: 'Defenses millor amunt · cansa molt' },
     BLOC_BAIX: { nom: 'Bloc baix', sub: 'Tanques la porteria · ataques menys' },
     CONTRAATAC: { nom: 'Contraatac', sub: 'Ràpid en recuperar · defenses pitjor' },

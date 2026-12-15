@@ -10,7 +10,7 @@ import { capitaIndicat } from '../core/ReglesHistoria';
 import { OBERTURA, faseObertura, exprCapita, tensioCapitans, lletresVistes, capitans, alineacio, colorFonsEquip } from '../core/Obertura';
 
 const D = 2000;                                     // profunditat: per sobre de tot el partit
-const BUST = 160, BY = 46, BX = [8, 192];           // bust quadrat: mida i posició (un per equip)
+const BUST = 160, BY = 34, BX = [8, 192];           // bust quadrat: mida i posició (un per equip)
 const REDUIT = (): boolean => { try { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
 
 /** Vista de l'obertura. `dibuixa(t, actiu)` es crida cada fotograma; amb `actiu` fals tot queda amagat. */
@@ -27,7 +27,7 @@ export class Obertura {
     t('directe', estilText(30, COL.blanc, { strokeThickness: 7 })); t('canal', estilUI(12, COL.blanc)); t('tag', estilText(8, COL.blanc, { strokeThickness: 2 }), 0, 0.5);
     t('nom0', estilText(18, COL.blanc, { strokeThickness: 6 })); t('nom1', estilText(18, COL.blanc, { strokeThickness: 6 })); t('vs', estilText(26, COL.groc, { strokeThickness: 7 }));
     t('cap0', estilUI(12, COL.groc)); t('cap1', estilUI(12, COL.groc)); t('alin', estilUI(12, COL.gris)); t('salta', estilUI(11, COL.gris), 1, 1);
-    for (const e of [0, 1]) { t('dor' + e, estilUI(15, COL.groc, { align: 'right', lineSpacing: 6 }), 1, 0); t('jug' + e, estilUI(15, COL.blanc, { lineSpacing: 6 }), 0, 0); }
+    for (const e of [0, 1]) { t('dor' + e, estilUI(15, COL.groc, { align: 'right', lineSpacing: 10 }), 1, 0); t('jug' + e, estilUI(15, COL.blanc, { lineSpacing: 10 }), 0, 0); }
     t('frase', estilText(13, COL.blanc, { wordWrap: { width: 238 }, lineSpacing: INTERLINIA }), 0, 0);
     for (let i = 0; i < 2; i++) this.cares.push(scene.add.image(0, 0, '__DEFAULT').setOrigin(0).setDepth(D + 1).setVisible(false));
     this.com = scene.add.sprite(41, 629, 'parla_comentarista', 0).setOrigin(0.5, 1).setDepth(D + 2).setVisible(false);
@@ -65,9 +65,9 @@ export class Obertura {
       const u = t - OBERTURA.directeFi, ent = (d: number) => surt(seg(u, d, d + 0.45)), tensa = tensioCapitans(t), xoc = seg(t, OBERTURA.tensaIni, OBERTURA.tensaIni + 0.35);
       // fons partit en diagonal amb el color de la samarreta de cada equip
       const e0 = ent(0), mig = 188;
-      g.fillStyle(barreja(col[0], 0x000000, 0.4), 1); g.fillPoints([{ x: 0, y: 0 }, { x: mig + 14, y: 0 }, { x: mig - 14, y: 352 }, { x: 0, y: 352 }] as any, true);
-      g.fillStyle(barreja(col[1], 0x000000, 0.4), 1); g.fillPoints([{ x: mig + 14, y: 0 }, { x: W, y: 0 }, { x: W, y: 352 }, { x: mig - 14, y: 352 }] as any, true);
-      g.lineStyle(4, 0xffffff, 1); g.lineBetween(mig + 14, 0, mig - 14, 352);
+      g.fillStyle(barreja(col[0], 0x000000, 0.4), 1); g.fillPoints([{ x: 0, y: 0 }, { x: mig + 14, y: 0 }, { x: mig - 22, y: 520 }, { x: 0, y: 520 }] as any, true);
+      g.fillStyle(barreja(col[1], 0x000000, 0.4), 1); g.fillPoints([{ x: mig + 14, y: 0 }, { x: W, y: 0 }, { x: W, y: 520 }, { x: mig - 22, y: 520 }] as any, true);
+      g.lineStyle(4, 0xffffff, 1); g.lineBetween(mig + 14, 0, mig - 22, 520);
       // línies de tensió que apareixen quan la cara es torna desafiadora
       if (tensa && !R) { g.lineStyle(3, 0xffffff, 0.16 * (1 - xoc * 0.3)); for (let i = 0; i < 9; i++) { const y = 20 + i * 38 + ((t * 40) % 38); g.lineBetween(0, y, W, y - 30); } }
       const caps = capitans(eq[0], eq[1], (j: any) => this.top.nomExpressio(j, 'decidida'));
@@ -83,19 +83,18 @@ export class Obertura {
         put('nom' + i, nom(i).toUpperCase().slice(0, 14), cx, BY + BUST + 26, { a: e, sc: Math.min(1, 150 / Math.max(150, this.tx['nom' + i].width)) });
         put('cap' + i, T.obertura.capita(String(cp.name)), cx, BY + BUST + 54, { a: e });
       }
-      if (xoc > 0 && xoc < 1 && !R) { g.fillStyle(0xffffff, 0.6 * (1 - xoc)); g.fillRect(0, 0, W, 352); }
+      if (xoc > 0 && xoc < 1 && !R) { g.fillStyle(0xffffff, 0.6 * (1 - xoc)); g.fillRect(0, 0, W, 520); }
       // «VS» al centre
       const vs = seg(u, 0.5, 0.85), ev = R ? 1 : rebot(vs);
-      put('vs', 'VS', mig, 128, { sc: Math.max(0.01, ev) * 1.2, a: vs > 0 ? 1 : 0 });
-      apaga('directe', 'canal', 'tag');
-      put('salta', T.obertura.salta, W - 8, 346, { a: 0.85 });
+      put('vs', 'VS', mig - 6, 116, { sc: Math.max(0.01, ev) * 1.2, a: vs > 0 ? 1 : 0 });
+      apaga('directe', 'canal', 'tag', 'salta');   // sense la indicació «Toca o Enter per saltar»: es salta tocant igualment
       // franja de baix: alineacions curtes
-      const aY = 372, a = ent(0.2);
+      const aY = 300, a = ent(0.2);
       franja(g, 22, aY, W - 44, 24, 0x000000, 0.65 * a, 8); put('alin', T.obertura.alineacio, W / 2, aY + 12, { a });
       for (const i of [0, 1]) {
         const lin = alineacio(eq[i]), x0 = i === 0 ? 22 : 196;
-        g.fillStyle(col[i], a); g.fillRect(x0, aY + 36, 6, lin.length * 24 + 4);
-        put('dor' + i, lin.map(l => l.dorsal).join('\n'), x0 + 40, aY + 38, { a }); put('jug' + i, lin.map(l => l.nom).join('\n'), x0 + 50, aY + 38, { a });
+        g.fillStyle(col[i], a); g.fillRect(x0, aY + 38, 6, lin.length * 28 + 4);
+        put('dor' + i, lin.map(l => l.dorsal).join('\n'), x0 + 40, aY + 40, { a }); put('jug' + i, lin.map(l => l.nom).join('\n'), x0 + 50, aY + 40, { a });
 
       }
       // comentarista: la frase s'escriu lletra a lletra amb el retrat que parla (com a Narrator)

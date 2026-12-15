@@ -48,5 +48,5 @@ export function obrePlantejament(motiu: string, continua: () => void): void {
   const tria = (id: string) => { aplicaPlantejament(0, id); state.menu = null; state.mode = 'PATINATGE'; continua(); };
   const items = ORDRE_PLANTEJAMENTS.map((id: string) => ({ id, label: id === tm.plantejament ? `${P[id].nom} (${P.actual})` : P[id].nom, sub: '', desc: P[id].sub, enabled: true, accent: id === 'CONTRAATAC' ? 'SHOOT' : id === 'BLOC_BAIX' ? 'DEFENSE' : 'PASS', on: () => tria(id) }));
   state.duel = null; state.cine = null; state.mode = 'DUEL'; state.introT = 0.3;
-  state.menu = { stack: [{ title: P.titol, sub: P[motiu] ?? P.inici, actor: state.ctrl ?? jugadorsPista(0)[0], accent: 'PASS', headline: '', plantejament: true, items }] };
+  state.menu = { stack: [{ title: P.titol, sub: '', actor: state.ctrl ?? jugadorsPista(0)[0], accent: 'PASS', headline: '', plantejament: true, items }] };
 }

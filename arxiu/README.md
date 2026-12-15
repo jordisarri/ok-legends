@@ -39,3 +39,14 @@ l'historial de git (commit anterior a l'arxivat).
 ## Portada antiga
 
 - `art-antic/portada/portada.png`: la portada d'abans de l'art nou (jugador genèric amb el 10). La nova és a `assets/art/manga/fons/portada.png` (original a `assets/art/personatges/illus/portada2.png`).
+
+## Art retirat el 2026-12-15 (no s'usava al joc)
+
+| Carpeta | Què és |
+|---|---|
+| `art-antic/alpicat-chibi/` | Els personatges chibi pixel art de l'Alpicat (base, cau, celebra, esquena, ganxo, idle, patina, portrait, xut). |
+| `art-antic/gifs-previsualitzacio/<equip>/` | Els GIF de previsualització que genera l'estudi de sprites (`export/gif/`); el joc usa només l'atles PNG + JSON. |
+| `art-antic/historia-illus/` | Originals de les il·lustracions del mode història; el joc fa servir les versions retallades de `assets/art/historia/fons/` i `imatges/`. |
+| `art-antic/manga-fons-origen/` | `logo_original.jpg`, origen del logo. |
+
+Per saber què fa servir de veritat el joc: construir amb `assetsInlineLimit: 0` i comparar els hashos de `assets/` amb els de `dist/assets/`.

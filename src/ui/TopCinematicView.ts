@@ -326,12 +326,12 @@ export class TopCinematicView {
       // de cara a la càmera quan s'hi apropa molt (al mapa, +x és cap a la càmera), si ja hi ha els sprites patina_cam_*
       const ac = this.capCam.get(p.id) ?? false, ràfega = p === b.carrier && !p.keeper && this.rafega > 0 && !!this.tex('patina_cam_00'), cam = ràfega || patina && !p.keeper && this.tex('patina_cam_00') && (ac ? p.vx > 0.8 && p.vx > Math.abs(p.vy) * 0.8 : p.vx > 1.4 && p.vx > Math.abs(p.vy) * 1.3);
       this.capCam.set(p.id, !!cam);
-      const pose = p.keeper ? (this.tex('porter_ajupit') ? 'porter_ajupit' : 'k_idle') : p.stun > 0 ? 'cau'
+      const pose = bully && !p.keeper && this.tex('repos') ? 'repos' : p.keeper ? (this.tex('porter_ajupit') ? 'porter_ajupit' : 'k_idle') : p.stun > 0 ? 'cau'
         : patina ? this.cicle(cam ? 'patina_cam' : 'patinac', p, vel) : (p.team === b.lastTeam || p === b.carrier ? 'idle' : 'defensa');   // quiet: l'equip amb la pilota 'idle', l'altre en posició de defensa
-      let yb = YV(p.x); const flip = p.keeper ? p.team === 1 : !dreta;
-      if (bully && c && (p === c || p.team !== c.team)) { // la fulla de l'estic de cadascú toca la pilota, que és al punt central
-        yb = YV(10); const sz = ESC_Y(yb) * ZOOM_PAT, cara = flip ? -1 : 1, t = p === c ? puntaEstic('patinac_00', cara) : puntaEstic(pose, cara);
-        x = X(20) - t.x * sz;
+      let yb = YV(p.x); let flip = p.keeper ? p.team === 1 : !dreta;
+      if (bully && c && (p === c || p.team !== c.team)) { // plantejament: els dos capitans dempeus i quiets, un a cada banda de la bola (el de l'usuari a l'esquerra), cadascú mirant l'altre
+        yb = YV(10); const esq = p === c ? c.team === 0 : c.team !== 0;
+        x = esq ? 112 : W - 112; flip = !esq;
       }
       const rit = p === c ? (p.ritme || 0) : 0;
       if (rit > 0.45 && patina && !cam) for (const [i, a] of [[2, 0.13], [1, 0.26]] as [number, number][]) // embranzida: deixa una estela d'imatges darrere
@@ -339,7 +339,7 @@ export class TopCinematicView {
       this.sp('j' + p.id, p, pose, Math.round(x), yb, 0, flip, { vel, zoom: ZOOM_PAT * (ràfega ? 1 + 0.22 * Math.sin(Math.PI * Math.min(1, (1.4 - this.rafega) / 1.4)) : 1) });
       if (p === b.carrier) { // la pilota, a la fulla de l'estic de la pose (de cara a la càmera: davant dels patins)
         const s = ESC_Y(yb) * ZOOM_PAT, t = cam ? { x: 7 * (flip ? -1 : 1), y: 1 } : puntaAlpicat(p, this.kit(p), 'patinac_00', flip ? -1 : 1) ?? puntaComodi(p, 'patinac_00', flip ? -1 : 1) ?? puntaEstic('patinac_00', flip ? -1 : 1);   // desplaçament FIX: la pilota va enganxada a l'estic i no salta amb els fotogrames
-        bolaPortador = p.keeper ? { x: Math.round(x), y: yb - 3 } : { x: Math.round(x) + t.x * s, y: yb + t.y * s };
+        bolaPortador = p.keeper ? { x: Math.round(x), y: yb - 3 } : bully ? { x: W / 2, y: yb - 2 } : { x: Math.round(x) + t.x * s, y: yb + t.y * s };   // al plantejament, la bola quieta al punt central, entre els dos capitans
       }
     }
     if (c && !c.keeper) { // ratlles de velocitat proporcionals a la velocitat real (també en diagonal), quan va ràpid
@@ -384,9 +384,9 @@ export class TopCinematicView {
     const t = state.t;
     if (d.def && !d.def.keeper) { // encontre: l'atacant al mig i els defensors d'esquena a la càmera, a baix, grans i tallats (com a Tsubasa); n'hi caben un o dos
       this.camN(0, 1, 180, TOP_H / 2);
-      const ax = 140, ay = 286 + Math.sin(t * 3) * 1.5, z = tune.duel_atacant_zoom;   // el portador de la pilota, més gran que l'escala de l'entorn: és el protagonista del duel
+      const ax = 96, ay = 286 + Math.sin(t * 3) * 1.5, z = tune.duel_atacant_zoom;   // el portador de la pilota, més gran que l'escala de l'entorn: és el protagonista del duel
       this.spn('att', d.att, 'idle', ax, ay, 0, 1, { zoom: z }); { const q = this.punta('idle', ax, ay, 0); this.bnEstic(ax + (q.x - ax) * z, ay + (q.y - ay) * z, 2.6 * z, 790); }   // la pilota és més lluny que els defensors d'esquena (z 800): queda darrere seu
-      const grans: [any, number][] = d.def2 ? [[d.def, 228], [d.def2, 330]] : [[d.def, 262]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
+      const grans: [any, number][] = d.def2 ? [[d.def, 262], [d.def2, 340]] : [[d.def, 304]];   // només el defensor del duel (el de l'acció del menú): cap altre jugador a la cinemàtica
       grans.forEach(([q, nx], i) => { const bal = Math.sin(t * 2.4 + i * 1.7) * 2; this.sp('def' + i, q, 'def_esquena', Math.round(this.N(nx)) + bal, TOP_H + 150, d.def2 ? 5.2 : 6.4, this.N(nx) > this.N(ax), { z: 800 + i, fixa: true }); /* d'esquena, mirant cap a l'atacant: la pose mira a l'esquerra i es gira si l'atacant queda a la dreta */ });
     } else if (d.kind === 'shot' && d.def && d.def.keeper && d.att.team === 1) { // el rival xuta i l'usuari decideix com para: primer pla de la cara del porter (el menú porta el seu nom), no del xutador
       this.bandaCara(d.def, 0.85 + 0.05 * Math.sin(t * 2), this.colorEquip(d.def, PAL.caraPorter), this.posePorter('base', true), PORTER_CARA[0], PORTER_CARA[1]);
